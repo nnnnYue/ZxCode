@@ -2469,19 +2469,6 @@ const ruRU: Record<string, string> = {
   "settings.source.hideMigrationReport": "Скрыть отчёт о миграции",
   "settings.source.online": "Подключено",
   "settings.source.unknownDevice": "Удалённое устройство",
-  "settings.source.updateAvailable": "Доступно обновление удалённого компонента.",
-  "settings.source.updateRequired": "Перед подключением обновите удалённый компонент.",
-  "settings.source.updateInProgress": "Обновление удалённого компонента…",
-  "settings.source.updateProgress": "Ход обновления удалённого компонента",
-  "settings.source.updatePhase.preparing": "Подготовка обновления",
-  "settings.source.updatePhase.checking": "Проверка устройства и файлов обновления",
-  "settings.source.updatePhase.downloading": "Загрузка файлов обновления",
-  "settings.source.updatePhase.uploading": "Передача файлов обновления",
-  "settings.source.updatePhase.installing": "Установка ZCode Server",
-  "settings.source.updatePhase.reconnecting": "Запуск сервиса и переподключение",
-  "settings.source.updatePhase.completed": "Обновление завершено",
-  "settings.source.updateLog": "Журнал обновления ({count})",
-  "settings.source.updateLogWaiting": "Ожидание журнала обновления…",
   "settings.source.defaultProfile": "По умолчанию",
   "settings.source.defaultProfileMenuItem": "Подключение по умолчанию",
   "settings.source.setDefault": "Сделать подключением по умолчанию",
@@ -2504,10 +2491,6 @@ const ruRU: Record<string, string> = {
   "settings.source.hideProjectDeviceNames": "Скрывать имена устройств в строках проектов",
   "settings.source.hideProjectDeviceNamesDescription":
     "Скрывать имена удалённых устройств в строках проектов списка задач. Наведите курсор, чтобы увидеть.",
-  "settings.source.startupAutoReconnect": "Автоматически переподключаться при запуске",
-  "settings.source.startupAutoReconnectDescription":
-    "При запуске переподключает устройства, бывшие в сети за последние 7 дней. Изменения вступят в силу при следующем запуске.",
-  "settings.source.updateAvailableVersion": "Обновить до v{version}",
   "settings.source.error.source-server-remove-callback-missing":
     "Устройство нельзя удалить: очистка подключений приложения не готова.",
   "settings.source.error.source-server-remove-callback-failed":
@@ -2525,16 +2508,6 @@ const ruRU: Record<string, string> = {
   "settings.source.reconnect": "Переподключить",
   "settings.source.disconnect": "Отключиться",
   "settings.source.newTask": "Новая задача",
-  "settings.source.update": "Обновить",
-  "settings.source.updateNow": "Обновить сейчас",
-  "sourceServer.updateAvailableToast":
-    "Для {source} доступно обновление\nУстройство {current} → {available}.",
-  "sourceServer.updateRequiredToast":
-    "{source} нужно обновить перед подключением\nТекущая {current}; требуется {available}.",
-  "sourceServer.updateStartedToast": "Обновление {source}…",
-  "sourceServer.updateCompletedToast": "{source} обновлён и переподключён.",
-  "sourceServer.updateFailedToast":
-    "Не удалось обновить {source}. Посмотрите журнал в разделе «Удалённые устройства» и повторите.",
   "sourceServer.reinstallCompletedToast": "{source} переустановлен и переподключён.",
   "sourceServer.reinstallFailedToast":
     "Не удалось переустановить {source}. Посмотрите журнал в разделе «Удалённые устройства» и повторите.",
@@ -2955,6 +2928,14 @@ const ruRU: Record<string, string> = {
   "settings.integratedTerminalShellDescription":
     "Используется в новых сеансах и сеансах, восстановленных после перезапуска. Активные сеансы сохраняют текущий shell. В Windows Bash использует этот shell; «Авто» пробует Git Bash, затем cmd.exe.",
   "settings.integratedTerminalShell.auto": "Авто",
+  "settings.toolSearch": "Поиск инструментов",
+  "settings.toolSearchDescription":
+    "«Авто» выбирает нативный или локальный поиск для модели. «Локальный» загружает инструменты по запросу. «Выкл.» отправляет весь каталог инструментов. Применяется к новым сеансам и сеансам, восстановленным после перезапуска; активные сеансы сохраняют свои настройки.",
+  "settings.toolSearchExperimentalNotice":
+    "Экспериментальная функция. Нативный режим с провайдером, не полностью поддерживающим нативный ToolSearch, может сбрасывать кэш промптов и увеличивать расход токенов.",
+  "settings.toolSearch.auto": "Авто",
+  "settings.toolSearch.local": "Локальный",
+  "settings.toolSearch.off": "Выкл.",
   "settings.nativeSearchEnhancementsDescription":
     "Использовать улучшенные Find и Grep в новых сеансах и сеансах, восстановленных после перезапуска. Активные сеансы сохраняют текущую настройку; в Windows Find не меняется.",
   "settings.totalTokensReminder": "Напоминание о бюджете токенов",
@@ -7503,15 +7484,6 @@ const ruRU: Record<string, string> = {
   "chat.toolCall.explore.bucket.file.one": "file",
   "chat.toolCall.explore.bucket.search.other": "searches",
   "chat.toolCall.explore.bucket.list.one": "list",
-  "settings.toolGroupingExplore": "Group exploration tools",
-  "settings.toolGroupingExploreDescription":
-    "Group consecutive reads and searches into an Explore section.",
-  "settings.toolGroupingTerminal": "Group terminal commands",
-  "settings.toolGroupingTerminalDescription":
-    "Group consecutive non-read-only shell commands into a Terminal section.",
-  "settings.toolGroupingChanges": "Group file changes",
-  "settings.toolGroupingChangesDescription":
-    "Group consecutive Write, Edit, and ApplyPatch calls into a Changes section.",
   "settings.plugins.toggle.pending": "Updating {plugin}...",
 };
 

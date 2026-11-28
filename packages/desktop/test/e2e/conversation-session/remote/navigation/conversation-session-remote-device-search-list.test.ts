@@ -112,7 +112,6 @@ describe("RDUX-13-LIST-01：多设备列表搜索、展开与稳定排序", () =
     // 先走生产 schema，缺必填字段时在当前进程失败，不能把无效夹具写入后再误判冷恢复。
     const fixtureSettings = appSettingsSchema.parse({
       ...settings,
-      remoteStartupAutoReconnectEnabled: false,
       lastActiveWorkspace: undefined,
       lastActiveTabIndex: 0,
       lastWorkspaceSession: settings.lastWorkspaceSession?.filter(

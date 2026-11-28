@@ -88,8 +88,8 @@ export async function main() {
       );
       assert.equal(stderr, "");
       assert.deepEqual(JSON.parse(stdout), {
-        processTitleAtImport: "zcode-mcp",
-        processTitle: "zcode-mcp",
+        processTitleAtImport: "zxcode-mcp",
+        processTitle: "zxcode-mcp",
         args: ["--prompt", "plugin argument"],
         nodeEnvRemoved: true,
         socketVisibleAtImport: false,
@@ -98,9 +98,9 @@ export async function main() {
       });
 
       for (const [pluginId, expectedTitle] of [
-        ["documents@zcode-plugins-official", "zcode-mcp-documents"],
-        [" ZCode-Site@example-marketplace ", "zcode-mcp-zcode-site"],
-        ["invalid/name@example-marketplace", "zcode-mcp"],
+        ["documents@zcode-plugins-official", "zxcode-mcp-documents"],
+        [" ZCode-Site@example-marketplace ", "zxcode-mcp-zcode-site"],
+        ["invalid/name@example-marketplace", "zxcode-mcp"],
       ]) {
         const named = await execFileAsync(
           process.execPath,
@@ -135,8 +135,8 @@ export async function main() {
       );
       assert.equal(authorized.stderr, "");
       assert.deepEqual(JSON.parse(authorized.stdout), {
-        processTitleAtImport: "zcode-mcp-computer-use",
-        processTitle: "zcode-mcp-computer-use",
+        processTitleAtImport: "zxcode-mcp-computer-use",
+        processTitle: "zxcode-mcp-computer-use",
         args: ["--permission-broker-socket", brokerSocket],
         nodeEnvRemoved: true,
         // socket 被 sanitize 收进 capture，插件模块求值时读不到；只有 plugin host 在

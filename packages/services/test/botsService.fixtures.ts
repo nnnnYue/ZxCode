@@ -162,14 +162,12 @@ export function createSettingService(settings: {
       })
   >;
   locale?: Locale;
-  enabledBuiltinAgentCliProviders?: Array<"claude" | "opencode" | "gemini" | "codex" | "glm">;
 }): ISettingService {
   return {
     get: vi.fn(async () => ({
       recentProjects: settings.recentProjects ?? [],
       lastWorkspaceSession: settings.lastWorkspaceSession ?? [],
       locale: settings.locale ?? "en-US",
-      enabledBuiltinAgentCliProviders: settings.enabledBuiltinAgentCliProviders ?? ["glm"],
     })),
     update: vi.fn(async () => undefined),
     updateDataBaseDir: vi.fn(async () => undefined),

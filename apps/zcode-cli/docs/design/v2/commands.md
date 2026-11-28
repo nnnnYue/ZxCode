@@ -2,13 +2,13 @@
 
 ## CLI Process Identity
 
-CLI 命令名继续保持 `zcode`，用于兼容现有 npm `bin`、脚本、help 和文档示例。普通 CLI 与 Agent 的进程名保持 `zcode-cli`；通过 `__zcode-plugin-host` 启动的 MCP 插件进程使用 `zcode-mcp-<plugin-name>`，避免在进程查看工具中把插件宿主误认为 Agent。
+CLI 命令名为 `zxcode`，用于 npm `bin`、脚本、help 和文档示例。普通 CLI 与 Agent 的进程名为 `zxcode-cli`；通过 `__zxcode-plugin-host` 启动的 MCP 插件进程使用 `zxcode-mcp-<plugin-name>`，避免在进程查看工具中把插件宿主误认为 Agent。进程标题属 fork 品牌项（上游为 `zcode-cli`/`zcode-mcp`），上游合并时 keep-ours；desktop 侧统一命名规范见 `docs/electron/process-naming.md`。
 
-入口层先按启动子命令选择角色，再在加载 bootstrap、TUI、provider、storage 或插件模块之前设置 `process.title`。插件名取自已有 `ZCODE_PLUGIN_ID` 的 `@` 前部分，去除首尾空白并转为小写；名称须符合 `[a-z0-9][a-z0-9._-]{0,127}`。缺失或无效时使用 `zcode-mcp`，不从文件路径猜测名称。该值仅用于显示，不参与权限或插件身份判断。普通命令即使带有插件 ID 环境变量，也保持 `zcode-cli`。
+入口层先按启动子命令选择角色，再在加载 bootstrap、TUI、provider、storage 或插件模块之前设置 `process.title`。插件名取自已有 `ZXCODE_PLUGIN_ID` 的 `@` 前部分，去除首尾空白并转为小写；名称须符合 `[a-z0-9][a-z0-9._-]{0,127}`。缺失或无效时使用 `zxcode-mcp`，不从文件路径猜测名称。该值仅用于显示，不参与权限或插件身份判断。普通命令即使带有插件 ID 环境变量，也保持 `zxcode-cli`。
 
 该行为不新增环境变量，不依赖平台 shell 或二进制文件名；普通 Node bundle、`tsx` 开发入口和 SEA binary 共用入口命名逻辑。存储迁移与 `--prepare-storage` 保持不改名，避免影响承载它们的 Host Worker。操作系统工具对名称的显示和截断仍受平台限制。
 
-`zcode doctor --json` 必须同时报告 `cli.processName` 和 `runtime.processTitle`，普通 `zcode doctor` 输出也应展示当前进程名，便于脚本和人工诊断验证实际运行进程已经应用该契约。
+`zxcode doctor --json` 必须同时报告 `cli.processName` 和 `runtime.processTitle`，普通 `zxcode doctor` 输出也应展示当前进程名，便于脚本和人工诊断验证实际运行进程已经应用该契约。
 
 ZCode 的 slash command 入口放在 CLI/bootstrap 侧，而不是 TUI 侧。TUI 只把用户输入交给一个 `submitPrompt` 函数，并根据 runtime events 渲染进度。
 
@@ -90,11 +90,11 @@ ZCode app-server 的 command 广播使用 `available_commands_update` session up
 
 CLI process identity 测试覆盖：
 
-- 入口层设置的进程名常量为 `zcode-cli`，且普通命令名仍为 `zcode`。
-- `zcode doctor --json` 输出 `cli.processName = "zcode-cli"` 和 `runtime.processTitle = "zcode-cli"`。
-- 普通 `zcode doctor` 输出包含当前进程名，方便手动诊断。
-- 真实插件子进程在模块导入时已显示 `zcode-mcp-<plugin-name>`；Node 与 desktop bundle 均验证该行为，同时保留插件入口不求值 Agent 模块的约束。
-- 插件 ID 缺失或无效时显示 `zcode-mcp`；普通命令不受插件 ID 环境变量影响。
+- 入口层设置的进程名常量为 `zxcode-cli`，且普通命令名仍为 `zxcode`。
+- `zxcode doctor --json` 输出 `cli.processName = "zxcode-cli"` 和 `runtime.processTitle = "zxcode-cli"`。
+- 普通 `zxcode doctor` 输出包含当前进程名，方便手动诊断。
+- 真实插件子进程在模块导入时已显示 `zxcode-mcp-<plugin-name>`；Node 与 desktop bundle 均验证该行为，同时保留插件入口不求值 Agent 模块的约束。
+- 插件 ID 缺失或无效时显示 `zxcode-mcp`；普通命令不受插件 ID 环境变量影响。
 
 Headless `--prompt` 测试覆盖：
 

@@ -5550,7 +5550,7 @@ test("prints human doctor details with verbose diagnostics", async () => {
 
     assert.equal(exitCode, 0);
     assert.match(output, /zxcode doctor/);
-    assert.match(output, /process: zcode-cli/);
+    assert.match(output, /process: zxcode-cli/);
     assert.match(output, /execPath:/);
     assert.match(output, /cwd:/);
     assert.equal(output.includes("["), false);

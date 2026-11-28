@@ -411,9 +411,6 @@ export function SettingsPage({
   ] = useState(true);
   const [messageStreamShowReasoning, setMessageStreamShowReasoning] = useState(true);
   const [messageStreamShowTodos, setMessageStreamShowTodos] = useState(false);
-  const [toolGroupingExploreEnabled, setToolGroupingExploreEnabled] = useState(true);
-  const [toolGroupingTerminalEnabled, setToolGroupingTerminalEnabled] = useState(true);
-  const [toolGroupingChangesEnabled, setToolGroupingChangesEnabled] = useState(false);
   const [zcodeInteractionBehavior, setZCodeInteractionBehavior] =
     useState<ZCodeInteractionBehavior>("queue");
   const [defaultHomeDir, setDefaultHomeDir] = useState("");
@@ -461,18 +458,6 @@ export function SettingsPage({
         );
         setMessageStreamShowReasoning(settings.messageStreamShowReasoning ?? true);
         setMessageStreamShowTodos(settings.messageStreamShowTodos ?? false);
-        setToolGroupingExploreEnabled(
-          (settings as unknown as Record<string, boolean | undefined>).toolGroupingExploreEnabled ??
-            true,
-        );
-        setToolGroupingTerminalEnabled(
-          (settings as unknown as Record<string, boolean | undefined>)
-            .toolGroupingTerminalEnabled ?? true,
-        );
-        setToolGroupingChangesEnabled(
-          (settings as unknown as Record<string, boolean | undefined>).toolGroupingChangesEnabled ??
-            false,
-        );
         setZCodeInteractionBehavior(settings.zcodeInteractionBehavior ?? "queue");
       })
       .catch(() => {});
@@ -503,18 +488,6 @@ export function SettingsPage({
     }
     setMessageStreamShowReasoning(sharedSettings.messageStreamShowReasoning ?? true);
     setMessageStreamShowTodos(sharedSettings.messageStreamShowTodos ?? false);
-    setToolGroupingExploreEnabled(
-      (sharedSettings as unknown as Record<string, boolean | undefined>)
-        .toolGroupingExploreEnabled ?? true,
-    );
-    setToolGroupingTerminalEnabled(
-      (sharedSettings as unknown as Record<string, boolean | undefined>)
-        .toolGroupingTerminalEnabled ?? true,
-    );
-    setToolGroupingChangesEnabled(
-      (sharedSettings as unknown as Record<string, boolean | undefined>)
-        .toolGroupingChangesEnabled ?? false,
-    );
     setZCodeInteractionBehavior(sharedSettings.zcodeInteractionBehavior ?? "queue");
   }, [sharedSettings]);
   const handleTerminalInheritSystemProfileChange = useCallback(
@@ -897,66 +870,6 @@ export function SettingsPage({
         },
       });
       setMessageStreamShowTodos(enabled);
-    },
-    [updateSharedSettings],
-  );
-  const handleToolGroupingExploreEnabledChange = useCallback(
-    async (enabled: boolean) => {
-      await runSettingsActionAsync({
-        featureId: "settings.memory",
-        action: "toggle_explore_grouping",
-        trigger: "switch",
-        operation: () =>
-          updateSharedSettings({ toolGroupingExploreEnabled: enabled } as Partial<
-            import("@zcode/shared").AppSettings
-          > &
-            Record<string, unknown>),
-        completed: {
-          resultSource: "shared_settings",
-          stateAfter: enabled ? "enabled" : "disabled",
-        },
-      });
-      setToolGroupingExploreEnabled(enabled);
-    },
-    [updateSharedSettings],
-  );
-  const handleToolGroupingTerminalEnabledChange = useCallback(
-    async (enabled: boolean) => {
-      await runSettingsActionAsync({
-        featureId: "settings.memory",
-        action: "toggle_terminal_grouping",
-        trigger: "switch",
-        operation: () =>
-          updateSharedSettings({ toolGroupingTerminalEnabled: enabled } as Partial<
-            import("@zcode/shared").AppSettings
-          > &
-            Record<string, unknown>),
-        completed: {
-          resultSource: "shared_settings",
-          stateAfter: enabled ? "enabled" : "disabled",
-        },
-      });
-      setToolGroupingTerminalEnabled(enabled);
-    },
-    [updateSharedSettings],
-  );
-  const handleToolGroupingChangesEnabledChange = useCallback(
-    async (enabled: boolean) => {
-      await runSettingsActionAsync({
-        featureId: "settings.memory",
-        action: "toggle_changes_grouping",
-        trigger: "switch",
-        operation: () =>
-          updateSharedSettings({ toolGroupingChangesEnabled: enabled } as Partial<
-            import("@zcode/shared").AppSettings
-          > &
-            Record<string, unknown>),
-        completed: {
-          resultSource: "shared_settings",
-          stateAfter: enabled ? "enabled" : "disabled",
-        },
-      });
-      setToolGroupingChangesEnabled(enabled);
     },
     [updateSharedSettings],
   );
@@ -1492,18 +1405,6 @@ export function SettingsPage({
                             }
                             onModelIoFullRetentionEnabledChange={
                               handleModelIoFullRetentionEnabledChange
-                            }
-                            toolGroupingExploreEnabled={toolGroupingExploreEnabled}
-                            toolGroupingTerminalEnabled={toolGroupingTerminalEnabled}
-                            toolGroupingChangesEnabled={toolGroupingChangesEnabled}
-                            onToolGroupingExploreEnabledChange={
-                              handleToolGroupingExploreEnabledChange
-                            }
-                            onToolGroupingTerminalEnabledChange={
-                              handleToolGroupingTerminalEnabledChange
-                            }
-                            onToolGroupingChangesEnabledChange={
-                              handleToolGroupingChangesEnabledChange
                             }
                             replyLanguage={sharedSettings?.replyLanguage}
                           />

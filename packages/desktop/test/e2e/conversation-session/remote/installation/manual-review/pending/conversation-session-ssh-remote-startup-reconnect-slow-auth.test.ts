@@ -10,7 +10,6 @@ import {
   clearAppData,
   clickTestIdByDom,
   readSettings,
-  seedSettings,
   waitForTestIdByDom,
 } from "#e2e/helpers/desktop-app";
 import { reloadElectronSessionPreservingBrowserProfile } from "#e2e/helpers/e2e-electron-reload";
@@ -125,11 +124,7 @@ describe(`${MARKER}: 启动重连遇到慢认证`, () => {
       ["sh", "-c", `sed -i '1i ${SLOW_AUTH_LINE}' /etc/pam.d/sshd`],
       { user: "0" },
     );
-    await reloadElectronSessionPreservingBrowserProfile(browser, {
-      afterElectronProcessExit: async () => {
-        await seedSettings({ remoteStartupAutoReconnectEnabled: true });
-      },
-    });
+    await reloadElectronSessionPreservingBrowserProfile(browser);
     const restartedAt = Date.now();
     await waitForRendererAfterColdRestart(MARKER);
     await openRemoteDevicesSettings();

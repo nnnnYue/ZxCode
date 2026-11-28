@@ -1,5 +1,7 @@
 # 设置页预览版更新文案
 
+> **fork 已退役（2026-11-28）**：桌面自动更新链路整体剔除（REMOVALS.md §三），AppSettings 已无 `receivePreviewUpdates`，设置页无对应开关。本文仅作上游文案设计记录保留。
+
 ## 背景
 
 设置页里 `receivePreviewUpdates` 控制桌面自动更新使用 stable 还是 preview 通道。这个开关面向普通用户展示，文案应避免暴露实现字段和裸英文通道名作为主要表达。

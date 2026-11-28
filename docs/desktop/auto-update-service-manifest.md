@@ -1,5 +1,7 @@
 # 桌面端服务端 Manifest 自动更新
 
+> **fork 已退役（2026-11-28）**：桌面自动更新链路整体剔除（REMOVALS.md §三）；文中「设置项」一节的 `receivePreviewUpdates` / `skippedElectronUpdateVersions` 已从 AppSettings 移除。本文仅作上游设计记录保留。
+
 ## 背景
 
 旧版桌面端直接让 `electron-updater` 读取 CDN 上的 `latest*.yml`。这种方式适合静态全量发布，但不适合按设备灰度、区分 stable / preview 或在服务端把 preview 提升为 stable。新版客户端改为先请求 ZCode 服务端 manifest 接口，再把服务端返回的 `latest.yml` 同格式内容交给 `electron-updater` 执行下载、校验和安装。

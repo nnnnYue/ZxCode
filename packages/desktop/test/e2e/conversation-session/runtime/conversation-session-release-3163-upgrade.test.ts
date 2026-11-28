@@ -4,7 +4,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { parseRemoteWorkspaceIdentity } from "@zcode/shared";
 import { TID_SETTINGS_BACK_BUTTON, TID_SETTINGS_SECTION_NAV, testId } from "@zcode/shared/test-ids";
-import { clearAppData, clickTestIdByDom, getE2EAppDataPaths } from "#e2e/helpers/desktop-app";
+import { clearAppData, clickTestIdByDom } from "#e2e/helpers/desktop-app";
 import { stageE2EAppOutput } from "#e2e/helpers/e2e-app-output-stage";
 import { reloadElectronSessionPreservingBrowserProfile } from "#e2e/helpers/e2e-electron-reload";
 import {
@@ -67,15 +67,6 @@ async function readRelease(config: SSHConnectionConfig): Promise<Record<string, 
   const result = await runSSHCommand(config, 'cat "$HOME/.zcode/server/current.json"');
   expect(result.code).toBe(0);
   return JSON.parse(result.stdout);
-}
-
-async function setStartupReconnectForNextBoot(enabled: boolean): Promise<void> {
-  const file = join(getE2EAppDataPaths().appDataDir, "setting.json");
-  const settings = JSON.parse(await readFile(file, "utf8"));
-  await writeFile(
-    file,
-    JSON.stringify({ ...settings, remoteStartupAutoReconnectEnabled: enabled }),
-  );
 }
 
 async function continueOriginalTask(task: SSHLifecycleTask): Promise<SSHLifecycleTask> {
@@ -182,8 +173,6 @@ describe("REL3163-UPGRADE-01：真实 tag 到 staging 的桌面升级", () => {
     await reloadElectronSessionPreservingBrowserProfile(browser, {
       afterElectronProcessExit: async () => {
         await replaceRunApplication(currentRoot);
-        if (process.env.ZCODE_E2E_CHECK_OLD_LIFECYCLE === "1")
-          await setStartupReconnectForNextBoot(false);
       },
     });
     await waitForRendererAfterColdRestart(MARKER);
@@ -216,9 +205,7 @@ describe("REL3163-UPGRADE-01：真实 tag 到 staging 的桌面升级", () => {
       facts.oldOfflineLifecycleSafe = actions.every((item) => item.disabled);
       await browser.saveScreenshot(join(artifactDir, "old-offline-lifecycle-gate.png"));
       await browser.keys("Escape");
-      await reloadElectronSessionPreservingBrowserProfile(browser, {
-        afterElectronProcessExit: () => setStartupReconnectForNextBoot(true),
-      });
+      await reloadElectronSessionPreservingBrowserProfile(browser);
       await waitForRendererAfterColdRestart(MARKER);
     }
     recording = await startElectronWindowRecording({

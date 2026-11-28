@@ -78,7 +78,6 @@ describe(`${MARKER}: 默认线路与原项目完成有效性`, () => {
         await seedSettings(
           appSettingsSchema.parse({
             ...settings,
-            remoteStartupAutoReconnectEnabled: false,
             connectionProfiles: [...settings.connectionProfiles!, alternate],
             lastWorkspaceSession: initial.lastWorkspaceSession,
             lastActiveWorkspace: initial.lastActiveWorkspace,

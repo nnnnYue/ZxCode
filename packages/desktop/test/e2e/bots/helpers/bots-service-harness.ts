@@ -197,7 +197,6 @@ export function createBotsServiceHarness(options: BotsServiceHarnessOptions): Bo
         lastWorkspaceSession: options.lastWorkspaceSession ?? [
           { kind: "local", workspacePath: E2E_BOT_WORKSPACE },
         ],
-        enabledBuiltinAgentCliProviders: ["glm"],
       }),
       update: async () => undefined,
       updateDataBaseDir: async () => undefined,

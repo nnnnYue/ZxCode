@@ -170,10 +170,10 @@ Electron App（单实例）
 │   │    └─ <webview> guest renderer       ×N/内置浏览器 tab
 │   ├─ 辅助 renderer                       按需短命：update-status / 资源管理器 / about / DevTools 等
 │   ├─ Host（utilityProcess）              ×1/主窗口
-│   │    ├─ zcode-cli chat lane            ×1/workspaceKey
+│   │    ├─ zxcode-cli chat lane            ×1/workspaceKey
 │   │    │    ├─ MCP stdio 子进程          ×1/已连接 MCP
 │   │    │    └─ Bash 工具子进程            ×N，短命
-│   │    ├─ zcode-cli plugin / mcp-status lane
+│   │    ├─ zxcode-cli plugin / mcp-status lane
 │   │    ├─ node-pty shell、git 等短命子进程
 │   │    ├─ Windows CUA Helper             Windows，×1/Host
 │   │    └─ wsl.exe / docker exec          ×1/远端连接
@@ -195,8 +195,8 @@ remote 模式桌面端不新增进程，远端 zcode-server 及其 CLI / MCP / p
 | `chromium_other` | network 等 utility、辅助窗口 renderer、DevTools，及其余未归类 Chromium 进程 | 同上                                                                                                  | 无                                                          | 聚合                    |
 | `host`           | 窗口 Host                                                                   | 同上                                                                                                  | 自采，60 秒，parentPort 送 main                             | 聚合：总量 + 最大单进程 |
 | `scheduler`      | cron scheduler                                                              | 同上                                                                                                  | 自采，60 秒，parentPort 送 main                             | 单进程                  |
-| `cli_chat`       | 每 workspace 一个 zcode-cli                                                 | CLI 自采 60 秒，经 Host 转 main                                                                       | 同一次采样                                                  | 聚合：总量 + 最大单进程 |
-| `cli_aux`        | plugin、mcp-status 两个 lane 的 zcode-cli                                   | 同上                                                                                                  | 同一次采样                                                  | 聚合                    |
+| `cli_chat`       | 每 workspace 一个 zxcode-cli                                                | CLI 自采 60 秒，经 Host 转 main                                                                       | 同一次采样                                                  | 聚合：总量 + 最大单进程 |
+| `cli_aux`        | plugin、mcp-status 两个 lane 的 zxcode-cli                                  | 同上                                                                                                  | 同一次采样                                                  | 聚合                    |
 | `mcp`            | 每个 MCP 服务的进程树                                                       | CLI 每 5 分钟采一次；macOS `ps` 读取进程表后筛选根与后代，Linux 读 `/proc`，Windows `tasklist` 仅内存 | 无                                                          | 每 mcp_id 一条          |
 
 角色归属规则：main 用 `collectChromiumProcessRolePids` 同源的 pid 集合归类。主窗口 webContents 的

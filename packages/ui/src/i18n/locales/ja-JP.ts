@@ -2491,19 +2491,6 @@ const jaJP: Record<string, string> = {
   "settings.source.hideMigrationReport": "移行レポートを非表示",
   "settings.source.online": "接続済み",
   "settings.source.unknownDevice": "リモートデバイス",
-  "settings.source.updateAvailable": "リモートコンポーネントの更新があります。",
-  "settings.source.updateRequired": "接続する前にリモートコンポーネントを更新してください。",
-  "settings.source.updateInProgress": "リモートコンポーネントを更新中…",
-  "settings.source.updateProgress": "リモートコンポーネントの更新の進行状況",
-  "settings.source.updatePhase.preparing": "更新を準備中",
-  "settings.source.updatePhase.checking": "デバイスと更新ファイルをチェック中",
-  "settings.source.updatePhase.downloading": "更新ファイルをダウンロード中",
-  "settings.source.updatePhase.uploading": "更新ファイルをアップロード中",
-  "settings.source.updatePhase.installing": "ZCode Server をインストール中",
-  "settings.source.updatePhase.reconnecting": "サービスを起動して再接続中",
-  "settings.source.updatePhase.completed": "更新が完了しました",
-  "settings.source.updateLog": "更新ログ（{count}）",
-  "settings.source.updateLogWaiting": "更新ログを待っています…",
   "settings.source.defaultProfile": "デフォルト",
   "settings.source.defaultProfileMenuItem": "デフォルトの接続",
   "settings.source.setDefault": "デフォルトの接続に設定",
@@ -2526,10 +2513,6 @@ const jaJP: Record<string, string> = {
   "settings.source.hideProjectDeviceNames": "プロジェクト行のデバイス名を非表示",
   "settings.source.hideProjectDeviceNamesDescription":
     "タスク一覧のプロジェクト行でリモートデバイス名を非表示にします。ホバーすると表示されます。",
-  "settings.source.startupAutoReconnect": "起動時に自動で再接続",
-  "settings.source.startupAutoReconnectDescription":
-    "過去 7 日以内にオンラインだったデバイスに起動時に再接続します。変更は次回の起動時に反映されます。",
-  "settings.source.updateAvailableVersion": "v{version}に更新",
   "settings.source.error.source-server-remove-callback-missing":
     "デスクトップの接続クリーンアップの準備ができていないため、デバイスを削除できません。",
   "settings.source.error.source-server-remove-callback-failed":
@@ -2547,16 +2530,6 @@ const jaJP: Record<string, string> = {
   "settings.source.reconnect": "再接続",
   "settings.source.disconnect": "切断",
   "settings.source.newTask": "新しいタスク",
-  "settings.source.update": "更新",
-  "settings.source.updateNow": "今すぐ更新",
-  "sourceServer.updateAvailableToast":
-    "{source}に更新があります\nデバイス {current} → {available}。",
-  "sourceServer.updateRequiredToast":
-    "{source}は接続する前に更新が必要です\n現在 {current}、必要 {available}。",
-  "sourceServer.updateStartedToast": "{source}を更新中…",
-  "sourceServer.updateCompletedToast": "{source}を更新して再接続しました。",
-  "sourceServer.updateFailedToast":
-    "{source}を更新できませんでした。リモートデバイスでログを確認してもう一度お試しください。",
   "sourceServer.reinstallCompletedToast": "{source}を再インストールして再接続しました。",
   "sourceServer.reinstallFailedToast":
     "{source}を再インストールできませんでした。リモートデバイスでログを確認してもう一度お試しください。",
@@ -2976,6 +2949,14 @@ const jaJP: Record<string, string> = {
   "settings.integratedTerminalShellDescription":
     "新しいセッションとアプリ再起動後に復元されたセッションで使用します。実行中のセッションは現在のシェルを維持します。Windows では Bash がこのシェルを使用します。「自動」は Git Bash、次に cmd.exe を試します。",
   "settings.integratedTerminalShell.auto": "自動",
+  "settings.toolSearch": "ツール検索",
+  "settings.toolSearchDescription":
+    "「自動」はモデルに応じてネイティブ検索またはローカル検索を選択します。「ローカル」は必要に応じてツールを読み込みます。「オフ」はツールカタログ全体を送信します。新しいセッションとアプリ再起動後に復元されたセッションに適用され、実行中のセッションは現在の設定を維持します。",
+  "settings.toolSearchExperimentalNotice":
+    "実験的な機能です。ネイティブ ToolSearch に完全には対応していないモデルプロバイダーでネイティブモードを使用すると、プロンプトキャッシュが無効になり、トークン使用量が増える可能性があります。",
+  "settings.toolSearch.auto": "自動",
+  "settings.toolSearch.local": "ローカル",
+  "settings.toolSearch.off": "オフ",
   "settings.nativeSearchEnhancementsDescription":
     "新しいセッションとアプリ再起動後に復元されたセッションで、強化版の Find と Grep を使用します。実行中のセッションは現在の設定を維持します。Windows では Find は変更されません。",
   "settings.totalTokensReminder": "トークン予算リマインダー",
@@ -7524,15 +7505,6 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.explore.bucket.file.one": "file",
   "chat.toolCall.explore.bucket.search.other": "searches",
   "chat.toolCall.explore.bucket.list.one": "list",
-  "settings.toolGroupingExplore": "Group exploration tools",
-  "settings.toolGroupingExploreDescription":
-    "Group consecutive reads and searches into an Explore section.",
-  "settings.toolGroupingTerminal": "Group terminal commands",
-  "settings.toolGroupingTerminalDescription":
-    "Group consecutive non-read-only shell commands into a Terminal section.",
-  "settings.toolGroupingChanges": "Group file changes",
-  "settings.toolGroupingChangesDescription":
-    "Group consecutive Write, Edit, and ApplyPatch calls into a Changes section.",
   "settings.plugins.toggle.pending": "Updating {plugin}...",
 };
 

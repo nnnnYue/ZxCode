@@ -62,11 +62,6 @@ export async function seedBigModelConnectionSelection(
   });
 }
 
-/** 关闭"体验套餐有可用额度"提交前推荐，供不验证该推荐的用例使用。 */
-export async function seedStartPlanRecommendationDismissed() {
-  await writeJsonPatch(SETTINGS_FILE, { startPlanRecommendationDismissed: true });
-}
-
 export async function readBigModelConnectionSelection(): Promise<
   ProviderFamilyConnectionSelection | undefined
 > {

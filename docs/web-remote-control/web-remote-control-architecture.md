@@ -250,7 +250,7 @@ Desktop invalidation latch → 每次 send-ready 补发 → Web 首次 degraded 
 `packages/desktop/src/main/webRemoteControlManager.ts` 负责：
 
 1. 通过独立 `WebRemoteControlDeviceTransport` 连接 V2 relay，握手、重连与心跳见 [桌面生命周期](./relay-v2-pairing.md#桌面-device-生命周期03)
-2. main 直接用 Node fetch 调用注册/token 接口；`webRemoteControlRelayV2Device` 保存非敏感 `{deviceSid, userId, endpointOrigin}`，V1 sid/passHash 首次迁移时清除，不写新 credential
+2. main 直接用 Node fetch 调用注册/token 接口（上游设计；fork 已收口自部署 relay，AppSettings 已无 `webRemoteControlRelayV2Device` 字段，V1 sid/passHash 首次迁移时清除，不写新 credential）
 3. 根据 `workspaceKey = workspaceIdentity?.trim() || workspacePath` 匹配 workspace
 4. 为当前 mobile bridge 创建新的 `MessagePort` attachment
 5. 用 shared acknowledged adapter 把 host `MessagePortProtocol` 的 RPC message 编码成有界

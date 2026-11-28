@@ -186,6 +186,7 @@ v4.0.0 合并（上游 squash 提交 `a4b44451`，2209 文件）沿用「引擎/
 - **首次启动项目集合迁移接线恢复（v4.0.0 冒烟第二层根因）**：`0005_projects` 一次性迁移只消费传入的 settings，设计载体是 tasks-index 准备 worker（`prepareTasksIndexStorage` 第三参），但全链没人喂 settings——上游 main 只留 import 未调用，fork 侧 Host 从未接线，导致「上次打开的项目」永远迁不进项目树（离线复现：同一 settings 手工执行迁移可建出项目；E2E 现场 `projects` 表恒空）。已按既有设计接线：`prepareHostStorage`/`tasksStorageWorker` 透传 settings，`createHostDatabaseStartup.options.settings` 新增 getter，Host init-local 在 DB 启动协调器前创建 settingService 共享给 worker 与 `createLocalServices`。修后项目行出现，六场景推进到模型目录层（该层根因另查）。
 - **E2E 手机 Web fixture 脚本补齐（第 5 处合并遗漏，2026-11-27）**：上游 `a4b44451` 携带的 `packages/desktop/scripts/e2e-mobile-web-server.mjs` 在合并裁决（desktop scripts 域保 fork 基线）中被丢弃，而引用它的 fixture `web-remote-control-session-events-fixture.ts` 随合并保留——手机远控 fixture 启动即死（`Mobile Web fixture exited before ready`），`conversation-session-project-management` 等依赖该 fixture 的用例文件级失败且零用例注册。按上游原文逐字节恢复该脚本，并把该 spec 的 7 处 HOME 级 `.zcode` 字面量回写 `.zxcode`（同 harness 劈叉批）。
 - **web 远控 transport 测试缝合（第 6 处合并遗漏，2026-11-28）**：上游 `a4b44451` 的 `packages/web/test/webRemoteControlTransport.test.ts` 随合并保留，但导入指向 fork 拒入的 `#src/web-remote-control/index.js` 子目录桶（见「web 远控前端保 fork 平铺结构」裁决），根 vitest 收集该文件即崩，`test:engineering:affected --scope push` 在 glob 阶段失败，所有 push 被 pre-push 钩子挡下。处置：静态导入重定向至 fork 平铺 `src/webRemoteControlTransport.js`；文件尾 3 个依赖被拒模块 `createWebRemoteControlTaskViewPublisher`（上游 `webRemoteControlTaskView` 家族）的用例随模块一并删除；2 处断言回写 fork 权威语义（鉴权 URL 仅 `mid` query、身份由 `auth_init.role` 携带；waiting 超时收口 `invalid-mobile-connection`）。适配后 26/26 通过。
+- **CLI 进程标题品牌收口（2026-11-28）**：废止 2026-11-26「`process-name.ts` 的 `zcode-cli`/`zcode-mcp` 与上游逐字一致，保持不动」拍板——desktop 进程名已统一 `zxcode-*`（rebrand `b8ea19cf`），CLI 侧遗留旧拼写导致 `ps` 检索出现两套前缀，且运行中的新 ZxCode.app 子进程仍以 `zcode-cli` 标题出现（用户验证发现）。全量改 `zxcode-` 前缀：`CLI_PROCESS_NAME` → `zxcode-cli`、`MCP_PROCESS_NAME` → `zxcode-mcp`（`apps/zcode-cli/packages/cli/src/process-name.ts`）、`NODE_REPL_MCP_PROCESS_TITLE` → `zxcode-node-repl-mcp`（`node-repl-host/server.ts`），spec（`apps/zcode-cli/docs/design/v2/commands.md` §CLI Process Identity、`docs/electron/process-naming.md`、`docs/monitoring/process-resource-telemetry.md`、`docs/mcp-stateless-node-repl.md`）与测试断言同步。品牌项 keep-ours，上游合并时按 fork 拼写保留。协议/格式标签（`zcode-mcp-v1`、`zcode-cli-memory-v1`、`provider: "zcode-cli"`）、module capability ID、localStorage 键、市场插件 ID、OTEL 服务名 `zcode-cli-agent` 等非 OS 进程名标识不在本次范围。
 
 ## 保留说明
 
@@ -194,3 +195,17 @@ v4.0.0 合并（上游 squash 提交 `a4b44451`，2209 文件）沿用「引擎/
 - 模型请求仍会按所配提供商的协议要求附带认证与会话标识，具体见 [NOTICE.md](NOTICE.md) 的对外请求说明。
 - v3.15.1 起 `packages/shared/src/zcodeEndpoint.ts` 恢复 `buildZCodeEndpointUrls` 裁剪版（仅 origin/apiBaseUrl/remoteUrl，供 web 远控前端 v3/v4 版本门槛使用）并新增 `resolveWebRemoteControlRelayWsUrl`（默认官方 relay 地址，自部署 relay 经设置覆盖）；上游 webRemoteControl manager 与 fork 自部署 `mobileRelayClient` 并存，互不替代。【2026-10-23 修订】左下角「移动端远程控制」入口已收口自部署 relay（removes 规范：不再生成 `zcode.z.ai` 官方二维码/凭据，未配置 relay 时入口隐藏），官方云中继 main 链路的整体删除为第二步专项（见 `specs/mobile-remote-entry-relay-only.md`）。
 - 上游 v3.15.1 的 UI 插件、插件 UI 沙箱（`zcodePluginSandbox` preload 命名空间）、内联 Gen UI、vitest 测试体系为保留能力。
+
+## 十四、AppSettings 死持久化字段与 toolGrouping 设置行清理（2026-11-28）
+
+schema/协议声明了 11 个 AppSettings 字段，但全仓无生产读写方，全部移除（`validationAppSettings.ts` 完整/patch schema、protocol.ts 类型与相关默认值/归一化/迁移）：
+
+- **移动推送**（§十二拒入后的遗留声明）：`mobilePushEnabled`；连带删除陈旧的 `mobile-event-push.test.ts` E2E、case/upstream fixtures 与 session-events fixture 的 `mobilePush` 选项分支（`settings-mobile-push-switch` 在 fork UI 不存在，该用例不可运行）。
+- **自动更新域**（§三剔除后的遗留声明）：`receivePreviewUpdates`、`autoDownloadAndInstallUpdates`、`skippedElectronUpdateVersions`、`pendingPostUpdateReleaseNotes`；连带删除 `postUpdateReleaseNotesPayloadSchema`、`electronReleaseChannelSchema`、protocol 的 `ElectronReleaseChannel` 类型与 barrel 导出。
+- **Source Server 启动静默重连/目录迁移**（fork 未引入 `runStartupReconnectBatch` 与 directory initialize）：`remoteStartupAutoReconnectEnabled`、`sourceServerDirectoryMigrationVersion`；9 个 E2E spec 的 seed/断言同步清理。
+- **远程边界介绍已读**：`remoteBoundaryIntroAcknowledgedVersion`（剔除域 `useRemoteBoundaryAcknowledgement` 无消费方）；schema 迁移只保留 `remoteBoundaryOnboardingVersion` 存量 3→2 归位（SettingService 迁移判定仍读），`migrateRemoteBoundaryIntroAcknowledgement` 更名 `migrateRemoteBoundaryOnboardingVersion3`。
+- **官方 V2 relay 设备身份**：`webRemoteControlRelayV2Device`（fork 已收口自部署 relay）；`webRemoteControlExternalRelayDevice` 为存活字段保留。
+- **体验套餐推荐**：`startPlanRecommendationDismissed`（推荐 UI 域已删）；连带删除 E2E helper `seedStartPlanRecommendationDismissed` 及 highspeed 准备链中的调用。
+- **内置 Agent CLI 启用列表**：`enabledBuiltinAgentCliProviders`（归一化恒等于单 ZCode Agent，无真实状态）；连带删除无消费方的 `useBuiltinAgentCli` hook 与 `lib/builtinAgentCli.ts`、`ZCODE_ENABLED_AGENT_PROVIDERS`、`normalizeAgentProvidersToZCodeAgent` 及 `migrateLegacyBuiltinAgentCliProviders` 迁移。
+
+同轮清除三个 toolGrouping 死设置行（上游已退役工具分组渲染、上游已删设置行；SettingsPage/settingsPageHelpers/settingsSearchIndex/i18n 由对应清理提交承载）。相关 spec 文档已标注 fork 现状（mobile-event-push、auto-update 三篇、r3 架构 8.4.4、remote-device-connection-ux、relay-v2-pairing、coverage matrix/case catalog 的 MP 与 CR-01 节）。

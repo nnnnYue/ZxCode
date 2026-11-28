@@ -17,10 +17,6 @@ export const legacyZCodeProviderSchema = z
   .enum(["claude", "opencode", "gemini", "codex", "glm"])
   .transform((): typeof ZXCODE_AGENT_PROVIDER => ZXCODE_AGENT_PROVIDER);
 
-export const ZCODE_ENABLED_AGENT_PROVIDERS = [
-  ZXCODE_AGENT_PROVIDER,
-] as const satisfies readonly ZCodeProvider[];
-
 export const ZXCODE_COMMAND_AGENT_SOURCES = [
   ZXCODE_COMMAND_AGENT_SOURCE,
 ] as const satisfies readonly CommandAgentSource[];
@@ -29,12 +25,6 @@ export function normalizeAgentProviderToZCodeAgent(
   _provider?: ZCodeProvider | null,
 ): ZCodeProvider {
   return ZXCODE_AGENT_PROVIDER;
-}
-
-export function normalizeAgentProvidersToZCodeAgent(
-  _providers?: ReadonlyArray<ZCodeProvider> | null,
-): ZCodeProvider[] {
-  return [...ZCODE_ENABLED_AGENT_PROVIDERS];
 }
 
 export function normalizeCommandAgentSourceToZCodeAgent(

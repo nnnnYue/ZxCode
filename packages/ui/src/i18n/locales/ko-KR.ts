@@ -2425,19 +2425,6 @@ const koKR: Record<string, string> = {
   "settings.source.hideMigrationReport": "마이그레이션 보고서 숨기기",
   "settings.source.online": "연결됨",
   "settings.source.unknownDevice": "원격 기기",
-  "settings.source.updateAvailable": "원격 구성 요소 업데이트를 사용할 수 있습니다.",
-  "settings.source.updateRequired": "연결하기 전에 원격 구성 요소를 업데이트하세요.",
-  "settings.source.updateInProgress": "원격 구성 요소 업데이트 중…",
-  "settings.source.updateProgress": "원격 구성 요소 업데이트 진행률",
-  "settings.source.updatePhase.preparing": "업데이트 준비 중",
-  "settings.source.updatePhase.checking": "기기 및 업데이트 파일 확인 중",
-  "settings.source.updatePhase.downloading": "업데이트 파일 다운로드 중",
-  "settings.source.updatePhase.uploading": "업데이트 파일 업로드 중",
-  "settings.source.updatePhase.installing": "ZCode Server 설치 중",
-  "settings.source.updatePhase.reconnecting": "서비스 시작 및 다시 연결 중",
-  "settings.source.updatePhase.completed": "업데이트 완료",
-  "settings.source.updateLog": "업데이트 로그({count})",
-  "settings.source.updateLogWaiting": "업데이트 로그 대기 중…",
   "settings.source.defaultProfile": "기본값",
   "settings.source.defaultProfileMenuItem": "기본 연결",
   "settings.source.setDefault": "기본 연결로 설정",
@@ -2460,10 +2447,6 @@ const koKR: Record<string, string> = {
   "settings.source.hideProjectDeviceNames": "프로젝트 행에서 기기 이름 숨기기",
   "settings.source.hideProjectDeviceNamesDescription":
     "작업 목록의 프로젝트 행에서 원격 기기 이름을 숨깁니다. 마우스를 올리면 볼 수 있습니다.",
-  "settings.source.startupAutoReconnect": "시작 시 자동으로 다시 연결",
-  "settings.source.startupAutoReconnectDescription":
-    "최근 7일 이내에 온라인이었던 기기를 시작 시 다시 연결합니다. 변경 사항은 다음 시작 시 적용됩니다.",
-  "settings.source.updateAvailableVersion": "v{version}(으)로 업데이트",
   "settings.source.error.source-server-remove-callback-missing":
     "데스크톱 연결 정리가 준비되지 않아 기기를 제거할 수 없습니다.",
   "settings.source.error.source-server-remove-callback-failed":
@@ -2481,16 +2464,6 @@ const koKR: Record<string, string> = {
   "settings.source.reconnect": "다시 연결",
   "settings.source.disconnect": "연결 해제",
   "settings.source.newTask": "새 작업",
-  "settings.source.update": "업데이트",
-  "settings.source.updateNow": "지금 업데이트",
-  "sourceServer.updateAvailableToast":
-    "{source}에 업데이트가 있습니다\n기기 {current} → {available}.",
-  "sourceServer.updateRequiredToast":
-    "{source}은(는) 연결하기 전에 업데이트해야 합니다\n현재 {current}, 필요 {available}.",
-  "sourceServer.updateStartedToast": "{source} 업데이트 중…",
-  "sourceServer.updateCompletedToast": "{source}이(가) 업데이트되고 다시 연결되었습니다.",
-  "sourceServer.updateFailedToast":
-    "{source}을(를) 업데이트할 수 없습니다. 원격 기기에서 로그를 확인하고 다시 시도하세요.",
   "sourceServer.reinstallCompletedToast": "{source}이(가) 다시 설치되고 다시 연결되었습니다.",
   "sourceServer.reinstallFailedToast":
     "{source}을(를) 다시 설치할 수 없습니다. 원격 기기에서 로그를 확인하고 다시 시도하세요.",
@@ -2907,6 +2880,14 @@ const koKR: Record<string, string> = {
   "settings.integratedTerminalShellDescription":
     "새 세션과 앱 재시작 후 복원된 세션에서 사용합니다. 활성 세션은 현재 셸을 유지합니다. Windows에서는 Bash가 이 셸을 사용하며, 자동은 Git Bash를 먼저 시도한 다음 cmd.exe를 시도합니다.",
   "settings.integratedTerminalShell.auto": "자동",
+  "settings.toolSearch": "도구 검색",
+  "settings.toolSearchDescription":
+    "자동은 모델에 맞게 네이티브 또는 로컬 검색을 선택합니다. 로컬은 필요할 때 도구를 로드합니다. 끄기는 전체 도구 카탈로그를 보냅니다. 새 세션과 앱 재시작 후 복원된 세션에 적용되며, 활성 세션은 현재 설정을 유지합니다.",
+  "settings.toolSearchExperimentalNotice":
+    "실험적 기능입니다. 네이티브 ToolSearch를 완전히 지원하지 않는 모델 공급자에서 네이티브 모드를 사용하면 프롬프트 캐시가 무효화되고 토큰 사용량이 늘어날 수 있습니다.",
+  "settings.toolSearch.auto": "자동",
+  "settings.toolSearch.local": "로컬",
+  "settings.toolSearch.off": "끄기",
   "settings.nativeSearchEnhancementsDescription":
     "새 세션과 앱 재시작 후 복원된 세션에서 향상된 Find 및 Grep을 사용합니다. 활성 세션은 현재 설정을 유지하며, Windows에서는 Find가 변경되지 않습니다.",
   "settings.totalTokensReminder": "토큰 예산 알림",
@@ -7383,15 +7364,6 @@ const koKR: Record<string, string> = {
   "chat.toolCall.explore.bucket.file.one": "file",
   "chat.toolCall.explore.bucket.search.other": "searches",
   "chat.toolCall.explore.bucket.list.one": "list",
-  "settings.toolGroupingExplore": "Group exploration tools",
-  "settings.toolGroupingExploreDescription":
-    "Group consecutive reads and searches into an Explore section.",
-  "settings.toolGroupingTerminal": "Group terminal commands",
-  "settings.toolGroupingTerminalDescription":
-    "Group consecutive non-read-only shell commands into a Terminal section.",
-  "settings.toolGroupingChanges": "Group file changes",
-  "settings.toolGroupingChangesDescription":
-    "Group consecutive Write, Edit, and ApplyPatch calls into a Changes section.",
   "settings.plugins.toggle.pending": "Updating {plugin}...",
 };
 

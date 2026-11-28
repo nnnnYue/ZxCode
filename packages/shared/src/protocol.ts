@@ -2,7 +2,6 @@ import type { RemoteAssetInstallMode } from "./remoteAssetInstallMode.js";
 import type { RemoteResourcePackageSelection } from "./remoteResourcePackages.js";
 import type { ProviderFamilyDomain } from "./model-provider-family.js";
 import type { ProviderFamilyConnectionSelectionSettings } from "./provider-family-connection-selection.js";
-import type { ZCodeProvider } from "./zcode-task-types-core.js";
 import type { WorkspacePurpose } from "./workspacePurpose.js";
 import type { DynamicWorkflowMode } from "./dynamic-workflow-feature.js";
 import type { CustomModelRequestHeaderEntry } from "./zcode-source-headers.js";
@@ -88,9 +87,6 @@ export type LocalePreference = "system" | Locale;
 
 /** ZCode 运行中继续输入时的交互行为 */
 export type ZCodeInteractionBehavior = "queue" | "guide";
-
-/** 桌面端 Electron 自动更新发布通道。 */
-export type ElectronReleaseChannel = "stable" | "preview";
 
 /** Windows Bash 工具可使用的集成终端 shell 方言。 */
 export type IntegratedTerminalShellDialect = "cmd" | "git-bash";
@@ -274,8 +270,6 @@ export interface MobileRelaySettings {
 export interface AppSettings {
   /** 自部署手机远控 relay 的桌面侧配置；未配置时桌面不出站连接任何 relay。 */
   mobileRelay?: MobileRelaySettings;
-  /** 当前 App/Host 不再显示提交前体验套餐推荐；不改变任何入口的模型选择。 */
-  startPlanRecommendationDismissed?: boolean;
   /**
    * 侧栏项目恢复引导（specs/project-restore-guide.md）的一次性关闭标记。
    * 仅用户交互写入（恢复成功 / 显式不再提示）；候选为空不写，保持零成本重评。
@@ -344,8 +338,6 @@ export interface AppSettings {
   closeToTrayOnWindows?: boolean;
   /** 存在执行中的闲时任务时阻止系统闲置休眠（手动开关，防不了合盖）。 */
   keepAwakeWhileRunning?: boolean;
-  /** 本机 offline push 上报开关，缺省视为开启（spec：docs/web-remote-control/mobile-event-push.md 6.4）。 */
-  mobilePushEnabled?: boolean;
   /** Windows 关闭到托盘默认值是否已执行过一次性迁移；只用于设置迁移，不参与业务判断。 */
   closeToTrayOnWindowsMigrationInitialized?: boolean;
   /**
@@ -384,8 +376,6 @@ export interface AppSettings {
    * 提供的模式；只在功能已提供时生效。选回提供的模式时删除该字段，未改动的安装继续跟随服务端翻转。
    */
   dynamicWorkflowMode?: DynamicWorkflowMode;
-  /** 已启用的内置 Agent CLI；UI 对外仍展示为“Install”，底层语义保持为启用内置能力。 */
-  enabledBuiltinAgentCliProviders?: ZCodeProvider[];
   /** 设置页中每个 Provider Family 当前唯一的结构化连接选择。 */
   providerFamilyConnectionSelections?: ProviderFamilyConnectionSelectionSettings;
   /** 用户通过 WelcomeScreen 成功连接后确认的 ZAI / BigModel provider family 运行域。 */
@@ -441,42 +431,17 @@ export interface AppSettings {
   connectionProfiles?: import("./source-server/contracts.js").ConnectionProfile[];
   /** R3 workspace 打开历史；连接线路与 workspace 实体分离。 */
   sourceServerWorkspaceHistory?: import("./source-server/contracts.js").SourceServerWorkspaceHistoryEntry[];
-  /** 桌面端启动时是否执行 Source Server 静默重连；缺失按 true 兼容旧设置。 */
-  remoteStartupAutoReconnectEnabled?: boolean;
-  sourceServerDirectoryMigrationVersion?: 1;
   /** 旧客户端只接受 2；保留回滚兼容，新介绍不使用该字段判断已读。 */
   remoteBoundaryOnboardingVersion?: 2;
-  /** 仅表示用户明确确认持续运行介绍。 */
-  remoteBoundaryIntroAcknowledgedVersion?: 1;
   /** 上次关闭时激活的 tab 索引 */
   lastActiveTabIndex?: number;
   /** 每个 workspace 的最后活跃 taskId，下次打开自动恢复 */
   lastActiveTaskByWorkspace?: Record<string, string>;
   /** 数据目录的根路径（替代 homedir），默认为 os.homedir()；.zxcode/v2 后缀不变 */
   dataBaseDir?: string;
-  /** 自动更新安装完成后，等待首次启动展示的版本说明 */
-  pendingPostUpdateReleaseNotes?: {
-    version: string;
-    title: string;
-    markdown: string;
-    releaseDate?: string;
-    releaseNotesByLocale?: Partial<Record<Locale, { title: string; markdown: string }>>;
-  };
-  /** 设置页“接收 preview 自动更新”偏好；仅桌面端自动更新读取。 */
-  receivePreviewUpdates?: boolean;
-  /** 设置页/更新弹窗“以后自动下载并安装更新”偏好；仅桌面端自动更新读取。 */
-  autoDownloadAndInstallUpdates?: boolean;
-  /** 用户跳过的 Electron 自动更新版本；按通道隔离，避免 stable / preview 互相遮挡。 */
-  skippedElectronUpdateVersions?: Partial<Record<ElectronReleaseChannel, string>>;
   /** 首次启动设置同步提示是否已消费；只表示弹窗不再出现，不代表导入成功。 */
   settingsSyncFirstRunPromptHandled?: boolean;
   /** 外部 Web 远控 relay 的非敏感设备身份；passHash 必须存 credentialService。 */
-  /** V2 非敏感注册身份；JWT 和一次性 token 不持久化于 AppSettings。 */
-  webRemoteControlRelayV2Device?: {
-    deviceSid: string;
-    userId: string;
-    endpointOrigin: string;
-  };
   webRemoteControlExternalRelayDevice?: {
     deviceSid: string;
   };

@@ -2760,19 +2760,6 @@ const enUS: Record<string, string> = {
   "settings.source.hideMigrationReport": "Hide migration report",
   "settings.source.online": "Connected",
   "settings.source.unknownDevice": "Remote device",
-  "settings.source.updateAvailable": "A remote component update is available.",
-  "settings.source.updateRequired": "Update the remote component before connecting.",
-  "settings.source.updateInProgress": "Updating the remote component…",
-  "settings.source.updateProgress": "Remote component update progress",
-  "settings.source.updatePhase.preparing": "Preparing the update",
-  "settings.source.updatePhase.checking": "Checking the device and update files",
-  "settings.source.updatePhase.downloading": "Downloading update files",
-  "settings.source.updatePhase.uploading": "Uploading update files",
-  "settings.source.updatePhase.installing": "Installing ZCode Server",
-  "settings.source.updatePhase.reconnecting": "Starting the service and reconnecting",
-  "settings.source.updatePhase.completed": "Update complete",
-  "settings.source.updateLog": "Update log ({count})",
-  "settings.source.updateLogWaiting": "Waiting for update logs…",
   "settings.source.defaultProfile": "Default",
   "settings.source.defaultProfileMenuItem": "Default connection",
   "settings.source.setDefault": "Set as default connection",
@@ -2795,10 +2782,6 @@ const enUS: Record<string, string> = {
   "settings.source.hideProjectDeviceNames": "Hide device names in project rows",
   "settings.source.hideProjectDeviceNamesDescription":
     "Hide remote device names in task list project rows. Hover to view them.",
-  "settings.source.startupAutoReconnect": "Reconnect automatically at startup",
-  "settings.source.startupAutoReconnectDescription":
-    "Reconnects devices seen online in the last 7 days at startup. Changes take effect on the next startup.",
-  "settings.source.updateAvailableVersion": "Update to v{version}",
   "settings.source.error.source-server-remove-callback-missing":
     "The device cannot be removed because desktop connection cleanup is not ready.",
   "settings.source.error.source-server-remove-callback-failed":
@@ -2816,15 +2799,6 @@ const enUS: Record<string, string> = {
   "settings.source.reconnect": "Reconnect",
   "settings.source.disconnect": "Disconnect",
   "settings.source.newTask": "New task",
-  "settings.source.update": "Update",
-  "settings.source.updateNow": "Update now",
-  "sourceServer.updateAvailableToast": "{source} has an update\nDevice {current} → {available}.",
-  "sourceServer.updateRequiredToast":
-    "{source} must be updated before it can connect\nCurrent {current}; required {available}.",
-  "sourceServer.updateStartedToast": "Updating {source}…",
-  "sourceServer.updateCompletedToast": "{source} was updated and reconnected.",
-  "sourceServer.updateFailedToast":
-    "{source} could not be updated. Review the log under Remote devices and try again.",
   "sourceServer.reinstallCompletedToast": "{source} was reinstalled and reconnected.",
   "sourceServer.reinstallFailedToast":
     "{source} could not be reinstalled. Review the log under Remote devices and try again.",
@@ -3245,6 +3219,14 @@ const enUS: Record<string, string> = {
   "settings.integratedTerminalShellDescription":
     "Used in new sessions and sessions restored after an app restart. Active sessions keep their current shell. On Windows, Bash uses this shell; Auto tries Git Bash, then cmd.exe.",
   "settings.integratedTerminalShell.auto": "Auto",
+  "settings.toolSearch": "Tool search",
+  "settings.toolSearchDescription":
+    "Auto selects native or local search for the model. Local loads tools on demand. Off sends the full tool catalog. Applies to new sessions and sessions restored after an app restart; active sessions keep their settings.",
+  "settings.toolSearchExperimentalNotice":
+    "Experimental feature. Using native mode with a model provider that does not fully support native ToolSearch may invalidate prompt caching and increase token usage.",
+  "settings.toolSearch.auto": "Auto",
+  "settings.toolSearch.local": "Local",
+  "settings.toolSearch.off": "Off",
   "settings.nativeSearchEnhancements": "Enhanced Find and Grep",
   "settings.nativeSearchEnhancementsDescription":
     "Use enhanced Find and Grep in new sessions and sessions restored after an app restart. Active sessions keep their current setting; Find remains unchanged on Windows.",
@@ -7393,15 +7375,6 @@ const enUS: Record<string, string> = {
   "chat.toolCall.explore.bucket.file.one": "file",
   "chat.toolCall.explore.bucket.search.other": "searches",
   "chat.toolCall.explore.bucket.list.one": "list",
-  "settings.toolGroupingExplore": "Group exploration tools",
-  "settings.toolGroupingExploreDescription":
-    "Group consecutive reads and searches into an Explore section.",
-  "settings.toolGroupingTerminal": "Group terminal commands",
-  "settings.toolGroupingTerminalDescription":
-    "Group consecutive non-read-only shell commands into a Terminal section.",
-  "settings.toolGroupingChanges": "Group file changes",
-  "settings.toolGroupingChangesDescription":
-    "Group consecutive Write, Edit, and ApplyPatch calls into a Changes section.",
   "settings.plugins.toggle.pending": "Updating {plugin}...",
   "settings.resourceGroup.item.one": "{count} 件",
   "quickPick.command.login": "连接",

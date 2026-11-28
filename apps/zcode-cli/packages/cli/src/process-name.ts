@@ -1,6 +1,6 @@
 export const CLI_COMMAND_NAME = "zxcode";
-export const CLI_PROCESS_NAME = "zcode-cli";
-const MCP_PROCESS_NAME = "zcode-mcp";
+export const CLI_PROCESS_NAME = "zxcode-cli";
+const MCP_PROCESS_NAME = "zxcode-mcp";
 const PLUGIN_NAME_PATTERN = /^[a-z0-9][a-z0-9._-]{0,127}$/;
 
 interface ProcessTitleTarget {

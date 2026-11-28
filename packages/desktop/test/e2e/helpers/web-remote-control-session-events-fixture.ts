@@ -22,7 +22,6 @@ export async function prepareWebRemoteControlSessionEventsFixture(options: {
   settingsFile: string;
   workspacePath: string;
   webUrl?: string;
-  mobilePush?: boolean;
   additionalRelayUsers?: Record<string, string>;
   /** 上次启用远控时的 workspace；缺省为启动后会恢复的 workspacePath。 */
   lastEnabledWorkspacePath?: string;
@@ -61,39 +60,6 @@ export async function prepareWebRemoteControlSessionEventsFixture(options: {
           },
         };
 
-      if (options.mobilePush && call.path === "/api/v1/remote/notification/status")
-        return {
-          status: 200,
-          body: {
-            code: 0,
-            data: { protocol_version: 1, event_transport: "http", status: "available" },
-          },
-        };
-      // 回执 event_id 必须回显请求里的事件，Main 才会把上报判为 accepted。
-      if (
-        options.mobilePush &&
-        call.method === "POST" &&
-        call.path === "/api/v1/remote/notification/events"
-      ) {
-        const event = (call.body as { event?: { event_id?: string } } | undefined)?.event;
-        return {
-          status: 200,
-          body: { code: 0, msg: "", data: { event_id: event?.event_id, status: "accepted" } },
-        };
-      }
-      if (options.mobilePush && call.path === "/__e2e/push")
-        return {
-          status: 200,
-          body: {
-            messages: relay.messages,
-            queries: relay.httpCalls.filter((x) => x.path === "/api/v1/remote/notification/status")
-              .length,
-            // 仅记录通知上报；用于断言关闭开关期间不发请求、打开后只上报新事件。
-            notifications: relay.httpCalls
-              .filter((x) => x.method === "POST" && x.path === "/api/v1/remote/notification/events")
-              .map((x) => x.body),
-          },
-        };
       if (call.path.startsWith("/api/v1/remote/")) return;
       // 完整工作区会读取推荐场景；配置对象不能冒充场景数组，否则真实首页渲染会崩溃。
       if (call.path === "/api/v1/client/scenes")
@@ -204,9 +170,9 @@ export async function prepareWebRemoteControlSessionEventsFixture(options: {
     JSON.stringify({
       ...settings,
       zcodeEndpointOrigin: relay.httpUrl,
-      webRemoteControlLastEnabledContext: options.mobilePush
-        ? undefined
-        : { workspacePath: options.lastEnabledWorkspacePath ?? options.workspacePath },
+      webRemoteControlLastEnabledContext: {
+        workspacePath: options.lastEnabledWorkspacePath ?? options.workspacePath,
+      },
     }),
   );
   return async () => {

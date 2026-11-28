@@ -808,9 +808,6 @@ export function AgentBehaviorSectionContent({
   zcodeInteractionBehavior,
   askUserQuestionAutoResolutionEnabled = true,
   modelIoFullRetentionEnabled = false,
-  toolGroupingExploreEnabled,
-  toolGroupingTerminalEnabled,
-  toolGroupingChangesEnabled,
   onNativeSearchEnhancementsEnabledChange,
   onTotalTokensReminderEnabledChange = async () => {},
   onAgentAlwaysBackgroundEnabledChange = async () => {},
@@ -819,9 +816,6 @@ export function AgentBehaviorSectionContent({
   onZCodeInteractionBehaviorChange,
   onAskUserQuestionAutoResolutionEnabledChange = async () => {},
   onModelIoFullRetentionEnabledChange = async () => {},
-  onToolGroupingExploreEnabledChange,
-  onToolGroupingTerminalEnabledChange,
-  onToolGroupingChangesEnabledChange,
   replyLanguage,
 }: {
   toolSearchMode?: AppToolSearchMode;
@@ -842,12 +836,6 @@ export function AgentBehaviorSectionContent({
   onZCodeInteractionBehaviorChange: (behavior: ZCodeInteractionBehavior) => Promise<void>;
   onAskUserQuestionAutoResolutionEnabledChange?: (enabled: boolean) => Promise<void>;
   onModelIoFullRetentionEnabledChange?: (enabled: boolean) => Promise<void>;
-  toolGroupingExploreEnabled: boolean;
-  toolGroupingTerminalEnabled: boolean;
-  toolGroupingChangesEnabled: boolean;
-  onToolGroupingExploreEnabledChange: (enabled: boolean) => Promise<void>;
-  onToolGroupingTerminalEnabledChange: (enabled: boolean) => Promise<void>;
-  onToolGroupingChangesEnabledChange: (enabled: boolean) => Promise<void>;
   /** 本机设置快照里的 Agent 回复语言；写入走 Main（见 ReplyLanguageSetting）。 */
   replyLanguage?: string;
 }) {
@@ -1044,55 +1032,6 @@ export function AgentBehaviorSectionContent({
               checked={messageStreamShowTodos}
               onCheckedChange={(checked) => {
                 void onMessageStreamShowTodosChange(checked);
-              }}
-            />
-          }
-        />
-        {/* fork 独有：v4 会话工具分组渲染开关（上游无此设置行），随 agentBehavior 分区保留。 */}
-        <SettingsRow
-          searchId="settings.toolGroupingExplore"
-          label={intl.formatMessage({ id: "settings.toolGroupingExplore" })}
-          description={intl.formatMessage({
-            id: "settings.toolGroupingExploreDescription",
-          })}
-          control={
-            <Switch
-              aria-label={intl.formatMessage({ id: "settings.toolGroupingExplore" })}
-              checked={toolGroupingExploreEnabled}
-              onCheckedChange={(checked) => {
-                void onToolGroupingExploreEnabledChange(checked);
-              }}
-            />
-          }
-        />
-        <SettingsRow
-          searchId="settings.toolGroupingTerminal"
-          label={intl.formatMessage({ id: "settings.toolGroupingTerminal" })}
-          description={intl.formatMessage({
-            id: "settings.toolGroupingTerminalDescription",
-          })}
-          control={
-            <Switch
-              aria-label={intl.formatMessage({ id: "settings.toolGroupingTerminal" })}
-              checked={toolGroupingTerminalEnabled}
-              onCheckedChange={(checked) => {
-                void onToolGroupingTerminalEnabledChange(checked);
-              }}
-            />
-          }
-        />
-        <SettingsRow
-          searchId="settings.toolGroupingChanges"
-          label={intl.formatMessage({ id: "settings.toolGroupingChanges" })}
-          description={intl.formatMessage({
-            id: "settings.toolGroupingChangesDescription",
-          })}
-          control={
-            <Switch
-              aria-label={intl.formatMessage({ id: "settings.toolGroupingChanges" })}
-              checked={toolGroupingChangesEnabled}
-              onCheckedChange={(checked) => {
-                void onToolGroupingChangesEnabledChange(checked);
               }}
             />
           }

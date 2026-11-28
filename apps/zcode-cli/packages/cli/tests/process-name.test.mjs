@@ -14,6 +14,6 @@ test("sets the visible process name before running commands", async () => {
   const payload = JSON.parse(stdout);
 
   assert.equal(payload.cli.name, "zxcode");
-  assert.equal(payload.cli.processName, "zcode-cli");
-  assert.equal(payload.runtime.processTitle, "zcode-cli");
+  assert.equal(payload.cli.processName, "zxcode-cli");
+  assert.equal(payload.runtime.processTitle, "zxcode-cli");
 });

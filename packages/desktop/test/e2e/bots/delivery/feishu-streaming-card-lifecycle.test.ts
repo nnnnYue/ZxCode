@@ -119,7 +119,6 @@ describe("BOT-E2E-SC-01 Feishu streaming card lifecycle", () => {
           locale: "zh-CN",
           recentProjects: [E2E_BOT_WORKSPACE],
           lastWorkspaceSession: [{ kind: "local", workspacePath: E2E_BOT_WORKSPACE }],
-          enabledBuiltinAgentCliProviders: ["glm"],
         }),
         update: async () => undefined,
         updateDataBaseDir: async () => undefined,

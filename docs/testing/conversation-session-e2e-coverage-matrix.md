@@ -736,20 +736,7 @@ Header 按钮。文件搜索候选必须先从 fixture 所属项目建立草稿�
 
 ## 移动端事件推送（MP）
 
-用例定义见[移动端事件推送规格](../web-remote-control/mobile-event-push.md#62-验收用例)。
-
-本 MR 的桌面证据只覆盖 HTTP 通知资格、远控开关与连接释放、推送日志。会话标题与宿主平台字段原由定向单测覆盖，App 业务单测已退役，待 E2E 补充。通知展示、点击、手机路由与定位不在本 MR 验证范围，保持 planned；真实 Push 送达、iOS/Android 点击及所有远程组合仍待验证。
-
-| 用例                 | 必要覆盖                                               | 状态                  | 运行证据                                                                                          |
-| -------------------- | ------------------------------------------------------ | --------------------- | ------------------------------------------------------------------------------------------------- |
-| MP01–MP02、MP05–MP06 | 桌面/手机连接、控制开关、配对及断网实时边界            | planned               | 尚未执行                                                                                          |
-| MP03–MP04、MP09      | 五类真实业务状态、本地/代表性远程工作区、多窗口        | planned               | 尚未执行                                                                                          |
-| MP07–MP08、MP10–MP12 | 上游错误、身份/代次竞态、跨 Pod、未知协议和点击校验    | planned               | 尚未执行                                                                                          |
-| MP13                 | 本机「手机推送通知」开关：关闭不上报，打开后只报新事件 | covered（候选未转正） | `packages/desktop/.e2e-artifacts/desktop-e2e-20261105042233818-p34571-c483994d602f5bc4`，2/2 通过 |
-
-`packages/desktop/test/e2e/conversation-session/remote/mobile/mobile-event-push.test.ts` 验证 HTTP 资格查询不创建 WS、开启远控建立连接、关闭后释放连接。HTTP 上报、回执及失败不重发原由定向单测覆盖，App 业务单测已退役，待 E2E 补充。删除 WebSocket 通知遗留并与远控连接解耦后，HTTP 协议连接子集通过 Electron 回归：`desktop-e2e-20261021130936133-p92242-29b61df14b9503b6`，1/1 通过；真实手机送达、点击及远程工作区全组合仍 planned，未转正或加入 CI。
-
-MP13 在同一 pending spec 中通过真实设置页切换开关，Relay fixture 记录并回执 `POST /api/v1/remote/notification/events`。关闭时完成一轮对话：Main 日志出现 `task_completed` 的 `skipped`/`user_disabled`，Relay 通知上报数为 0；重新打开后完成第二轮：上报恰好 1 次，kind 为 `task_completed`，run_id 为第二轮，不补发第一轮。证据文件：`mobile-push-switch-evidence.json`、`mobile-push-switch-logs.txt`。回放使用显式 `E2E_PROVIDER_REPLAY_FIXTURE_PATH`（common + case-local），在 macOS 本地 Electron 单次运行通过；仅覆盖「任务完成」事件，未覆盖 question/approval/plan 的 open/resolved、多窗口与 Windows/Linux；仍为 manual-review/pending，未转正、未人工评审、未加入 CI。
+移动推送域 fork 已拒入（见 REMOVALS.md §十二）：HTTP 通知资格查询、事件上报与本机「手机推送通知」开关均不存在，AppSettings 已无 `mobilePushEnabled`。MP01–MP13 用例与 `mobile-event-push.test.ts`、配套 case/upstream fixtures 已随之删除，本节保留为历史覆盖记录，不再作为验收依据。
 
 ## 项目与任务草稿生命周期（PD，2026-10-16）
 
@@ -5440,9 +5427,7 @@ SHARE-REVIEW：accepted，manual-review/pending。浏览器组件用例 `package
 
 ## 远程介绍回滚兼容（CR-01，2026-10-13）
 
-- R3A-UI-04 / RDUX-11 当前合同：只有明确确认才写 `remoteBoundaryIntroAcknowledgedVersion: 1`；旧字段保持 2 且不再判断已读。未设置/旧 2 补看一次，新 1 与已迁移的旧 3 不重复。前述版本 3 记录为修复前证据。
-- 设置回归：冻结旧版字段合同校验新版设置；已保存的 3 在读取时迁移并落盘，保留账号选择、设备、历史与偏好；重复读取和并发更新不丢设置。完整旧版模块隔离探针验证回滚后的读写。
-- `conversation-session-r3-boundary-ack.test.ts` 更新确认前、确认后、重启断言及 RPC 保存屏障，并确认旧字段未扩展。桌面真实 SSH 与手机 shared-host 定向复验；仍为 pending，不转正。
+- R3A-UI-04 / RDUX-11 fork 现状：上游介绍确认链路（`useRemoteBoundaryAcknowledgement`）未合入，ProjectEditor 跳过该弹窗；AppSettings 已无 `remoteBoundaryIntroAcknowledgedVersion`，介绍确认不落盘。`remoteBoundaryOnboardingVersion?: 2` 保留为回滚兼容字段，存量 3 在完整 schema 校验前归位为 2（SettingService 迁移判定仍读它）。前述版本 3 合同记录为历史证据。
 - 运行证据：`cr01-boundary-mobile-20261013` 的首次介绍 1/1 PASS（49.2s），覆盖确认占用、后台保存、第二项目、冷重启与凭据保留；同批手机 case 因未指定专用前缀的隔离 HOME 在前置检查失败。补齐入口环境后，`cr01-mobile-20261013-r2` 手机 shared-host 1/1 PASS（35.4s），测试断言未改。截图已检查；macOS Desktop + 独立 Linux arm64 SSH 容器，手机为 Chrome 390px 与 loopback 账号/relay fixture，不代表实体手机或线上 relay。未运行 Windows/Linux Desktop 与 WSL。证据位于 `packages/desktop/.e2e-artifacts/<runId>/`。
 - 验证：先运行新增回归，修复前 9 条按预期失败，修复后定向 267 条通过；`pnpm test:unit:affected --base 4052618e153722853a366a6a7a6e9b5021131927` 选中并通过 1424 个文件、16141 条，6 条跳过。类型、E2E 类型、lint（209 条既有 warning、0 error）、架构、格式及 fixture 检查通过。使用 `e147c3b79a` 的实际旧 schema 和 SettingService，在隔离文件中验证缺失/2/3 三种原标记：修复版保存后旧版读取与普通偏好写入均保留原设置，证据为上述桌面 artifact 中的 `rollback-module-report.json`。
 

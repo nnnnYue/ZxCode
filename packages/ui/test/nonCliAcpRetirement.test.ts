@@ -39,7 +39,7 @@ describe("non-CLI ACP retirement", () => {
     );
   });
 
-  it("obsolete Agent settings are stripped without dropping current user preferences", () => {
+  it("obsolete Agent settings are stripped without dropping current preferences", () => {
     const settings = {
       enabledBuiltinAgentCliProviders: ["claude", "codex"],
       localePreference: "en-US",
@@ -47,8 +47,8 @@ describe("non-CLI ACP retirement", () => {
     for (const schema of [appSettingsSchema, appSettingsPatchSchema]) {
       const parsed = schema.parse(settings);
       expect(parsed.localePreference).toBe("en-US");
-      // fork：第三方 Agent 项归一为仅剩 ZxCode Agent，不保留 claude/codex。
-      expect(parsed.enabledBuiltinAgentCliProviders).toEqual(["glm"]);
+      // fork：内置 Agent CLI 启用列表设置域已退役，schema 解析直接剥离该键。
+      expect(parsed).not.toHaveProperty("enabledBuiltinAgentCliProviders");
     }
   });
 

@@ -8,7 +8,6 @@ import {
   clearAppData,
   getE2EAppDataPaths,
   readSettings,
-  seedSettings,
   setInputValueByTestIdDom,
 } from "#e2e/helpers/desktop-app";
 import { reloadElectronSessionPreservingBrowserProfile } from "#e2e/helpers/e2e-electron-reload";
@@ -87,7 +86,6 @@ describe(`${MARKER}: Profile 密码在本机无法解密`, () => {
         >;
         credentials[key!] = UNDECRYPTABLE_VALUE;
         await writeFile(credentialsFile, JSON.stringify(credentials), "utf-8");
-        await seedSettings({ remoteStartupAutoReconnectEnabled: true });
       },
     });
     await waitForRendererAfterColdRestart(MARKER);

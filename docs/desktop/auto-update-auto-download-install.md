@@ -1,5 +1,7 @@
 # 自动下载并安装更新
 
+> **fork 已退役（2026-11-28）**：桌面自动更新链路（electron-updater、更新弹窗与设置项）整体剔除（REMOVALS.md §三），AppSettings 已无 `autoDownloadAndInstallUpdates`。本文仅作上游设计记录保留。
+
 ## 背景
 
 Electron 自动更新弹窗需要支持用户选择“以后自动下载并安装更新”。该偏好必须持久化到全局设置，并和设置页里的同名开关保持一致。独立更新窗口不挂完整 workspace service，因此不能直接依赖 UI 层的 `settingService`。

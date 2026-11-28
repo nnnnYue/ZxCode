@@ -296,11 +296,9 @@ describe(`${MARKER}: 迁移的密码 SSH 项目首次安装`, () => {
         }
         const current = await readSettings();
         await seedSettings({
-          sourceServerDirectoryMigrationVersion: undefined,
           sourceServers: [],
           connectionProfiles: [],
           sourceServerWorkspaceHistory: [],
-          remoteStartupAutoReconnectEnabled: false,
           lastWorkspaceSession: [
             ...(current.lastWorkspaceSession ?? []).filter((entry) => entry.kind !== "remote"),
             legacyEntry,

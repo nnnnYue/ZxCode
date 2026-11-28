@@ -179,7 +179,7 @@ CLI 定向回归与桌面/手机 E2E 候选的运行证据见 coverage matrix；
 
 ## 移动端事件推送（MP）
 
-MP01–MP13 的前置、动作、断言与证据见[移动端事件推送规格](web-remote-control/mobile-event-push.md#62-验收用例)。产品语义 accepted。HTTP 资格不建立 WS，远控开关独立；未配置设备接口时向全部设备发送。覆盖通知资格、控制权限隔离、五类实时事件、断网不补发、跨账号/工作区/Pod 和签名发送；不改变桌面本地通知与任务执行状态机。
+移动推送域 fork 已拒入（见 REMOVALS.md §十二）：HTTP 通知资格查询、事件上报与本机「手机推送通知」开关均不存在，AppSettings 已无 `mobilePushEnabled`。MP01–MP13 用例与 `mobile-event-push.test.ts` 已随之删除，规格原文见 [移动端事件推送规格](web-remote-control/mobile-event-push.md)（已标注退役）。
 
 ## 项目与任务草稿生命周期（2026-10-16）
 
@@ -5173,9 +5173,7 @@ SHARE-TOOLS01 补充 accepted：Write/Diff 等工具的图片正文缺少公开�
 
 ## 远程介绍回滚兼容（CR-01，2026-10-13）
 
-- R3A-UI-04 / RDUX-11 当前合同：只有明确确认才写 `remoteBoundaryIntroAcknowledgedVersion: 1`；旧字段保持 2 且不再判断已读。未设置/旧 2 补看一次，新 1 与已迁移的旧 3 不重复。前述版本 3 记录为修复前证据。
-- 设置回归：冻结旧版字段合同校验新版设置；已保存的 3 在读取时迁移并落盘，保留账号选择、设备、历史与偏好；重复读取和并发更新不丢设置。完整旧版模块隔离探针验证回滚后的读写。
-- `conversation-session-r3-boundary-ack.test.ts` 更新确认前、确认后、重启断言及 RPC 保存屏障，并确认旧字段未扩展。桌面真实 SSH 与手机 shared-host 定向复验；仍为 pending，不转正。
+- R3A-UI-04 / RDUX-11 fork 现状：上游介绍确认链路（`useRemoteBoundaryAcknowledgement`）未合入，ProjectEditor 跳过该弹窗；AppSettings 已无 `remoteBoundaryIntroAcknowledgedVersion`，介绍确认不落盘。`remoteBoundaryOnboardingVersion?: 2` 保留为回滚兼容字段，存量 3 在完整 schema 校验前归位为 2（SettingService 迁移判定仍读它）。前述版本 3 合同记录为历史证据。
 - 运行证据：`cr01-boundary-mobile-20261013` 的首次介绍 1/1 PASS（49.2s），覆盖确认占用、后台保存、第二项目、冷重启与凭据保留；同批手机 case 因未指定专用前缀的隔离 HOME 在前置检查失败。补齐入口环境后，`cr01-mobile-20261013-r2` 手机 shared-host 1/1 PASS（35.4s），测试断言未改。截图已检查；macOS Desktop + 独立 Linux arm64 SSH 容器，手机为 Chrome 390px 与 loopback 账号/relay fixture，不代表实体手机或线上 relay。未运行 Windows/Linux Desktop 与 WSL。证据位于 `packages/desktop/.e2e-artifacts/<runId>/`。
 - 验证：先运行新增回归，修复前 9 条按预期失败，修复后定向 267 条通过；`pnpm test:unit:affected --base 4052618e153722853a366a6a7a6e9b5021131927` 选中并通过 1424 个文件、16141 条，6 条跳过。类型、E2E 类型、lint（209 条既有 warning、0 error）、架构、格式及 fixture 检查通过。使用 `e147c3b79a` 的实际旧 schema 和 SettingService，在隔离文件中验证缺失/2/3 三种原标记：修复版保存后旧版读取与普通偏好写入均保留原设置，证据为上述桌面 artifact 中的 `rollback-module-report.json`。
 

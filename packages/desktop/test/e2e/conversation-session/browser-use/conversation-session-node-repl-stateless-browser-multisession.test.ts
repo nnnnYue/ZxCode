@@ -17,7 +17,7 @@ import { isV4TurnCompleted } from "#e2e/helpers/v4-turn-completion";
 
 const NODE_REPL_TOOL = "mcp__node_repl__js";
 const NODE_REPL_SERVER = "node_repl";
-const NODE_REPL_PROCESS_TITLE = "zcode-node-repl-mcp";
+const NODE_REPL_PROCESS_TITLE = "zxcode-node-repl-mcp";
 
 // 修复原因：Windows 不会把 process.title 写回 WMI 命令行，Node REPL 子进程在那里只表现为
 // `__zcode-plugin-host` 加载 node-repl-host 的 dist/mcp/server.js；只按标题匹配会得到空列表。

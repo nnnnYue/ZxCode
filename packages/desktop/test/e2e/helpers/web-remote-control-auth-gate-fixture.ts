@@ -110,8 +110,6 @@ export async function prepareWebRemoteControlAuthGateFixture(options: {
       regionalDesktop: true,
       webUrl: "http://127.0.0.1:0/remote/v4",
     });
-  if (options.specs.some((spec) => spec.endsWith("mobile-event-push.test.ts")))
-    return prepareWebRemoteControlSessionEventsFixture({ ...options, mobilePush: true });
   if (options.specs.some((spec) => spec.endsWith("web-remote-control-session-events.test.ts")))
     return prepareWebRemoteControlSessionEventsFixture(options);
   if (options.specs.some((spec) => spec.endsWith("web-remote-control-startup-restore.test.ts")))

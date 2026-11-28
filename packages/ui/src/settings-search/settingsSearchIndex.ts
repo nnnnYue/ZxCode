@@ -284,24 +284,6 @@ export const SETTINGS_SEARCH_ITEMS = [
     visibility: "all",
   },
   {
-    id: "settings.toolGroupingExplore",
-    section: "agentBehavior",
-    description: "settings.toolGroupingExploreDescription",
-    visibility: "all",
-  },
-  {
-    id: "settings.toolGroupingTerminal",
-    section: "agentBehavior",
-    description: "settings.toolGroupingTerminalDescription",
-    visibility: "all",
-  },
-  {
-    id: "settings.toolGroupingChanges",
-    section: "agentBehavior",
-    description: "settings.toolGroupingChangesDescription",
-    visibility: "all",
-  },
-  {
     id: "settings.browser.htmlClickOpensBrowser",
     section: "browser",
     description: "settings.browser.htmlClickOpensBrowserDescription",

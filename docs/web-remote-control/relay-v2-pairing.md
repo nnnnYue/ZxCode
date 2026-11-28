@@ -88,7 +88,7 @@ Relay 不保有 task、workspace、stream 或已提交输入；桌面 `desktop-c
 
 ## 桌面 device 生命周期（03）
 
-Main manager 是设备身份与窗口 runtime 的唯一 owner；AppSettings 的 `webRemoteControlRelayV2Device` 只保存 `{deviceSid, userId, endpointOrigin}`。首次启动清除 V1 `webRemoteControlExternalRelayDevice` 和 `web-remote-control:external-relay:pass_hash` credential；V2 不写 credential。JWT 从 main 现有 credential 读取入口按当前账号只读加载，不经过 services 进程的网络层，不触发登出。
+上游设计：Main manager 是设备身份与窗口 runtime 的唯一 owner，AppSettings 的 `webRemoteControlRelayV2Device` 只保存 `{deviceSid, userId, endpointOrigin}`。fork 现状：官方 V2 relay device 注册链路未合入（远控已收口自部署 relay），AppSettings 已无 `webRemoteControlRelayV2Device` 字段；`webRemoteControlExternalRelayDevice` 为存活字段（fork relay 鉴权存储仍在读写）。JWT 从 main 现有 credential 读取入口按当前账号只读加载，不经过 services 进程的网络层，不触发登出。
 
 ```mermaid
 sequenceDiagram

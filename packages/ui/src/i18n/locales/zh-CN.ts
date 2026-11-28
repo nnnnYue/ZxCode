@@ -2577,19 +2577,6 @@ const zhCN: Record<string, string> = {
   "settings.source.hideMigrationReport": "收起迁移报告",
   "settings.source.online": "已连接",
   "settings.source.unknownDevice": "远程设备",
-  "settings.source.updateAvailable": "ZCode Server 有可用更新。",
-  "settings.source.updateRequired": "连接前需要更新 ZCode Server。",
-  "settings.source.updateInProgress": "正在更新 ZCode Server…",
-  "settings.source.updateProgress": "ZCode Server 更新进度",
-  "settings.source.updatePhase.preparing": "正在准备更新",
-  "settings.source.updatePhase.checking": "正在检查设备和更新资源",
-  "settings.source.updatePhase.downloading": "正在下载更新资源",
-  "settings.source.updatePhase.uploading": "正在上传更新资源",
-  "settings.source.updatePhase.installing": "正在安装 ZCode Server",
-  "settings.source.updatePhase.reconnecting": "正在启动服务并重新连接",
-  "settings.source.updatePhase.completed": "更新完成",
-  "settings.source.updateLog": "更新日志（{count}）",
-  "settings.source.updateLogWaiting": "正在等待更新日志…",
   "settings.source.defaultProfile": "默认",
   "settings.source.defaultProfileMenuItem": "默认连接",
   "settings.source.setDefault": "设为默认连接",
@@ -2612,10 +2599,6 @@ const zhCN: Record<string, string> = {
   "settings.source.hideProjectDeviceNames": "隐藏项目行设备名",
   "settings.source.hideProjectDeviceNamesDescription":
     "在任务列表的项目行中隐藏远程设备名，悬停仍可查看。",
-  "settings.source.startupAutoReconnect": "启动时自动重连",
-  "settings.source.startupAutoReconnectDescription":
-    "启动时自动重连最近 7 天内在线过的设备。修改在下次启动时生效。",
-  "settings.source.updateAvailableVersion": "可更新到 v{version}",
   "settings.source.error.source-server-remove-callback-missing":
     "无法移除设备：桌面连接清理未就绪。",
   "settings.source.error.source-server-remove-callback-failed":
@@ -2632,14 +2615,6 @@ const zhCN: Record<string, string> = {
   "settings.source.reconnect": "重新连接",
   "settings.source.disconnect": "断开",
   "settings.source.newTask": "新任务",
-  "settings.source.update": "更新",
-  "settings.source.updateNow": "立即更新",
-  "sourceServer.updateAvailableToast": "{source} 有可用更新\n设备 {current} → {available}。",
-  "sourceServer.updateRequiredToast":
-    "{source} 必须更新后才能连接\n当前 {current}，需要 {available}。",
-  "sourceServer.updateStartedToast": "正在更新 {source}…",
-  "sourceServer.updateCompletedToast": "{source} 已更新并重新连接。",
-  "sourceServer.updateFailedToast": "{source} 更新失败，请在远程设备中查看日志并重试。",
   "sourceServer.reinstallCompletedToast": "{source} 已重新安装并重新连接。",
   "sourceServer.reinstallFailedToast": "{source} 重新安装失败，请在远程设备中查看日志并重试。",
   "sourceServer.stopCompletedToast": "已停止 {source} 的远端服务。",
@@ -3041,6 +3016,14 @@ const zhCN: Record<string, string> = {
   "settings.integratedTerminalShellDescription":
     "在新建会话或应用重启后恢复的会话中使用。当前会话保持现有 shell；Windows 下 Bash 工具用此 shell，自动优先 Git Bash，找不到回退 cmd.exe。",
   "settings.integratedTerminalShell.auto": "自动选择",
+  "settings.toolSearch": "工具搜索",
+  "settings.toolSearchDescription":
+    "自动：按模型选择原生或本地搜索；本地：通过本地搜索按需加载工具；关闭：发送完整工具目录。新建会话或应用重启后恢复会话时生效，当前会话保持原设置。",
+  "settings.toolSearchExperimentalNotice":
+    "实验性功能。若模型供应商未完整支持原生 ToolSearch，使用原生模式可能导致缓存失效并增加 Token 用量。",
+  "settings.toolSearch.auto": "自动",
+  "settings.toolSearch.local": "本地",
+  "settings.toolSearch.off": "关闭",
   "settings.nativeSearchEnhancements": "增强 Find 和 Grep",
   "settings.nativeSearchEnhancementsDescription":
     "在新建会话或应用重启后恢复的会话中使用增强 Find 和 Grep。当前会话保持现有设置；Windows 的 Find 保持不变。",
@@ -6921,13 +6904,6 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.explore.bucket.file.one": "文件",
   "chat.toolCall.explore.bucket.search.other": "搜索",
   "chat.toolCall.explore.bucket.list.one": "列表",
-  "settings.toolGroupingExplore": "分组探索工具",
-  "settings.toolGroupingExploreDescription": "将连续的读取和搜索工具聚合为 Explore 分组。",
-  "settings.toolGroupingTerminal": "分组终端命令",
-  "settings.toolGroupingTerminalDescription": "将连续的非只读 Shell 命令聚合为 Terminal 分组。",
-  "settings.toolGroupingChanges": "分组文件更改",
-  "settings.toolGroupingChangesDescription":
-    "将连续的 Write、Edit 和 ApplyPatch 调用聚合为 Changes 分组。",
   "settings.plugins.toggle.pending": "正在更新 {plugin}…",
   "settings.memory.viewer.disabled": "Enable Workspace Memory to view saved memories.",
   "settings.resourceGroup.item.one": "{count} 件",

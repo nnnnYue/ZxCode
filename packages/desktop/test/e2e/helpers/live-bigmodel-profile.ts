@@ -37,9 +37,7 @@ export async function importLiveBigModelCredentials(caseMarker: string): Promise
   if (!sourceHome) throw new Error(`${caseMarker}: 需设置 R3_LIVE_SOURCE_HOME（本机真实 HOME）`);
   const username = userInfo().username;
   const sourceCipher = createLegacyCredentialCipher({
-    env: {
-      ZCODE_CREDENTIAL_SECRET: `zcode-credential-fallback:${platform()}:${sourceHome}:${username}`,
-    },
+    ZCODE_CREDENTIAL_SECRET: `zcode-credential-fallback:${platform()}:${sourceHome}:${username}`,
   });
   const original = JSON.parse(
     await readFile(resolve(sourceHome, ".zxcode", "v2", "credentials.json"), "utf8"),
@@ -67,11 +65,9 @@ export async function importLiveBigModelCredentials(caseMarker: string): Promise
   // services 的数据根是 HOME 级目录（其下 .zxcode/v2），与 desktop-app helper 的 credentialsFile 同一文件。
   setDataBaseDir(paths.homeDir);
   const targetCipher = createLegacyCredentialCipher({
-    env: {
-      ZCODE_CREDENTIAL_SECRET:
-        process.env.ZCODE_CREDENTIAL_SECRET ||
-        `zcode-credential-fallback:${platform()}:${paths.homeDir}:${username}`,
-    },
+    ZCODE_CREDENTIAL_SECRET:
+      process.env.ZCODE_CREDENTIAL_SECRET ||
+      `zcode-credential-fallback:${platform()}:${paths.homeDir}:${username}`,
   });
   const service = createCredentialService({ cipherProvider: targetCipher });
   for (const [key, value] of values) await service.save(key, value);

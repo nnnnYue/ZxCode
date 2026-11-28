@@ -4,7 +4,7 @@ import {
   requestRemoteProjectConnection,
 } from "#e2e/helpers/remote-project-actions";
 import { parseRemoteWorkspaceIdentity } from "@zcode/shared";
-import { clearAppData, readSettings, seedSettings } from "#e2e/helpers/desktop-app";
+import { clearAppData, readSettings } from "#e2e/helpers/desktop-app";
 import { selectUpstreamProviderModelById } from "#e2e/helpers/upstream-provider";
 import {
   connectSSHWorkspaceAndSendFirstTurn,
@@ -161,7 +161,6 @@ describe(`${CASE_MARKER}: SSH cold restart and automatic reconnect`, () => {
     await sendSSHFollowTurn(resumedB, CASE_MARKER, taskA.firstPrompt);
     expect(await readHostProcesses()).not.toEqual(oldHosts);
 
-    await seedSettings({ remoteStartupAutoReconnectEnabled: false });
     await disconnectRemoteSource(sourceId!, CASE_MARKER);
     await reloadElectronSessionPreservingBrowserProfile(browser);
     await waitForRendererAfterColdRestart(CASE_MARKER);
