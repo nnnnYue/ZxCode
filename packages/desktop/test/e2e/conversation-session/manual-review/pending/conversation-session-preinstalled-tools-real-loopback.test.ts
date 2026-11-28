@@ -190,7 +190,24 @@ describe("五个真实预装工具 loopback（待审核）", () => {
       observations[phase] = receipt;
       return receipt;
     };
+    await openDialog();
+    // 自动预装默认关闭；显式打开以启动五个工具的准备，随后关闭对话框回到会话。
+    await $('[data-testid="preinstalled-tools-auto-install"]').click();
+    await browser.waitUntil(
+      async () =>
+        (await $('[data-testid="preinstalled-tools-auto-install"]').getAttribute(
+          "aria-checked",
+        )) === "true",
+      { timeout: 10000 },
+    );
+    await browser.keys("Escape");
+    await $('[data-testid="preinstalled-tools-dialog"]').waitForDisplayed({ reverse: true });
     await waitStatus("python", "preparing");
+    await browser.waitUntil(
+      async () =>
+        (await state()).tools.find((tool) => tool.toolId === "python")?.phase === "downloading",
+      { timeout: 30000, interval: 500, timeoutMsg: "python 未进入下载阶段" },
+    );
     expect((await state()).tools.find((tool) => tool.toolId === "python")?.phase).toBe(
       "downloading",
     );

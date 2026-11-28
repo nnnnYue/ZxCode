@@ -55,6 +55,15 @@ describe("预装初始化失败恢复（待审核）", () => {
     await prepareV4ConversationE2E();
     await switchV4Mode("yolo");
     await openDialog();
+    // 自动预装默认关闭；显式打开后协调器立即按当前目录故障准备。
+    await $('[data-testid="preinstalled-tools-auto-install"]').click();
+    await browser.waitUntil(
+      async () =>
+        (await $('[data-testid="preinstalled-tools-auto-install"]').getAttribute(
+          "aria-checked",
+        )) === "true",
+      { timeout: 10000 },
+    );
     await waitStatus("failed");
     const pid = await browser.electron.execute(
       (electron) =>

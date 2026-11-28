@@ -145,6 +145,8 @@ describe("预装工具完整控制（待审核）", () => {
     this.timeout(360000);
     await prepareV4ConversationE2E();
     await openDialog();
+    // 自动预装默认关闭；显式打开后协调器立即准备未就绪工具。
+    await toggleAuto(true);
     await waitStatus("preparing");
     await $('[data-testid="preinstalled-tools-auto-install"]').execute((element) =>
       element.focus(),

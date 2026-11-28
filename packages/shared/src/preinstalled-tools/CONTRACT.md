@@ -2,7 +2,7 @@
 
 - `contract.ts` 提供浏览器安全的严格 schema；`node.ts` 提供发布路径与纯字节改写算法，不做 IO。
 - catalog 是有序工具描述列表。资源使用 `platforms`、`binaryArch`、`archive`、`requiredFiles`、`entries`、`runtimeChecks`，不包含任何工具专用字段。
-- catalog 只保存 `archive.path` 相对路径。Main 根据平台选资源，将路径拼到有序去重的下载基址列表上；默认基址按地域偏好排序，覆盖基址按配置顺序使用。Host 不接收 catalog。
+- catalog 只保存 `archive.path` 相对路径。Main 根据平台选资源，将路径拼到有序去重的下载基址列表上；未设置覆盖变量时使用单一官方默认基址，不做地域分组。Host 不接收 catalog。
 - catalog 拒绝重复工具、重叠平台资源、不同工具共用入口、缺少入口目标、外部运行检查、完整下载地址、显式下载列表和地域分组。
 - 无已发布资源仍保留工具描述，目标为 null；UI 不维护另一份工具列表。
 - 下载基址不合法时，装配结果仍保留全部工具描述，目标均为 null，并返回基址错误供 Main 记录；不回退到其他基址。只有 catalog 本身不合法才整体失败。

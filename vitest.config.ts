@@ -44,6 +44,8 @@ export default defineConfig({
   // 测试固定注入事件上报端点，使遥测上报链路在单测中可验证；真实构建由 scripts/build-time-config.mjs 决定。
   define: {
     __ZCODE_TELEMETRY_REPORT_ENDPOINT__: JSON.stringify("https://zcode.z.ai/api/v1/event/report"),
+    // 预装链路仅 catalog 装配消费；工程测试关闭 E2E 构建开关，与生产构建一致。
+    __ZCODE_PREINSTALL_TEST_BUILD__: JSON.stringify(false),
   },
   resolve: {
     alias: {

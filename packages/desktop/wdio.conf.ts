@@ -5258,7 +5258,8 @@ export const config: WebdriverIO.Config = {
         });
         // 内置清单已有真实资源；普通用例显式使用空资源，避免无关测试启动时下载大包。
         delete process.env.ZCODE_E2E_PREINSTALLED_TOOLS_CATALOG;
-        delete process.env.ZXCODE_PREINSTALLED_TOOLS_CDN_BASE_URL;
+        // 默认基址指向官方 CDN；普通用例显式置空禁用下载，真实 CDN 验收用例恢复默认基址。
+        process.env.ZXCODE_PREINSTALLED_TOOLS_CDN_BASE_URL = "";
         delete process.env.ZCODE_E2E_PREINSTALLED_TOOLS_EXIT_BEFORE_INIT;
         // PT-30/31：仅该用例让预装进程在初始化前退出，其余用例的进程正常启动。
         if (specs.some((spec) => spec.endsWith("preinstalled-tools-worker-start-failure.test.ts")))
@@ -5268,6 +5269,8 @@ export const config: WebdriverIO.Config = {
             await writeEmptyPreinstalledToolsCatalog(
               resolve(e2eReporter.artifactDir, "preinstall-fixture", cid),
             );
+        } else {
+          delete process.env.ZXCODE_PREINSTALLED_TOOLS_CDN_BASE_URL;
         }
         // 根因：预装资源夹具原先在本 try 之外启动；WDIO 会吞掉 beforeSession 的 rejection，
         // 夹具缺输入或启动失败时用例仍在残缺环境里继续。放进同一失败通道，由 root hook 拦截。

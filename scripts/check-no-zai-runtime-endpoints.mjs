@@ -41,6 +41,7 @@ const ZCODE_ORIGIN_ALLOWED_FILES = new Set([
   "packages/shared/test/pluginMarketplaces.test.ts", // 插件市场 CDN（cdn-zcode.z.ai）保留项的来源 fixture
   "packages/web/src/communityUrl.ts", // 注释记录：原 /api/v1/client/configs 拉取链路已删
   "packages/desktop/src/main/remoteCdn.ts", // cdn-zcode.z.ai 子串，CDN 保留项
+  "packages/desktop/src/preinstalled-tools/catalog.ts", // 预装工具官方默认 CDN 基址（cdn-zcode.z.ai 保留项）
   "packages/desktop/test/e2e/helpers/plugin-cdn-zip-marketplace.ts", // E2E fixture：插件市场 CDN（cdn-zcode.z.ai）zip 清单地址
   "packages/desktop/scripts/ensure-e2e-desktop-build.mjs", // 注释记录：ZXCODE_BASE_URL 默认值会编译进 main/host 包
   "scripts/update-builtin-provider-config.mjs", // 构建脚本默认基址

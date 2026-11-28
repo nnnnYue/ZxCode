@@ -115,6 +115,15 @@ describe("每工具 Agent 使用开关（待审核）", () => {
     await prepareV4ConversationE2E();
     await switchV4Mode("yolo");
     await openDialog();
+    // 自动预装默认关闭；显式打开让准备进入队列，验证关闭 Agent 开关不会取消进行中的准备。
+    await $('[data-testid="preinstalled-tools-auto-install"]').click();
+    await browser.waitUntil(
+      async () =>
+        (await $('[data-testid="preinstalled-tools-auto-install"]').getAttribute(
+          "aria-checked",
+        )) === "true",
+      { timeout: 10000 },
+    );
     await waitStatus("qpdf", "preparing");
     await setEnabled("qpdf", false, true);
     await waitStatus("qpdf", "preparing");

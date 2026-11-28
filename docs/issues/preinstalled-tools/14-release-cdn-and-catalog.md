@@ -10,6 +10,8 @@ Status: in-progress
 
 资源发布方把验证过的资源部署到 CDN，内置 catalog 填入相对路径。2026-11-06 用户确认接入已经上传的 15 个资源，默认只使用 `https://cdn-zcode.z.ai/zcode/preinstalled-tools`；环境变量覆盖仍保留有序候选。完成后，用户可以下载对应平台的预装工具。
 
+App 侧默认基址已落地：`ZXCODE_PREINSTALLED_TOOLS_CDN_BASE_URL` 未设置时使用该官方基址，设为空串禁用下载；同时自动预装默认改为关闭。
+
 本票接手旧票 [文档工具预装 11](../document-tool-preinstall/11-real-resources-and-local-full-chain.md) 中真实 CDN 的部分。第一步由发布方完成（人工）；部署完成后，再由 Agent 写入 catalog 并做验证。
 
 - 交给发布方的内容：

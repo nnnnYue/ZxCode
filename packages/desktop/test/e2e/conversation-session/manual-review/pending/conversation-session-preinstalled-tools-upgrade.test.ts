@@ -138,12 +138,15 @@ describe("预装工具升级与启动清理（待审核）", () => {
       join(probe, "probe.mjs"),
     );
     await prepareV4ConversationE2E();
+    await openDialog();
+    // 自动预装默认关闭；显式打开后协调器立即准备未就绪工具，随后再显式关闭。
+    await $('[data-testid="preinstalled-tools-auto-install"]').click();
+    await browser.waitUntil(async () => (await state()).autoInstallEnabled === true);
     for (const id of ["qpdf", "libreoffice"]) {
       await fetch(`${fixtureUrl()}/${id}/release`);
       await fetch(`${fixtureUrl()}/${id}/finish-check`);
       await waitStatus("ready", id);
     }
-    await openDialog();
     await $('[data-testid="preinstalled-tools-auto-install"]').click();
     await browser.waitUntil(async () => (await state()).autoInstallEnabled === false);
     const roots = join(resolveE2EStorageRoot(), "preinstalled-tools");

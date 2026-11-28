@@ -68,6 +68,15 @@ describe("预装工具下载故障与网络策略（待审核）", () => {
     await prepareV4ConversationE2E();
     await pinE2ELocale("zh-CN");
     await openDialog();
+    // 自动预装默认关闭；显式打开后协调器立即按当前故障场景准备，重启后保持该偏好。
+    await $('[data-testid="preinstalled-tools-auto-install"]').click();
+    await browser.waitUntil(
+      async () =>
+        (await $('[data-testid="preinstalled-tools-auto-install"]').getAttribute(
+          "aria-checked",
+        )) === "true",
+      { timeout: 10000 },
+    );
     expect(await terminalStatus()).toBe("failed");
     expect(await $('[data-testid="preinstalled-tools-dialog"]').getText()).toContain(
       "磁盘空间不足",

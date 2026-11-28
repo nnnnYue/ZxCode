@@ -66,7 +66,17 @@ describe("预装工具后台准备（待审核）", () => {
     this.timeout(240000);
     await prepareV4ConversationE2E();
     await openDialog();
+    // 自动预装默认关闭；显式打开后协调器立即准备未就绪工具。
+    await $('[data-testid="preinstalled-tools-auto-install"]').click();
+    await browser.waitUntil(
+      async () =>
+        (await $('[data-testid="preinstalled-tools-auto-install"]').getAttribute(
+          "aria-checked",
+        )) === "true",
+      { timeout: 10000 },
+    );
     await waitStatus("preparing");
+    await browser.waitUntil(async () => (await status()).requests === 1, { timeout: 10000 });
     expect(await status()).toMatchObject({ requests: 1, pending: 1 });
     expect(
       await $(

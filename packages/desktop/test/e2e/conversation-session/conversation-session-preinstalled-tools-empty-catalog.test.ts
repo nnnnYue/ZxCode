@@ -34,7 +34,7 @@ describe("预装工具尚无发布资源（待审核）", () => {
       (window as Window & { zcode?: IPlatformService }).zcode?.getPreinstalledToolsState?.(),
     );
     expect(state).toMatchObject({
-      autoInstallEnabled: true,
+      autoInstallEnabled: false,
       tools: ["python", "qpdf", "pandoc", "poppler", "libreoffice"].map((toolId) => ({
         toolId,
         status: "not-installed",

@@ -50,6 +50,15 @@ describe("远端工作区的本机预装工具（待审核）", () => {
     expect(await $('[data-testid="preinstalled-tools-remote-notice"]').getText()).toBe(
       "当前打开的是远端工作区。这里管理的是本机，不会安装到远端。",
     );
+    // 自动预装默认关闭；显式打开后协调器立即准备未就绪工具，取消仍只作用于本机准备。
+    await $('[data-testid="preinstalled-tools-auto-install"]').click();
+    await browser.waitUntil(
+      async () =>
+        (await $('[data-testid="preinstalled-tools-auto-install"]').getAttribute(
+          "aria-checked",
+        )) === "true",
+      { timeout: 10000 },
+    );
     await browser.waitUntil(
       async () =>
         (await $(
@@ -58,6 +67,12 @@ describe("远端工作区的本机预装工具（待审核）", () => {
       { timeout: 30000 },
     );
     const fixtureUrl = process.env.ZCODE_E2E_PREINSTALL_FIXTURE_URL!;
+    await browser.waitUntil(
+      async () =>
+        ((await (await fetch(`${fixtureUrl}/status`)).json()) as { requests: number })
+          .requests === 1,
+      { timeout: 10000 },
+    );
     const initial = (await (await fetch(`${fixtureUrl}/status`)).json()) as {
       requests: number;
       pending: number;

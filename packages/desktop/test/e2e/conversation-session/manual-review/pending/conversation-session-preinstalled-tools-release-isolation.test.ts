@@ -206,6 +206,33 @@ await import(${JSON.stringify(mainEntry)});
               ?.getPreinstalledToolsState,
           ),
         );
+        // 两个实例默认都关闭自动预装；各自显式打开以触发本实例的准备，再关回对话框。
+        await $('[data-testid="workspace-help-menu-trigger"]').click();
+        await $('[data-testid="workspace-help-menu-preinstalled-tools"]').click();
+        await $('[data-testid="preinstalled-tools-dialog"]').waitForDisplayed();
+        await $('[data-testid="preinstalled-tools-auto-install"]').click();
+        await browser.waitUntil(
+          async () =>
+            (await $('[data-testid="preinstalled-tools-auto-install"]').getAttribute(
+              "aria-checked",
+            )) === "true",
+          { timeout: 10000 },
+        );
+        await browser.keys("Escape");
+        await $('[data-testid="preinstalled-tools-dialog"]').waitForDisplayed({ reverse: true });
+        await page.getByTestId("workspace-help-menu-trigger").click({ timeout: 30000 });
+        await page.getByTestId("workspace-help-menu-preinstalled-tools").click();
+        await page.getByTestId("preinstalled-tools-auto-install").click();
+        await page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="preinstalled-tools-auto-install"]')?.getAttribute(
+              "aria-checked",
+            ) === "true",
+        );
+        await page.keyboard.press("Escape");
+        await page.waitForSelector('[data-testid="preinstalled-tools-dialog"]', {
+          state: "hidden",
+        });
         await browser.waitUntil(
           async () =>
             ((await (await fetch(`${fixtureUrl()}/status`)).json()) as { requests: number })

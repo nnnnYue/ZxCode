@@ -121,6 +121,15 @@ describe("预装工具删除与存储（待审核）", () => {
       await fetch(`${fixtureUrl()}/release`);
       await fetch(`${fixtureUrl()}/finish-check`);
       await openDialog();
+      // 自动预装默认关闭；显式打开后协调器立即准备未就绪工具，删除确认才带“下次启动”提示。
+      await $('[data-testid="preinstalled-tools-auto-install"]').click();
+      await browser.waitUntil(
+        async () =>
+          (await $('[data-testid="preinstalled-tools-auto-install"]').getAttribute(
+            "aria-checked",
+          )) === "true",
+        { timeout: 10000 },
+      );
       await waitStatus("ready");
       const storageRoot = resolveE2EStorageRoot();
       expect(storageRoot).toBe(join(resolveE2EHomeDir(), ".zcode"));

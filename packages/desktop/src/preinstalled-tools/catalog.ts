@@ -8,18 +8,20 @@ import preinstalledToolCatalog from "@desktop/preinstalled-tools/catalog.json" w
 declare const __ZCODE_PREINSTALL_TEST_BUILD__: boolean;
 
 const PREINSTALLED_TOOLS_CDN_BASE_URL_ENV = "ZXCODE_PREINSTALLED_TOOLS_CDN_BASE_URL";
+/** 官方默认基址；发布端把归档放在每个基址下的同一路径（见 docs/preinstalled-tools/README.md）。 */
+export const DEFAULT_PREINSTALLED_TOOLS_CDN_BASE_URL =
+  "https://cdn-zcode.z.ai/zcode/preinstalled-tools";
 
 /**
- * fork：默认不配置官方 CDN 基址（默认不下载）；仅当 ZXCODE_PREINSTALLED_TOOLS_CDN_BASE_URL
- * 显式配置（逗号分隔多个候选）时启用下载。
+ * 未设置覆盖变量时使用官方默认基址；显式设置（含空串）按逗号拆分、trim、滤空，
+ * 空串即禁用下载。候选按书写顺序尝试，重复基址由装配层去重。
  */
-function resolvePreinstalledToolsCdnBaseUrls(): string[] {
-  return (
-    process.env[PREINSTALLED_TOOLS_CDN_BASE_URL_ENV]
-      ?.split(",")
-      .map((value) => value.trim())
-      .filter(Boolean) ?? []
-  );
+export function resolvePreinstalledToolsCdnBaseUrls(override: string | undefined): string[] {
+  if (override === undefined) return [DEFAULT_PREINSTALLED_TOOLS_CDN_BASE_URL];
+  return override
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
 }
 
 /**
@@ -37,7 +39,9 @@ export async function loadPreinstalledToolsCatalog(logger: {
       __ZCODE_PREINSTALL_TEST_BUILD__ && process.env.ZCODE_E2E_PREINSTALLED_TOOLS_CATALOG
         ? JSON.parse(await readFile(process.env.ZCODE_E2E_PREINSTALLED_TOOLS_CATALOG, "utf8"))
         : preinstalledToolCatalog;
-    const cdnBaseUrls = resolvePreinstalledToolsCdnBaseUrls();
+    const cdnBaseUrls = resolvePreinstalledToolsCdnBaseUrls(
+      process.env[PREINSTALLED_TOOLS_CDN_BASE_URL_ENV],
+    );
     const { tools, downloadBaseUrlsError } = resolvePreinstalledToolsCatalog(
       catalog,
       process.platform,
@@ -45,10 +49,10 @@ export async function loadPreinstalledToolsCatalog(logger: {
       cdnBaseUrls,
     );
     if (downloadBaseUrlsError) {
-      // 未配置是预期状态（默认不下载），降级为 warn；显式配置非法才按错误记录。
+      // 显式禁用（空串）是预期状态，降级为 warn；显式配置非法才按错误记录。
       if (cdnBaseUrls.length === 0) {
         logger.warn(
-          `[preinstalled-tools] ${PREINSTALLED_TOOLS_CDN_BASE_URL_ENV} 未配置，预装工具不下发下载目标`,
+          `[preinstalled-tools] ${PREINSTALLED_TOOLS_CDN_BASE_URL_ENV} 已禁用，预装工具不下发下载目标`,
         );
       } else {
         logger.error(
