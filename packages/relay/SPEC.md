@@ -61,6 +61,15 @@
 - `zxcode:get-mobile-relay-status`（invoke）
 - `zxcode:request-mobile-relay-grant`（invoke）
 
+### 3.6 手机端 UI 契约（自部署入口 `?remote=<grantId>`）
+
+自部署 relay 的手机页面不是普通 Web 应用窄屏化，而是完整走 web-remote-control 壳：
+
+- **移动壳**：`?remote=` 入口以 web-remote-control shell 挂载（`webRemoteControlWorkspaceSwitcher` 必传），≤767px 视口渲染 `WebRemoteControlMobileShell`（任务首页 + 聊天页），宽视口保持 wide 布局；禁止回落到桌面壳。
+- **单工作区 switcher**：v1 的 switcher 是 grant 绑定工作区的薄适配——`listWorkspaces` 用 grant facts + `zcodeTaskService.listTaskList` 合成任务列表，`onWorkspaceListUpdated` 订阅 `onDynamicWorkspaceEvent` 的 `workspace_task_list_changed`；`switchWorkspace` 只接受 grant 工作区；`startDraft`/`reconnectWorkspace` 为 no-op（工作区常驻 bridge，导航由壳内部完成）。
+- **断线恢复状态机**（owner = 手机 web 入口）：WS close → `reconnecting` banner（旧页面保留保草稿，经模块级 transport store 触达）→ 每次重试前 probe bootstrap 定性：404 → `session-expired` 终态失败屏；其余 → 指数退避重连（1s→30s 上限），成功后重挂 Root 并由 replayable snapshot 恢复对话。probe 是链接有效性唯一事实源（WS 升级 503 在浏览器侧无法读取原因）。
+- **失效文案**：grant 未知/过期（relay 重启、闲置超时）渲染 `session-expired` 精确失败屏，不再出现泛化「未知异常 + WebSocket connection failed」。
+
 ## 4. 事件顺序（attach）
 
 ```

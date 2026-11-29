@@ -90,7 +90,10 @@ import { collectWebRemoteControlMobileDeviceInfo } from "./webRemoteControlDevic
 import { createWebRemoteControlVersionGuard } from "./webRemoteControlVersion.js";
 import { showWebRemoteControlVersionNotice } from "./webRemoteControlVersionNotice.js";
 import { resolveWebRemoteControlRoutePath } from "./webRemoteControlRoute.js";
-import { resolveRemoteGrantBootstrap } from "./remoteGrantBootstrap.js";
+import {
+  bootstrapSelfHostedRelayRemoteControl,
+  type SelfHostedRelayFlowDeps,
+} from "./selfhosted-relay/index.js";
 import {
   registerWebRemoteControlWorkspaceBridgeServices,
   type WebRemoteControlWorkspaceBridgeServiceRegistration,
@@ -676,18 +679,9 @@ function resolveDefaultWsOrigin(): string {
 }
 
 async function resolveWebBootstrap(): Promise<WebBootstrapResult> {
-  const params = new URLSearchParams(window.location.search);
-  const remoteId = params.get("remote");
-  const wsUrl = remoteId
-    ? `${resolveDefaultWsOrigin()}/ws/remote/${remoteId}`
-    : `${resolveDefaultWsOrigin()}/ws`;
-
-  if (remoteId) {
-    // 自部署 relay 手机入口：grant 里带桌面声明的工作区事实，
-    // 没有它 Root 拿不到 workspace tab，手机页会渲染成空壳。
-    return { wsUrl, ...(await resolveRemoteGrantBootstrap(remoteId)) };
-  }
-
+  // `?remote=` 自部署入口已在 bootstrapWebApp 顶部改走 selfHostedRelayRemoteControl
+  // （移动壳 + 断线状态机，SPEC packages/relay/SPEC.md §3.6）；这里只服务普通 Web+Server 模式。
+  const wsUrl = resolveDefaultWsOrigin();
   try {
     const response = await fetch("/api/server-info", {
       cache: "no-store",
@@ -1250,6 +1244,16 @@ function renderWebRemoteControlLoading(state: WebRemoteControlTerminalTransportS
   document.title = "ZxCode - Web Remote Control";
   root.render(<WebRemoteControlLoadingScreen state={state} />);
 }
+
+/** 自部署 relay 手机入口的流程依赖（SPEC packages/relay/SPEC.md §3.6；实现见 selfHostedRelayRemoteControl）。 */
+const selfHostedRelayFlowDeps: SelfHostedRelayFlowDeps = {
+  render: (node) => root.render(node),
+  renderFailure: renderWebRemoteControlFailure,
+  renderLoading: renderWebRemoteControlLoading,
+  setTransportState: setWebRemoteControlTerminalTransportState,
+  createPlatform: () => createWebPlatform(),
+  connect: (wsUrl, options) => connectViaWebSocket(wsUrl, options),
+};
 
 async function bootstrapExternalRelayWebRemoteControl(params: URLSearchParams): Promise<void> {
   const relayParams = parseWebRemoteControlExternalQrParams(params);
@@ -2220,6 +2224,12 @@ async function bootstrapWebRemoteControlByToken(params: URLSearchParams): Promis
 
 async function bootstrapWebApp() {
   const params = new URLSearchParams(window.location.search);
+  const remoteGrantId = params.get("remote")?.trim();
+  if (remoteGrantId) {
+    // 自部署 relay 手机入口：走移动壳 + 断线恢复状态机（SPEC packages/relay/SPEC.md §3.6）。
+    await bootstrapSelfHostedRelayRemoteControl(selfHostedRelayFlowDeps, remoteGrantId);
+    return;
+  }
   if (isWebRemoteControlRoute()) {
     await bootstrapExternalRelayWebRemoteControl(params);
     return;

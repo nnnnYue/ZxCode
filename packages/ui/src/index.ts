@@ -13,7 +13,11 @@ export {
   useAssistantCodeCommentFeatureEnabled,
 } from "./AssistantCodeCommentFeatureProvider.js";
 export { Root } from "./Root.js";
-export type { WebRemoteControlTerminalTransportState } from "./root/types.js";
+export type {
+  WebRemoteControlTerminalTransportState,
+  // 自部署 relay 手机入口（packages/web）实现该契约接线移动壳；Root props 的组成部分。
+  WebRemoteControlWorkspaceSwitcherApi,
+} from "./root/types.js";
 export { setWebRemoteControlTerminalTransportState } from "./webRemoteControlTerminalTransportState.js";
 export { ConfirmDialogHost } from "./ConfirmDialog.js";
 export { Terminal } from "./Terminal.js";
