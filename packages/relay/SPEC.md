@@ -2,8 +2,8 @@
 
 ## 1. 产品规则
 
-- 用户在自己的公网服务器上部署 `@zcode/relay`（单进程），桌面 ZxCode 主动出站连接 relay，手机浏览器经 relay 遥控桌面已有会话。
-- 鉴权模型：**链接即凭证**。桌面生成 grant（randomBytes(32)），手机打开 `https://<relay>/?remote=<grantId>` 即连；grant 只校验不消费，失效只由超时决定：签发后 10 分钟内无任何接入即失效；首次接入后切换为闲置窗口（默认 24h），每次手机 WS 建立/断开都从当前时刻重算，持续使用则一直有效。同一链接支持页面刷新与多台浏览器同时接入；不使用长期共享 token 做手机侧鉴权。泄露窗口与闲置时长一致，属产品接受的取舍。
+- 用户在自己的公网服务器上部署 `@zcode/relay`（单进程），桌面 ZxCode 主动出站连接 relay，手机浏览器经 relay 遥控桌面已有会话。**多桌面接入**：relay 按 deviceId 注册多台桌面控制连接（`controls: Map<deviceId, session>`），互相隔离；同一台桌面重启后以同 deviceId 顶替自己的旧连接（自愈）。
+- 鉴权模型：**链接即凭证**。桌面生成 grant（randomBytes(32)），手机打开 `https://<relay>/?remote=<grantId>` 即连；grant 只校验不消费，失效只由超时决定：签发后 10 分钟内无任何接入即失效；首次接入后切换为闲置窗口（默认 24h），每次手机 WS 建立/断开都从当前时刻重算，持续使用则一直有效。同一链接支持页面刷新与多台浏览器同时接入；不使用长期共享 token 做手机侧鉴权。泄露窗口与闲置时长一致，属产品接受的取舍。**grant 绑定签发桌面**：签发时从控制连接上下文盖章 deviceId，手机接入后路由只发给该桌面，其他桌面不可见也不参与。
 - 覆盖范围：本地工作区与远程（SSH/WSL/Docker）工作区都支持；手机附着**同一窗口 Host**，复用会话运行时，不另起 Agent、Local Host 或远程会话。
 - 页面托管：relay 单进程内置托管手机静态页面（`ZXCODE_RELAY_WEB_ROOT` 指向 `packages/web` 构建产物）+ WS 转发，同进程同端口。
 - relay 不解析 RPC、不保存任务队列/快照等业务状态；断电即断链（内存注册表 + 内存票据，重启后所有授权链接失效）。
@@ -12,8 +12,8 @@
 
 | 状态                                                                                          | 所有者                                                                     | 说明                                                                                                                                                                      |
 | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| deployment token 校验、设备注册表、心跳                                                       | relay `/ws/host-control` 连接                                              | `ZXCODE_RELAY_TOKEN` + deviceId；心跳超时（60s）收割设备                                                                                                                  |
-| grant（手机接入票据，链接即凭证）                                                             | relay `grantStore`                                                         | randomBytes(32)、未使用 TTL 10min；接入后闲置 TTL 24h（每次 WS 建立/断开重算），只 peek/touch 不消费                                                                      |
+| deployment token 校验、设备注册表 `controls: Map<deviceId, session>`、心跳                    | relay `/ws/host-control` 连接                                              | `ZXCODE_RELAY_TOKEN` + deviceId；每连接独立 reapTimer，心跳超时（60s）按 session 收割；同 deviceId 新连接顶替旧连接（superseded），旧连接的 pending attach 按离线收口     |
+| grant（手机接入票据，链接即凭证，绑定签发 deviceId）                                          | relay `grantStore`                                                         | randomBytes(32)、未使用 TTL 10min；接入后闲置 TTL 24h（每次 WS 建立/断开重算），只 peek/touch 不消费；payload={target, deviceId}                                          |
 | 一次性 attach ticket（桌面回连接票）                                                          | relay `grantStore`（独立 TTL 30s 实例）                                    | 桌面回连 `/ws/host-attach/:ticket` 时消费                                                                                                                                 |
 | relay 客户端生命周期（启停/重连/心跳）                                                        | desktop main 单例 `desktopRelayClient`                                     | 由设置 `mobileRelay{enabled,serverUrl}` 驱动；app ready 启动、退出销毁                                                                                                    |
 | 窗口 workspace 映射 `windowId → {workspacePath, workspaceIdentity, workspaceKey}`             | desktop main                                                               | renderer 经 `SyncWindowWorkspace` IPC 上报；main 不回查 renderer                                                                                                          |
@@ -28,7 +28,7 @@
 - `GET /*` — 手机静态页面（SPA fallback）
 - `GET /api/server-info` — 兼容手机端 bootstrap（`{serverId, version, authRequired:false, workspaces:[], capabilities}`）
 - `GET /api/remote/bootstrap/:grantId` — 手机端工作区 bootstrap：回 grant payload（桌面签发时声明的 attach target）里的工作区事实 `{workspacePath, workspaceIdentity?, workspaceKey, expiresAt}`；**只读不续期**（失效只由超时决定）；未知/过期 grant 返回 404
-- `GET /ws/host-control` — 桌面控制连接；header `Authorization: Bearer <ZXCODE_RELAY_TOKEN>`；消息 = `zcode-relay-protocol` 控制帧
+- `GET /ws/host-control` — 桌面控制连接（多桌面：按 deviceId 注册进 `controls` Map，互不顶替）；header `Authorization: Bearer <ZXCODE_RELAY_TOKEN>`；消息 = `zcode-relay-protocol` 控制帧
 - `GET /ws/host-attach/:ticket` — 桌面数据回连（ticket 一次性、30s）
 - `GET /ws/remote/:grantId` — 手机接入（grant 只校验不消费：未使用 10min / 接入后闲置 24h；等桌面回连 15s 超时）
 - 环境变量：`ZXCODE_RELAY_PORT`/`ZXCODE_RELAY_HOST`、`ZXCODE_RELAY_TOKEN`、`ZXCODE_RELAY_WEB_ROOT`、`ZXCODE_RELAY_TLS_CERT`/`ZXCODE_RELAY_TLS_KEY`（可选，主推 nginx/caddy 终结 TLS）
@@ -64,10 +64,13 @@
 ## 4. 事件顺序（attach）
 
 ```
+桌面 hello（deviceId）→ relay controls[deviceId] = session（同 deviceId 旧连接 superseded 顶替）
+桌面签发 grant → relay 盖章 controls 中该连接的 deviceId：grant = {target, deviceId, ttl}
 手机打开授权 URL
   → 手机 GET /api/remote/bootstrap/<grant>（只读）→ 拿到该显示的工作区事实 → Root 注入 workspace tab
   → 手机连 /ws/remote/<grant> → relay 只校验不消费（peek），并 touch 把闲置 TTL 从当前时刻重算
-  → relay 通过控制连接向桌面发 RelayAttachRequest{ticket, target}
+  → relay 按 grant.deviceId 查 controls，把 RelayAttachRequest{ticket, target} 只发给签发桌面
+    （签发桌面离线 → 手机连接被拒（503 desktopOffline），其他桌面不受影响也不参与）
   → 桌面校验 target（windowId 的当前 workspaceKey 一致 / remoteSessionId 路由存在且 attachable）
   → 桌面回连 /ws/host-attach/<ticket>（30s 内）→ relay 校验 ticket（一次性消费）
   → relay 把两端 ISocket 字节对接；桌面侧同时执行 attach：
@@ -81,6 +84,8 @@
 
 幂等/陈旧防护：ticket 一次性（重放即失效）；grant 只在校验通过时续期，过期后 touch 返回 null，不允许复活；target 校验失败拒绝 attach；桌面回连超时 15s relay 主动断开手机并回收 ticket。多端同时接入同一 grant 各自独立 attach，输入竞争由桌面 CommandInbox 串行收口；已知边界：单次连接持续超过闲置 TTL 且期间无重连、断开后才刷新的极端时序会因未续期被拒，需重新扫码。
 
+多桌面隔离不变量：grant 的路由与可见性只由签发时的 deviceId 决定——A 的 grant 在 B 在线/离线的任何状态下都不会路由给 B；A 掉线只收口 A 名下 pending 的手机连接（按 pending 记录的 deviceId 过滤），B 的控制连接、B 的 grant、B 名下的手机连接均不受影响；A 以同 deviceId 重连即顶替自己的旧会话（自愈），A 名下手机重开链接即可恢复。
+
 ## 5. 验收场景
 
 1. **设置驱动启停**：未配置 `mobileRelay.enabled` 时无任何出站连接；开启后建立控制连接并上报 presence；关闭后断开。
@@ -91,3 +96,4 @@
 6. **断线恢复**：手机端断网重连走既有 resync；relay 重启后桌面控制连接按指数退避重连。注意 grant 在 relay 内存中，relay 重启后所有链接失效，需重新扫码（断电即断链语义）。
 7. **桌面链路不受影响**：desktop-continuous 直连行为零变化（relay 桥接为旁路新增）。
 8. **relay 无业务状态**：重启 relay 不丢数据（只丢在线态）；不解析 RPC 帧。
+9. **多桌面接入与隔离**：两台桌面（不同 deviceId）同时连接同一 relay 均建立控制连接；A 签发的授权链接只路由给 A（B 的控制连接收不到 attach request）；A 掉线后 A 的链接拒绝接入（503）而 B 的链接照常工作；A 以同 deviceId 重连顶替自己的旧会话并恢复签发能力。

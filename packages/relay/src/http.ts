@@ -16,13 +16,12 @@ import {
   relayIssueGrantRequestSchema,
   relayPresenceUpdateSchema,
   relayAttachResultSchema,
-  type RelayAttachTarget,
 } from "@zcode/shared/zcode-relay-protocol";
 import { SERVER_REMOTE_PROTOCOL_VERSION, type ServerRemoteInfo } from "@zcode/shared";
 import { createOneTimeTicketStore } from "./grantStore.js";
 import { connectPipedSides, createPendingPipeSide, type PendingPipeSide } from "./pipe.js";
 import { registerRelayStaticRoute } from "./staticFiles.js";
-import type { PendingRemote, RelayEnv } from "./types.js";
+import type { PendingRemote, RelayEnv, RelayGrantPayload } from "./types.js";
 import type { RelayHttpServer, RelayHttpServerOptions } from "./types.js";
 
 export type { RelayHttpServer, RelayHttpServerOptions } from "./types.js";
@@ -42,9 +41,10 @@ export async function createRelayHttpServer(
   const logger = options.logger ?? console;
   const now = options.now ?? Date.now;
   const host = options.host ?? "0.0.0.0";
-  // grant 的 payload 是签发时桌面声明的 attach target：手机消费 grant 后，
-  // relay 必须把同一 target 回传给桌面执行，自己不猜测、不改写。
-  const grants = createOneTimeTicketStore<RelayAttachTarget>({
+  // grant 的 payload = 签发桌面声明的 attach target + 签发连接的 deviceId：
+  // 手机消费 grant 后，relay 按 deviceId 把 attach request 只路由给签发桌面，
+  // 自己不猜测、不改写 target（多桌面隔离的依据）。
+  const grants = createOneTimeTicketStore<RelayGrantPayload>({
     ttlMs: options.grantTtlMs ?? RELAY_GRANT_TTL_MS,
     now,
   });
@@ -58,16 +58,21 @@ export async function createRelayHttpServer(
   const controlReapAfterMs = options.controlReapAfterMs ?? RELAY_CONTROL_HEARTBEAT_REAP_AFTER_MS;
 
   const app = new Hono<RelayEnv>();
-  const { injectWebSocket, upgradeWebSocket, wss } = createNodeWebSocket({ app });
+  const { injectWebSocket, upgradeWebSocket, wss } = createNodeWebSocket({
+    app,
+  });
 
-  /** 桌面控制连接；单部署语义：同 deviceId 的新连接顶替旧连接（桌面重启自愈）。 */
-  let control: {
-    ws: NodeWebSocket;
-    deviceId: string;
-    lastSeenAt: number;
-    reapTimer: ReturnType<typeof setInterval>;
-  } | null = null;
-  /** 手机已消费 grant、等待桌面回连的连接（按 attach ticket 索引）。 */
+  /** 桌面控制连接注册表：多桌面按 deviceId 并存，同 deviceId 的新连接顶替旧连接（桌面重启自愈）。 */
+  const controls = new Map<
+    string,
+    {
+      ws: NodeWebSocket;
+      deviceId: string;
+      lastSeenAt: number;
+      reapTimer: ReturnType<typeof setInterval>;
+    }
+  >();
+  /** 手机已消费 grant、等待桌面回连的连接（按 attach ticket 索引；记录归属桌面用于隔离收口）。 */
   const pendingRemoteByTicket = new Map<string, PendingRemote>();
   /** 桌面已回连的数据连接；与 pendingRemote 按 ticket 配对。 */
   const desktopSocketByTicket = new Map<string, PendingPipeSide>();
@@ -81,27 +86,36 @@ export async function createRelayHttpServer(
     }
   };
 
-  const dropControl = (reason: string): void => {
-    if (!control) return;
-    clearInterval(control.reapTimer);
-    const ws = control.ws;
-    control = null;
+  const dropControl = (
+    session: {
+      ws: NodeWebSocket;
+      deviceId: string;
+      reapTimer: ReturnType<typeof setInterval>;
+    },
+    reason: string,
+  ): void => {
+    // 顶替/收割竞态：注册表里的当前 session 已不是它，说明已被处理，直接跳过。
+    if (controls.get(session.deviceId) !== session) return;
+    clearInterval(session.reapTimer);
+    controls.delete(session.deviceId);
     try {
-      ws.close(1001, reason);
+      session.ws.close(1001, reason);
     } catch {
       // 忽略：连接可能已断。
     }
-    // 控制连接失联后，等待中的手机连接无法被 attach，按桌面离线拒绝。
+    // 该桌面失联后，等待它 attach 的手机连接无法被服务，按桌面离线拒绝；
+    // 其他桌面的 pending 不受影响（多桌面隔离）。
     for (const [ticket, pending] of pendingRemoteByTicket) {
+      if (pending.deviceId !== session.deviceId) continue;
       pendingRemoteByTicket.delete(ticket);
       closeRemote(pending, RELAY_REMOTE_CLOSE_REASONS.desktopOffline);
     }
   };
 
-  const sendControl = (payload: unknown): boolean => {
-    if (!control || control.ws.readyState !== control.ws.OPEN) return false;
+  const sendControl = (session: { ws: NodeWebSocket }, payload: unknown): boolean => {
+    if (session.ws.readyState !== session.ws.OPEN) return false;
     try {
-      control.ws.send(JSON.stringify(payload));
+      session.ws.send(JSON.stringify(payload));
       return true;
     } catch (error) {
       logger.warn("[relay] send control message failed:", error);
@@ -147,7 +161,7 @@ export async function createRelayHttpServer(
     if (!grant) {
       return context.json({ error: RELAY_REMOTE_CLOSE_REASONS.invalidGrant }, 404);
     }
-    const target = grant.payload;
+    const target = grant.payload.target;
     return context.json({
       workspacePath: target.workspacePath,
       ...(target.workspaceIdentity ? { workspaceIdentity: target.workspaceIdentity } : {}),
@@ -173,12 +187,20 @@ export async function createRelayHttpServer(
       onOpen(_event, socket) {
         const ws = socket.raw as NodeWebSocket;
         let helloed = false;
+        // 本连接注册进 controls 后的会话引用；hello 前为 null。
+        let session: {
+          ws: NodeWebSocket;
+          deviceId: string;
+          lastSeenAt: number;
+          reapTimer: ReturnType<typeof setInterval>;
+        } | null = null;
         const reapTimer = setInterval(
           () => {
-            if (!control || control.ws !== ws) return;
-            if (now() - control.lastSeenAt > controlReapAfterMs) {
+            // 多桌面：每个连接只检查自己的 lastSeenAt；未 hello 的连接由 hello-required 兜底。
+            if (!session || controls.get(session.deviceId) !== session) return;
+            if (now() - session.lastSeenAt > controlReapAfterMs) {
               logger.warn("[relay] control connection missed heartbeats; dropping");
-              dropControl("heartbeat-timeout");
+              dropControl(session, "heartbeat-timeout");
             }
           },
           Math.ceil(controlReapAfterMs / 2),
@@ -199,47 +221,52 @@ export async function createRelayHttpServer(
               ws.close(1002, "protocol-version-mismatch");
               return;
             }
-            if (control && control.deviceId !== hello.data.deviceId) {
-              ws.close(1013, "another desktop already connected");
-              return;
-            }
-            if (control && control.ws === ws) {
+            const deviceId = hello.data.deviceId;
+            const existing = controls.get(deviceId);
+            if (existing && existing.ws === ws) {
               // 同一连接重复 hello（客户端重试等）：按幂等处理，仅刷新注册与心跳；
-              // 不能走 superseded 路径，否则会关闭自身连接并把所有 pending attach
+              // 不能走 superseded 路径，否则会关闭自身连接并把 pending attach
               // 误按桌面离线收口，手机端在途授权全部失败。
-              control = { ws, deviceId: hello.data.deviceId, lastSeenAt: now(), reapTimer };
+              existing.lastSeenAt = now();
               helloed = true;
               ws.send(
                 JSON.stringify({
                   type: "relay-control-ack",
-                  deviceId: hello.data.deviceId,
+                  deviceId,
                 }),
               );
               return;
             }
-            if (control) {
-              // 同 deviceId 的新连接顶替旧连接：旧连接的 pending attach 一并按离线收口，
+            if (existing && existing.ws !== ws) {
+              // 同 deviceId 的新连接顶替旧连接（桌面重启自愈）：只顶替自己的旧会话，
+              // 其他 deviceId 的会话不受影响；旧连接名下的 pending attach 按离线收口，
               // 手机端需重新生成授权链接（v1 接受该竞态，桌面重启是罕见路径）。
-              dropControl("superseded");
+              dropControl(existing, "superseded");
             }
-            control = { ws, deviceId: hello.data.deviceId, lastSeenAt: now(), reapTimer };
+            session = { ws, deviceId, lastSeenAt: now(), reapTimer };
+            controls.set(deviceId, session);
             helloed = true;
             ws.send(
               JSON.stringify({
                 type: "relay-control-ack",
-                deviceId: hello.data.deviceId,
+                deviceId,
               }),
             );
             return;
           }
-          if (!helloed || !control || control.ws !== ws) {
+          if (!helloed || !session || controls.get(session.deviceId) !== session) {
             ws.close(1002, "hello-required");
             return;
           }
-          control.lastSeenAt = now();
+          session.lastSeenAt = now();
           const heartbeat = relayHeartbeatSchema.safeParse(parsed);
           if (heartbeat.success) {
-            ws.send(JSON.stringify({ type: "relay-heartbeat-ack", at: heartbeat.data.at }));
+            ws.send(
+              JSON.stringify({
+                type: "relay-heartbeat-ack",
+                at: heartbeat.data.at,
+              }),
+            );
             return;
           }
           if (relayPresenceUpdateSchema.safeParse(parsed).success) {
@@ -248,7 +275,11 @@ export async function createRelayHttpServer(
           }
           const grantRequest = relayIssueGrantRequestSchema.safeParse(parsed);
           if (grantRequest.success) {
-            const grant = grants.issue(grantRequest.data.target);
+            // grant 盖章签发连接的 deviceId：后续手机接入只路由给这台桌面。
+            const grant = grants.issue({
+              target: grantRequest.data.target,
+              deviceId: session.deviceId,
+            });
             ws.send(
               JSON.stringify({
                 type: "relay-issue-grant-response",
@@ -276,14 +307,14 @@ export async function createRelayHttpServer(
 
         ws.on("close", () => {
           clearInterval(reapTimer);
-          if (control?.ws === ws) {
-            dropControl("control-closed");
+          if (session && controls.get(session.deviceId) === session) {
+            dropControl(session, "control-closed");
           }
         });
         ws.on("error", () => {
           clearInterval(reapTimer);
-          if (control?.ws === ws) {
-            dropControl("control-error");
+          if (session && controls.get(session.deviceId) === session) {
+            dropControl(session, "control-error");
           }
         });
       },
@@ -334,7 +365,9 @@ export async function createRelayHttpServer(
     if (!grant) {
       return context.json({ error: RELAY_REMOTE_CLOSE_REASONS.invalidGrant }, 401);
     }
-    if (!control || control.ws.readyState !== control.ws.OPEN) {
+    // 多桌面路由：只认 grant 签发桌面的控制连接；它离线时其他桌面也不会顶替接管。
+    const session = controls.get(grant.payload.deviceId);
+    if (!session || session.ws.readyState !== session.ws.OPEN) {
       return context.json({ error: RELAY_REMOTE_CLOSE_REASONS.desktopOffline }, 503);
     }
     context.set("resolvedGrant", grant.payload);
@@ -348,7 +381,7 @@ export async function createRelayHttpServer(
         const ws = socket.raw as NodeWebSocket;
         // 与 /ws/host-attach 一致：升级回调里从 URL 恢复 id，不依赖 param 绑定。
         const grantId = new URL(context.req.url).pathname.split("/").pop() ?? "";
-        const target = context.get("resolvedGrant");
+        const grant = context.get("resolvedGrant");
         // 闲置 TTL 每次接入都从当前时刻重算：首次接入即脱离「签发后 10 分钟未用」窗口。
         // close 时再续一次，闲置从最后一次断开起算，避免长连接跨过 TTL 后刷新被拒。
         grants.touch(grantId, grantActiveIdleTtlMs);
@@ -364,12 +397,21 @@ export async function createRelayHttpServer(
           closeRemote(pending, RELAY_REMOTE_CLOSE_REASONS.desktopAttachTimeout);
         }, attachWaitTimeoutMs);
         // 手机 WS open 后可能立刻发握手帧，而桌面回连要等一个往返：先缓存，配对时回放。
-        pendingRemoteByTicket.set(ticket.id, { ws, timeout, side: createPendingPipeSide(ws) });
-        const delivered = sendControl({
-          type: "relay-attach-request",
-          ticket: ticket.id,
-          target,
+        pendingRemoteByTicket.set(ticket.id, {
+          ws,
+          timeout,
+          side: createPendingPipeSide(ws),
+          deviceId: grant.deviceId,
         });
+        // 只把 attach request 发给签发桌面（middleware 已确认它在线）。
+        const session = controls.get(grant.deviceId);
+        const delivered = session
+          ? sendControl(session, {
+              type: "relay-attach-request",
+              ticket: ticket.id,
+              target: grant.target,
+            })
+          : false;
         if (!delivered) {
           const pending = pendingRemoteByTicket.get(ticket.id);
           if (pending) {
@@ -401,7 +443,11 @@ export async function createRelayHttpServer(
     host,
     port,
     close: async () => {
-      dropControl("relay-shutting-down");
+      // 多桌面：逐一注销所有控制连接（各自收口名下 pending 手机连接）。
+      // dropControl 只删除当前 session 自身，Map 迭代中删除当前项是安全的。
+      for (const session of controls.values()) {
+        dropControl(session, "relay-shutting-down");
+      }
       for (const [ticket, pending] of pendingRemoteByTicket) {
         pendingRemoteByTicket.delete(ticket);
         closeRemote(pending, RELAY_REMOTE_CLOSE_REASONS.relayShuttingDown);

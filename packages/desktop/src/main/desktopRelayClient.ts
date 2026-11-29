@@ -117,7 +117,10 @@ export function createDesktopRelayClient(deps: DesktopRelayClientDeps): DesktopR
       logger.info(`[mobile-relay] control connection closed (${reason})`);
     }
     for (const pending of pendingGrants.values()) {
-      pending.resolve({ success: false, error: "relay control connection lost" });
+      pending.resolve({
+        success: false,
+        error: "relay control connection lost",
+      });
     }
     pendingGrants.clear();
   };
@@ -227,7 +230,10 @@ export function createDesktopRelayClient(deps: DesktopRelayClientDeps): DesktopR
                   ? { expiresAt: message.data.expiresAt }
                   : {}),
               }
-            : { success: false, error: message.data.error ?? "relay 签发授权失败" },
+            : {
+                success: false,
+                error: message.data.error ?? "relay 签发授权失败",
+              },
         );
         return;
       }
@@ -253,7 +259,17 @@ export function createDesktopRelayClient(deps: DesktopRelayClientDeps): DesktopR
       teardownConnection(reason);
       scheduleReconnect();
     };
-    ws.on("close", () => onDrop("closed"));
+    ws.on("close", (code, reason) => {
+      // 断开可观测：close code/reason 是判定断开原因（relay 收割/顶替/拒绝等）的唯一依据。
+      // 修复前这里静默重连，第二台桌面被 relay 拒绝（1013）时用户完全无感知。
+      // 1000 是客户端主动关闭（teardownConnection），不算异常，不打扰。
+      if (code !== 1000) {
+        const detail = `${code}${reason.length ? ` ${reason.toString("utf8")}` : ""}`;
+        lastError = `control connection closed (${detail})`;
+        logger.warn(`[mobile-relay] ${lastError}`);
+      }
+      onDrop("closed");
+    });
     ws.on("error", (error: Error) => {
       lastError = error.message;
       onDrop("error");
@@ -336,7 +352,10 @@ export function createDesktopRelayClient(deps: DesktopRelayClientDeps): DesktopR
     pushPresence,
     requestGrant(payload) {
       if (!settings?.enabled || !settings.serverUrl) {
-        return Promise.resolve({ success: false, error: "手机远控 relay 未启用" });
+        return Promise.resolve({
+          success: false,
+          error: "手机远控 relay 未启用",
+        });
       }
       if (!connected) {
         return Promise.resolve({

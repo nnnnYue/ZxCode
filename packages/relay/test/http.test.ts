@@ -17,14 +17,28 @@ const TARGET = {
   workspacePath: "/tmp/demo",
   workspaceKey: "key-demo",
 } as const;
+const TARGET_B = {
+  kind: "local",
+  windowId: 8,
+  workspacePath: "/tmp/demo-b",
+  workspaceKey: "key-demo-b",
+} as const;
 
 interface ControlHarness {
   ws: WebSocket;
+  deviceId: string;
+  /** 该连接签发过的 attach request/控制帧收件箱（按需断言负面场景）。 */
+  inbox: unknown[];
   next<T>(predicate: (message: unknown) => boolean): Promise<T>;
-  requestGrant(requestId: string): Promise<RelayIssueGrantResponse>;
+  requestGrant(requestId: string, target?: typeof TARGET): Promise<RelayIssueGrantResponse>;
 }
 
-async function openControl(relay: RelayHttpServer, token?: string): Promise<ControlHarness> {
+async function openControl(
+  relay: RelayHttpServer,
+  options: { deviceId?: string; token?: string } = {},
+): Promise<ControlHarness> {
+  const deviceId = options.deviceId ?? "device-test";
+  const token = options.token;
   const ws = new WebSocket(
     `ws://127.0.0.1:${relay.port}/ws/host-control`,
     token === undefined ? {} : { headers: { Authorization: `Bearer ${token}` } },
@@ -52,18 +66,21 @@ async function openControl(relay: RelayHttpServer, token?: string): Promise<Cont
   const send = (payload: unknown): void => ws.send(JSON.stringify(payload));
   send({
     type: "relay-control-hello",
-    deviceId: "device-test",
+    deviceId,
     relayToken: DEVICE_TOKEN,
     version: ZXCODE_RELAY_PROTOCOL_VERSION,
   });
   await next((m) => (m as { type?: string }).type === "relay-control-ack");
-  const requestGrant = (requestId: string): Promise<RelayIssueGrantResponse> => {
-    send({ type: "relay-issue-grant-request", requestId, target: TARGET });
+  const requestGrant = (
+    requestId: string,
+    target: typeof TARGET = TARGET,
+  ): Promise<RelayIssueGrantResponse> => {
+    send({ type: "relay-issue-grant-request", requestId, target });
     return next<RelayIssueGrantResponse>(
       (m) => (m as { type?: string; requestId?: string }).requestId === requestId,
     );
   };
-  return { ws, next, requestGrant };
+  return { ws, deviceId, inbox, next, requestGrant };
 }
 
 const silentLogger: Pick<Console, "info" | "warn" | "error"> = {
@@ -235,7 +252,11 @@ describe("relay http server", () => {
       expect(Buffer.concat(desktopReceived).toString()).toBe("hello-desktop");
 
       control.ws.send(
-        JSON.stringify({ type: "relay-attach-result", ticket: attachRequest.ticket, ok: true }),
+        JSON.stringify({
+          type: "relay-attach-result",
+          ticket: attachRequest.ticket,
+          ok: true,
+        }),
       );
       phone.close();
       desktop.close();
@@ -246,7 +267,11 @@ describe("relay http server", () => {
   });
 
   it("链接即凭证：刷新与多端重复接入同一 grant 均有效", async () => {
-    const relay = await createRelayHttpServer({ host: "127.0.0.1", port: 0, logger: silentLogger });
+    const relay = await createRelayHttpServer({
+      host: "127.0.0.1",
+      port: 0,
+      logger: silentLogger,
+    });
     try {
       const control = await openControl(relay);
       const grant = await control.requestGrant("req-2");
@@ -301,7 +326,11 @@ describe("relay http server", () => {
   });
 
   it("手机接入时桌面离线：拒绝连接但 grant 保留，桌面恢复后同一链接可继续接入", async () => {
-    const relay = await createRelayHttpServer({ host: "127.0.0.1", port: 0, logger: silentLogger });
+    const relay = await createRelayHttpServer({
+      host: "127.0.0.1",
+      port: 0,
+      logger: silentLogger,
+    });
     try {
       const control = await openControl(relay);
       const grant = await control.requestGrant("req-4");
@@ -396,7 +425,11 @@ describe("relay http server", () => {
   });
 
   it("同连接重复 hello：幂等处理，不触发 superseded 断连", async () => {
-    const relay = await createRelayHttpServer({ host: "127.0.0.1", port: 0, logger: silentLogger });
+    const relay = await createRelayHttpServer({
+      host: "127.0.0.1",
+      port: 0,
+      logger: silentLogger,
+    });
     try {
       const control = await openControl(relay);
       // 同一连接重发 hello（客户端重试逻辑等）：修复前会走 superseded 路径，
@@ -423,7 +456,11 @@ describe("relay http server", () => {
   });
 
   it("无 token 部署：桌面 hello 携带空 relayToken 也能建立控制连接", async () => {
-    const relay = await createRelayHttpServer({ host: "127.0.0.1", port: 0, logger: silentLogger });
+    const relay = await createRelayHttpServer({
+      host: "127.0.0.1",
+      port: 0,
+      logger: silentLogger,
+    });
     try {
       // 桌面端未配置 token 时 relayToken 发送空串；修复前 schema 要求非空，
       // hello 解析失败被当作未握手关闭（1002 hello-required），桌面陷入无限重连。
@@ -450,8 +487,148 @@ describe("relay http server", () => {
     }
   });
 
+  it("多桌面并存：grant 按签发桌面路由，另一台桌面收不到 attach request", async () => {
+    const relay = await createRelayHttpServer({
+      host: "127.0.0.1",
+      port: 0,
+      logger: silentLogger,
+    });
+    try {
+      const desktopA = await openControl(relay, { deviceId: "device-a" });
+      const desktopB = await openControl(relay, { deviceId: "device-b" });
+
+      // 两台并存：各自 hello 都拿到 ack（openControl 内已断言），互不顶替。
+      const grantA = await desktopA.requestGrant("req-iso-a", TARGET);
+      const grantB = await desktopB.requestGrant("req-iso-b", TARGET_B);
+
+      // 手机 A 接入 grantA：attach request 只发给桌面 A。
+      const phoneA = new WebSocket(`ws://127.0.0.1:${relay.port}/ws/remote/${grantA.grantId}`);
+      await once(phoneA, "open");
+      const attachA = await desktopA.next<RelayAttachRequest>(
+        (m) => (m as { type?: string }).type === "relay-attach-request",
+      );
+      expect(attachA.target).toEqual(TARGET);
+
+      // 手机 B 接入 grantB：attach request 只发给桌面 B。
+      const phoneB = new WebSocket(`ws://127.0.0.1:${relay.port}/ws/remote/${grantB.grantId}`);
+      await once(phoneB, "open");
+      const attachB = await desktopB.next<RelayAttachRequest>(
+        (m) => (m as { type?: string }).type === "relay-attach-request",
+      );
+      expect(attachB.target).toEqual(TARGET_B);
+
+      // 路由隔离：给桌面 B 的收件箱留出到达窗口后，断言它从未收到 A 的 attach request。
+      await new Promise<void>((resolve) => setTimeout(resolve, 300));
+      const bAttachForA = desktopB.inbox.filter(
+        (m) =>
+          (m as { type?: string; target?: unknown }).type === "relay-attach-request" &&
+          JSON.stringify((m as { target?: unknown }).target) === JSON.stringify(TARGET),
+      );
+      expect(bAttachForA).toHaveLength(0);
+      const aAttachForB = desktopA.inbox.filter(
+        (m) =>
+          (m as { type?: string; target?: unknown }).type === "relay-attach-request" &&
+          JSON.stringify((m as { target?: unknown }).target) === JSON.stringify(TARGET_B),
+      );
+      expect(aAttachForB).toHaveLength(0);
+
+      phoneA.close();
+      phoneB.close();
+      desktopA.ws.close();
+      desktopB.ws.close();
+    } finally {
+      await relay.close();
+    }
+  });
+
+  it("签发桌面掉线：只收口自己的 pending 手机连接，其他桌面与 grant 不受影响", async () => {
+    const relay = await createRelayHttpServer({
+      host: "127.0.0.1",
+      port: 0,
+      logger: silentLogger,
+    });
+    try {
+      const desktopA = await openControl(relay, { deviceId: "device-a" });
+      const desktopB = await openControl(relay, { deviceId: "device-b" });
+      const grantA = await desktopA.requestGrant("req-drop-a", TARGET);
+      const grantB = await desktopB.requestGrant("req-drop-b", TARGET_B);
+
+      // 手机 A 先 attach（pending，桌面尚未回连），随后桌面 A 掉线。
+      const phoneA = new WebSocket(`ws://127.0.0.1:${relay.port}/ws/remote/${grantA.grantId}`);
+      await once(phoneA, "open");
+      await desktopA.next<RelayAttachRequest>(
+        (m) => (m as { type?: string }).type === "relay-attach-request",
+      );
+      desktopA.ws.close();
+
+      // 桌面 A 的 pending 手机被按离线收口（关闭码与文案可定性）。
+      const [closeCode, closeReason] = (await once(phoneA, "close")) as [number, Buffer];
+      expect(closeCode).toBe(1011);
+      expect(closeReason.toString()).toBe(
+        "The desktop that issued this link is not connected to relay",
+      );
+
+      // A 的 grant 随后拒绝接入（503），但 grant 本体不失效（bootstrap 仍可读）。
+      await new Promise<void>((resolve) => setTimeout(resolve, 150));
+      const offlineA = await fetch(`http://127.0.0.1:${relay.port}/ws/remote/${grantA.grantId}`);
+      expect(offlineA.status).toBe(503);
+      const bootstrapA = await fetch(
+        `http://127.0.0.1:${relay.port}/api/remote/bootstrap/${grantA.grantId}`,
+      );
+      expect(bootstrapA.status).toBe(200);
+
+      // 桌面 B 完全不受影响：手机接 B 的 grant 照常 attach。
+      const phoneB = new WebSocket(`ws://127.0.0.1:${relay.port}/ws/remote/${grantB.grantId}`);
+      await once(phoneB, "open");
+      const attachB = await desktopB.next<RelayAttachRequest>(
+        (m) => (m as { type?: string }).type === "relay-attach-request",
+      );
+      expect(attachB.target).toEqual(TARGET_B);
+
+      phoneB.close();
+      desktopB.ws.close();
+    } finally {
+      await relay.close();
+    }
+  });
+
+  it("同 deviceId 新连接顶替旧连接：旧连接被关闭，新连接接管签发", async () => {
+    const relay = await createRelayHttpServer({
+      host: "127.0.0.1",
+      port: 0,
+      logger: silentLogger,
+    });
+    try {
+      const first = await openControl(relay, { deviceId: "device-restart" });
+      // 先挂 close 监听再触发顶替：close 事件在 A2 hello 处理期间就会发出，事后监听会漏掉。
+      const firstClosed = once(first.ws, "close") as Promise<[number, Buffer]>;
+      const second = await openControl(relay, { deviceId: "device-restart" });
+
+      // 旧连接被顶替关闭（1001 superseded），新连接正常签发 grant。
+      const [closeCode] = await firstClosed;
+      expect(closeCode).toBe(1001);
+      const grant = await second.requestGrant("req-superseded");
+      expect(grant.ok).toBe(true);
+
+      // 顶替后旧连接名下的签发能力归零：新连接签发的 grant 手机可正常接入。
+      const phone = new WebSocket(`ws://127.0.0.1:${relay.port}/ws/remote/${grant.grantId}`);
+      await once(phone, "open");
+      await second.next<RelayAttachRequest>(
+        (m) => (m as { type?: string }).type === "relay-attach-request",
+      );
+      phone.close();
+      second.ws.close();
+    } finally {
+      await relay.close();
+    }
+  });
+
   it("静态托管：未配置 webRoot 返回引导页", async () => {
-    const relay = await createRelayHttpServer({ host: "127.0.0.1", port: 0, logger: silentLogger });
+    const relay = await createRelayHttpServer({
+      host: "127.0.0.1",
+      port: 0,
+      logger: silentLogger,
+    });
     try {
       const response = await fetch(`http://127.0.0.1:${relay.port}/`);
       expect(response.status).toBe(200);

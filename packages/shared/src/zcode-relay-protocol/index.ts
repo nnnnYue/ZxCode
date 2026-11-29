@@ -162,8 +162,20 @@ export type RelayControlClientMessage = z.infer<typeof relayControlClientMessage
 /** 手机端 WS 关闭时 relay 回给手机的正文字案码；UI 只展示，不解析。 */
 export const RELAY_REMOTE_CLOSE_REASONS = {
   invalidGrant: "Invalid or expired relay grant",
-  desktopOffline: "Desktop is not connected to relay",
+  desktopOffline: "The desktop that issued this link is not connected to relay",
   desktopAttachFailed: "Desktop failed to attach the requested workspace",
   desktopAttachTimeout: "Desktop did not attach in time",
   relayShuttingDown: "Relay is shutting down",
+} as const;
+
+/**
+ * relay WS 关闭码注册表：relay 关闭对端、桌面客户端判定断开原因的唯一依据，
+ * 三端（relay / desktop / web）同源引用，不允许再手写魔数。
+ * 1000/1001/1002/1011 等 WebSocket 标准关闭码沿用 RFC 6455 语义，不在此注册。
+ */
+export const RELAY_CLOSE_CODES = {
+  /** 控制连接被同 deviceId 的新连接顶替（桌面重启自愈），或 relay 收割无心跳连接。 */
+  CONTROL_SUPERSEDED: 1001,
+  /** 手机 WS 被 relay 主动关闭（attach 失败/超时/桌面离线），正文为 RELAY_REMOTE_CLOSE_REASONS。 */
+  REMOTE_CLOSED: 1011,
 } as const;
