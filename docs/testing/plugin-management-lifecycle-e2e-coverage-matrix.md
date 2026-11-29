@@ -264,14 +264,6 @@ case-local replay 验证 Agent 工具执行 -> 官方目录 -> 确认卡片 -> �
 - 受控浏览器请求复现：配置尚未返回时旧实现已经显示“No recommended UI plugins yet”。
 - 现在配置与完整目录任一仍在加载时显示骨架。浏览器用请求闸门分别释放配置和目录，断言中途不出现空态；另覆盖加号菜单从加载到空配置，以及失败结束加载。宽窄视口与双主题沿用同一组用例。
 
-### 生命周期埋点（2026-10-15）
-
-| Case        | 场景                   | 用例                                                   | 验证                    | 状态               |
-| ----------- | ---------------------- | ------------------------------------------------------ | ----------------------- | ------------------ |
-| PLM-TEL-001 | 插件安装最终结果与隐私 | `plugins/telemetry/plugin-lifecycle-telemetry.test.ts` | macOS Electron 回放通过 | pending，未加入 CI |
-
-验证批次 `desktop-e2e-20261015031949530-p54859-5f1860f2585df3f1`：真实商店详情安装成功，最终 HTTP 出口仅一条 install 结果，含 event_id 和 duration_ms，无 operation_id 和路径。手机白名单、远端同步结果与 MCP 归属由定向单测验证；Windows/Linux 和真实远端安装未运行。
-
 ### 后台初始化与执行（2026-10-15）
 
 `PLM-UI-DISPLAY-MODES`：2026-10-19 macOS Electron 44.7.0 的 `mcp-apps-host-e2e.mjs --rows-only` 12 组场景通过，覆盖注册展示模式、握手前隐藏、打开卡片及关闭/重挂；`--managed-only` 的鼠标交互、Web/remote 回退和页面保留回归通过。`plugin-ui-launcher.test.mjs` 8/8 通过（390/1200px × 深浅主题 × 中英文），含图标解码、长标题、键盘打开与截图。人工审核与 CI 晋升仍 pending；这些证据不等同 Windows/Linux 或真实手机验证。

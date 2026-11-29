@@ -1032,7 +1032,7 @@ Skill handler 解析后通过既有 metadata 回调提供真实 `metadata.name`�
 CLI fact、UI 兼容 metadata 与最终 `/report` 共用名称校验，禁止任意请求参数进入遥测；
 验收覆盖路径、URL、换行、模拟凭据与超长字符串的最终 HTTP 请求体。
 不调整模型输入输出、权限或工具执行；不新增状态 owner，桌面 continuous 与手机 replayable
-边界不变。字段、兼容与验收见根目录 `docs/monitoring/skill-agent-step-telemetry.md`。
+边界不变。该遥测链路已移除，见仓库根 REMOVALS.md。
 
 ## TaskStop 查找失败提示
 
@@ -1216,8 +1216,7 @@ interrupted 冷恢复，不保证原始输出。Desktop continuous 与手机 rep
 - 修改 TUI、ZCode app-server、debug、session replay、compact、resume、rewind 中任何 tool 相关投影。
 - 修改 MCP、plugin、subagent、background task 等动态或间接 tool 接入。
 
-Skill tool 的 telemetry 增量遵循独立规范
-[Skill `agent_step` telemetry](../../../../../docs/monitoring/skill-agent-step-telemetry.md)：
+Skill tool 的 telemetry 增量遵循独立规范（该规范已随上游遥测链路移除，见仓库根 REMOVALS.md）：
 resolved skill metadata 只能作为 telemetry-only 字段沿 session event、V4 fact 和既有
 `agent_step` 收口链路传播；不得新增 skill description step，也不得把 SKILL.md 正文写入
 高频埋点。非 `Skill` tool step 不得继承 `skill_*` 字段。
@@ -1228,7 +1227,7 @@ resolved skill metadata 只能作为 telemetry-only 字段沿 session event、V4
 以及记录主轮实际消费的结果组成。不改变 Agent 的参数、权限、调度、取消或输出，
 不建立第二份任务状态；显式模型继续使用 Todo99 的公共有效选择解析，隐式子任务继承父执行。
 模型身份仍取当前请求的扁平 providerId/modelId，不恢复旧 ModelRef。
-执行规范和测试边界见根目录 `docs/monitoring/agent-step-model-token-attribution.md`；
+执行规范和测试边界文档已随上游遥测链路移除，见仓库根 REMOVALS.md；
 desktop continuous 的 live 统计不能通过手机 replayable 恢复补发。
 
 ## 总原则
@@ -2874,7 +2873,7 @@ Browser control scope 的 admission 失败可由下一次业务请求用原 ID �
 
 ### 插件推荐业务埋点事实
 
-工具 schema、权限、结果与 V4 投影不变。v4-gateway 对每个 live 事件额外调用 `PluginDiscoveryFactNormalizer`（conversation-telemetry-facts.ts）：`SearchPlugins` 终态、`PluginInstallRequested`、`PluginInstallResolved`、用户确认后的 `SuggestPluginInstall` 终态各归一为一条 `plugin.discovery` 事实，只带 phase、plugin_id、动作、结果、结果数、决策与耗时，不带查询词、理由或输出正文。桌面 Host 单点上报，见根 docs/monitoring/plugin-lifecycle-telemetry.md「Agent 推荐链路」。
+工具 schema、权限、结果与 V4 投影不变。v4-gateway 对每个 live 事件额外调用 `PluginDiscoveryFactNormalizer`（conversation-telemetry-facts.ts）：`SearchPlugins` 终态、`PluginInstallRequested`、`PluginInstallResolved`、用户确认后的 `SuggestPluginInstall` 终态各归一为一条 `plugin.discovery` 事实，只带 phase、plugin_id、动作、结果、结果数、决策与耗时，不带查询词、理由或输出正文。桌面 Host 单点上报已随上游遥测链路移除，见仓库根 REMOVALS.md。
 
 ### 插件推荐多语言载荷边界
 

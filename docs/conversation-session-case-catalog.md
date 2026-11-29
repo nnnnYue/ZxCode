@@ -4632,7 +4632,7 @@ RPN-16 回归（2026-09-16）：`remoteWorkspacePreparation.test.ts` 覆盖真�
 
 ## TTFT01 — 本地发送阶段遥测
 
-依据 [Ticket 01](issues/ttft-stage-telemetry/01-local-send-stage-observability.md) 已确认的验收场景：真实 Composer 正文、思考、工具先到，空 start、晚到正文、输出早于 ACK、受控阶段延迟；最终 OTLP Trace/Metric 为断言出口。状态 accepted，自动化候选 `conversation-session/manual-review/pending/conversation-session-ttft-stages.test.ts`；平台 ARMS 验收独立待验证。
+依据 [Ticket 01](issues/ttft-stage-telemetry/01-local-send-stage-observability.md) 已确认的验收场景：真实 Composer 正文、思考、工具先到，空 start、晚到正文、输出早于 ACK、受控阶段延迟；最终 OTLP Trace/Metric 为断言出口。自动化候选用例已随上游 TTFT 遥测链路移除，见仓库根 REMOVALS.md。
 
 ## TTFT02 — 复杂发送遥测
 
@@ -4657,11 +4657,11 @@ message_id 必填并与首轮 completion 的输入 commandId 对齐；覆盖普�
 
 补充 accepted 口径：自动化只统计实际新建并首发接纳，闲时 bound/resume、定时
 targetTaskId 追加原会话不计数。event_id 同用户/session 稳定；覆盖自动化派发函数、
-最终 TelemetryCore HTTP 重试与定时任务创建 E2E，详见同一 spec。
+最终 TelemetryCore HTTP 重试与定时任务创建 E2E（TelemetryCore 已随上游遥测链路移除，见仓库根 REMOVALS.md）。
 
-依据 `docs/monitoring/session-create-telemetry.md`，新增 session_create 首发口径。
+session_create 首发口径文档已随上游遥测链路移除，见仓库根 REMOVALS.md。
 单测覆盖 Group / Project / Session 来源与 desktop/mobile、local/remote 维度。
-Pending E2E `conversation-session-create-telemetry.test.ts` 验证真实预热零事件、首发一次、
+Pending E2E `conversation-session-create-telemetry.test.ts`（fork 中不存在对应文件，已随遥测链路移除）原验证真实预热零事件、首发一次、
 续发与历史重开不重复；2026-09-15 macOS Electron 回放 1/1 通过（含三种来源），
 173 条相关单测通过；手机/远端实机未验收，尚未人工 review 或晋升 formal。
 

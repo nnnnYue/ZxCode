@@ -76,7 +76,8 @@ const SANITIZED_RUNTIME_ENV_KEYS = [
   "ZXCODE_CUA_PERMISSION_BROKER_TOKEN",
   "ZXCODE_CUA_PERMISSION_BROKER_REFRESH_MARKER",
   "ZXCODE_CUA_PLUGIN_AUTHORITY",
-  // Agent OTLP Endpoint/Auth/Identity 只属于 CLI telemetry bootstrap，不能继续泄漏给
+  // 上游 Agent OTLP 遥测已移除，这些 OTEL_* Endpoint/Auth/Identity 不能继续泄漏给
+  // agent / MCP server 子进程；用户 Bash/tool 子进程仍经 tool-env-passthrough 保留。
   "OTEL_EXPORTER_OTLP_ENDPOINT",
   "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
   "OTEL_EXPORTER_OTLP_HEADERS",

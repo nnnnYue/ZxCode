@@ -160,8 +160,7 @@ APD01–APD09 已按用户确认计划接受，具体 setup/action/assertions �
 
 ## PLM-TEL-001 最终结果业务埋点
 
-待人工审核：`plugins/telemetry/plugin-lifecycle-telemetry.test.ts`。
-通过真实个人来源添加、插件详情安装入口，验证安装前零结果、安装完成后一条成功结果、event_id/耗时/插件归属/入口齐备，并且没有 operation_id 或本机路径。上报仅在传输出口 mock，插件安装执行真实 CLI。尚未晋升正式 CI。
+该 Pending E2E 已随上游遥测链路移除，fork 中不存在对应文件（见仓库根 REMOVALS.md）。历史验证口径：通过真实个人来源添加、插件详情安装入口，验证安装前零结果、安装完成后一条成功结果、event_id/耗时/插件归属/入口齐备，并且没有 operation_id 或本机路径。
 
 ## PLM-UI-BACKGROUND 后台执行与保留
 

@@ -21,7 +21,7 @@ const AGENT_METRIC_PROBE_SKIPPED_MARKER =
   "agent_metric_probe action=skipped reason=main_process_external_probe_disabled";
 const AGENT_METRIC_PROBE_SPAWN_MARKER = "agent_metric_probe action=spawn";
 /**
- * 性能红线（docs/monitoring/process-resource-telemetry.md）：全链路禁止 PowerShell / WMI / CIM。
+ * 性能红线（上游资源遥测链路已移除，见 REMOVALS.md）：全链路禁止 PowerShell / WMI / CIM。
  * PRT-024 在 PERF-RES-01 原断言之上再加一条运行时证据——worker 专属 runtime log 里
  * 不能出现 powershell，任何进程真的起过 PowerShell 都会在日志里留痕。
  */

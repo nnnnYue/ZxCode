@@ -1349,9 +1349,8 @@ export const ConversationAssistantTextActions = memo(function ConversationAssist
   turnId?: string;
   sourceCommandIds?: readonly string[];
   /**
-   * 本轮发起命令（turnHeader.sourceCommandId），反馈埋点靠它关联到那一轮的 send_btn /
-   * message_completion。completion 取 CLI inputId，只有普通发送与编辑重发经 E2E 证实同值，
-   * 见 docs/monitoring/business-monitoring.md。拿不到（旧快照、轮头未投影）时上报空串。
+   * 本轮发起命令（turnHeader.sourceCommandId）。原用于关联反馈埋点（send_btn /
+   * message_completion）；上游遥测链路已移除，见仓库根 REMOVALS.md。
    */
   sourceMessageId?: string;
   onFork?: (target: ConversationRowTarget) => void;

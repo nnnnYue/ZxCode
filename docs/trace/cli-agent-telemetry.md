@@ -1,6 +1,6 @@
 # CLI Agent Telemetry 设计与开发规范
 
-> 状态：当前实现规范。
+> 状态：远端上报面已随 fork 移除（见 REMOVALS.md 遥测域清扫章节）。本文仅保留休眠契约与本地链路面，供仍在使用的类型/协议参照。
 >
 > Telemetry Schema Version：6。
 >
@@ -64,17 +64,11 @@ Resource、Context、SpanContext、Parent、Link、Event、Baggage 和 Metric �
 
 ## 2. 观测设施边界
 
-| 设施             | 用途                                              | 边界                   |
-| ---------------- | ------------------------------------------------- | ---------------------- |
-| CLI OTel Trace   | 单次 Agent/Model/Tool/Command 链路与故障下钻      | 页面体验、业务漏斗     |
-| CLI OTel Metric  | 流量、成功率、延迟分位数、Token、Telemetry 健康   | 单次请求正文           |
-| CLI SQLite Usage | 本地 Model/Turn/Tool 明细、设置页 Usage、本地对账 | ARMS 远端链路          |
-| App RUM          | Renderer 页面、资源、API、前端异常和交互体验      | CLI Agent 内部执行树   |
-| `/event/report`  | 产品行为、购买、反馈、业务漏斗                    | Agent 性能 Trace       |
-| 本地日志         | 生命周期、人工诊断、用户可导出的排障信息          | 自动承载 Trace Payload |
-
-Trace 不写入本地日志，也不通过 RUM 上报。即使这些数据最终进入同一个阿里云账号或 Workspace，
-其数据模型和查询入口仍相互独立。
+远端设施（CLI OTel Trace/Metric 导出、App RUM、`/event/report`）已随 fork 移除。仍存活的本地
+观测面为 CLI SQLite Usage 与本地日志（见
+[Usage Observability](../../apps/zcode-cli/docs/design/v2/usage-observability.md) 与
+[Debug Observability](../../apps/zcode-cli/docs/design/v2/debug-observability.md)）；本地日志
+不承载 Trace Payload。
 
 ## 3. 设计原则
 
@@ -412,57 +406,13 @@ Path Segment 替换占位符；结果按 `(providerKind, baseURL)` 使用有界�
 ### 7.3 热路径约束
 
 Setter 只能执行常数级、小对象操作；禁止同步文件/网络 I/O、遍历 Prompt、序列化大型 JSON 或
-逐 Chunk 上报。Span 经 BatchSpanProcessor 异步、批量、Gzip 导出。达到每进程 5000 个活跃
+逐 Chunk 上报。OTLP 批量导出已随 fork 移除；容量边界仍约束 Writer 契约：达到每进程 5000 个活跃
 Writer 上限时，旁路新 Span 并记录 Telemetry Health，不阻塞 Agent。
 
 Endpoint、错误信息和身份字段的脱敏算法，以及导出预算、容量上限和降级行为，详见
 [Runtime 参考](./reference/runtime-and-operations.md#7-性能容量与可靠性)。
 
-## 8. ARMS 查询
-
-Trace 在 ARMS 应用监控/调用链分析中查询，不是在 RUM 体验看板中查询。基本过滤条件：
-
-```text
-serviceName : zcode-cli-agent
-and resources.zcode.telemetry.schema_version : 5
-```
-
-常用查询：
-
-```text
-# 所有 Turn
-spanName : agent_turn
-
-# 失败的物理模型请求
-spanName : model_attempt
-and attributes.zcode.model_attempt.outcome : failed
-
-# 某个 Turn 的关键节点
-attributes.zcode.execution.turn_id : <turn-id>
-
-# 某个安装实例的模型请求
-spanName : model_attempt
-and resources.zcode.device.installation_id : <installation-id>
-
-# 某个逻辑调用的全部 Retry Attempt
-attributes.zcode.execution.logical_call_id : <logical-call-id>
-```
-
-错误查询使用：
-
-- HTTP 429/500：`attributes.zcode.model_attempt.http_status_code`；
-- Provider 原始错误码：`attributes.zcode.model_attempt.provider_error_code`；
-- Provider 原始错误信息（已脱敏）：
-  `attributes.zcode.model_attempt.provider_error_message`；
-- 终止 Attempt 的 Error（通常是 Transport/SDK 异常）：
-  `attributes.zcode.model_attempt.error_message`；
-- 请求地址：`provider_origin` 与 `provider_route`，不使用原始 URL。
-
-准确成功率、QPS、Token 和 P95/P99 优先使用 OTLP Metric；Trace 用于定位具体执行样本。完整
-Saved Query、Dashboard 和统计公式详见
-[ARMS 参考](./reference/runtime-and-operations.md#9-arms-查询大盘与统计口径)。
-
-## 9. 文档、代码与测试的职责
+## 8. 文档、代码与测试的职责
 
 ```text
 核心规范
@@ -481,13 +431,9 @@ Tests
 主要代码位置：
 
 - Contracts：`apps/zcode-cli/packages/contracts/src/telemetry/`；
-- Writer Runtime：`apps/zcode-cli/packages/telemetry/src/agent-trace-runtime.ts`；
-- Context 与终态基类：`apps/zcode-cli/packages/telemetry/src/agent-trace-support.ts`；
-- Model Status 到 Writer：`apps/zcode-cli/packages/telemetry/src/model-api-recorder.ts`；
-- Compatibility Adapter：`apps/zcode-cli/packages/telemetry/src/compatibility-adapters.ts`；
-- Metric：`apps/zcode-cli/packages/telemetry/src/agent-metrics.ts`；
-- OTLP Owner/Exporter：`apps/zcode-cli/packages/telemetry/src/otlp-exporter.ts`；
 - 业务 Facade：`apps/zcode-cli/packages/core/src/telemetry/runtime-telemetry.ts`。
+
+Writer Runtime、OTLP Owner/Exporter 等实现已随 fork 移除（见 REMOVALS.md 遥测域清扫章节）。
 
 维护规则：
 
@@ -499,7 +445,7 @@ Tests
    演进。
 5. 提交前运行相关测试、`pnpm typecheck` 和 `pnpm lint`。
 
-## 10. 版本轴
+## 9. 版本轴
 
 | 含义                     | 字段                             | 当前来源                               |
 | ------------------------ | -------------------------------- | -------------------------------------- |

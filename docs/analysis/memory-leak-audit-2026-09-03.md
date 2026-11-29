@@ -1,5 +1,7 @@
 # 内存泄漏静态审计（2026-09-03）
 
+> 状态：本文为历史审计记录。§二表中 `appTelemetryRuntime.ts`、`ConversationTelemetryAttachment.tsx` 两行与 §四的 OTLP 队列（2000）指向已随 fork 移除的文件/代码，仅作历史记录（见 REMOVALS.md 遥测域清扫章节）。
+
 背景：用户反馈桌面端内存持续增长。本次对全仓做只读静态审计，按进程边界分 6 路（desktop main/host、services、UI store/hooks、UI 组件、agent CLI、rpc/server/shared），共约 90 万行源码（不含测试）。每条发现均已阅读上下文确认清理路径缺失，纯 grep 命中未收录；标 ✔ 的条目由主审二次核实源码。
 
 审计结论只定位风险，不含代码修改。修复前需先在 spec 层面确认设计取舍（见「需要决策的设计问题」）。

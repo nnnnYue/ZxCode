@@ -30,7 +30,7 @@
   `write-backpressure`、`profile-error`。后续纯指标轮次不能覆盖这些字段。旧记录没有此字段仍可导出。
   堆使用达到上限的 80% 后同样降级，不在临近 OOM 时物化 profile。
   写盘在途而采样窗口到期时释放 profiler，慢磁盘不能导致采样状态无限积累。
-- 所有 CLI 进程共用 `~/.zcode/cli/memory-diagnostics`：每个实例最多 2 个完成文件，全目录最多 16 个，每个 64 KiB，
+- 所有 CLI 进程共用 `~/.zxcode/cli/memory-diagnostics`：每个实例最多 2 个完成文件，全目录最多 16 个，每个 64 KiB，
   完成文件合计不超过 1 MiB。目录锁串行执行淘汰和写入，竞争只作短暂尝试后丢本轮。
   先淘汰再写，原子替换；锁内清理上次崩溃留下的临时文件，因此额外最多一个 64 KiB 临时文件。
   文件超过 7 天也淘汰。JSONL 不追加，不能随运行时长或进程重启无限增长。
@@ -105,8 +105,8 @@ host / agent CLI 四类进程，必须先有运行时证据才能决定修哪一
       │ logger.logMemoryDiagnostics    │ host logger.info                + server 领域计数器
       │ (绕过生产门控, 走 window.zcode.log) │ (既有 [host-log] 转发)          │ CLI logger.info
       v                                v                                 v
- ~/.zcode/v2/logs/YYYY-MM-DD.log  ←── main 60s: memoryUsage + 按角色 working set + main 计数器
-                                                                ~/.zcode/cli/log/zcode-YYYY-MM-DD.jsonl
+ ~/.zxcode/v2/logs/YYYY-MM-DD.log  ←── main 60s: memoryUsage + 按角色 working set + main 计数器
+                                                                ~/.zxcode/cli/log/zcode-YYYY-MM-DD.jsonl
 ```
 
 - main / host / renderer 三类进程的行都落在 Desktop 主日志（host 经既有 `[host-log]` 转发，
@@ -176,11 +176,11 @@ CLI 侧写结构化日志：`event=zcode_protocol.process.memory_sample`，`modu
 
 ```bash
 # Desktop 主日志：按角色画 heapUsed 曲线
-grep '\[memory\] role=renderer' ~/.zcode/v2/logs/2026-09-03.log \
+grep '\[memory\] role=renderer' ~/.zxcode/v2/logs/2026-09-03.log \
   | sed -E 's/^\[([^]]+)\].*heapUsedKb=([0-9]+).*shiki\.tokensCache=([0-9]+).*/\1 \2 \3/'
 
 # CLI 日志
-grep memory_sample ~/.zcode/cli/log/zcode-2026-09-03.jsonl | jq -c '[.time, .context.heapUsedKb, .context.counters.eventRows]'
+grep memory_sample ~/.zxcode/cli/log/zcode-2026-09-03.jsonl | jq -c '[.time, .context.heapUsedKb, .context.counters.eventRows]'
 ```
 
 判读顺序：先看哪个 `role` 的 `heapUsedKb` 单调上升；再看同一行里哪个计数器同步上升；

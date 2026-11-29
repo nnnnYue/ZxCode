@@ -1,33 +1,18 @@
-# Runtime、隐私、性能与 ARMS 参考
+# Runtime、隐私与性能参考
 
-> 本文定义 CLI Agent Telemetry Runtime 的生命周期、传播、隐私、性能、测试和 ARMS 运维约束。
-> 整体设计与接入方式见 [CLI Agent Telemetry 设计与开发规范](../cli-agent-telemetry.md)；字段定义见
+> 状态：远端上报面已随 fork 移除（见 REMOVALS.md 遥测域清扫章节）。本文仅保留休眠契约与本地链路面，供仍在使用的类型/协议参照。
+>
+> 本文保留 CLI Agent Telemetry 的生命周期、传播、隐私与容量契约描述。整体设计与接入方式见
+> [CLI Agent Telemetry 设计与开发规范](../cli-agent-telemetry.md)；字段定义见
 > [Schema 字典](./schema-reference.md)。
 
-## 1. 进程级 Runtime
+## 1. 进程级 Runtime 与安装 ID
 
-### 1.1 唯一 Owner
+> 进程级 OTLP Owner/Exporter、OTLP env 注入与 Disabled 路径已随 fork 移除；以下保留仍有语义的
+> Writer 生命周期与本地安装 ID 契约。
 
-每个 CLI 进程只有一个 `AgentTelemetryRuntimeOwner`：
-
-```text
-AgentTelemetryRuntimeOwner
-|
-+-- AsyncLocalStorageContextManager
-+-- BasicTracerProvider
-|   +-- ParentBasedSampler(TraceIdRatioBasedSampler=10%)
-|   +-- BatchSpanProcessor
-|   `-- OTLPTraceExporter
-+-- MeterProvider
-|   +-- PeriodicMetricReader
-|   `-- OTLPMetricExporter
-+-- AgentExecutionTelemetryRuntime
-+-- ModelApiTelemetryStatusSink
-`-- many lightweight Writers shared by Sessions
-```
-
-Session 借用 Owner 的 `agentExecution/modelExecution/statusSink`，不创建独立 Provider、Exporter、
-队列或 Timer。Session 关闭时：
+Session 借用共享 Runtime 的 `agentExecution/modelExecution/statusSink`，不创建独立队列或 Timer。
+Session 关闭时：
 
 ```text
 abandonSession(sessionId)
@@ -35,76 +20,19 @@ abandonSession(sessionId)
     `-- 清理 Model Status Sink 索引
 
 flush(timeout=1.5s)
-    `-- 尽力刷新共享 Owner，不关闭它
+    `-- 尽力刷新共享 Runtime，不关闭它
 ```
 
-只有最外层进程入口在 CLI/TUI/Protocol Agent 退出时调用 `shutdown()`。Shutdown 先停止状态记录，
-再把剩余 Writer 收口为 `abandoned(process_shutdown)`，然后有界关闭 Trace 和 Metric Provider。
+只有最外层进程入口在退出时调用 `shutdown()`：先停止状态记录，再把剩余 Writer 收口为
+`abandoned(process_shutdown)`，然后有界关闭。
 
-### 1.2 注入与自初始化
-
-两种入口最终使用同一个 Owner 契约：
-
-```text
-Desktop/Host
-    `-- 注入 OTLP 配置、版本、运行面、安装 ID、身份更新
-
-Standalone CLI
-    `-- 从受控环境读取同样的 OTLP 配置
-
-                    v
-prepareModelTelemetryEnv()  异步准备
-                    v
-createOwnedAgentTelemetryRuntime()
-```
-
-`createModelTelemetry({ owner })` 的显式 Owner 优先于进程已准备的 Owner；Endpoint 配置不能覆盖
-调用方注入实例。一个 Session 只能借用，不得替换进程级 Owner。
-
-常用配置：
-
-```text
-OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
-OTEL_EXPORTER_OTLP_ENDPOINT
-OTEL_EXPORTER_OTLP_TRACES_HEADERS
-OTEL_EXPORTER_OTLP_HEADERS
-OTEL_EXPORTER_OTLP_METRICS_ENDPOINT
-OTEL_EXPORTER_OTLP_METRICS_HEADERS
-OTEL_SERVICE_NAME
-ZCODE_MODEL_TELEMETRY_ENABLED
-ZCODE_TELEMETRY_DEVICE_MID
-ZCODE_TELEMETRY_USER_SUBJECT_ID
-ZCODE_TELEMETRY_IDENTITY_STATE
-ZCODE_TELEMETRY_RUNTIME_SURFACE
-ZCODE_TELEMETRY_RUNTIME_DISTRIBUTION
-ZCODE_APP_VERSION
-ZCODE_BUILD_COMMIT_ID
-```
-
-若只配置公共 `OTEL_EXPORTER_OTLP_ENDPOINT`，Trace 自动追加 `/v1/traces`，Metric 自动追加
-`/v1/metrics`。若只提供 ARMS Trace 专用 URL，当前实现允许 Metric 沿用同一 URL，因为 ARMS 的
-自定义 OTLP HTTP 接入点支持三类信号共用地址。
-
-Header 是运行时 Secret，只进入 Exporter 配置，不进入 Resource、Span、Metric 或日志。
-
-### 1.3 Disabled 路径
-
-没有合法 Trace Endpoint，或 `ZCODE_MODEL_TELEMETRY_ENABLED` 为
-`0/false/off/disabled` 时：
-
-- 不动态 import OTel SDK/Exporter；
-- 不创建 Provider、队列、Timer 或网络请求；
-- 返回共享 No-op Writer；
-- No-op `run()` 直接且只执行一次业务回调；
-- `--help`、版本查询和无 Agent 工作路径不承担 SDK 初始化成本。
-
-### 1.4 安装 ID 与身份更新
+### 1.1 安装 ID 与身份更新
 
 Standalone 安装 ID 保存于：
 
 ```text
 $ZCODE_HOME/v2/telemetry-state.json
-或 ~/.zcode/v2/telemetry-state.json
+或 ~/.zxcode/v2/telemetry-state.json
 ```
 
 创建使用异步文件 I/O、临时文件原子 Rename、跨进程锁和 5 分钟 Stale Lock 回收。另一个活跃
@@ -387,12 +315,15 @@ Output Bytes、Truncated。
 
 ### 6.5 访问与保留
 
-代码脱敏不是全部隐私控制。ARMS Workspace 仍需要最小权限、查询审计和合理保留期；包含用户或
-安装假名 ID 的导出结果不能随意分享。OTLP Header/License Key 不得进入截图、文档示例或 Git。
+代码脱敏不是全部隐私控制。包含用户或安装假名 ID 的数据不能随意分享或导出；任何凭据不得进入
+截图、文档示例或 Git。
 
 ## 7. 性能、容量与可靠性
 
 ### 7.1 当前实现默认值
+
+> 下表为休眠 OTLP 面与 Writer 容量的既定默认值；导出相关行（BSP/Export/Metric 间隔/压缩）
+> 已无活跃实现，仅作契约参照。
 
 | 项目                        | 当前值/行为                            |
 | --------------------------- | -------------------------------------- |
@@ -438,33 +369,6 @@ Runtime 目前远端可观测的 Health Metric 只有 `creation_drop` 和 `aband
 Exporter Failure、Shutdown Timeout 的专属 Metric 尚未实现，Dashboard 不应假定它们存在。完全
 断链时远端 Metric 本身也无法送达，仍需“服务数据消失”类告警或 Collector 外部健康检查。
 
-### 7.4 Sampling
-
-当前 CLI 直连 ARMS，Root Trace 使用
-`ParentBasedSampler(TraceIdRatioBasedSampler(0.10))` 做确定性的 10% Head Sampling；同一条
-Trace 的子 Span 必须继承父 Span 决策，禁止按 Span 独立抽样形成残缺树。Metric 不跟随 Trace
-采样，准确流量、成功率、Token 和延迟分位数继续由全量 Metric 提供。
-
-客户端 Head Sampling 在 Span 开始时决策，无法知道最终是否失败或变慢。因此当前阶段接受错误
-Trace 也按 10% 抽样的成本/诊断取舍，不能声称失败、慢请求已 100% 保留。若后续引入 Collector
-Tail Sampling，应把客户端恢复为 AlwaysOn，再由 Collector 按完整 Trace 终态执行：
-
-- failed、abandoned、慢 Trace 和稀有 Operation 优先保留；
-- 精确 QPS、成功率、Token 和分位数仍取 Metric；
-- Root + Link 是两条独立 Trace，采样结果也独立；
-- Collector 投产前必须验证容量、故障保留率和 Trace 树完整性，不能与客户端 10% Head
-  Sampling 叠加。
-
-### 7.5 Metric 降量口径
-
-- `PeriodicExportingMetricReader` 的周期从 60 秒改为 5 分钟；DELTA temporality 不变，CLI
-  正常 shutdown 仍触发最后一次 best-effort flush，短生命周期进程不会因未满 5 分钟必然丢失。
-- Histogram 关闭 `recordMinMax`，避免每个时序额外写入最小值和最大值；Count、Sum 和 Bucket
-  仍保留。
-- Duration/TTFT Histogram 使用不超过 10 个、覆盖既有 SLO 转折点的精简 Bucket；Attempts
-  Histogram 保留 `1/2/3/5/8`。调整只降低观测分辨率和 ARMS 点数，不改变 Writer、模型调用、
-  Tool 或 Session 的执行路径。
-
 ## 8. 测试与发布门禁
 
 ### 8.1 单元与行为测试
@@ -509,9 +413,6 @@ Retry = one Call + multiple Attempt
 
 ### 8.4 构建与集成
 
-- Disabled 验证 SDK、Timer、Network 为 0；
-- Standalone CLI 与 Desktop Packaged Agent 发送真实 Canary；
-- Packaged 构建缓存指纹包含 Endpoint/Header/Service Name 等构建输入；
 - `service.version` 与 bundle 内 CLI 版本一致；
 - `zcode.product.version` 与产品安装包版本一致；
 - `zcode.build.commit_id` 能定位构建；
@@ -520,189 +421,14 @@ Retry = one Call + multiple Attempt
 主要现有测试：
 
 ```text
-packages/telemetry/tests/agent-trace-runtime.test.ts
-packages/telemetry/tests/model-api-recorder.test.ts
-packages/telemetry/tests/agent-metrics.test.ts
-packages/telemetry/tests/error-sanitizer.test.ts
-packages/telemetry/tests/provider-endpoint.test.ts
-packages/telemetry/tests/compatibility-adapters.test.ts
-packages/telemetry/tests/otlp-integration.test.ts
 packages/core/tests/runtime-agent-telemetry.test.ts
+packages/core/tests/runtime-compact-telemetry.test.ts
 packages/core/tests/tool-agent-telemetry.test.ts
-packages/bootstrap/tests/telemetry-bootstrap.test.ts
 ```
 
-路径均相对于 `apps/zcode-cli/`。
+路径均相对于 `apps/zcode-cli/`；Writer Runtime 与 OTLP 集成测试已随 fork 移除。
 
-## 9. ARMS 查询、大盘与统计口径
-
-### 9.1 数据位置
-
-OTLP Trace 进入 ARMS Trace 存储，OTLP Metric 进入指标存储，不需要新建业务“表”。需要建设的
-对象是 Saved Query、Dashboard 和 Alert Rule。
-
-```text
-OTel 原生字段
-    serviceName / spanName / traceId / duration / statusCode
-
-Resource
-    resources.service.version
-    resources.zcode.product.version
-    resources.zcode.build.commit_id
-    resources.zcode.telemetry.schema_version
-    resources.zcode.runtime.surface
-    resources.zcode.device.installation_id
-
-Span Attribute
-    attributes.zcode.execution.turn_id
-    attributes.zcode.<span_name>.outcome
-    attributes.zcode.model_attempt.provider_origin
-```
-
-不同 ARMS 控制台版本可能使用可视化条件、SPL 或等价查询语法，字段语义不变。
-
-### 9.2 Saved Query
-
-公共条件：
-
-```text
-serviceName : zcode-cli-agent
-and resources.zcode.telemetry.schema_version : 5
-```
-
-Turn：
-
-```text
-and spanName : agent_turn
-```
-
-失败 Attempt：
-
-```text
-and spanName : model_attempt
-and attributes.zcode.model_attempt.outcome : failed
-```
-
-429：
-
-```text
-and spanName : model_attempt
-and attributes.zcode.model_attempt.http_status_code : 429
-```
-
-按 Provider Error 信息排查：
-
-```text
-and spanName : model_attempt
-and attributes.zcode.model_attempt.outcome : failed
-
-聚合/展示：
-attributes.zcode.model_attempt.provider_origin
-attributes.zcode.model_attempt.provider_route
-attributes.zcode.model_attempt.http_status_code
-attributes.zcode.model_attempt.provider_error_code
-attributes.zcode.model_attempt.provider_error_message
-attributes.zcode.model_attempt.error_code
-attributes.zcode.model_attempt.error_message
-```
-
-注意：Provider 没有返回结构化错误正文时，`provider_error_message` 可以为空；网络/DNS/Timeout
-等错误通常在 Lifecycle `error_message`。查询排障时两列都展示，而不是用
-`coalesce` 覆盖来源差异。
-
-版本比较至少展示：
-
-```text
-resources.service.version
-resources.zcode.product.version
-resources.zcode.build.commit_id
-resources.zcode.telemetry.schema_version
-```
-
-ARMS 若不支持语义版本字符串的 `>=`，不要按字典序比较 `3.10` 和 `3.9`。使用精确版本集合、
-Build Commit/发布时间切分，或在数据进入前增加数值化版本维度并升级 Schema。
-
-### 9.3 推荐 Dashboard
-
-#### Agent 总览
-
-- Turn 数、完成/失败/取消/Abandoned；
-- P50/P95/P99；
-- Actor Kind、Launch Surface、Runtime Surface；
-- CLI Version、Product Version、Build Commit。
-
-#### Model Call
-
-- 逻辑成功率；
-- Attempt/Call 放大率；
-- Retry 恢复率；
-- Operation、Model Role、Call Cause；
-- 每 Call 的 Attempt 分布。
-
-#### Model Attempt
-
-- Provider Kind、Origin、Model、Transport、API Operation 流量；
-- 物理成功率、P50/P95/P99；
-- First Provider Event、TTFC、TTFT；
-- HTTP Status、Provider Error Code、Failure Stage；
-- Input/Output/Reasoning/Cache Read/Cache Write Token；
-- Stream Stall Count 与 Max Idle。
-
-#### Tool 与 Command
-
-- Tool Name 流量、成功率、耗时；
-- Permission Denied、Output Truncated；
-- Command Category/Safe Name、非零 Exit Code、Timeout、First Output。
-
-#### Telemetry Health
-
-- Creation Drop；
-- Abandoned 按 Span Name/Reason；
-- 服务数据消失；
-- 当前尚无专属 Export Failure/Queue Drop Metric，应明确标注缺口。
-
-### 9.4 统计公式
-
-各 Span 流量取对应 `*.duration` Histogram 的 Count，不再建立重复的 Request Counter。
-
-默认业务成功率：
-
-```text
-completed / (completed + failed)
-```
-
-`cancelled`、`denied`、`discarded`、`backgrounded` 和 `abandoned` 单独展示，不能偷偷塞进失败分母。
-
-Retry 恢复率：
-
-```text
-model_call.duration count where retry_state=recovered
-/
-model_call.duration count where retry_state in (recovered, not_recovered)
-```
-
-Attempt 放大率：
-
-```text
-sum(zcode.model.call.attempts) / count(zcode.model.call.attempts)
-```
-
-Cache 使用原始 Token：
-
-```text
-cache read token ratio =
-sum(token where token_type=cache_read)
-/
-sum(token where token_type in (input, cache_read))
-```
-
-具体 Provider 的 Token 定义可能不同，Dashboard 必须保留 Provider/Model 筛选，不能把所有厂商的
-Cache 语义无说明地合并成一个“命中率”。
-
-准确流量、成功率、Token 和延迟分位数优先用 Metric；Trace 用于错误消息、Endpoint、ID 关联和
-具体样本下钻。
-
-## 10. 版本与 Schema 演进
+## 9. 版本与 Schema 演进
 
 ```text
 service.version                  CLI Telemetry 生产者版本

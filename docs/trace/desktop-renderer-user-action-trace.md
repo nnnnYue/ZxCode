@@ -2,9 +2,11 @@
 
 ## 状态
 
-- 本文是 Electron Desktop Renderer 用户语义操作 Trace 的实现规范。
-- 只新增 `ui_action` Span；Web、手机、Host、CLI、RPC 与 ZCode Protocol 不接入。
-- `/event/report` 保持现有事件、字段与计数，不复用本 Catalog。
+> 状态：远端上报面已随 fork 移除（见 REMOVALS.md 遥测域清扫章节）。本文仅保留休眠契约与本地链路面，供仍在使用的类型/协议参照。
+
+- 本文保留 Electron Desktop Renderer 用户语义操作 Trace（`ui_action`）的 Catalog 与字段契约。
+- 只涉及 `ui_action` Span；Web、手机、Host、CLI、RPC 与 ZCode Protocol 不接入。
+- Main 批处理校验与 OTLP 导出、`/api/v1/client/configs` 灰度下发已随 fork 移除。
 
 ## 架构
 
@@ -12,13 +14,13 @@
 用户操作
   -> Renderer Feature Catalog
   -> Renderer 创建/结束 ui_action
-  -> Renderer 有界批处理
-  -> Main 透明 Broker
-  -> OTLP
+  -> Renderer 有界批处理（休眠；无 OTLP 导出）
 ```
 
-Main 只分发灰度配置、校验 batch 并使用自身凭据导出。Main 不创建、结束、重采样、
-改写或重新挂接 Span；Host/CLI 不接收 Trace Context。
+Main Broker 与 OTLP 导出面已随 fork 移除；「Main 不创建、结束、重采样、改写或重新挂接 Span；
+Host/CLI 不接收 Trace Context」的边界不变。Catalog 与 schema 由
+`packages/shared/src/rendererActionTrace.ts` 与 `packages/ui/src/lib/userActionTraceCatalog.ts`
+承载，Renderer 批处理常量见 `packages/ui/src/lib/userActionTelemetry.ts`。
 
 ## Catalog
 
@@ -85,36 +87,19 @@ Main 只分发灰度配置、校验 batch 并使用自身凭据导出。Main 不
 固定 result source：`local_commit` / `shared_settings` / `setting_service` /
 `platform_result` / `authority_ack` / `optimistic_projection`。
 
-Span Name 固定为 `ui_action`，service.name 固定为 `zcode-desktop-renderer`。允许字段仅包括
+Span Name 固定为 `ui_action`，service.name 固定为 `zcode-desktop-renderer`（休眠 OTLP 面默认值）。允许字段仅包括
 Catalog 标识、surface/trigger、结果、受控状态、workspace/remote 类型和 action_id。禁止 prompt、
 回复、文件内容、路径、workspaceIdentity、remoteSessionId、代理地址、证书路径、字体名称、
 Cookie、浏览记录、Model I/O、完整错误和 stack。
 
 ## 灰度、批次与失败合同
 
-`/api/v1/client/configs` 的 `data.configs.rendererActionTrace` 下发：
-
-```json
-{
-  "enabled": true,
-  "sampleRatio": 0.05,
-  "enabledGroups": ["core", "settings"],
-  "configVersion": "2026-08-25-v1"
-}
-```
-
-- 生产默认关闭；缺失、首次超时、解析失败或非法配置均不采集。
-- 生产 sampleRatio 只允许 0～0.20；开发/自动化测试显式使用 1.0。
-- 未知 group 忽略；配置更新只影响新 Span。
-- Renderer queue 256；batch 32 条/256 KiB；2 秒或满批触发。
-- Main ingress 32 batch；OTLP timeout 3 秒，最多重试一次。
-- 满队列、非法 DTO 或导出失败只丢遥测，不回压业务。
+> `client-configs` 灰度下发与 Main ingress / OTLP 导出合同已随 fork 移除；Renderer 侧有界批处理
+> 常量（queue 256；batch 32 条/256 KiB；2 秒或满批触发；满队列、非法 DTO 只丢遥测不回压业务）
+> 仍由 `packages/ui/src/lib/userActionTelemetry.ts` 与 shared schema 承载。
 
 ## 验收
 
 - Catalog feature/action 唯一且完整。
-- `/event/report` 调用和 payload 零变化。
+- 无敏感字段；遥测异常不得改变业务结果。
 - Host/CLI/RPC/Protocol 零改动。
-- Web/手机不初始化、不发送 batch。
-- Main 保留 Renderer 生成的 traceId/spanId/时间/Resource/Attribute。
-- 无敏感字段，无新增 50ms Long Task，Renderer Heap 增量不超过 10 MB，batch IPC P95 小于 5ms。

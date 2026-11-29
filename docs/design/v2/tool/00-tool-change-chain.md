@@ -31,7 +31,7 @@ SHR08 缓存回归：Core tool message 的 cacheControl → Adapter tool-result 
 2026-09-15 Bash 慢命令资源遥测：执行适配器 spawn 后每 15 秒按 PGID 采样，根退出或 stop 结算时
 通过独立 `process/toolExecResource` 通知交 Host / main 即时上报；前后台共用同一采样器，最多 20 次，
 Windows 只取结束上下文。工具 schema、权限、输出、超时、V4 与 continuous/replayable 投影不变。
-测试覆盖 PRT-010/011/012、执行适配器退出分类与 Bash 一致性。详见 `docs/monitoring/process-resource-telemetry.md`。
+测试覆盖 PRT-010/011/012、执行适配器退出分类与 Bash 一致性。原资源遥测文档已随上游遥测链路移除，见仓库根 REMOVALS.md。
 
 2026-09-15 复审修复：Bash 完成资源通知增加可选随机 `completionToken`，CLI 在单命令资源 owner
 生成，services / Host 原样转发，main 以有界近期集合去重后投影 ARMS 白名单。同一完成事实跨连接、

@@ -761,33 +761,20 @@ nodes:
       - "可观测性"
     docs:
       - "docs/product-capability-map.md"
-      - "docs/monitoring/performance-telemetry-catalog.md"
-      - "docs/monitoring/business-monitoring.md"
-      - "docs/monitoring/event-report-delivery-reliability.md"
-      - "docs/monitoring/zcode-cli-resource-telemetry.md"
-      - "docs/monitoring/process-resource-telemetry.md"
-      - "docs/monitoring/process-resource-telemetry-fixes.md"
-      - "docs/monitoring/zcode-data-size-arms-telemetry.md"
-      - "docs/monitoring/mcp-process-arms-telemetry.md"
-      - "docs/monitoring/remote-usage-telemetry-v1.md"
       - "docs/trace/model-attempt-error-diagnostics.md"
+      # 上游产品遥测导出链路（/event/report、ARMS/RUM、桌面 OTLP）已移除，见仓库根 REMOVALS.md。
+      - "REMOVALS.md"
     codeSeeds:
-      - symbol: "sanitizeTelemetryError"
-        file: "apps/zcode-cli/packages/telemetry/src/error-sanitizer.ts"
       - symbol: "TerminalStreamChunkError"
         file: "apps/zcode-cli/packages/adapters/src/model/runner-retry.ts"
       - symbol: "createZCodeProcessResourceSampler"
         file: "apps/zcode-cli/packages/bootstrap/src/process-resource-sampler.ts"
       - symbol: "createZCodeAgentService"
         file: "packages/services/src/zcode-agent/zcodeAgentService.ts"
-      - symbol: "ingestCliResourceSample"
-        file: "packages/desktop/src/main/processResourceCliSource.ts"
       - symbol: "registerHostServiceResourceTelemetry"
         file: "packages/desktop/src/host/hostServiceResourceTelemetry.ts"
       - symbol: "createMcpTelemetryTracker"
         file: "apps/zcode-cli/packages/adapters/src/mcp/telemetry.ts"
-      - symbol: "reportMcpTelemetryToArms"
-        file: "packages/desktop/src/main/desktopMcpTelemetry.ts"
     invariants:
       - "Resource telemetry stays outside desktop continuous and mobile replayable task delivery."
       - "Host runtime environment identity isolates equal-hardware remote samples; identity is never an ARMS property."
@@ -808,8 +795,6 @@ nodes:
         file: "packages/ui/src/lib/userActionTraceCatalog.ts"
       - symbol: "RendererUserActionTelemetry"
         file: "packages/ui/src/lib/userActionTelemetry.ts"
-      - symbol: "createRendererActionTraceBroker"
-        file: "packages/desktop/src/main/rendererActionTraceBroker.ts"
     invariants:
       - "Only Electron Desktop Renderer creates ui_action spans; Web/mobile remain no-op."
       - "Host, CLI, RPC and ZCode Protocol receive no trace changes."
@@ -824,17 +809,11 @@ nodes:
       - "ZCode 数据目录占用"
       - "磁盘占用埋点"
     docs:
-      - "docs/monitoring/zcode-data-size-arms-telemetry.md"
-      - "docs/monitoring/performance-monitoring.md"
+      # 上游数据目录大小遥测链路已移除，见仓库根 REMOVALS.md。
+      - "REMOVALS.md"
     codeSeeds:
-      - symbol: "createZCodeDataSizeTelemetryScheduler"
-        file: "packages/desktop/src/main/desktopZCodeDataSizeTelemetry.ts"
       - symbol: "scanZCodeDataDirectory"
         file: "packages/desktop/src/main/zcodeDataSizeScanner.ts"
-      - symbol: "scanZCodeDataDirectoryInWorker"
-        file: "packages/desktop/src/main/zcodeDataSizeWorkerClient.ts"
-      - symbol: "writeZCodeDataSizeTelemetryState"
-        file: "packages/desktop/src/main/zcodeDataSizeTelemetryState.ts"
       - symbol: "getZCodeDataRootDir"
         file: "packages/services/src/paths.ts"
     invariants:
@@ -1563,7 +1542,6 @@ nodes:
       - "闲时任务埋点"
       - "闲时任务升级埋点"
     docs:
-      - "docs/monitoring/off-peak-task-telemetry-v1.md"
       - "docs/off-peak-task/spec.md"
       - "docs/coding-plan-purchase-funnel-telemetry.md"
 

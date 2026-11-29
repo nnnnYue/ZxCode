@@ -1,5 +1,7 @@
 # Span、Attribute、Event 与 Metric 字典
 
+> 状态：远端上报面已随 fork 移除（见 REMOVALS.md 遥测域清扫章节）。本文仅保留休眠契约与本地链路面，供仍在使用的类型/协议参照。
+>
 > 本文定义 Telemetry Schema Version 6 的 Span、Attribute、Event 与 Metric。设计原则和调用示例见
 > [CLI Agent Telemetry 设计与开发规范](../cli-agent-telemetry.md)。
 
@@ -69,7 +71,7 @@ Writer 方法是字段入口，Runtime 内的显式 Key 是输出映射。
 
 | 字段                             | 类型    | 含义与来源                                                           |
 | -------------------------------- | ------- | -------------------------------------------------------------------- |
-| `service.name`                   | string  | 默认 `zcode-cli-agent`，可由受控 OTEL 配置覆盖                       |
+| `service.name`                   | string  | 休眠 OTLP 面：默认 `zcode-cli-agent`，可由受控 OTEL 配置覆盖；导出面已随 fork 移除 |
 | `service.version`                | string? | CLI bundle 实际内置版本，来自 `apps/zcode-cli/package.json` 构建注入 |
 | `service.instance.id`            | string  | 每个 CLI 进程随机实例 ID                                             |
 | `deployment.environment.name`    | string? | 产品环境                                                             |
@@ -95,7 +97,7 @@ zcode.device.installation_id
 ```
 
 原因是它们会进入 Metric Series 身份，导致每个安装和进程产生独立时序。Metric Exporter 使用
-DELTA Temporality，适配大量短生命周期 CLI 生产者。
+DELTA Temporality（休眠 OTLP 面既定口径），适配大量短生命周期 CLI 生产者。
 
 ## 3. Query Projection（执行关联投影）
 

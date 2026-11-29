@@ -1,24 +1,23 @@
 # V4 对话埋点兼容规范
 
+> 状态：远端上报面已随 fork 移除（见 REMOVALS.md 遥测域清扫章节）。本文仅保留休眠契约与本地链路面，供仍在使用的类型/协议参照。
+
 本文冻结 V4 conversation 主链路的对话埋点口径。实现以 `z-code-2` 的生产行为为兼容基准，
 基础迁移保持旧字段类型与指标公式；扫码远控的 completion/step 增量覆盖见文末专节。
 
-## 目标与非目标
+## 范围（休眠化后）
 
-恢复下列生产事件：
+远端上报面（`/event/report` 网络投递、ARMS 事件、quota banner / Upgrade 面板、feedback 上报）
+已随 fork 移除，见 REMOVALS.md 遥测域清扫章节。本文保留休眠契约口径：
 
-- `/event/report`：`send_btn`、`message_completion`、`agent_step`、`context_compaction`、
-  `assistant_message_feedback`。
-- ARMS：`perf_ui_first_token`、`perf_ui_message_complete`、`perf_ui_turn_breakdown`、
-  `perf_ui_stream_stall`、`perf_ui_tool_call_detail`、`plan_request`、`plan_ttft`、
-  `chat_error_banner`。
-- 依赖真实对话入口的 `session_quota_alert` quota banner 和已有 Upgrade 面板交接。
+- CLI V4 live fact 生产与 strict wire union（`conversationTelemetryFact`、
+  `model.request.metrics`、`turn-admission`）。
+- 归集器（`packages/shared/src/conversation-telemetry/`）消费事实生成的业务事件字段、种子、
+  去重与收口规则；reporter 注入面保留，当前无网络实现。
 
-非目标：
+非目标（沿用原口径）：
 
-- Web/手机端实际网络上报。
 - initial snapshot、cold hydration、gap recovery 或历史 transcript 的补报。
-- 修正旧版固定零值、空字符串、负值钳制和 stop-without-terminal 等历史口径。
 - 把 telemetry 状态写入 conversation rows、snapshot、relay 或 main 进程。
 
 ## 架构与状态边界
@@ -36,10 +35,8 @@ Host workspace telemetry service
         v
 Renderer workspace telemetry supervisor
         | seed + foreground refs + bounded dedupe
-        +----------------------+----------------------+
-        |                      |                      |
-        v                      v                      v
- /event/report            ARMS ui_perf       quota/feedback
+        v
+ 归集器消费（休眠；reporter 注入面保留，无网络上报）
 
 persisted hydration / initial / recovery
         |
@@ -169,7 +166,7 @@ interface ModelRequestMetricsFact {
 ## 界面模式归属
 
 `send_btn`、`message_completion`、`agent_step` 增加 `ui_mode`，发送时冻结并沿既有 seed/父子
-归因链传递，无来源时为 `unknown`。详见[业务埋点界面模式契约](./business-monitoring.md)。
+归因链传递，无来源时为 `unknown`。枚举与归一化见 `packages/shared/src/conversation-telemetry/`（休眠归集器）。
 
 ## ID、时钟和去重
 
@@ -186,17 +183,10 @@ interface ModelRequestMetricsFact {
 
 ## 事件触发矩阵
 
-下表描述桌面 UI reporter；扫码远控的两个业务事件由执行服务在 live 执行中产生，与 foreground 无关。
-
-| 事件 | foreground | 切走后的 background | initial/recovery |
-| --- | --- | --- | --- |
-| `send_btn` | 本地桌面 command 被 UI 接纳时一次 | queued promotion 不重报 | 不报 |
-| `message_completion` | 报 | 已有本地 seed 的轮次继续报 | 不报 |
-| `agent_step` | 报 | 已有本地 seed 的轮次继续报 | 不报 |
-| `plan_request` | 报 | 报 | 不报 |
-| `context_compaction` | terminal 到达时可见才报 | 不报 | 不报 |
-| 六项 UI ARMS | 报 | 不报 | 不报 |
-| `chat_error_banner` | banner 实际可见才报 | 不报 | 恢复后首次真实可见可报 |
+> 原 `/event/report` 触发矩阵（含六项 UI ARMS 与 `chat_error_banner` 行）随远端上报面移除；
+> 各事件的 foreground/background/initial 语义由休眠归集器
+> （`packages/shared/src/conversation-telemetry/conversationTelemetryEngine.ts`）及其测试承载。
+> 扫码远控的两个业务事件由执行服务在 live 执行中产生，与 foreground 无关。
 
 `send_btn` 的发送时间来自 UI 原始动作。已有 session 的 direct/queued command 在本地接纳后上报；
 draft 首发等待 create ACK 得到 sessionId 后上报，但沿用原始 input/send 时间。相同 commandId 的重试、
@@ -230,13 +220,6 @@ terminal 因 fact schema 失败被丢弃，turn terminal 虽会兜底关闭仍�
 `plan_request` 直接消费真实模型网络状态，覆盖旧版五种状态；允许前后台且不要求本地 prompt seed。
 不得从 `apiRetry`、accepted、queued 或其它投影状态推断。eventKey 使用 2000 条 FIFO/LRU 去重。
 
-六项 UI 性能事件和 `plan_ttft` 只在 session foreground 时更新/收口。stream stall 必须严格
-`> 3000ms`；工具开始/更新和 terminal 清空 tracker；tool detail 只有 allowlist perf 非空时上报。
-旧统计接受的首个 thought、text（包括 parented child chunk）或 tool 都可成为 first token。旧 prompt
-在 terminal 前完全没有 thought/text/tool 时，completion 的 `time_to_first_token="-1"` 仍镜像一次
-`perf_ui_first_token(value=0)`；`plan_ttft < 0` 或 provider 为空时不发。仅在后台到达的首 token
-不能在切回前台后补算为 UI TTFT。
-
 旧生产 completion 调用从未传入 `fileChanges`，因此 `file_change_cnt`、
 `generated_code_lines` 以及 ARMS breakdown 对应属性固定为 `"0"`/`0`。V4 即使从 runtime
 拿到文件摘要，也不得借迁移修正这两个指标。
@@ -246,94 +229,11 @@ compaction 使用旧 runtime 模型值：非 `glm` provider 的 `model_name` 为
 `custom:<provider>:<model>` UI 编码。`reason` 只读取旧 timeline 实际消费的 `reason`；不得用
 V4 的 `compactReason` 回填空字符串。
 
-`chat_error_banner` 在错误真正渲染可见后上报，同一组件 mount 内相同 key 一次；被 reducer/UI
-抑制的错误不报。普通 provider business error 保留旧版可见恢复动作与业务 code 维度；官方版本安全校验的
-内部恢复 action 不进入 banner telemetry。
-
-错误从 CLI 投影到 UI 时可附带 `attribution` 结构化事实：`source`、`reason`、`providerId`、
-`modelId`、`providerKind`、`transport`、`statusCode`、`providerErrorCode`、`retryable`、
-`errorPhase`、`exceptionKind`。这些字段
-全部可选，只用于故障归因和监控聚合；不得改变既有 banner 的显隐、文案、按钮、重试、安全校验或
-feedback 行为。旧事件与旧持久化记录缺少 attribution 时继续按原有 fallback 工作。
-
-`chat_error_banner` 在保持既有字段不变的前提下，按白名单展开上述事实为
-`error_source`、`failure_reason`、`provider_scope`、`provider_id`、`model_id`、`provider_kind`、
-`transport`、`status_code`、`provider_error_code`、`failure_retryable`、`failure_phase`、
-`failure_exception_kind`。内置 provider 可保留稳定 ID；
-自定义 provider 一律归一为 `provider_scope=custom`、`provider_id=custom`，避免用户自定义名称造成
-高基数或隐私泄漏。`model_id` 只允许保留 telemetry 显式白名单中的内置稳定模型 ID；自定义 provider
-的模型和内置 provider 下未命中白名单的模型统一写为 `custom`，provider 或 model 缺失时写空字符串。
-白名单匹配与输出均使用规范化小写 ID，新增内置模型未进入白名单时必须默认降级为 `custom`，不得原样
-透传。禁止上传 base URL/完整 URL、header、token、请求或响应正文、prompt/tool 内容、stack、完整
-detail、requestId。ZCode 只上报事实归因，不上报 `owner` 或 `shouldAlert` 等监控策略结论。
-
-`exceptionKind` 必须在 adapter 边界由 allowlist 规范，禁止把自定义 Error name 原样带入协议或 ARMS。
-`failure_reason=unknown` 不等于诊断字段缺失；Dashboard 分开统计 reason coverage 与
-`source + errorPhase + exceptionKind` 的 diagnostic coverage。
-
-attribution 随权威 conversation error 状态进入 snapshot，因此 live continuous 与 persisted cold
-hydration 对同一错误应得到相同归因；它不触发 telemetry 补报。桌面仍仅在 banner 实际可见时通过
-`desktop-continuous` reporter 上报，手机 `web-remote-replayable` 不新增网络上报能力。
-
-`source` 必须依据错误发生边界判定，不能只按 failure reason 猜测。判定优先级为：用户取消和
-请求发出前的本地 provider 配置、请求选项校验、未知 adapter 异常归为 `runtime`；TLS、代理、
-连接和超时等明确传输失败归为 `network`；其余仅在存在 provider 响应、provider business error
-或 provider 返回内容校验失败等上游证据时归为 `provider`。同一个 `invalid_request` reason
-因此可能按是否已有 provider 响应分别归为 `runtime` 或 `provider`；明确的网络 reason 即使由
-provider 响应携带，仍保持 `network`。
-
-已携带结构化归因的 adapter error 再次经过 runner 终态边界时，`source`、`reason`、
-`retryable`、`statusCode` 和 provider business error 字段由最先取得有效证据的边界负责；后续边界
-只能补齐缺失值，不得用更粗粒度的重新分类覆盖。`attempt`、`requestId`、`traceId`、`providerId`、
-`modelId`、`providerKind` 和 `transport` 等本次请求事实仍以当前 runner 边界为准。为保留原始 stack、
-cause 和调用方已有的错误对象引用，已有 adapter error 的上下文补齐不得替换错误对象；compact 等
-调用点可以继续追加其明确拥有的阶段字段。
-
 ## 业务触发链路
 
-### Assistant feedback
-
-V4 提供 `setAssistantFeedback` CAS command：
-
-```ts
-{
-  target: { kind: "assistantEntity"; entityId: string };
-  feedback: "like" | "dislike" | null;
-}
-```
-
-CLI 更新 assistant row 并持久化。UI 乐观更新、command 失败时回滚；点击时仍立即上报旧格式：
-
-```ts
-{
-  eventType: "ck";
-  eventRegion: "chat";
-  elementName: "assistant_message_feedback";
-  eventExtraDetail: {
-    reaction: "like" | "dislike" | "none";
-    // 2026-11-18 起：所在轮轮头 sourceCommandId（CLI intent.sourceCommandId ?? inputId）；轮头无归因为 ""
-    source_message_id: string;
-  };
-}
-```
-
-相同 reaction 再点一次写 `null` 并上报 `none`（同样带 `source_message_id`）。`message_id` 仍是 assistant 行
-entityId，关联到轮靠 `source_message_id`。completion 的 `message_id` 取 `inputId`，与轮头来源不同：已验证同值的
-只有普通发送与编辑重发（E2E PV4-21：普通轮核对 `send_btn`、`message_completion` 与 Read / Write 两个工具
-`agent_step`；编辑重发轮的 fixture 只回文本，核对 `send_btn`、`message_completion` 与取消反馈），其余轮类型
-未逐一验证，消费方不得假设必然能关联，「字段非空」与「关联命中」要分开统计。详见
-[业务质量监控](./business-monitoring.md)「点赞点踩关联到轮」。
-
-### Session quota entry
-
-V4 quota banner 必须恢复可见性、dismiss、提交阻断、entitlement refresh 和 Upgrade 面板。
-只有已有购买面板确认打开后才由原购买模块上报 `coding_plan_upgrade_ck`，对话入口负责传递：
-
-- `eventRegion = app.session`
-- `upgrade_source = session_quota_alert`
-
-购买模块内部的 product/cycle/pay/result 与支付结果不属于本次 conversation 重构恢复范围；本次只验证
-Upgrade 面板真实打开且 funnel context 没有在对话入口丢失。
+Assistant feedback 与 Session quota entry（`/event/report` 反馈、quota banner / Upgrade 面板）的
+上报面已随 fork 移除，历史口径见 REMOVALS.md 遥测域清扫章节。`setAssistantFeedback` CAS command
+与 assistant row 持久化仍在；feedback 的 `message_id = assistant entityId` 口径见「ID、时钟和去重」。
 
 ## 验证合同
 
@@ -341,8 +241,6 @@ Upgrade 面板真实打开且 funnel context 没有在对话入口丢失。
 - fake clock 覆盖 first token、3000/3001 stall、permission waiting、terminal exactly-once。
 - schema/privacy tests 证明正文、工具内容和 URL path/query 不会进入 fact。
 - gateway/service tests 证明 live buffered event 一次，initial/hydration/recovery 零次。
-- desktop E2E 用 `/event/report` fetch mock 和测试构建专用的有界 ARMS ring buffer 验证生产入口；
-  ring buffer 不得在生产构建暴露或持久化。
 
 conversation 正式用例编号与剪枝结论见 case catalog 的 `TEL` 分组和 E2E coverage matrix。
 新旧版本运行时差分、原子化回归 case 与自动化分层见
@@ -487,22 +385,22 @@ connection-scoped desktop-continuous 门禁与执行侧 remote owner 分流；�
 编辑重发（`editUserQuery`）补齐 prompt seed，重发轮与普通发送一样产生 `send_btn`、completion、step，
 三者新增 `send_type=normal|edit`；文件冲突的 blocked ACK 不建 seed、发送漏斗落定 `blocked`。
 新增 `/event/report` 事件 `conversation_rewind` 记录编辑重发 / 只撤销文件的结果与被回退轮次。
-不改 CLI 协议与 fact union。字段与口径见[业务质量监控](./business-monitoring.md#编辑重发与回退send_typeconversation_rewind2026-11-17)。
+不改 CLI 协议与 fact union。字段与口径见 `packages/shared/src/conversation-telemetry/conversationRewindTelemetry.ts`。
 
 ## 授权弹窗结果（2026-11-17）
 
 新增 `/event/report` 事件 `permission_prompt_result`，在桌面授权弹窗应答命令返回后由 UI 上报一次，
 记录选项、工具、是否写拒绝理由与等待时长。不改 `permission.lifecycle` fact 与 CLI 协议。
-字段见[业务质量监控](./business-monitoring.md#授权弹窗结果permission_prompt_result2026-11-17)。
+字段见 `packages/shared/src/conversation-telemetry/permissionPromptTelemetry.ts`。
 
 ## 工具失败原因码（2026-11-17）
 
 `agent_step` 新增 `error_code`：取 `tool.lifecycle` 终态 fact 已有的 `errorCode`，经 `ZCodeToolCallUpdate.errorCode`
 带到工具 step 收口，本地按白名单归一后上报，原文不出本机。不改 CLI 协议与 fact union。
-取值见[业务质量监控](./business-monitoring.md#工具失败原因码agent_steperror_code2026-11-17)。
+取值见 `packages/shared/src/conversation-telemetry/messageTelemetry.ts` 的白名单归一。
 
 ## Workflow run 结果（2026-11-18）
 
 新增 `/event/report` 事件 `workflow_run_result`：`workflow.lifecycle(run-settled)` 每次结算报一条，带 run 终态、停止原因白名单值
 与子代理数，不依赖 run 有没有子代理；原有子代理汇总 step 不变。不改 CLI 协议与 fact union。
-字段见[业务质量监控](./business-monitoring.md#workflow-run-结果workflow_run_result2026-11-18)。
+字段见 `packages/shared/src/conversation-telemetry/workflowRunTelemetry.ts`。

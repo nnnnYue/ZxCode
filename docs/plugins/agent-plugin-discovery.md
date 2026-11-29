@@ -20,7 +20,7 @@ SuggestPluginInstall → 当前连接能力校验 → CLI 待确认 → 桌面/�
 
 ## 业务埋点
 
-Agent 搜索、推荐卡片发布、用户应答与确认后的安装终态复用 `plugin_discovery` / `plugin_lifecycle`（`entry=agent_recommendation`），CLI 事实经桌面 Host 单点上报，不上传查询词与推荐理由。合同见[插件埋点 · Agent 推荐链路](../monitoring/plugin-lifecycle-telemetry.md#agent-推荐链路)。
+Agent 搜索、推荐卡片发布、用户应答与确认后的安装终态复用 `plugin_discovery` / `plugin_lifecycle`（`entry=agent_recommendation`），CLI 事实经桌面 Host 单点上报，不上传查询词与推荐理由。上报合同随上游遥测链路移除，见仓库根 REMOVALS.md。
 
 ## 检索与分页
 

@@ -14,19 +14,7 @@ const { copyGenUiRuntimeAssets } = await import(
 const { loadBuiltinProviderConfig } = await import(
   pathToFileURL(resolve(import.meta.dirname, "../../scripts/builtin-provider-config.mjs")).href
 );
-const { resolveBuildTimeConfig, createBuildTimeConfigDefines } = await import(
-  pathToFileURL(resolve(import.meta.dirname, "../../scripts/build-time-config.mjs")).href
-);
-// 构建期可选能力（ARMS、事件上报、自动更新），见 docs/desktop/build-time-optional-capabilities.md
-const buildTimeConfigDefines = createBuildTimeConfigDefines(
-  await resolveBuildTimeConfig(process.env),
-);
-
 const buildMetadata = getBuildMetadata();
-
-function resolveZCodeEnv(value: string | undefined): "test" | "production" {
-  return value?.trim().toLowerCase() === "production" ? "production" : "test";
-}
 
 // 手动加载 .env 文件，tsup 不像 Vite 会自动读取 .env.*；这些文件只提供链接常量。
 function loadEnvFiles(): Record<string, string> {
@@ -91,70 +79,6 @@ export function resolveBuildRemoteCdnReleaseRoots(runtimeEnv: Record<string, str
   });
 }
 
-export function resolveBuildPackagedAgentTelemetryEnv(
-  runtimeEnv: Record<string, string | undefined>,
-): Record<string, string> {
-  const endpoint = runtimeEnv.ZCODE_PACKAGED_AGENT_OTEL_ENDPOINT?.trim();
-  const headers = runtimeEnv.ZCODE_PACKAGED_AGENT_OTEL_HEADERS?.trim();
-  const serviceName =
-    runtimeEnv.ZCODE_PACKAGED_AGENT_OTEL_SERVICE_NAME?.trim() || "zcode-cli-agent";
-
-  if (!endpoint && !headers) {
-    if (
-      runtimeEnv.CI &&
-      (runtimeEnv.CI_COMMIT_TAG || runtimeEnv.CI_COMMIT_BRANCH === "release/current")
-    ) {
-      throw new Error("Packaged Agent OTLP configuration is required for release builds");
-    }
-    return {};
-  }
-  if (!endpoint || !headers) {
-    throw new Error(
-      "ZCODE_PACKAGED_AGENT_OTEL_ENDPOINT and ZCODE_PACKAGED_AGENT_OTEL_HEADERS must be configured together",
-    );
-  }
-  if (endpoint.length > 2_048) {
-    throw new Error("ZCODE_PACKAGED_AGENT_OTEL_ENDPOINT exceeds 2048 characters");
-  }
-  if (headers.length > 8_192 || /[\r\n]/u.test(headers)) {
-    throw new Error("ZCODE_PACKAGED_AGENT_OTEL_HEADERS is invalid");
-  }
-  if (!/^[A-Za-z0-9._:-]{1,128}$/u.test(serviceName)) {
-    throw new Error("ZCODE_PACKAGED_AGENT_OTEL_SERVICE_NAME is invalid");
-  }
-
-  let parsedEndpoint: URL;
-  try {
-    parsedEndpoint = new URL(endpoint);
-  } catch {
-    throw new Error("ZCODE_PACKAGED_AGENT_OTEL_ENDPOINT must be a valid HTTP(S) URL");
-  }
-  if (
-    !["http:", "https:"].includes(parsedEndpoint.protocol) ||
-    parsedEndpoint.username ||
-    parsedEndpoint.password
-  ) {
-    throw new Error("ZCODE_PACKAGED_AGENT_OTEL_ENDPOINT must be a valid HTTP(S) URL");
-  }
-  if (
-    // 修复原因：fork 的构建环境变量为 ZXCODE_ENV（本文件其余入口与 builtin provider 配置
-    // 均按 ZXCODE_ENV 解析）；此处残留上游 ZCODE_ENV 读取，导致生产环境 HTTP 端点校验失效。
-    resolveZCodeEnv(runtimeEnv.ZXCODE_ENV) === "production" &&
-    parsedEndpoint.protocol !== "https:"
-  ) {
-    throw new Error("ZCODE_PACKAGED_AGENT_OTEL_ENDPOINT must use HTTPS in production");
-  }
-
-  return {
-    OTEL_EXPORTER_OTLP_ENDPOINT: parsedEndpoint.toString(),
-    OTEL_EXPORTER_OTLP_HEADERS: headers,
-    OTEL_SERVICE_NAME: serviceName,
-    // 只有打进正式 Desktop 安装包的 Agent 才能由构建链可信判定为 packaged；
-    // source/development_bundle 不在运行时猜测，未显式注入时保持 unknown。
-    ZCODE_TELEMETRY_RUNTIME_DISTRIBUTION: "packaged",
-  };
-}
-
 export function resolveDesktopTsupBundleSecurityOptions(
   runtimeEnv: Record<string, string | undefined> = process.env,
 ) {
@@ -203,9 +127,6 @@ function createSharedDefines() {
     __ZXCODE_ENV__: JSON.stringify(zcodeEnv),
     __ZXCODE_ENDPOINT_ENV__: JSON.stringify(pickProductEndpointEnv(env)),
     __ZXCODE_PRODUCT_FLAVOR__: JSON.stringify(zcodeProductFlavor),
-    // fork：上游构建期可选能力（ARMS/事件上报/自动更新）define 保留注入，但 fork 构建不配置
-    // 对应 env/private defaults，shared 侧 typeof 守卫会回退为关闭（REMOVALS 域维持移除）。
-    ...buildTimeConfigDefines,
     // Computer Use Helper build identity — helperInstaller 读它决定下载哪个 Helper bundle。
     // 缺失时 installer 抛 "Packaged ZxCode is missing its embedded Computer Use Helper build identity"。
     // CI 构建时通过 ZXCODE_CUA_HELPER_BUILD_ID env 注入；dev 为空串走兜底（dev helper 不走下载）。
@@ -215,11 +136,6 @@ function createSharedDefines() {
     // 客户端只有一个 CDN 配置，与发布端 OSS 目标列表分离。
     __ZXCODE_CDN_BASE_URL__: JSON.stringify(env.ZXCODE_CDN_BASE_URL?.trim() || ""),
   };
-}
-
-function createMainDefines() {
-  // fork：__ZCODE_PACKAGED_AGENT_TELEMETRY_ENV__（打包 Agent 的 OTLP 遥测注入）保持移除。
-  return createSharedDefines();
 }
 
 const desktopNodeRuntimeExternals = [
@@ -283,7 +199,7 @@ export default defineConfig([
       // producer 的 JS broker 必须跟随 services 一起内联，原生 addon 仍只存在于独立 Helper。
       "@zcode/zcode-cua",
     ],
-    define: createMainDefines(),
+    define: createSharedDefines(),
     // 修复原因：main/host 同时 watch 且共享 out 根目录时，默认 chunk 命名会互相覆盖，
     // 可能让 main 的 import 指向被 host 刚重写的 chunk，触发“缺少命名导出”的偶发启动报错。
     // 这里按目标分目录输出 chunk，确保并发构建下产物隔离。

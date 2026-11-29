@@ -2,7 +2,7 @@
 
 ## 界面模式切换埋点验收（2026-10-28）
 
-契约见[业务埋点](../monitoring/business-monitoring.md#界面模式切换-ui_mode_switch2026-10-28)。
+契约文档已随上游遥测链路移除，见仓库根 REMOVALS.md。
 沿用正式用例 `packages/desktop/test/e2e/ui-shell/navigation/general-coding-mode.test.ts` 的 MODE-01，
 通过真实 UI 操作并在最终 `/event/report` 传输边界核对字段；MODE-02/03 继续验证面板及 PTY 保留。
 

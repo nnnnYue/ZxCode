@@ -69,11 +69,6 @@ export const DEFAULT_E2E_DESKTOP_BUILD_INPUTS = [
 
 export const E2E_DESKTOP_BUILD_ENV_NAMES = [
   "CDN_DOMAIN",
-  // Bugfix: tsup 会根据 CI 分支或 Tag 判断是否为正式发布构建；这些值必须参与缓存指纹，
-  // 否则可能把未注入 Agent OTLP 配置的普通构建错误复用到发布场景。
-  "CI",
-  "CI_COMMIT_BRANCH",
-  "CI_COMMIT_TAG",
   "NODE_ENV",
   "OSS_PATH_PREFIX",
   "VITE_CODING_PLAN_WEBVIEW_ORIGIN",
@@ -83,11 +78,7 @@ export const E2E_DESKTOP_BUILD_ENV_NAMES = [
   // 声明列表漏改会导致 E2E 构建缓存在这些 env 变化时不失效；已剔除的 ZAI/OAuth 相关
   // env（上游登录链路）不再参与指纹。
   "VITE_ZXCODE_E2E_STORE_BRIDGE",
-  // tsup 的打包 Agent OTLP 注入仍读取上游 ZCODE_PACKAGED_AGENT_OTEL_* / ZCODE_ENV。
   "ZCODE_ENV",
-  "ZCODE_PACKAGED_AGENT_OTEL_ENDPOINT",
-  "ZCODE_PACKAGED_AGENT_OTEL_HEADERS",
-  "ZCODE_PACKAGED_AGENT_OTEL_SERVICE_NAME",
   "ZXCODE_BASE_URL",
   "ZXCODE_CDN_BASE_URL",
   "ZXCODE_COMMIT",

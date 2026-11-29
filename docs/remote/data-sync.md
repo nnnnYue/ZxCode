@@ -322,7 +322,7 @@ DataSyncDialog（Renderer）
   - 本地目录类来源镜像不支持跨 marketplace 的依赖：列表时由来源端 `pluginSyncService.inspectMarketplaceSourceMirror` 检查依赖闭包，有跨 marketplace 依赖的插件不能同步并写明原因。其他来源类型（如 npm）不能同步，原因写「来源类型不支持同步」。
   - 远端 add / install 期间，该行显示「停止」，复用 `cancelPluginOperation`。停止只作用于该行：该项立即结束并记为失败（显示「已停止」），其余项继续；远端已经开始的操作可能仍会完成。
   - 写权限预检与 inline 插件相同（`~/.zcode/plugins` 与 `~/.zcode/cli`）；每项单独成功或失败。
-- 插件埋点：每个插件（inline 与 marketplace）在目标端导入结束后上报一条 `plugin_lifecycle`（action 与 trigger 均为 `sync`），结果按目标端导入结果映射为 success / failure / cancelled（「已停止」）/ noop，带耗时；inline 插件按批导入，耗时为该批的耗时。合同见 [插件生命周期业务埋点](../monitoring/plugin-lifecycle-telemetry.md)。
+- 插件埋点：每个插件（inline 与 marketplace）在目标端导入结束后上报一条 `plugin_lifecycle`（action 与 trigger 均为 `sync`），结果按目标端导入结果映射为 success / failure / cancelled（「已停止」）/ noop，带耗时；inline 插件按批导入，耗时为该批的耗时。上报合同随上游遥测链路移除，见仓库根 REMOVALS.md。
 
 **子智能体**
 

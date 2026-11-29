@@ -87,7 +87,7 @@ job 变量 ZCODE_E2E_RUN_SCOPE=full|incremental
 
 - 页面地址由报告平台的报告页基址加查询参数 `e2e_report=<report_id>` 组成。基址默认值写在上传脚本中，可用 `ZCODE_FEEDBACK_REPORT_PAGE_URL` 覆盖。
 - 在视频上传前写入：视频上传失败或上传进程超时被终止时，报告已经存在，链接仍然有效。
-- 读取方：多维表格的 `report_url`（见 [E2E Metrics Bitable Dashboard](../monitoring/e2e-metrics-bitable-dashboard.md)）；MR 增量 case 失败评论（见 [明确失败后标记 Draft 并评论](conversation-session-automatic-e2e-ci.md#明确失败后标记-draft-并评论)）。
+- 读取方：MR 增量 case 失败评论（见 [明确失败后标记 Draft 并评论](conversation-session-automatic-e2e-ci.md#明确失败后标记-draft-并评论)）；原多维表格 `report_url` 读取方已移除，见仓库根 REMOVALS.md。
 - 没有这个文件（上传失败、跳过或 dry-run）时，读取方不写链接，不报错。
 
 ## 上传顺序

@@ -248,7 +248,7 @@ const DISCOVERY_ACTION = {
   card_resolved: "recommend_decision",
 } as const;
 
-/** Agent 推荐链路的 CLI 事实 → 插件业务埋点；Host 单点调用，见 docs/monitoring/plugin-lifecycle-telemetry.md。 */
+/** Agent 推荐链路的 CLI 事实 → 插件业务埋点；上游遥测链路已移除，见仓库根 REMOVALS.md。 */
 export function toAgentPluginDiscoveryTelemetry(
   fact: PluginDiscoveryFact,
   workspace: { workspaceIdentity?: string | null; remoteSessionId?: string | null },

@@ -857,7 +857,7 @@ Notifications are enqueued by the core for `escalation-raised` (kind `escalation
 
 ## Token telemetry for subagents
 
-Business monitoring attributes model tokens to the message that caused them, as `agent_step` rows and a `message_completion` row per turn (`docs/monitoring/business-monitoring.md`, `docs/monitoring/agent-step-model-token-attribution.md`). A workflow subagent's tokens travel the same path as an `Agent`-tool background subagent's, under a third role, `agent_role = "workflow subagent"`. Two other token ledgers already include workflow subagents and are unaffected: the agent database's `model_usage` rows (`query_source = "workflow_child"`, behind the settings page) and the run's own `spentTokens` above.
+The upstream business-monitoring export (`agent_step` / `message_completion` rows) was removed in this fork (see repo-root `REMOVALS.md`); token attribution survives as dormant V4 conversation-telemetry facts (see `docs/monitoring/conversation-telemetry-v4.md`). A workflow subagent's tokens travel the same path as an `Agent`-tool background subagent's, under a third role, `agent_role = "workflow subagent"`. Two other token ledgers already include workflow subagents and are unaffected: the agent database's `model_usage` rows (`query_source = "workflow_child"`, behind the settings page) and the run's own `spentTokens` above.
 
 **The launch anchor.** Every run remembers the message that launched it. The run service resolves the anchor at submit:
 

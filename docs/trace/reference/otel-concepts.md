@@ -1,5 +1,7 @@
 # OpenTelemetry 概念与 ZCode 取舍
 
+> 状态：远端上报面已随 fork 移除（见 REMOVALS.md 遥测域清扫章节）。本文仅保留休眠契约与本地链路面，供仍在使用的类型/协议参照。
+>
 > 本文说明 CLI Agent Trace 使用的 OpenTelemetry 概念、结构关系和 ZCode 建模约束。整体设计
 > 与接入方式见 [CLI Agent Telemetry 设计与开发规范](../cli-agent-telemetry.md)。
 
@@ -70,8 +72,8 @@ Metric Resource 刻意去掉这两个高基数值，否则每个短生命周期 
 
 ### 2.2 TracerProvider 与 Tracer
 
-`TracerProvider` 拥有处理器、Exporter、Sampler 和 Resource。当前一个 CLI 进程只创建一个
-Owner，其中包含一个 TracerProvider 和一个 MeterProvider。
+`TracerProvider` 拥有处理器、Exporter、Sampler 和 Resource。（休眠注：进程级 Owner/Provider
+落地已随 fork 移除，概念与命名约束保留。）
 
 Tracer 通过 Instrumentation Scope 标识“哪个库创建了这些 Span”：
 

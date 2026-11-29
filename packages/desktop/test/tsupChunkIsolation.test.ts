@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import tsupConfig, {
-  resolveBuildPackagedAgentTelemetryEnv,
   resolvePreinstalledToolsTestBuild,
   resolveBuildRemoteCdnReleaseRoots,
   resolveDesktopTsupBundleSecurityOptions,
@@ -147,54 +146,6 @@ describe("desktop tsup chunk isolation", () => {
     ).toThrow("OSS_PATH_PREFIX must contain one value or match CDN_DOMAIN count");
   });
 
-  it("正式安装包 Agent OTLP 配置应映射为 Main 使用的标准环境字段", () => {
-    expect(
-      resolveBuildPackagedAgentTelemetryEnv({
-        ZXCODE_ENV: "production",
-        ZCODE_PACKAGED_AGENT_OTEL_ENDPOINT: "https://arms.example.com/otlp",
-        ZCODE_PACKAGED_AGENT_OTEL_HEADERS: "x-arms-license-key=write-only",
-        ZCODE_PACKAGED_AGENT_OTEL_SERVICE_NAME: "zcode-cli-agent",
-      }),
-    ).toEqual({
-      OTEL_EXPORTER_OTLP_ENDPOINT: "https://arms.example.com/otlp",
-      OTEL_EXPORTER_OTLP_HEADERS: "x-arms-license-key=write-only",
-      OTEL_SERVICE_NAME: "zcode-cli-agent",
-      ZCODE_TELEMETRY_RUNTIME_DISTRIBUTION: "packaged",
-    });
-  });
-
-  it("正式安装包 Agent OTLP 配置不完整或生产环境使用 HTTP 时应阻止构建", () => {
-    expect(() =>
-      resolveBuildPackagedAgentTelemetryEnv({
-        ZXCODE_ENV: "production",
-        ZCODE_PACKAGED_AGENT_OTEL_ENDPOINT: "https://arms.example.com/otlp",
-      }),
-    ).toThrow("must be configured together");
-    expect(() =>
-      resolveBuildPackagedAgentTelemetryEnv({
-        ZXCODE_ENV: "production",
-        ZCODE_PACKAGED_AGENT_OTEL_ENDPOINT: "http://arms.example.com/otlp",
-        ZCODE_PACKAGED_AGENT_OTEL_HEADERS: "x-arms-license-key=write-only",
-      }),
-    ).toThrow("must use HTTPS in production");
-  });
-
-  it("release/current 与 Tag 构建缺少 Agent OTLP 配置时应失败，普通开发构建保持 Noop", () => {
-    expect(resolveBuildPackagedAgentTelemetryEnv({})).toEqual({});
-    expect(() =>
-      resolveBuildPackagedAgentTelemetryEnv({
-        CI: "true",
-        CI_COMMIT_BRANCH: "release/current",
-      }),
-    ).toThrow("required for release builds");
-    expect(() =>
-      resolveBuildPackagedAgentTelemetryEnv({
-        CI: "true",
-        CI_COMMIT_TAG: "v3.6.0",
-      }),
-    ).toThrow("required for release builds");
-  });
-
   it("安装包身份与后端环境作为两个编译期常量注入每个 bundle", () => {
     // fork：编译期常量为 __ZXCODE_ENV__ / __ZXCODE_PRODUCT_FLAVOR__（上游为 __ZCODE_*）；
     // 打包后的应用不能依赖机器环境变量，环境在构建时折叠成 define。
@@ -205,9 +156,6 @@ describe("desktop tsup chunk isolation", () => {
       expect(['"production"', '"preview"']).toContain(defines.__ZXCODE_PRODUCT_FLAVOR__);
     }
   });
-
-  // fork：__ZCODE_PACKAGED_AGENT_TELEMETRY_ENV__ define 已随打包 Agent 遥测注入链路移除，
-  // 「OTLP 部署默认值只编译进 Main bundle」用例不再适用。
 
   it("所有 tsup 子构建都应关闭 esbuild legal comments 输出", () => {
     for (const configName of ["main", "host", "preload"]) {
