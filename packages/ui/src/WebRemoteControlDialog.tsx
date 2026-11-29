@@ -57,8 +57,8 @@ export const WebRemoteControlDialog = memo(function WebRemoteControlDialogCompon
   const { intl } = useZCodeIntl();
   const relayStatus = useMobileRelayStatus();
   // removes 规范：移动端远程控制只走自部署 relay。弹层打开即签发授权链接
-  // （链接即凭证：10 分钟内未打开失效；打开后闲置 24 小时失效，刷新/多端可用）。
-  const [grant, setGrant] = useState<{ url: string; expiresAt: number } | null>(null);
+  // （链接即凭证且长期有效，无时间上限；刷新/多端可用。泄露等同交出该工作区的访问权）。
+  const [grant, setGrant] = useState<{ url: string; expiresAt?: number } | null>(null);
   const [generating, setGenerating] = useState(false);
   const [generateError, setGenerateError] = useState<string | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
@@ -67,7 +67,9 @@ export const WebRemoteControlDialog = memo(function WebRemoteControlDialogCompon
   const grantRequestSeqRef = useRef(0);
 
   const grantRemainingSeconds = useGrantCountdown(grant?.expiresAt);
-  const grantExpired = grant !== null && grantRemainingSeconds <= 0;
+  // expiresAt 缺省 = 长期有效（relay 未设上限），不进入倒计时/过期判定。
+  const grantExpired =
+    grant !== null && grant.expiresAt !== undefined && grantRemainingSeconds <= 0;
 
   const requestGrant = useCallback(async () => {
     const requestSeq = ++grantRequestSeqRef.current;
@@ -93,12 +95,12 @@ export const WebRemoteControlDialog = memo(function WebRemoteControlDialogCompon
         });
         return;
       }
-      setGrant({ url: result.url, expiresAt: result.expiresAt ?? Date.now() + 10 * 60_000 });
+      setGrant({ url: result.url, expiresAt: result.expiresAt });
       logger.info("[WebRemoteControlDialog] 已生成手机远控授权链接", {
         workspacePath,
         workspaceIdentity: workspaceIdentity ?? "none",
         remoteSessionId: remoteSessionId ?? "none",
-        expiresAt: result.expiresAt ?? "default",
+        expiresAt: result.expiresAt ?? "persistent",
       });
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
@@ -301,14 +303,16 @@ export const WebRemoteControlDialog = memo(function WebRemoteControlDialogCompon
                       <div className="text-ui-base/relaxed text-foreground-subtle">
                         {grantExpired
                           ? intl.formatMessage({ id: "webRemoteControl.relay.expired" })
-                          : grant
-                            ? intl.formatMessage(
-                                { id: "webRemoteControl.relay.expiresIn" },
-                                {
-                                  minutes: Math.max(1, Math.ceil(grantRemainingSeconds / 60)),
-                                },
-                              )
-                            : intl.formatMessage({ id: "webRemoteControl.relay.expiresHint" })}
+                          : grant && grant.expiresAt === undefined
+                            ? intl.formatMessage({ id: "webRemoteControl.relay.noExpiry" })
+                            : grant
+                              ? intl.formatMessage(
+                                  { id: "webRemoteControl.relay.expiresIn" },
+                                  {
+                                    minutes: Math.max(1, Math.ceil(grantRemainingSeconds / 60)),
+                                  },
+                                )
+                              : intl.formatMessage({ id: "webRemoteControl.relay.expiresHint" })}
                       </div>
                     </div>
                     {generating ? (

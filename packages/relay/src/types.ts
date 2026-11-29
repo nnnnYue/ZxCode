@@ -11,9 +11,15 @@ export interface RelayHttpServerOptions {
   token?: string;
   /** 手机静态页面根目录（packages/web 构建产物）；缺省时 GET / 返回引导页。 */
   webRoot?: string;
+  /** grant 未使用有效期上限；缺省 Infinity = 长期有效（无时间上限）。 */
   grantTtlMs?: number;
-  /** grant 首次接入后的闲置有效期；缺省用 shared 的 RELAY_GRANT_ACTIVE_IDLE_TTL_MS。 */
+  /** grant 首次接入后的闲置有效期上限；缺省 Infinity = 长期有效。 */
   grantActiveIdleTtlMs?: number;
+  /**
+   * grant 落盘文件（重启后链接仍有效的持久化存储）。缺省/undefined = 不持久化。
+   * 文件内容是长期凭证（grant payload + deviceId），部署方需自行保证其安全。
+   */
+  grantStateFile?: string;
   ticketTtlMs?: number;
   attachWaitDesktopTimeoutMs?: number;
   controlReapAfterMs?: number;

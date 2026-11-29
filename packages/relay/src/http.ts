@@ -7,8 +7,6 @@ import {
   RELAY_ATTACH_TICKET_TTL_MS,
   RELAY_ATTACH_WAIT_DESKTOP_TIMEOUT_MS,
   RELAY_CONTROL_HEARTBEAT_REAP_AFTER_MS,
-  RELAY_GRANT_ACTIVE_IDLE_TTL_MS,
-  RELAY_GRANT_TTL_MS,
   RELAY_REMOTE_CLOSE_REASONS,
   ZXCODE_RELAY_PROTOCOL_VERSION,
   relayControlHelloSchema,
@@ -18,7 +16,7 @@ import {
   relayAttachResultSchema,
 } from "@zcode/shared/zcode-relay-protocol";
 import { SERVER_REMOTE_PROTOCOL_VERSION, type ServerRemoteInfo } from "@zcode/shared";
-import { createOneTimeTicketStore } from "./grantStore.js";
+import { createOneTimeTicketStore, readPersistedGrants, writePersistedGrants } from "./grantStore.js";
 import { connectPipedSides, createPendingPipeSide, type PendingPipeSide } from "./pipe.js";
 import { registerRelayStaticRoute } from "./staticFiles.js";
 import type { PendingRemote, RelayEnv, RelayGrantPayload } from "./types.js";
@@ -44,11 +42,32 @@ export async function createRelayHttpServer(
   // grant 的 payload = 签发桌面声明的 attach target + 签发连接的 deviceId：
   // 手机消费 grant 后，relay 按 deviceId 把 attach request 只路由给签发桌面，
   // 自己不猜测、不改写 target（多桌面隔离的依据）。
+  // 链接长期有效（产品决策：无未使用/闲置超时）；grantTtlMs/grantActiveIdleTtlMs
+  // 是部署方自设的上限（Infinity = 不设限）。
   const grants = createOneTimeTicketStore<RelayGrantPayload>({
-    ttlMs: options.grantTtlMs ?? RELAY_GRANT_TTL_MS,
+    ttlMs: options.grantTtlMs ?? Number.POSITIVE_INFINITY,
     now,
   });
-  const grantActiveIdleTtlMs = options.grantActiveIdleTtlMs ?? RELAY_GRANT_ACTIVE_IDLE_TTL_MS;
+  const grantActiveIdleTtlMs = options.grantActiveIdleTtlMs ?? Number.POSITIVE_INFINITY;
+  if (options.grantStateFile) {
+    const persisted = await readPersistedGrants(options.grantStateFile);
+    for (const grant of persisted) {
+      grants.restore(grant.id, grant.payload, grant.expiresAt);
+    }
+    if (persisted.length > 0) {
+      logger.info(`[relay] restored ${persisted.length} grant(s) from ${options.grantStateFile}`);
+    }
+  }
+  // 落盘写回串行化：grant 签发虽低频，但连续签发时避免并发写同一 tmp 文件。
+  let persistChain: Promise<void> = Promise.resolve();
+  const persistGrantsState = (): void => {
+    if (!options.grantStateFile) return;
+    persistChain = persistChain
+      .then(() => writePersistedGrants(options.grantStateFile as string, grants.snapshot()))
+      .catch((error: unknown) => {
+        logger.warn("[relay] persist grants failed:", error);
+      });
+  };
   const tickets = createOneTimeTicketStore<null>({
     ttlMs: options.ticketTtlMs ?? RELAY_ATTACH_TICKET_TTL_MS,
     now,
@@ -166,7 +185,7 @@ export async function createRelayHttpServer(
       workspacePath: target.workspacePath,
       ...(target.workspaceIdentity ? { workspaceIdentity: target.workspaceIdentity } : {}),
       workspaceKey: target.workspaceKey,
-      expiresAt: grant.expiresAt,
+      ...(Number.isFinite(grant.expiresAt) ? { expiresAt: grant.expiresAt } : {}),
     });
   });
   app.use("/ws/host-control", async (context, next) => {
@@ -280,13 +299,15 @@ export async function createRelayHttpServer(
               target: grantRequest.data.target,
               deviceId: session.deviceId,
             });
+            persistGrantsState();
             ws.send(
               JSON.stringify({
                 type: "relay-issue-grant-response",
                 requestId: grantRequest.data.requestId,
                 ok: true,
                 grantId: grant.id,
-                expiresAt: grant.expiresAt,
+                // 长期有效（Infinity）不带 expiresAt：协议层省略该字段，桌面 UI 显示长期有效。
+                ...(Number.isFinite(grant.expiresAt) ? { expiresAt: grant.expiresAt } : {}),
               }),
             );
             return;
@@ -382,8 +403,8 @@ export async function createRelayHttpServer(
         // 与 /ws/host-attach 一致：升级回调里从 URL 恢复 id，不依赖 param 绑定。
         const grantId = new URL(context.req.url).pathname.split("/").pop() ?? "";
         const grant = context.get("resolvedGrant");
-        // 闲置 TTL 每次接入都从当前时刻重算：首次接入即脱离「签发后 10 分钟未用」窗口。
-        // close 时再续一次，闲置从最后一次断开起算，避免长连接跨过 TTL 后刷新被拒。
+        // 闲置上限每次接入都从当前时刻重算（部署方设置上限时生效；Infinity = 永不过期）。
+        // close 时再续一次，闲置从最后一次断开起算，避免长连接跨过上限后刷新被拒。
         grants.touch(grantId, grantActiveIdleTtlMs);
         ws.on("close", () => {
           grants.touch(grantId, grantActiveIdleTtlMs);

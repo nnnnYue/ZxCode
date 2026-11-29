@@ -21,7 +21,8 @@ interface MobileRelaySettingsSectionProps {
 
 interface GrantState {
   url: string;
-  expiresAt: number;
+  /** 缺省 = 长期有效（relay 未设有效期上限），不进入倒计时/过期判定。 */
+  expiresAt?: number;
   qrDataUrl: string;
 }
 
@@ -138,7 +139,7 @@ export function MobileRelaySettingsSection({
       if (requestSeq !== grantRequestSeqRef.current) return;
       setGrant({
         url: result.url,
-        expiresAt: result.expiresAt ?? Date.now() + 10 * 60_000,
+        expiresAt: result.expiresAt,
         qrDataUrl,
       });
     } catch {
@@ -153,7 +154,8 @@ export function MobileRelaySettingsSection({
   }, [intl, platform, remoteSessionId, workspaceIdentity, workspacePath]);
 
   const grantRemainingSeconds = useGrantCountdown(grant?.expiresAt);
-  const grantExpired = grant !== null && grantRemainingSeconds <= 0;
+  const grantExpired =
+    grant !== null && grant.expiresAt !== undefined && grantRemainingSeconds <= 0;
   const connectionDirty =
     serverUrlDraft.trim() !== (relaySettings?.serverUrl ?? "") ||
     tokenDraft.trim() !== (relaySettings?.token ?? "");
@@ -275,10 +277,12 @@ export function MobileRelaySettingsSection({
                   <div className="text-ui-base text-foreground-subtle">
                     {grantExpired
                       ? intl.formatMessage({ id: "settings.mobileRelay.grantExpired" })
-                      : intl.formatMessage(
-                          { id: "settings.mobileRelay.grantCountdown" },
-                          { seconds: grantRemainingSeconds },
-                        )}
+                      : grant.expiresAt === undefined
+                        ? intl.formatMessage({ id: "settings.mobileRelay.grantPersistent" })
+                        : intl.formatMessage(
+                            { id: "settings.mobileRelay.grantCountdown" },
+                            { seconds: grantRemainingSeconds },
+                          )}
                   </div>
                 </div>
               </div>

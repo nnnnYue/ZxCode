@@ -7340,9 +7340,11 @@ const ruRU: Record<string, string> = {
   "webRemoteControl.relay.status.error": "Relay connection failed: {error}",
   "webRemoteControl.relay.regenerate": "Regenerate",
   "webRemoteControl.relay.expired": "Link expired. Regenerate to continue.",
+  "webRemoteControl.relay.noExpiry":
+    "Ссылка бессрочная и работает после обновления страницы и на нескольких устройствах. Не делитесь ею.",
   "webRemoteControl.relay.expiresIn": "Link expires in {minutes} min if not opened",
   "webRemoteControl.relay.expiresHint":
-    "Link expires 10 min after issue if unopened; after opening it stays valid through 24h idle windows, shared across refreshes and devices.",
+    "Ссылка действует бессрочно и работает после обновления и на нескольких устройствах. Обращайтесь с ней как с учётными данными.",
   "webRemoteControl.relay.generateFailed": "Failed to generate access link",
   "webRemoteControl.relay.generateFailedWith": "Failed to generate access link: {error}",
   "webRemoteControl.mobileHome.title": "ZxCode remote control",
@@ -7476,6 +7478,8 @@ const ruRU: Record<string, string> = {
   "settings.mobileRelay.regenerate": "Regenerate",
   "settings.mobileRelay.grantCountdown": "Expires in {seconds}s",
   "settings.mobileRelay.grantExpired": "Link expired; regenerate to continue",
+  "settings.mobileRelay.grantPersistent":
+    "Ссылка действует бессрочно; храните её в безопасности (владелец ссылки получает доступ к рабочему пространству)",
   "settings.mobileRelay.grantFailed": "Failed to generate authorization link",
   "settings.mobileRelay.grantNoWorkspace": "No active workspace found for authorization",
   "chat.toolCall.explore.bucket.file.other": "files",

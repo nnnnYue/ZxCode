@@ -74,4 +74,30 @@ describe("one-time ticket store", () => {
     expect(store.touch(undefined, 60_000)).toBeNull();
     expect(store.touch("no-such-ticket", 60_000)).toBeNull();
   });
+
+  it("restore/snapshot：支持按原 id 恢复与全量导出（持久化用）", () => {
+    let current = 20_000;
+    const store = createOneTimeTicketStore<string>({
+      // Infinity TTL = 长期票据（grant 默认语义）。
+      ttlMs: Number.POSITIVE_INFINITY,
+      now: () => current,
+      createTicket: () => `t-${current++}`,
+    });
+    const live = store.issue("persisted");
+
+    store.restore("restored-1", "from-disk", 30_000);
+    current += 31_000;
+    // 恢复的已过期条目不可用；长期票据跨任意时间仍可用。
+    expect(store.peek("restored-1")).toBeNull();
+    expect(store.peek(live.id)?.payload).toBe("persisted");
+
+    store.restore("restored-2", "fresh", current + 60_000);
+    const snapshot = store.snapshot();
+    expect(snapshot.map((ticket) => ticket.id).sort()).toEqual(
+      ["restored-2", live.id].sort(),
+    );
+    expect(snapshot.find((ticket) => ticket.id === live.id)?.expiresAt).toBe(
+      Number.POSITIVE_INFINITY,
+    );
+  });
 });

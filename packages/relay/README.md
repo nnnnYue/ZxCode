@@ -14,15 +14,15 @@
   │ ←———————— SocketProtocol 帧端到端字节管道（relay 不解析）——————————→ │ / attachRemoteWorkspaceSessionHost
 ```
 
-鉴权模型：deployment token（可选，`ZXCODE_RELAY_TOKEN`）保护桌面控制连接；手机侧使用 grant 授权链接，**链接即凭证**——grant 只校验不消费，同一链接在失效前可被刷新页面与多台设备重复使用。
+鉴权模型：deployment token（可选，`ZXCODE_RELAY_TOKEN`）保护桌面控制连接；手机侧使用 grant 授权链接，**链接即凭证且长期有效**——grant 只校验不消费，无时间上限（刷新页面、闲置后重开、多台设备共用同一链接均可），落盘持久化后 relay 重启也不失效。安全代价：链接等同长期凭证，泄露窗口等于链接寿命，请勿把链接贴到公开渠道。
 
 **多桌面接入**：relay 按 deviceId 支持多台桌面同时连接。授权链接绑定签发它的桌面——手机打开链接后只会路由到签发桌面，其他桌面不可见也不参与；某台桌面离线只影响它自己名下的链接（手机侧提示对应桌面离线），其他桌面与链接照常工作。同一台桌面重启后以相同 deviceId 重连即顶替自己的旧会话（自愈）。注意：同一台机器跑多个桌面实例需使用不同的数据目录，否则 deviceId 相同会互相顶替。
 
-- 签发后 10 分钟内没有任何接入即失效；
-- 首次接入后切换为闲置窗口（默认 24 小时），每次手机连接建立/断开都从当前时刻重算，期间持续使用则一直有效；
-- 过期后 grant 不允许复活，需要重新签发。
+- 默认**长期有效**（无时间上限）：生成后可随时打开，长期闲置后刷新浏览器仍可连接；
+- 公网部署可用 `ZXCODE_RELAY_GRANT_UNUSED_TTL_MS`（未使用上限）/ `ZXCODE_RELAY_GRANT_IDLE_TTL_MS`（首次接入后闲置上限，每次连接建立/断开重算）自设有效期；
+- 超限后 grant 不允许复活，需要重新签发。
 
-代价：授权链接在闲置窗口内等同长期凭证，泄露窗口与闲置时长一致，请勿把链接贴到公开渠道。
+代价：授权链接等同长期凭证，泄露窗口等于链接寿命，请勿把链接贴到公开渠道。
 
 ## 部署
 
@@ -75,17 +75,20 @@ pnpm --filter @zcode/relay run build                 # relay 单文件产物
 # 替换后重启 relay 进程
 ```
 
-注意：grant 票据只存在于 relay 内存中，**relay 重启后所有已签发的授权链接立即失效**，需重新扫码/生成。桌面端控制连接会按指数退避自动重连，无需重启桌面端。
+注意：grant 默认落盘持久化（`ZXCODE_RELAY_STATE_FILE`，默认 `<cwd>/.zxcode-relay-grants.json`），**relay 重启后已签发的授权链接继续有效**，手机端重开链接即可恢复；`ZXCODE_RELAY_STATE_FILE=off` 或文件丢失时链接失效，需重新扫码/生成。该文件等同长期凭证库（内含 attach target 与 deviceId），请与部署密钥同等保护。桌面端控制连接会按指数退避自动重连，无需重启桌面端。
 
 ## 环境变量
 
-| 变量                                             | 默认           | 说明                                                                         |
-| ------------------------------------------------ | -------------- | ---------------------------------------------------------------------------- |
-| `ZXCODE_RELAY_HOST`                              | `0.0.0.0`      | 监听地址                                                                     |
-| `ZXCODE_RELAY_PORT`                              | `8787`         | 监听端口                                                                     |
-| `ZXCODE_RELAY_TOKEN`                             | （空）         | deployment token；设置后桌面控制连接必须携带 `Authorization: Bearer <token>` |
-| `ZXCODE_RELAY_WEB_ROOT`                          | （内置引导页） | 手机静态页面根目录（`packages/web` 构建产物）                                |
-| `ZXCODE_RELAY_TLS_CERT` / `ZXCODE_RELAY_TLS_KEY` | （空）         | 预留；当前版本建议由 nginx/caddy 终结 TLS                                    |
+| 变量                                             | 默认                             | 说明                                                                         |
+| ------------------------------------------------ | -------------------------------- | ---------------------------------------------------------------------------- |
+| `ZXCODE_RELAY_HOST`                              | `0.0.0.0`                        | 监听地址                                                                     |
+| `ZXCODE_RELAY_PORT`                              | `8787`                           | 监听端口                                                                     |
+| `ZXCODE_RELAY_TOKEN`                             | （空）                           | deployment token；设置后桌面控制连接必须携带 `Authorization: Bearer <token>` |
+| `ZXCODE_RELAY_WEB_ROOT`                          | （内置引导页）                   | 手机静态页面根目录（`packages/web` 构建产物）                                |
+| `ZXCODE_RELAY_STATE_FILE`                        | `<cwd>/.zxcode-relay-grants.json` | grant 落盘文件（重启后链接继续有效）；`off` 关闭持久化                        |
+| `ZXCODE_RELAY_GRANT_UNUSED_TTL_MS`              | （不设限）                       | 未使用 grant 有效期上限（毫秒）；默认长期有效                                |
+| `ZXCODE_RELAY_GRANT_IDLE_TTL_MS`                | （不设限）                       | 首次接入后闲置有效期上限（毫秒，每次连接建立/断开重算）；默认长期有效        |
+| `ZXCODE_RELAY_TLS_CERT` / `ZXCODE_RELAY_TLS_KEY` | （空）                           | 预留；当前版本建议由 nginx/caddy 终结 TLS                                    |
 
 ## TLS
 
@@ -114,7 +117,7 @@ caddy 等效配置：`relay.example.com { reverse_proxy 127.0.0.1:8787 }`（自�
 
 relay 运营者可以看到手机与桌面之间的 RPC 字节流（等效于网络接入点）。请将 relay 部署在自己信任的服务器并启用 TLS；deployment token 防止他人把桌面连到你的 relay。
 
-手机侧的 grant 链接在闲置窗口内等同长期凭证（见上文鉴权模型），泄露窗口等于闲置时长；如需更短的有效期可缩短闲置窗口，或在不再使用时让桌面端停用 relay。
+手机侧的 grant 链接默认长期有效（见上文鉴权模型），等同长期凭证；grant 落盘文件（`ZXCODE_RELAY_STATE_FILE`）同样需要保护。如需更短的有效期可设置 `ZXCODE_RELAY_GRANT_UNUSED_TTL_MS` / `ZXCODE_RELAY_GRANT_IDLE_TTL_MS`，或在不再使用时让桌面端停用 relay。
 
 ## 测试
 

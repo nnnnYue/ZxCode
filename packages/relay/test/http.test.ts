@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { once } from "node:events";
+import { existsSync } from "node:fs";
+import { rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { randomUUID } from "node:crypto";
 import WebSocket from "ws";
 import { createRelayHttpServer, type RelayHttpServer } from "../src/http.js";
 import {
@@ -226,7 +231,8 @@ describe("relay http server", () => {
       const grant = await control.requestGrant("req-1");
       expect(grant.ok).toBe(true);
       expect(grant.grantId).toBeTruthy();
-      expect(grant.expiresAt!).toBeGreaterThan(Date.now());
+      // 默认长期有效：不带 expiresAt（协议层省略该字段）。
+      expect(grant.expiresAt).toBeUndefined();
 
       const phone = new WebSocket(`ws://127.0.0.1:${relay.port}/ws/remote/${grant.grantId}`);
       const phoneReceived: Buffer[] = [];
@@ -355,7 +361,7 @@ describe("relay http server", () => {
     }
   });
 
-  it("grant 未使用超时失效：签发后超过 TTL 无接入即拒绝", async () => {
+  it("grant 默认长期有效：远超任何历史 TTL 的时间后仍可接入", async () => {
     let current = Date.now();
     const relay = await createRelayHttpServer({
       host: "127.0.0.1",
@@ -365,8 +371,46 @@ describe("relay http server", () => {
     });
     try {
       const control = await openControl(relay);
+      const grant = await control.requestGrant("req-never-expire");
+      current += 400 * 24 * 60 * 60_000;
+
+      // 默认（未设上限）没有时间失效：bootstrap 可读且不带 expiresAt，手机仍可接入。
+      const bootstrap = await fetch(
+        `http://127.0.0.1:${relay.port}/api/remote/bootstrap/${grant.grantId}`,
+      );
+      expect(bootstrap.status).toBe(200);
+      expect((await bootstrap.json())).not.toHaveProperty("expiresAt");
+      const phone = new WebSocket(`ws://127.0.0.1:${relay.port}/ws/remote/${grant.grantId}`);
+      await once(phone, "open");
+      await control.next<RelayAttachRequest>(
+        (m) => (m as { type?: string }).type === "relay-attach-request",
+      );
+      phone.close();
+      control.ws.close();
+    } finally {
+      await relay.close();
+    }
+  });
+
+  it("部署方设置上限：签发后超过未使用 TTL 无接入即拒绝", async () => {
+    let current = Date.now();
+    const relay = await createRelayHttpServer({
+      host: "127.0.0.1",
+      port: 0,
+      grantTtlMs: 10 * 60_000,
+      now: () => current,
+      logger: silentLogger,
+    });
+    try {
+      const control = await openControl(relay);
       const grant = await control.requestGrant("req-expire-unused");
-      current += 11 * 60_000;
+      // 上限内仍可用。
+      current += 9 * 60_000;
+      const within = await fetch(
+        `http://127.0.0.1:${relay.port}/api/remote/bootstrap/${grant.grantId}`,
+      );
+      expect(within.status).toBe(200);
+      current += 2 * 60_000;
       const bootstrap = await fetch(
         `http://127.0.0.1:${relay.port}/api/remote/bootstrap/${grant.grantId}`,
       );
@@ -379,13 +423,14 @@ describe("relay http server", () => {
     }
   });
 
-  it("接入后切换为闲置窗口：超出签发 TTL 仍有效，闲置超过窗口才失效", async () => {
+  it("设置闲置上限：接入后切换为闲置窗口，闲置超过上限才失效", async () => {
     let current = Date.now();
-    // 闲置窗口取 15min：足够跨越「签发后 10 分钟未使用」的默认窗口，便于断言切换语义。
+    // 闲置上限取 15min：足够跨越 10min 的未使用上限，便于断言切换语义。
     const idleTtlMs = 15 * 60_000;
     const relay = await createRelayHttpServer({
       host: "127.0.0.1",
       port: 0,
+      grantTtlMs: 10 * 60_000,
       grantActiveIdleTtlMs: idleTtlMs,
       now: () => current,
       logger: silentLogger,
@@ -404,13 +449,13 @@ describe("relay http server", () => {
       await waitFor(() => phone.readyState === WebSocket.CLOSED);
       current += 11 * 60_000;
 
-      // 已远超「签发后 10 分钟未使用」窗口，但闲置窗口（接入时重算）内 bootstrap 仍可读。
+      // 已远超「签发后 10 分钟未使用」上限，但闲置窗口（接入时重算）内 bootstrap 仍可读。
       const bootstrap = await fetch(
         `http://127.0.0.1:${relay.port}/api/remote/bootstrap/${grant.grantId}`,
       );
       expect(bootstrap.status).toBe(200);
 
-      // 闲置超过窗口：拒绝且不允许复活。
+      // 闲置超过上限：拒绝且不允许复活。
       current += idleTtlMs + 60_000;
       const expired = await fetch(
         `http://127.0.0.1:${relay.port}/api/remote/bootstrap/${grant.grantId}`,
@@ -421,6 +466,85 @@ describe("relay http server", () => {
       control.ws.close();
     } finally {
       await relay.close();
+    }
+  });
+
+  it("grant 落盘持久化：relay 重启后同一链接继续有效", async () => {
+    const stateFile = join(tmpdir(), `zxcode-relay-test-${randomUUID()}.json`);
+    try {
+      let grantId = "";
+      {
+        const relay = await createRelayHttpServer({
+          host: "127.0.0.1",
+          port: 0,
+          grantStateFile: stateFile,
+          logger: silentLogger,
+        });
+        const control = await openControl(relay);
+        const grant = await control.requestGrant("req-persist");
+        grantId = grant.grantId as string;
+        // 落盘是签发后的异步旁路：等文件出现再关停，避免竞态。
+        await waitFor(() => existsSync(stateFile));
+        control.ws.close();
+        await relay.close();
+      }
+      // 重启（新实例）：落盘 grant 恢复，同一 grantId 仍可 bootstrap 与接入。
+      const relay = await createRelayHttpServer({
+        host: "127.0.0.1",
+        port: 0,
+        grantStateFile: stateFile,
+        logger: silentLogger,
+      });
+      try {
+        const bootstrap = await fetch(
+          `http://127.0.0.1:${relay.port}/api/remote/bootstrap/${grantId}`,
+        );
+        expect(bootstrap.status).toBe(200);
+        expect(await bootstrap.json()).toMatchObject({
+          workspacePath: TARGET.workspacePath,
+          workspaceKey: TARGET.workspaceKey,
+        });
+        const control = await openControl(relay);
+        const phone = new WebSocket(`ws://127.0.0.1:${relay.port}/ws/remote/${grantId}`);
+        await once(phone, "open");
+        const attachRequest = await control.next<RelayAttachRequest>(
+          (m) => (m as { type?: string }).type === "relay-attach-request",
+        );
+        expect(attachRequest.target).toEqual(TARGET);
+        phone.close();
+        control.ws.close();
+      } finally {
+        await relay.close();
+      }
+    } finally {
+      await rm(stateFile, { force: true });
+    }
+  });
+
+  it("grant 落盘文件损坏：按空状态启动，不影响新签发", async () => {
+    const stateFile = join(tmpdir(), `zxcode-relay-test-${randomUUID()}.json`);
+    await writeFile(stateFile, "{not-json", "utf8");
+    try {
+      const relay = await createRelayHttpServer({
+        host: "127.0.0.1",
+        port: 0,
+        grantStateFile: stateFile,
+        logger: silentLogger,
+      });
+      try {
+        const control = await openControl(relay);
+        const grant = await control.requestGrant("req-corrupt-file");
+        expect(grant.ok).toBe(true);
+        const bootstrap = await fetch(
+          `http://127.0.0.1:${relay.port}/api/remote/bootstrap/${grant.grantId}`,
+        );
+        expect(bootstrap.status).toBe(200);
+        control.ws.close();
+      } finally {
+        await relay.close();
+      }
+    } finally {
+      await rm(stateFile, { force: true });
     }
   });
 

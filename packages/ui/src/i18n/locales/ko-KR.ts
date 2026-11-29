@@ -7220,9 +7220,11 @@ const koKR: Record<string, string> = {
   "webRemoteControl.relay.status.error": "Relay connection failed: {error}",
   "webRemoteControl.relay.regenerate": "Regenerate",
   "webRemoteControl.relay.expired": "Link expired. Regenerate to continue.",
+  "webRemoteControl.relay.noExpiry":
+    "이 링크는 만료되지 않으며 새로고침과 여러 기기에서 사용할 수 있습니다. 외부에 공유하지 마세요.",
   "webRemoteControl.relay.expiresIn": "Link expires in {minutes} min if not opened",
   "webRemoteControl.relay.expiresHint":
-    "Link expires 10 min after issue if unopened; after opening it stays valid through 24h idle windows, shared across refreshes and devices.",
+    "링크는 무기한 유효하며 새로고침과 여러 기기에서 함께 사용할 수 있습니다. 자격 증명처럼 안전하게 보관하세요.",
   "webRemoteControl.relay.generateFailed": "Failed to generate access link",
   "webRemoteControl.relay.generateFailedWith": "Failed to generate access link: {error}",
   "webRemoteControl.mobileHome.title": "ZxCode remote control",
@@ -7356,6 +7358,8 @@ const koKR: Record<string, string> = {
   "settings.mobileRelay.regenerate": "Regenerate",
   "settings.mobileRelay.grantCountdown": "Expires in {seconds}s",
   "settings.mobileRelay.grantExpired": "Link expired; regenerate to continue",
+  "settings.mobileRelay.grantPersistent":
+    "링크는 무기한 유효합니다. 이 링크를 가진 사람은 워크스페이스에 접근할 수 있으니 안전하게 보관하세요.",
   "settings.mobileRelay.grantFailed": "Failed to generate authorization link",
   "settings.mobileRelay.grantNoWorkspace": "No active workspace found for authorization",
   "chat.toolCall.explore.bucket.file.other": "files",
