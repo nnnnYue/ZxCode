@@ -1,6 +1,6 @@
 ---
 name: control-browser
-description: "Use when opening, navigating, inspecting, testing, clicking, typing, filling, screenshotting, or verifying web pages and local HTTP targets (localhost, 127.0.0.1, ::1) inside ZxCode, including browser/web-UI automation, rendered-page scraping, frontend checks, and visible page-state reading. Prefer this over Computer Use for anything that stays inside a web page, unless the user explicitly asks for Computer Use. Main agent only."
+description: "Use when opening, navigating, inspecting, testing, clicking, typing, filling, screenshotting, or verifying web pages and local HTTP targets (localhost, 127.0.0.1, ::1) inside ZCode, including browser/web-UI automation, rendered-page scraping, frontend checks, and visible page-state reading. Prefer this over Computer Use for anything that stays inside a web page, unless the user explicitly asks for Computer Use. Main agent only."
 ---
 
 # Browser automation (agent.browsers)
@@ -15,13 +15,13 @@ The browser registry is driven from the Node REPL MCP `js` tool. In this environ
 
 ## Bootstrap every JavaScript call
 
-The `browser-client` module is the browser entry point and is available at `scripts/browser-client.mjs` under this plugin's root. Resolve that root only from `process.env.ZXCODE_PLUGIN_ROOT` (with `CLAUDE_PLUGIN_ROOT` as a compatibility fallback), then convert the joined path with `pathToFileURL`. Never derive the plugin root from this skill's base directory or leave a synthetic root placeholder for the model to resolve. If the host root is unavailable or the resolved module cannot be imported, stop and report the exact setup error.
+The `browser-client` module is the browser entry point and is available at `scripts/browser-client.mjs` under this plugin's root. Resolve that root only from `process.env.ZCODE_PLUGIN_ROOT` (with `CLAUDE_PLUGIN_ROOT` as a compatibility fallback), then convert the joined path with `pathToFileURL`. Never derive the plugin root from this skill's base directory or leave a synthetic root placeholder for the model to resolve. If the host root is unavailable or the resolved module cannot be imported, stop and report the exact setup error.
 
 Initialize at the start of every `mcp__node_repl__js` call that uses the browser. The bootstrap deliberately does not select a backend; apply the user's existing backend choice or the selection rules below after setup.
 
 ```js
 const browserPluginRoot =
-  process.env.ZXCODE_PLUGIN_ROOT ?? process.env.CLAUDE_PLUGIN_ROOT;
+  process.env.ZCODE_PLUGIN_ROOT ?? process.env.CLAUDE_PLUGIN_ROOT;
 if (!browserPluginRoot) {
   throw new Error("Browser plugin root is unavailable in the node_repl host");
 }
@@ -36,7 +36,7 @@ await setupBrowserRuntime({ globals: globalThis });
 
 Run setup and all later browser calls through `mcp__node_repl__js`, passing JavaScript as the `code` argument. The tool has no `command` parameter.
 
-Backend types are `iab`, `extension`, and `cdp`; Playwright is a tab API surface, not a backend. Always use `await agent.browsers.list()` as the availability source. Desktop normally reports IAB; a CLI explicitly started with `--browser-use=headless` reports managed Chromium as `cdp`. Headless is a CDP launch mode, not a backend type. Never claim Chrome extension or CDP support when that descriptor is absent, and never silently substitute IAB after the user explicitly selected another backend.
+Backend types are `iab`, `extension`, and `cdp`; Playwright is a tab API surface, not a backend. Always use `await agent.browsers.list()` as the availability source. Desktop normally reports IAB, and also reports one `extension` browser for each of the user's own Chrome or Edge profiles connected through the ZCode Browser Bridge extension; its `metadata.browserName` (`Google Chrome`, `Microsoft Edge`) says which browser it is, and it uses that browser's profile and sign-ins. A CLI explicitly started with `--browser-use=headless` reports managed Chromium as `cdp`. Headless is a CDP launch mode, not a backend type. Never claim Chrome extension or CDP support when that descriptor is absent, and never silently substitute IAB after the user explicitly selected another backend.
 
 User-facing progress should stay non-technical: describe it as "opening the browser" / "checking the page", not "Node REPL", "CDP", or "webview".
 
@@ -49,12 +49,25 @@ It can tell you which visible page to inspect, but it is not evidence that the u
 
 In the first browser call, run the bootstrap, select the backend, and emit the complete API guide in one go. On later fresh calls, run the bootstrap and repeat only the same backend selection; the API guide remains in model context and does not need to be emitted again. Never create an `iab` alias and then call `browser.*`.
 
-If the user explicitly asks for ZxCode's in-app browser:
+If the user explicitly asks for ZCode's in-app browser:
 
 ```js
 const browser = await agent.browsers.get("iab");
 nodeRepl.write(await browser.documentation());
 ```
+
+If the user explicitly asks to use their own Chrome or Edge (or a task needs a site they are signed in to there and they agreed) and discovery advertises a matching `extension` browser, select it by browser name (`Google Chrome` or `Microsoft Edge`):
+
+```js
+const infos = await agent.browsers.list();
+const target = infos.find(
+  (info) => info.type === "extension" && info.metadata?.browserName === "Google Chrome",
+);
+const browser = await agent.browsers.get(target.id);
+nodeRepl.write(await browser.documentation());
+```
+
+If the user asks for their Chrome or Edge but discovery has no matching `extension` browser, say that it is not connected and point them to Settings → Browser Use → Default browser (Chinese UI: 设置 → 浏览器控制 → 默认浏览器). Do not open the in-app browser or the other browser instead.
 
 If the user explicitly asks for the CLI-managed headless browser and discovery advertises `cdp`:
 
@@ -79,9 +92,11 @@ nodeRepl.write(await browser.documentation());
 
 Do not slice, truncate, or summarize it. Only if the tool output itself reports truncation may you read it in smaller chunks. It documents every default method, the Playwright DOM snapshot→locator workflow, the ref/cua/dom_cua compatibility paths, and safety rules. Screenshot instructions are intentionally lookup-only and must not be loaded unless the visual branch below applies.
 
+`getForUrl()` and `getDefault()` follow the user's "Default browser" setting. When it is Chrome or Edge, they select only that browser's `extension` (local URLs too), and throw `backend_unavailable` if it is not connected. Then tell the user to connect it as described above and stop; do not switch to the in-app browser or the other browser unless the user explicitly asks for it.
+
 ## Core workflow
 
-1. Start every browser `js` call with the bootstrap, then assign the selected backend to a local `browser` binding. If the user explicitly asks for ZxCode's in-app browser, use `const browser = await agent.browsers.get("iab")`. If they explicitly ask for Chrome, use `await agent.browsers.get("extension")` only when the runtime advertises it. For an unspecified target URL use `await agent.browsers.getForUrl(url)`; with no URL/backend preference use `await agent.browsers.getDefault()`.
+1. Start every browser `js` call with the bootstrap, then assign the selected backend to a local `browser` binding. If the user explicitly asks for ZCode's in-app browser, use `const browser = await agent.browsers.get("iab")`. If they explicitly ask for Chrome or Edge, use `await agent.browsers.get(id)` with the matching `extension` browser's id only when the runtime advertises it. For an unspecified target URL use `await agent.browsers.getForUrl(url)`; with no URL/backend preference use `await agent.browsers.getDefault()`.
 2. `browser.tabs.new()` automatically opens and activates the IAB pane so the user can see browser use. Use the advertised visibility capability only when the task explicitly needs to hide the pane or show it again.
 3. At the start of every logical tab operation batch, make a dedicated JS call whose result is the complete
    `await browser.tabs.list()` array, so the model sees all current ids, URLs, titles, and the active marker. Only in
@@ -120,7 +135,7 @@ Do not slice, truncate, or summarize it. Only if the tool output itself reports 
    ```
 
    Return `{ controlledTabs, userTabs }` as that cell's final result so the model makes one decision from both lists. Do not return the controlled list first or decide whether to query user tabs from its contents. Match both lists by verified id/url/title, then in the next cell activate the matching controlled tab or claim a matching user tab. Only after the source page and the combined tab observation all fail to show the expected effect may you take a fresh snapshot and choose a new locator. **Do not request a DOM snapshot and a screenshot both by default.**
-8. Browser tabs persist for the lifetime of the current ZxCode process unless you explicitly call `tab.close()` or
+8. Browser tabs persist for the lifetime of the current ZCode process unless you explicitly call `tab.close()` or
    the user closes them. Use `browser.tabs.finalize({ keep })` only to mark listed pages as `deliverable` or
    `handoff`; omitting a tab from `keep` does not close it. Do not close research/source tabs merely because the
    turn is ending.

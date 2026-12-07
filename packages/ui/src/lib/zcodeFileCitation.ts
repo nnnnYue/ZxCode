@@ -3,6 +3,10 @@ import {
   findAssistantDirectivePrefixStart,
   findMarkdownCodeRanges,
   findUnclosedAssistantDirectiveStart,
+  MODEL_TOLERANT_DIRECTIVE_NAMES,
+  MODEL_TOLERANT_DIRECTIVE_PREFIX_OPTIONS,
+  MODEL_TOLERANT_DIRECTIVE_SYNTAX,
+  ZCODE_FILE_CITATION_DIRECTIVE_NAME,
 } from "@/lib/assistantDirectiveParser.js";
 
 export type ZCodeFileCitationPreviewKind = "docx" | "xlsx" | "pptx" | "pdf" | "video" | "audio";
@@ -55,19 +59,12 @@ const PREVIEW_EXTENSION_TO_KIND: Readonly<Record<string, ZCodeFileCitationPrevie
   ".webm": "video",
   ".weba": "audio",
 };
-const ZXCODE_FILE_CITATION_DIRECTIVE_NAME = "zxcode-file-citation";
-const ZXCODE_FILE_CITATION_SINGLE_COLON_PREFIX_LENGTH = ":zcode".length;
-const ZXCODE_FILE_CITATION_SYNTAX = {
-  allowSingleColon: true,
-  allowSmartQuotes: true,
-  allowTripleColon: true,
-} as const;
 
 export function extractZCodeFileCitationDirectives(content: string): ZCodeFileCitationDirective[] {
   return extractAssistantDirectives(
     content,
-    ZXCODE_FILE_CITATION_DIRECTIVE_NAME,
-    ZXCODE_FILE_CITATION_SYNTAX,
+    ZCODE_FILE_CITATION_DIRECTIVE_NAME,
+    MODEL_TOLERANT_DIRECTIVE_SYNTAX,
   ).map((directive) => ({
     start: directive.start,
     end: directive.end,
@@ -109,20 +106,16 @@ export function projectZCodeFileCitations(
   const protectedRanges = findMarkdownCodeRanges(content);
   const unclosedStart = findUnclosedAssistantDirectiveStart(
     content,
-    ZXCODE_FILE_CITATION_DIRECTIVE_NAME,
+    ZCODE_FILE_CITATION_DIRECTIVE_NAME,
     protectedRanges,
-    ZXCODE_FILE_CITATION_SYNTAX,
+    MODEL_TOLERANT_DIRECTIVE_SYNTAX,
   );
   if (unclosedStart === null) {
     const prefixStart = findAssistantDirectivePrefixStart(
       content,
-      ["code-comment", ZXCODE_FILE_CITATION_DIRECTIVE_NAME],
+      MODEL_TOLERANT_DIRECTIVE_NAMES,
       protectedRanges,
-      {
-        minimumSingleColonPrefixLength: ZXCODE_FILE_CITATION_SINGLE_COLON_PREFIX_LENGTH,
-        singleColonDirectiveNames: [ZXCODE_FILE_CITATION_DIRECTIVE_NAME],
-        tripleColonDirectiveNames: [ZXCODE_FILE_CITATION_DIRECTIVE_NAME],
-      },
+      MODEL_TOLERANT_DIRECTIVE_PREFIX_OPTIONS,
     );
     return prefixStart === null
       ? { visibleText: content }

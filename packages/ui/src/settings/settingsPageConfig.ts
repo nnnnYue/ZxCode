@@ -1,4 +1,8 @@
 import {
+  Archive,
+  Share2,
+  Folders,
+  FolderGit2,
   Monitor,
   Moon,
   Settings,
@@ -7,9 +11,8 @@ import {
   Package,
   Bot,
   Palette,
-  Folders,
-  Archive,
   Sun,
+  BarChart3,
   Terminal,
   AlarmClock,
   Anchor,
@@ -18,10 +21,10 @@ import {
   Globe2,
   Cable,
   WandSparkles,
+  HardDrive,
   Keyboard,
   FileSearch,
-  Smartphone,
-  BarChart3,
+  RefreshCw,
   User,
 } from "lucide-react";
 import { isSettingsSectionEnabled, type SettingsSectionId } from "@/lib/settingsNavigation.js";
@@ -78,8 +81,8 @@ const BASE_SETTINGS_SECTIONS: SettingsSectionDefinition[] = [
     titleId: "settings.modelProviderTitle",
     groupId: "basics",
   },
-  // 个性化（用户自定义指令）是 Agent 能力组的第一项：编辑 ~/.zxcode/AGENTS.md，
-  // 对所有后续会话生效（spec：specs/settings-personalization-backfill.md）。
+  // 个性化（用户自定义指令）是 Agent 能力组的第一项：编辑 ~/.zcode/AGENTS.md，
+  // 对所有会话生效（spec：docs/ui/settings-personalization.md）。
   {
     id: "personalization",
     icon: User,
@@ -147,13 +150,6 @@ const BASE_SETTINGS_SECTIONS: SettingsSectionDefinition[] = [
     titleId: "settings.browser.title",
     groupId: "basics",
   },
-  // 手机远控紧跟「浏览器」：同属远程操控入口，自部署 relay 的连接与授权都收在这里。
-  {
-    id: "mobileRelay",
-    icon: Smartphone,
-    titleId: "settings.mobileRelay.title",
-    groupId: "basics",
-  },
   // 电脑控制紧跟「浏览器」：两者都是给 Agent 用的本机操控入口，
   // 放在基础设置里让用户在同一处理解「控制浏览器 / 控制整台电脑」的关系。
   {
@@ -162,39 +158,54 @@ const BASE_SETTINGS_SECTIONS: SettingsSectionDefinition[] = [
     titleId: "settings.computerUse.title",
     groupId: "basics",
   },
-  // 键盘快捷键收纳在基础设置尾部。
+  // 远程设备放在电脑控制下方，保持浏览器与电脑控制两个本机操控入口相邻。
+  {
+    id: "remoteDevices",
+    icon: HardDrive,
+    titleId: "settings.remoteDevicesTitle",
+    contentTitleId: "settings.remoteDevicesTitle",
+    groupId: "basics",
+  },
+  // 键盘快捷键收纳在基础设置尾部，位于远程设备之后。
   {
     id: "shortcuts",
     icon: Keyboard,
     titleId: "settings.shortcuts.title",
     groupId: "basics",
   },
-  // 工作区搜索范围（.zxcodeignore）：面向所有用户的基础工作区行为配置，收在基础设置末尾。
+  // 工作区搜索范围（.zcodeignore）：面向所有用户的基础工作区行为配置，收在基础设置末尾。
   {
     id: "workspaceFileSearch",
     icon: FileSearch,
     titleId: "settings.workspaceFileSearch.title",
     groupId: "basics",
   },
-  // 自定义请求头等用户级自定义项：与网络配置同属高级基础配置，收在基础设置最尾部。
+  // 数据同步是「数据与统计」的第一项（docs/remote/data-sync.md），仅桌面端显示。
   {
-    id: "custom",
-    icon: SlidersHorizontal,
-    titleId: "settings.custom.title",
-    groupId: "basics",
+    id: "dataSync",
+    icon: RefreshCw,
+    titleId: "remoteSync.title",
+    contentTitleId: "remoteSync.title",
+    groupId: "dataAndStats",
   },
-  // 使用统计（App Usage）：只读本地 agent 数据库，无网络链路，独立成组。
   {
     id: "usage",
     icon: BarChart3,
     titleId: "settings.usageTitle",
     groupId: "dataAndStats",
   },
-  // 侧栏换骨架 Phase 3c：项目管理排在归档管理之前（spec 验收 3；上游同序）。
+  // 项目管理排在归档管理之前（docs/superpowers/specs/2026-10-24-project-management.md）。
   {
     id: "projects",
     icon: Folders,
     titleId: "projectManagement.nav",
+    groupId: "dataAndStats",
+  },
+  // 受管 worktree 按设备统一管理，紧跟项目管理（docs/git/worktree.md §3.10），仅桌面端。
+  {
+    id: "worktrees",
+    icon: FolderGit2,
+    titleId: "git.managedWorktree.manage.nav",
     groupId: "dataAndStats",
   },
   {
@@ -203,6 +214,19 @@ const BASE_SETTINGS_SECTIONS: SettingsSectionDefinition[] = [
     titleId: "archives.nav",
     groupId: "dataAndStats",
   },
+  // 分享管理排在归档管理之后，仅桌面端（docs/conversation-share-v1.md「设置页分享管理」）。
+  {
+    id: "shares",
+    icon: Share2,
+    titleId: "conversationShare.manage.nav",
+    groupId: "dataAndStats",
+  },
+  // 暂时隐藏设置页里的 Migration 入口，只保留页面实现，后续可以直接恢复这一项。
+  // {
+  //   id: "migration",
+  //   icon: ArrowLeftRight,
+  //   titleId: "settings.migration.title",
+  // },
 ];
 
 // 兼容既有只读消费者：默认配置代表不带桌面平台能力的 Web 视图；
@@ -247,12 +271,20 @@ export function resolveSettingsSectionForPlatform(
   return visibleSections[0]?.id ?? "general";
 }
 
+export const SETTINGS_SECTION_GROUPS = BASE_SETTINGS_SECTION_GROUPS.map((group) => ({
+  ...group,
+  sections: SETTINGS_SECTIONS.filter((section) => section.groupId === group.id),
+})).filter((group) => group.sections.length > 0);
+
 export type { SettingsSectionId };
 
 /** 依赖本机 Source Server 管理与设备连接的设置页，Web 与手机远控不显示。 */
-// fork 剔除了 remoteDevices/dataSync/shares 分区，当前没有桌面专属设置分区；
-// 保留函数签名供 settings-search 基建与 SettingsPage 使用。
-const DESKTOP_ONLY_SETTINGS_SECTIONS = new Set<SettingsSectionId>([]);
+const DESKTOP_ONLY_SETTINGS_SECTIONS = new Set<SettingsSectionId>([
+  "remoteDevices",
+  "dataSync",
+  "shares",
+  "worktrees",
+]);
 
 export function isSettingsSectionAvailable(
   section: SettingsSectionId,

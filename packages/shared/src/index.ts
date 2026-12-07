@@ -215,6 +215,9 @@ export type {
   ChromeBrowserDataImportError,
   ChromeBrowserDataImportOptions,
   ChromeBrowserDataImportResult,
+  ChromeExtensionBridgeStatus,
+  ChromeExtensionDirectoryOpenResult,
+  BrowserExtensionsPageOpenResult,
   ConnectRemoteRequest,
   FileApplicationInfo,
   FileApplicationTarget,
@@ -357,7 +360,12 @@ export { parseAgentProfileFromMarkdown } from "./subagent-profile-parser.js";
 export * from "./local-ttft/contract.js";
 export * from "./pluginStoreOrdering.js";
 export * from "./session-debug.js";
-export { redactFeedbackText } from "./feedbackPrivacy.js";
+export {
+  isTokenCountKeyName,
+  redactDiagnosticLogText,
+  redactFeedbackText,
+  sanitizeSensitiveLogChunk,
+} from "./feedback-privacy/index.js";
 export { API_KEY_USAGE_SCENE, type ApiKeyCreationUsageScene } from "./api-key-usage-scene.js";
 export {
   isProjectTokenTransportFailureCode,

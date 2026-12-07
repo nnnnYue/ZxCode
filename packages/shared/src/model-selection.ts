@@ -28,7 +28,22 @@ export interface EffectiveModelSelectionResult {
     | "reasoning-level-not-supported";
 }
 
-export const ZXCODE_MODEL_REASONING_SEPARATOR = "$";
+/** 解析时由调用方显式声明的意图；不声明时「缺档位不补」的规则不变。 */
+export interface EffectiveModelSelectionResolveOptions {
+  /**
+   * 这个模型是系统替用户选的（如内置子智能体的默认模型规则），没有用户档位可沿用：
+   * 按「用户主动选模型」的同一规则补该模型的档位。用户已保存的显式选择缺档位时不要传。
+   */
+  readonly completeMissingReasoningLevel?: boolean;
+}
+
+/** 宿主注入给 Agent 的解析能力：把一份 Selection 解析成当前 Registry 下可执行的 Selection。 */
+export type EffectiveModelSelectionResolver = (
+  selection: ModelSelection,
+  options?: EffectiveModelSelectionResolveOptions,
+) => EffectiveModelSelectionResult;
+
+export const ZCODE_MODEL_REASONING_SEPARATOR = "$";
 
 /** UI Picker/legacy CLI 的展示值；不是可逆的 ModelSelection 序列化格式。 */
 export function formatModelPickerValue(selection: ModelSelection | undefined): string {
@@ -36,7 +51,7 @@ export function formatModelPickerValue(selection: ModelSelection | undefined): s
   if (!selection) return "";
   const base = `${selection.providerId}/${selection.modelId}`;
   const reasoningLevel = selection.options?.reasoningLevel;
-  return reasoningLevel ? `${base}${ZXCODE_MODEL_REASONING_SEPARATOR}${reasoningLevel}` : base;
+  return reasoningLevel ? `${base}${ZCODE_MODEL_REASONING_SEPARATOR}${reasoningLevel}` : base;
 }
 
 /** 只解析 Picker/legacy 字符串边界；领域状态与协议必须直接保存 ModelSelection。 */
@@ -48,7 +63,7 @@ export function parseModelPickerValue(value: string): ModelSelection {
   }
   const providerId = normalized.slice(0, providerSeparatorIndex);
   const rawModelId = normalized.slice(providerSeparatorIndex + 1);
-  const reasoningSeparatorIndex = rawModelId.indexOf(ZXCODE_MODEL_REASONING_SEPARATOR);
+  const reasoningSeparatorIndex = rawModelId.indexOf(ZCODE_MODEL_REASONING_SEPARATOR);
   if (reasoningSeparatorIndex <= 0 || reasoningSeparatorIndex >= rawModelId.length - 1) {
     return modelSelectionSchema.parse({ providerId, modelId: rawModelId });
   }

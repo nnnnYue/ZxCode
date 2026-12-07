@@ -4,7 +4,7 @@ import { access, mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs
 import { fileURLToPath } from "node:url";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import type { Readable, Writable } from "node:stream";
-import { isPublicZCodeErrorCode, ZXCODE_VERSION } from "@zcode/shared";
+import { isPublicZCodeErrorCode, ZCODE_VERSION, type PublicZCodeErrorCode } from "@zcode/shared";
 import { prepareServerCredentialFile } from "@zcode/shared/credential-security";
 import { SourceServerWorkspaceAliasRepo } from "@zcode/services/node";
 import {
@@ -37,6 +37,7 @@ import {
 import { DataRootLock } from "./runtime/lock.js";
 import { ReleaseManager } from "./runtime/releaseManager.js";
 import { createUpdateDaemonHandoff } from "./runtime/updateHandoff.js";
+import { UPDATE_CORE_CRASHED_MESSAGE } from "./runtime/updateReadiness.js";
 import {
   acquireUninstallLock,
   describeLockInspection,
@@ -125,8 +126,8 @@ export async function runServerCli(
     const command = parsed.argv[0];
     if (command === "version" || command === "--version") {
       // Bug 原因：Server --version 过去落入 legacy delegate，实际输出取决于旁边的 Agent
-      // zxcode.cjs，Desktop probe 无法稳定判断 Server compatibility。
-      stdout(io, json ? { product: "zcode-server", version: ZXCODE_VERSION } : ZXCODE_VERSION);
+      // zcode.cjs，Desktop probe 无法稳定判断 Server compatibility。
+      stdout(io, json ? { product: "zcode-server", version: ZCODE_VERSION } : ZCODE_VERSION);
       return 0;
     }
     const proxyStdioRequested =
@@ -150,6 +151,9 @@ export async function runServerCli(
       await prepareServerCredentialFile({
         sharedFilePath: layout.sharedCredentialsFile,
         serverFilePath: layout.serverCredentialsFile,
+        // 只有 update 存在由已安装的旧 owner 托管的候选阶段；serve 由当前制品自己执行。
+        candidateHostedByPreV2Owner:
+          command === "update" && (await candidateHostedByPreV2Owner(layout)),
       });
     }
     if (proxyStdioRequested) {
@@ -523,7 +527,7 @@ async function runServe(
         });
       },
     },
-    version: ZXCODE_VERSION,
+    version: ZCODE_VERSION,
     ...(supervisorReleaseId ? { supervisorReleaseId } : {}),
     serviceRegistered,
     onStopped: () => {
@@ -575,10 +579,65 @@ async function requestApplyUpdate(
   layout: ReturnType<typeof resolveServerLayout>,
   force: boolean,
 ): Promise<unknown> {
-  return await requestControl(
-    layout.controlEndpoint,
-    { command: "apply-update", ...(force ? { force: true } : {}) },
-    APPLY_UPDATE_TIMEOUT_MS,
+  try {
+    return await requestControl(
+      layout.controlEndpoint,
+      { command: "apply-update", ...(force ? { force: true } : {}) },
+      APPLY_UPDATE_TIMEOUT_MS,
+    );
+  } catch (error: unknown) {
+    // Bug 原因（ZCT-2125046248573526016）：候选 Core 启动失败时，原因只留在 Supervisor 的
+    // lastExitReason 里，update 只返回这一句，桌面端和工单都看不到新 Core 为什么起不来。
+    // 在线更新时 Supervisor 是旧版本，改不到，所以由执行 update 的 CLI 读回原因。
+    // 只在崩溃路径追加：该字段此时由候选 Core 的终态处理写入，回滚拉起旧 Core 并 ready 不清除它；
+    // ready 超时路径下候选 Core 由回滚停止，不更新该字段，读到的可能是更早的原因。
+    if (!(error instanceof Error) || error.message !== UPDATE_CORE_CRASHED_MESSAGE) throw error;
+    const status = await requestControl(layout.controlEndpoint, { command: "status" })
+      .then((value) => value as { state?: unknown; lastExitReason?: unknown } | null)
+      .catch(() => null);
+    const lastExitReason = status?.lastExitReason;
+    if (typeof lastExitReason !== "string" || !lastExitReason.trim()) throw error;
+    // Bug 原因（评审）：lastExitReason 只有一个槽位。回滚拉起的旧 Core 也崩溃或 ready 超时时，它被
+    // 旧 Core 的原因或 "update-rollback" 覆盖，apply-update 仍返回同一句崩溃原文，原实现照常追加，
+    // 把旧 Core 的原因写成候选 Core 起不来的原因。state=ready 表示回滚的旧 Core 已就绪、没有覆盖该
+    // 字段；其他状态改用带状态的标签，同时带出 Server 已不在服务这一事实。
+    const detail =
+      status?.state === "ready"
+        ? `last exit: ${lastExitReason.trim()}`
+        : `server state after rollback: ${String(status?.state)}, last exit: ${lastExitReason.trim()}`;
+    // 详情可能含 permission denied、ECONNREFUSED 等文本，Desktop 按文本猜类别时会改报其他类别。
+    // 显式带上追加前 Desktop 按 restart 阶段兜底得到的同一类别，详情只用于展示。
+    throw Object.assign(new Error(`${error.message} (${detail})`, { cause: error }), {
+      code: "remote-install-failed" satisfies PublicZCodeErrorCode,
+    });
+  }
+}
+
+/**
+ * 更新候选 Core 是否将由不认识 v2 凭据的 Supervisor 托管；没有已安装制品（首装）时不存在旧 owner。
+ * 只认读到的事实（声明文件可读且没有声明、Supervisor 有应答）：改用自有库不可回退，读不到时不能
+ * 当作旧 owner 在托管。
+ *
+ * Bug 原因（评审）：原实现只看已安装制品的声明。候选阶段只在 Supervisor 在线时存在；离线时 update
+ * 直接切换 current 指针，之后启动的是新制品的 Supervisor，它托管的 Core 能读共享库里的 v2。离线
+ * 更新因此被多余地移到空的自有库，丢失非 allowlist 凭据。修复：还要求 Supervisor 正在应答 control
+ * 请求，与 update 命令自己的在线判定同一标准。不校验应答内容：旧 Supervisor 的 status 字段不必符合
+ * 当前 schema，校验失败会被当成离线，在线更新又会失败并回滚。
+ */
+async function candidateHostedByPreV2Owner(
+  layout: ReturnType<typeof resolveServerLayout>,
+): Promise<boolean> {
+  const releases = new ReleaseManager(layout);
+  const installed = await releases.readCurrent();
+  if (
+    installed === null ||
+    (await releases.readCredentialFormatDeclaration(installed)) !== "undeclared"
+  ) {
+    return false;
+  }
+  return await requestControl(layout.controlEndpoint, { command: "status" }).then(
+    () => true,
+    () => false,
   );
 }
 
@@ -600,12 +659,12 @@ async function runControl(
   } catch (error: unknown) {
     if (command === "status") {
       const persisted = await readPersistedStatusDetailed(layout);
-      result = persisted.status ?? createStoppedServerStatus(ZXCODE_VERSION);
+      result = persisted.status ?? createStoppedServerStatus(ZCODE_VERSION);
     } else if (command === "stop") {
       // 快照缺失表示 daemon 从未写出过状态，按已停止输出。
       result =
         (await readStatusForStopWithoutControl(layout, error)) ??
-        createStoppedServerStatus(ZXCODE_VERSION);
+        createStoppedServerStatus(ZCODE_VERSION);
     } else {
       throw error;
     }
@@ -631,7 +690,7 @@ async function runStopAndWait(
     io,
     isStoppedServerStatus(status)
       ? status
-      : createStoppedServerStatus(ZXCODE_VERSION, {
+      : createStoppedServerStatus(ZCODE_VERSION, {
           serviceRegistered: status?.serviceRegistered ?? false,
         }),
   );
@@ -743,7 +802,7 @@ async function finishUninstall(
     // 让并发 Supervisor 在删除 run 目录的最后窗口也会 fail-closed。
     await writeFile(
       layout.uninstalledFile,
-      `${JSON.stringify({ uninstalled: true, uninstalledAt: Date.now(), version: ZXCODE_VERSION, preservedPaths }, null, 2)}\n`,
+      `${JSON.stringify({ uninstalled: true, uninstalledAt: Date.now(), version: ZCODE_VERSION, preservedPaths }, null, 2)}\n`,
       { encoding: "utf8", mode: 0o600 },
     );
     await uninstallLock.release();
@@ -832,7 +891,7 @@ async function recordSupervisorStartupFailure(
     await mkdir(layout.runDir, { recursive: true, mode: 0o700 });
     await writeFile(
       temporary,
-      `${JSON.stringify({ pid: process.pid, version: ZXCODE_VERSION, at: Date.now(), message })}\n`,
+      `${JSON.stringify({ pid: process.pid, version: ZCODE_VERSION, at: Date.now(), message })}\n`,
       { encoding: "utf8", mode: 0o600 },
     );
     await rename(temporary, layout.supervisorStartupFailureFile);
@@ -908,8 +967,8 @@ async function readControlStatus(
 
 async function delegateLegacyCli(argv: readonly string[], io: CliIO): Promise<number> {
   const candidate =
-    process.env.ZXCODE_LEGACY_CLI_ENTRY?.trim() ||
-    join(dirname(fileURLToPath(import.meta.url)), "zxcode.cjs");
+    process.env.ZCODE_LEGACY_CLI_ENTRY?.trim() ||
+    join(dirname(fileURLToPath(import.meta.url)), "zcode.cjs");
   try {
     await access(candidate);
   } catch {

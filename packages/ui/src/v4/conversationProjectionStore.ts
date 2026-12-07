@@ -1,3 +1,5 @@
+import type { SessionLifecycleSnapshot } from "@zcode/shared";
+import { getLocalTtftObserver } from "@/v4/telemetry/local-ttft/contract.js";
 /* eslint-disable max-lines -- projection/base/recovery/optimistic 必须共享一个原子 store 状态机，拆分会重新引入跨对象竞态。 */
 // Per-session projection store（只读 projection store）。
 // 唯一写入方是订阅推送；UI 只读。客户端遵守三条规则：
@@ -5,7 +7,6 @@
 //   2. delta 帧仅在区间衔接（frame.fromSeq === snapshot.seq）时 apply，断档不猜、不缓存补偿；
 //   3. base 与状态同生共死——断档时状态未被污染，携当前水位重订阅，由服务端裁决 resume/snapshot。
 // 除 optimistic overlay（pending 命令展示）外，本 store 不产生任何 conversation 事实。
-import type { SessionLifecycleSnapshot } from "@zcode/shared";
 import {
   applyConversationDeltas,
   isDeterministicContentFault,
@@ -14,6 +15,7 @@ import {
   type ConversationDelta,
   SUBSCRIPTION_CONTENT_REJECTED,
   type ConversationRow,
+  type ConversationRowsPartition,
   type ConversationSnapshot,
   type ConversationOpenTiming,
   type ConversationTopicFrame,
@@ -22,6 +24,7 @@ import {
   type TopicFrameDeliveryKind,
 } from "@zcode/shared/zcode-protocol-v4";
 import { logger } from "@/logger.js";
+import type { IntlInstance } from "@/i18n/IntlProvider.js";
 import type { ConversationTurnNavigatorHydrationResult } from "@/v4/conversationTurnNavigatorHelpers.js";
 import type { ConversationTransport } from "@/v4/transport.js";
 import { ConversationRowPool } from "@/v4/conversationRowSharing.js";
@@ -39,6 +42,29 @@ import { uiMemoryDiagnosticsRegistry } from "@/lib/memoryDiagnostics.js";
 const RUNTIME_RECYCLE_RETRY_DELAYS_MS = [250, 1_000, 3_000] as const;
 
 /**
+ * runtime 反复回收、退避重连额度耗尽时写入 `lastError` 的终态 code（`fault.subscription.*` 词表）。
+ *
+ * Bug 原因：这里原来直接存中文句子「ZCode agent runtime 已被回收，重连未成功」，会话错误面板和
+ * 子代理输出区都原样显示，英文等界面也看到中文；遥测按 code 聚合时还只能归到
+ * `fault.subscribe.unknown`。现在 store 只存 code，文案在显示层用下面的 formatConversationSubscriptionError 按当前 locale 翻译。
+ */
+export const SUBSCRIPTION_RUNTIME_RECYCLED = "fault.subscription.runtimeRecycledReconnectFailed";
+
+/**
+ * 把订阅终态 `lastError` 转成给用户看的文字。认得的 code 翻译成当前语言；
+ * 其余（底层错误原文、其它 fault code）保持原样，便于反馈和排查时对上日志。
+ */
+export function formatConversationSubscriptionError(
+  intl: Pick<IntlInstance, "formatMessage">,
+  lastError: string,
+): string {
+  if (lastError === SUBSCRIPTION_RUNTIME_RECYCLED) {
+    return intl.formatMessage({ id: "chat.error.runtimeRecycledReconnectFailed" });
+  }
+  return lastError;
+}
+
+/**
  * accepted ACK 后等待权威输入投影的宽限期。
  *
  * Core admission 的 ACK 不等待 TurnStarted/QueueItem/userInput 投影；正常情况下这两条
@@ -46,10 +72,11 @@ const RUNTIME_RECYCLE_RETRY_DELAYS_MS = [250, 1_000, 3_000] as const;
  * 延迟，又能尽快从“CLI 继续工作、订阅完全静默”的半开通道自愈。超时只恢复订阅，不重放命令。
  */
 export const ACCEPTED_INPUT_PROJECTION_GRACE_MS = 2_000;
-const ACCEPTED_INPUT_COMMAND_TYPES = new Set(["sendText"]);
+const ACCEPTED_INPUT_COMMAND_TYPES = new Set(["sendText", "editUserQuery"]);
 
-/** 退避耗尽时展示给用户的 lastError（无底层 error 对象可引用的换代路径）。 */
-const RUNTIME_RECYCLED_ERROR = "ZxCode agent runtime 已被回收，重连未成功";
+export function requiresAcceptedInputProjection(type: string): boolean {
+  return ACCEPTED_INPUT_COMMAND_TYPES.has(type);
+}
 
 /** recovery flight 的起因。只由调用点显式给出，不从状态反推，否则日志会把两种原因混成一个。 */
 type RecoveryReason =
@@ -71,7 +98,7 @@ function roundedDuration(startedAt: number, endedAt: number): number {
 /**
  * 是否为 runtime 换代/回收导致的瞬态 subscribe 失败。
  *
- * 三种文案都来自同一次回收：transport 关闭时 ZCodeProtocolClient.rejectAll 打断在途请求
+ * 已知文案都来自同一次回收：transport 关闭时 ZCodeProtocolClient.rejectAll 打断在途请求
  * （transport closed），复用已回收 client 时 assertNotDisposed 早退（client disposed），
  * 以及 runtime 尚未重新拉起时的 fail-fast（runtime is not running）。
  */
@@ -80,11 +107,24 @@ function isRuntimeRecycleError(error: unknown): boolean {
   return (
     // 冷订阅可能亲自拉起新 runtime；restart 令在途 ACK 失效后仍须有界重订，不能停在 error。
     message.includes("fault.subscription.runtimeRestarted") ||
-    message.includes("ZxCode agent transport closed") ||
-    message.includes("ZxCode Protocol client disposed") ||
-    message.includes("ZxCode Protocol client is disposed") ||
-    message.includes("ZxCode Agent runtime is not running")
+    message.includes("ZCode agent transport closed") ||
+    message.includes("ZCode Protocol client disposed") ||
+    message.includes("ZCode Protocol client is disposed") ||
+    message.includes("ZCode Agent runtime is not running")
   );
+}
+
+function acceptedInputProjectionId(
+  row: ConversationSnapshot["rows"]["window"][number],
+): string | undefined {
+  if (
+    (row.kind === "userInput" && row.origin === "realUser") ||
+    (row.kind === "timelineMarker" && row.marker.type === "compact") ||
+    (row.kind === "turnHeader" && (row.state === "failed" || row.state === "completedInterrupted"))
+  ) {
+    return row.sourceCommandId;
+  }
+  return undefined;
 }
 
 function hasAcceptedInputProjection(
@@ -93,10 +133,7 @@ function hasAcceptedInputProjection(
 ): boolean {
   if (!snapshot) return false;
   if (snapshot.queue.items.some((item) => item.sourceCommandId === commandId)) return true;
-  return snapshot.rows.window.some(
-    (row) =>
-      row.kind === "userInput" && row.origin === "realUser" && row.sourceCommandId === commandId,
-  );
+  return snapshot.rows.window.some((row) => acceptedInputProjectionId(row) === commandId);
 }
 
 export type ConversationStoreStatus =
@@ -118,9 +155,7 @@ export interface OptimisticCommand {
 
 export interface ConversationStoreState {
   status: ConversationStoreStatus;
-  /** 独立于订阅通道的 session 生命周期事实；stopping/faulted 时由本 store 主动重订。 */
   lifecycle?: SessionLifecycleSnapshot;
-  /** 首份与当前水位一致的全量 projection 已到达；starting/ready 阶段的空快照不算 ready。 */
   projectionReady?: boolean;
   snapshot: ConversationSnapshot | null;
   subscriptionId: string | null;
@@ -287,6 +322,116 @@ export function mergeOlderRows(
 }
 
 /**
+ * rows.window 的「冻结历史 + 尾轮」分区缓存（类型见 ConversationRowsPartition，
+ * spec：docs/ui/chat-virtual-scroll.md「每帧派生成本」）。
+ *
+ * 为什么需要它：流式帧只改最后一轮，但 rows 每帧都是新数组，消费方只能逐行比较才知道历史没变，
+ * 每帧成本随历史长度线性增长。分区让历史段在只改尾轮的帧之间保持同一个数组引用，
+ * 消费方按引用缓存历史派生，每帧只算尾轮。
+ *
+ * 分区是 rows 的纯派生缓存，以 window 数组身份为键：读取方拿到的永远是与当前 rows 对应的分区，
+ * 不是第二份消息状态。
+ */
+const EMPTY_ROWS_PARTITION: ConversationRowsPartition = { history: [], tail: [] };
+const rowsPartitions = new WeakMap<readonly ConversationRow[], ConversationRowsPartition>();
+
+export function getConversationRowsPartition(
+  rows: readonly ConversationRow[],
+): ConversationRowsPartition {
+  let partition = rowsPartitions.get(rows);
+  if (!partition) {
+    partition = splitConversationRows(rows);
+    rowsPartitions.set(rows, partition);
+  }
+  return partition;
+}
+
+/**
+ * 按行扫描的派生在分区上的通用缓存（spec：docs/ui/chat-virtual-scroll.md「每帧派生成本」）。
+ *
+ * 为什么需要它：按行扫描的派生要做到流式帧常数开销，都要把历史段结果按 history 数组引用缓存、
+ * 每帧只算尾段，再由消费方合并两段。这里只收拢“按行数组缓存”的 get/compute/set 样板；
+ * 合并方式（求或、取最新、排序二分、建索引）各不相同，留在各自的消费方。
+ * 它只用于去重，不能阻止新增的派生直接遍历整窗而退回 O(N)。
+ *
+ * `fn` 必须只依赖传入的行（协议行不可变），结果按数组引用缓存：history 在流式帧之间引用不变，
+ * 因此只在历史变化时重算；同一帧内多次读取同一个尾段也只算一次。WeakMap 不延长数组寿命。
+ */
+export function memoizeByRows<T>(
+  fn: (rows: readonly ConversationRow[]) => T,
+): (rows: readonly ConversationRow[]) => T {
+  const results = new WeakMap<readonly ConversationRow[], T>();
+  return (rows) => {
+    if (!results.has(rows)) results.set(rows, fn(rows));
+    return results.get(rows) as T;
+  };
+}
+
+/**
+ * 应用 delta 帧后调用。帧只改尾轮时沿用上一份 history 数组，成本 O(delta + 尾轮)；
+ * 其余情况（新轮开始、旧行更新、rewind 到历史）不登记，由首次读取时整窗重建。
+ * 判定依赖 window 按 rowId 升序：rowId ≥ 尾轮首行即在尾轮内。
+ */
+export function advanceConversationRowsPartition(
+  previousRows: readonly ConversationRow[],
+  nextRows: readonly ConversationRow[],
+  deltas: readonly ConversationDelta[],
+): void {
+  if (nextRows === previousRows) return;
+  const previous = rowsPartitions.get(previousRows);
+  const tailStartRowId = previous?.tail[0]?.rowId;
+  if (!previous || tailStartRowId === undefined) return;
+  const isTailTurn = (turnId: string) => previous.tail.some((row) => row.turnId === turnId);
+  for (const delta of deltas) {
+    switch (delta.op) {
+      case "row.appended":
+        if (!isTailTurn(delta.row.turnId)) return;
+        break;
+      case "row.upserted":
+        if (delta.row.rowId < tailStartRowId || !isTailTurn(delta.row.turnId)) return;
+        break;
+      case "row.delta":
+        if (delta.rowId < tailStartRowId) return;
+        break;
+      case "row.removed":
+        if (delta.fromRowId <= tailStartRowId) return;
+        break;
+      default:
+        // state / pluginUi / workflowRun delta 不改 rows。
+        break;
+    }
+  }
+  rowsPartitions.set(nextRows, {
+    history: previous.history,
+    tail: nextRows.slice(previous.history.length),
+  });
+}
+
+/**
+ * 尾轮起点 = 最后一行所在轮的首行。若尾段内某一轮在更早位置也出现过，起点前移到那里，
+ * 直到两段轮次不相交；按轮分组的派生因此可以分段计算再拼接。O(N)，只在历史变化时执行。
+ */
+function splitConversationRows(rows: readonly ConversationRow[]): ConversationRowsPartition {
+  const last = rows.at(-1);
+  if (!last) return EMPTY_ROWS_PARTITION;
+  const firstIndexByTurnId = new Map<string, number>();
+  rows.forEach((row, index) => {
+    if (!firstIndexByTurnId.has(row.turnId)) firstIndexByTurnId.set(row.turnId, index);
+  });
+  let start = firstIndexByTurnId.get(last.turnId)!;
+  let checkedFrom = rows.length;
+  while (start < checkedFrom) {
+    let nextStart = start;
+    for (let index = start; index < checkedFrom; index += 1) {
+      nextStart = Math.min(nextStart, firstIndexByTurnId.get(rows[index]!.turnId)!);
+    }
+    checkedFrom = start;
+    start = nextStart;
+  }
+  return { history: rows.slice(0, start), tail: rows.slice(start) };
+}
+
+/**
  * 外部 store（useSyncExternalStore 兼容：subscribe + getState 返回稳定引用）。
  * 生命周期由 SessionDataLayer 管（引用计数 + keep-warm），组件不直接 new。
  */
@@ -429,6 +574,17 @@ export class ConversationProjectionStore {
   private setState(patch: Partial<ConversationStoreState>): void {
     const next = { ...this.state, ...patch };
     const edit = next.editPresentation;
+    const editFailed =
+      edit &&
+      next.snapshot?.control.lastError !== null &&
+      next.snapshot?.control.lastError !== undefined &&
+      next.snapshot.control.lastError.at !== edit.errorAt;
+    if (editFailed) {
+      next.optimisticCommands = next.optimisticCommands.filter(
+        (command) => command.commandId !== edit.commandId,
+      );
+      this.clearAcceptedInputProjectionWatch(edit.commandId);
+    }
     if (
       edit &&
       (next.status === "error" ||
@@ -436,8 +592,7 @@ export class ConversationProjectionStore {
         next.snapshot?.logEpoch !== edit.logEpoch ||
         !next.optimisticCommands.some((command) => command.commandId === edit.commandId) ||
         hasAcceptedInputProjection(next.snapshot, edit.commandId) ||
-        (next.snapshot.control.lastError !== null &&
-          next.snapshot.control.lastError.at !== edit.errorAt))
+        editFailed)
     ) {
       // Bug 根因：branch cut 和 replacement 分帧到达时，立即显示截断会先缩再撑。
       // 权威 snapshot 仍即时推进；只在同 commandId 输入或明确失败/换代时交接显示，
@@ -449,9 +604,8 @@ export class ConversationProjectionStore {
   }
 
   /**
-   * 独立于订阅通道的 session 生命周期（Host 声明的 starting/ready/stopping/faulted）。
-   * stopping/faulted 使在途订阅整体作废（generation + 1），由后续 starting/ready 重订；
-   * 它不是 UI 状态机，只是把权威结论提前送到投影层，避免半开通道等到超时才发现。
+   * 发起/重发订阅。base 取自当前 snapshot 水位（水位不变量：仅当真持有该时刻
+   * 一致状态才携带）；forceSnapshot 用于 resume 续传帧仍断档的兜底，丢 base 要全量。
    */
   private handleSessionLifecycle(snapshot: SessionLifecycleSnapshot, queried = false): void {
     if (this.closed || snapshot.sessionId !== parseConversationTopic(this.topic)) return;
@@ -487,10 +641,6 @@ export class ConversationProjectionStore {
     }
   }
 
-  /**
-   * 发起/重发订阅。base 取自当前 snapshot 水位（水位不变量：仅当真持有该时刻
-   * 一致状态才携带）；forceSnapshot 用于 resume 续传帧仍断档的兜底，丢 base 要全量。
-   */
   async connect(
     options: {
       forceSnapshot?: boolean;
@@ -699,7 +849,8 @@ export class ConversationProjectionStore {
     if (this.scheduleRuntimeRecycleReconnect(this.generation)) return;
     // 退避额度耗尽（runtime 反复回收）：必须落 error 暴露「重新连接」入口，
     // 否则 connecting 无 timer 就是永久转圈，连手动重试都没有。
-    this.setState({ status: "error", lastError: RUNTIME_RECYCLED_ERROR });
+    // 只存 code，文案由显示层翻译（见 formatConversationSubscriptionError）。
+    this.setState({ status: "error", lastError: SUBSCRIPTION_RUNTIME_RECYCLED });
   }
 
   /** 新 runtime 就绪：与 onRuntimeRestart 同义，携原水位重订阅。 */
@@ -853,6 +1004,8 @@ export class ConversationProjectionStore {
     const applied = applyConversationDeltas(current, frame.payload.deltas);
     // seq 是快照对齐水位（R-03），delta 帧应用完推进到帧右端点。
     const next = this.shareDeltaRows({ ...applied, seq: frame.toSeq }, frame.payload.deltas);
+    // 先于 setState 登记分区：订阅方在同一次通知里读取新 rows 时，分区已就绪。
+    advanceConversationRowsPartition(current.rows.window, next.rows.window, frame.payload.deltas);
     logSubagentProjectionTransition(this.topic, current, next, "deltas");
     const removedFromRowId = frame.payload.deltas.reduce<number | null>(
       (earliest, delta) =>
@@ -885,6 +1038,7 @@ export class ConversationProjectionStore {
     this.reconcileOptimistic(next);
     this.reconcileAcceptedInputProjection(next);
     this.observeModelTransition(next, context.online);
+    if (context.online && !context.recovery) getLocalTtftObserver()?.projected(frame);
     if (context.recovery) this.markRecoveryFrameSeen();
     for (const listener of this.liveDeltaListeners) listener(frame.payload.deltas);
   }
@@ -921,18 +1075,28 @@ export class ConversationProjectionStore {
       else if (delta.op === "row.delta") rememberIds.add(delta.rowId);
     }
     if (shareIds.size === 0 && rememberIds.size === 0) return snapshot;
+    // 同一 rowId 同时被 upsert 和 delta 时以共享为准（与原先 if / else if 的优先级一致）。
+    for (const rowId of shareIds) rememberIds.delete(rowId);
+    // Bug 根因：原先每帧 forEach 整个 window 才找到 delta 命中的几行，长会话里每帧要扫描全部历史。
+    // 行之间的共享互不影响（池按 topic + rowId 分键），窗口内 rowId 唯一，所以从尾部扫描一次、
+    // 找齐全部目标即停；流式命中的行几乎都在尾部。目标不在窗口时退化为整窗扫描，与原先相同。
+    const rows = snapshot.rows.window;
     let window: ConversationRow[] | null = null;
-    snapshot.rows.window.forEach((row, index) => {
+    let remaining = shareIds.size + rememberIds.size;
+    for (let index = rows.length - 1; index >= 0 && remaining > 0; index -= 1) {
+      const row = rows[index]!;
       if (shareIds.has(row.rowId)) {
+        remaining -= 1;
         const shared = this.rowPool.shareRow(this.topic, row);
         if (shared !== row) {
-          window ??= [...snapshot.rows.window];
+          window ??= [...rows];
           window[index] = shared;
         }
       } else if (rememberIds.has(row.rowId)) {
+        remaining -= 1;
         this.rowPool.remember(this.topic, row);
       }
-    });
+    }
     return window === null ? snapshot : { ...snapshot, rows: { ...snapshot.rows, window } };
   }
 
@@ -1174,7 +1338,12 @@ export class ConversationProjectionStore {
     this.discardRecovery();
     this.awaitingInitial = null;
     this.subscriptionHasAppliedBase = false;
-    this.setState({ status: "connecting", subscriptionId: null });
+    this.setState({
+      status: "connecting",
+      subscriptionId: null,
+      lifecycle: undefined,
+      projectionReady: false,
+    });
     // proxy handoff 不等于 CLI runtime 重启；强制 snapshot 会把用户已加载的
     // older rows 替换回 tail window。handoff 保留一致 projection 水位，由服务端按
     // logEpoch/seq 裁决 resume 或 snapshot；真实 runtime restart 仍保持 full subscribe。
@@ -1475,7 +1644,7 @@ export class ConversationProjectionStore {
   expectAcceptedInputProjection(commandId: string): void {
     if (this.closed || this.acceptedInputProjectionTimers.has(commandId)) return;
     const command = this.state.optimisticCommands.find((item) => item.commandId === commandId);
-    if (!command || !ACCEPTED_INPUT_COMMAND_TYPES.has(command.type)) return;
+    if (!command || !requiresAcceptedInputProjection(command.type)) return;
     if (hasAcceptedInputProjection(this.state.snapshot, commandId)) {
       this.settleCommand(commandId);
       return;
@@ -1534,11 +1703,12 @@ export class ConversationProjectionStore {
     for (const row of snapshot.rows.window) {
       if (row.kind === "userInput" && row.sourceCommandId) {
         acknowledged.add(row.sourceCommandId);
-        if (row.origin === "realUser") inputProjectionIds.add(row.sourceCommandId);
       }
+      const projectionId = acceptedInputProjectionId(row);
+      if (projectionId) inputProjectionIds.add(projectionId);
     }
     const remaining = this.state.optimisticCommands.filter((command) =>
-      ACCEPTED_INPUT_COMMAND_TYPES.has(command.type)
+      requiresAcceptedInputProjection(command.type)
         ? !inputProjectionIds.has(command.commandId)
         : !acknowledged.has(command.commandId),
     );

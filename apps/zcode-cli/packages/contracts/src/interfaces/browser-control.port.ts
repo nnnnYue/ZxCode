@@ -4,7 +4,7 @@ import type { TraceContext } from "../tracing/tracer.js";
  * BrowserControlPort —— agent 侧浏览器控制端口。
  *
  * browser-client 库把 agent.browsers.* 的每个调用构造成 BrowserCommand，经此端口执行；
- * 实现（ProtocolBrowserControlBroker）把它翻译成 ZxCode Protocol 的
+ * 实现（ProtocolBrowserControlBroker）把它翻译成 ZCode Protocol 的
  * interaction/browserExecute 反向请求，由 app（host→main WebContentsView/CDP）执行。
  *
  * 类型说明：BrowserCommand/BrowserCommandResult 与 @zcode/shared 的 browser-use 契约同构。
@@ -36,7 +36,16 @@ export interface BrowserBackendDescriptor {
   metadata?: Record<string, string>;
 }
 
-/** ZxCode Protocol 使用包装结果；BrowserControlPort.list 会解包并直接返回 browsers。 */
+/** 扩展 backend 在 descriptor metadata 里上报的浏览器名键（如 "Google Chrome"、"Microsoft Edge"）。 */
+export const BROWSER_NAME_METADATA_KEY = "browserName";
+
+/**
+ * Desktop 按用户「默认浏览器」设置写入每个 descriptor 的 metadata 键，值对应扩展的
+ * `metadata[BROWSER_NAME_METADATA_KEY]`；与 @zcode/shared 同名常量一致。
+ */
+export const BROWSER_DEFAULT_BROWSER_NAME_METADATA_KEY = "defaultBrowserName";
+
+/** ZCode Protocol 使用包装结果；BrowserControlPort.list 会解包并直接返回 browsers。 */
 export interface BrowserBackendListResult {
   browsers: BrowserBackendDescriptor[];
 }
@@ -121,6 +130,8 @@ export type BrowserCommandMethod =
   | "markDeliverable"
   | "markHandoff"
   | "nameSession"
+  | "openScope"
+  | "releaseScope"
   | "turnEnded"
   | "closeSession"
   | "cancelRequest"
@@ -368,6 +379,8 @@ export type BrowserCommand =
   | { method: "markHandoff"; tabId: string }
   | { method: "nameSession"; name: string }
   | { method: "finalize"; tabId?: string; deliverable?: boolean }
+  | { method: "openScope" }
+  | { method: "releaseScope"; closeTabs?: boolean }
   | { method: "turnEnded"; turnId?: string }
   // closeTabs：连 tab 一起关（含已释放回该 session 的）。只给永不回来认领的 session（dwf 子代理）。
   | { method: "closeSession"; closeTabs?: boolean }
@@ -497,6 +510,7 @@ export interface BrowserRecordingJob {
 }
 
 export interface BrowserCommandResult {
+  scope?: { id: string; state: "open" | "released" | "absent" | "rejected" };
   ok: boolean;
   state?: BrowserPageState;
   snapshot?: BrowserSnapshot;

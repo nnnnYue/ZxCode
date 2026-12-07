@@ -66,7 +66,7 @@ export interface ResolveConversationTurnNavigatorVisualFocusItemIndexOptions {
   interactionItemIndex: number | undefined;
 }
 
-export const CONVERSATION_TURN_NAVIGATOR_MIN_WIDTH_PX = 864;
+export const CONVERSATION_TURN_NAVIGATOR_MIN_WIDTH_PX = 800;
 
 export type ConversationTurnNavigatorHydrationResult =
   | { status: "hydrated"; logEpoch: string }

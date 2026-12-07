@@ -2,6 +2,7 @@
 
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_PATH="${1:-${ZXCODE_MACOS_RELEASE_APP_PATH:-/Applications/ZxCode.app}}"
 # 上游新增：CUA Helper 的用户级安装目录与安装变体读取（变量名与 macosReleaseAppDoctor.test.ts 锁定的字面量保持一致）。
 ZCODE_HOME_DIR="${ZXCODE_HOME:-${HOME:+$HOME/.zxcode}}"
@@ -134,7 +135,7 @@ validate_release_bundle() {
     # 否则 Linux 单测和真实故障都会先被“缺少 xcrun”掩盖，无法报告 Helper 缺失或签名错误。
     require_command xcrun
     # 仅检查 spctl 会被联网取票或缓存掩盖，必须验证最终 Helper 的本地 staple。
-    run_quiet_validation "${label} notarization staple" xcrun stapler validate "$bundle_path"
+    run_quiet_validation "${label} notarization staple" bash "$SCRIPT_DIR/run-macos-stapler.sh" validate "$bundle_path"
   fi
 }
 

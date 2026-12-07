@@ -30,10 +30,9 @@ import {
 import { createServiceLogger } from "../logger/serviceLogger.js";
 import { getConversationWorkspaceDir } from "../paths.js";
 const DEFAULT_TEXT_READ_BYTES = 128 * 1024;
-const MAX_TEXT_READ_BYTES = 256 * 1024;
-// 预览编辑保存的上限与读取上限（256KB）同源放宽到 1MB：编辑可能整行扩写，
-// 但超出 1MB 的内容已超出预览编辑的产品边界，应走外部编辑器。
-const MAX_TEXT_WRITE_BYTES = 1024 * 1024;
+// 文本读取的硬上限，本地与远程 Source Server 共用。必须与 UI 的 FILE_VIEWER_MAX_TEXT_BYTES
+// （packages/ui/src/lib/codeViewer.ts）一致，否则预览拿不到 UI 期望的长度。
+const MAX_TEXT_READ_BYTES = 512 * 1024;
 const DEFAULT_MEDIA_PREVIEW_BYTES = 4 * 1024 * 1024;
 const MAX_MEDIA_PREVIEW_BYTES = 8 * 1024 * 1024;
 const DEFAULT_BINARY_READ_BYTES = 256 * 1024;
@@ -104,7 +103,7 @@ function isProbablyBinary(buffer: Buffer): boolean {
   }
   return suspiciousBytes / buffer.length > 0.3;
 }
-const SCRATCH_WORKSPACE_ROOT_NAME = "ZxCodeProject";
+const SCRATCH_WORKSPACE_ROOT_NAME = "ZCodeProject";
 function validateScratchWorkspaceName(name: string): string {
   const trimmedName = name.trim();
   if (!trimmedName) {
@@ -206,7 +205,7 @@ export interface CreateFileServiceOptions {
  * 37 万文件 workspace 的全仓扫描即使并发化也要数秒，同一 workspace 的
  * 反复打开（@ 面板关闭即清理的 renderer 语义、Command Center、文件树）
  * 不应每次都重扫。服务内按 workspaceIdentity（缺省为 rootPath）隔离，
- * 校验 rootPath + .zxcodeignore 的 mtime/size 指纹；规则编辑后缓存失效，
+ * 校验 rootPath + .zcodeignore 的 mtime/size 指纹；规则编辑后缓存失效，
  * 保持"编辑规则后下次使用生效"的契约。
  */
 const WORKSPACE_FILE_LIST_CACHE_TTL_MS = 60_000;
@@ -305,7 +304,6 @@ export function createFileService(options: CreateFileServiceOptions = {}): IFile
   const workspaceFileSearchFilter =
     options.workspaceFileSearchFilter ?? defaultWorkspaceFileSearchFilter;
   const workspaceIgnoreLogger = createServiceLogger("workspace-file-ignore");
-  const fileWriteLogger = createServiceLogger("file-write");
   const fileExistenceCache = new FileExistenceCache();
   // 索引归服务实例；不同 Host/注入过滤器不能通过模块全局缓存复用同路径结果。
   const workspaceFileListCache = new Map<string, WorkspaceFileIndex>();
@@ -338,7 +336,7 @@ export function createFileService(options: CreateFileServiceOptions = {}): IFile
     return check;
   };
 
-  // 全量扫描 + 打包（带 60s TTL / .zxcodeignore 指纹缓存）。分块 RPC 共享同一份 packed。
+  // 全量扫描 + 打包（带 60s TTL / .zcodeignore 指纹缓存）。分块 RPC 共享同一份 packed。
   const workspaceFileListScanning = new Map<
     string,
     { signature: string; promise: Promise<WorkspaceFileIndex> }
@@ -581,7 +579,7 @@ export function createFileService(options: CreateFileServiceOptions = {}): IFile
         const { bytesRead } = await handle.read(buffer, 0, readLength, offset);
         const chunk = buffer.subarray(0, bytesRead);
         const isBinary = isProbablyBinary(chunk);
-        // 性能说明：文本读取始终受 256KB 硬上限约束，调用方可据 truncated 决定是否展示，
+        // 性能说明：文本读取始终受 MAX_TEXT_READ_BYTES（512KB）硬上限约束，调用方可据 truncated 决定如何展示，
         // 避免大文件或远程文件一次性 readFile 把 utility process 和 renderer 一起拖慢。
         return {
           path: params.path,
@@ -595,23 +593,6 @@ export function createFileService(options: CreateFileServiceOptions = {}): IFile
       } finally {
         await handle.close();
       }
-    },
-    async writeTextFile(params: { path: string; content: string }): Promise<void> {
-      const contentBytes = Buffer.byteLength(params.content, "utf8");
-      if (contentBytes > MAX_TEXT_WRITE_BYTES) {
-        throw new Error(`File is too large to save: ${params.path}`);
-      }
-      // 保存永远针对已打开的文件：stat 前置校验“已存在的普通文件”，
-      // 防止该 RPC 通道被用于在任意位置创建新文件或覆盖目录。
-      const fileStat = await stat(params.path);
-      if (!fileStat.isFile()) {
-        throw new Error(`Path is not a file: ${params.path}`);
-      }
-      await writeFile(params.path, params.content, "utf8");
-      fileWriteLogger.info(undefined, "[file] text file saved", {
-        path: params.path,
-        bytes: contentBytes,
-      });
     },
     async readFileRange(params: {
       path: string;

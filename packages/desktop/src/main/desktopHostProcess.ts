@@ -1,13 +1,16 @@
-// fork：HostRemoteConversationTelemetryResponse 与 ARMS 资源遥测 ingest（desktopResourceTelemetry /
-// processResourceMcpTelemetrySource 文件未随 fork 引入）不采纳；credential-security cipher、
-// HostQuitBlocker 与 app-control-navigation host 绑定采纳。
-import type { HostQuitBlocker } from "@zcode/shared";
+import type {
+  BrowserBackendDescriptor,
+  HostQuitBlocker,
+  HostRemoteConversationTelemetryResponse,
+} from "@zcode/shared";
 import {
   createSystemCredentialCipher,
   executeCredentialCipherRequest,
 } from "@zcode/shared/credential-security";
 import { getCredentialsFilePath } from "@zcode/services/node";
+import { ingestToolExecResource } from "./desktopResourceTelemetry.js";
 import { bindAppControlNavigationHost } from "#src/app-control-navigation/main.js";
+import { ingestMcpResourceSamples } from "./processResourceMcpTelemetrySource.js";
 /* eslint-disable max-lines -- host process 统一处理 main↔host 生命周期、日志、ZCode Agent，拆分前先保持跨进程消息收口。 */
 import {
   type HostAgentProcessErrorResponse,
@@ -16,6 +19,11 @@ import {
   type HostAgentProcessReadyResponse,
   type HostAgentProcessSpawnedResponse,
   type HostCuaOperationStateResponse,
+  type HostMcpTelemetryResponse,
+  type HostSessionCreateTelemetryResponse,
+  type HostPluginTelemetryResponse,
+  type HostDataBaseDirUpdateResult,
+  type ProviderProvisioningLaneStatus,
   type RemoteTarget,
   type TaskRealtimeHostDeliveryKind,
   type WorkspacePurpose,
@@ -26,8 +34,9 @@ import {
   HostResponseTypes,
   InternalChannels,
   LAUNCH_MARKS_QUERY_KEY,
-  RUNTIME_ZXCODE_DEBUG,
+  RUNTIME_ZCODE_DEBUG,
   serializeLaunchMarks,
+  ZCODE_DESKTOP_CONTEXT_PROMPT_ENABLED_ENV,
 } from "@zcode/shared";
 import type {
   PluginSandboxHandle,
@@ -46,15 +55,18 @@ import { isAbsolute, join } from "node:path";
 import { BroadcastHub } from "./broadcastHub.js";
 import { bindDatabaseStartupRelay } from "./databaseStartupRelay.js";
 import { getMainLaunchPartialMarks } from "./desktopLaunchMarks.js";
+import { ingestHostNetworkObservations } from "./desktopNetworkTelemetry.js";
 import {
   buildHostProcessEnv,
   hostModulePath,
   resolveBundledGlmBinaryPath,
-  type RemoteAssetDirs,
 } from "./desktopRuntimeEnv.js";
 import { ingestHostNetworkCapture } from "./resourceManagerNetwork.js";
 import { buildHostE2ECoverageEnv } from "./e2eCoverage.js";
+import { createFeedbackLogArchiveFromExportLogs } from "./exportLogs.js";
 import { createHostLogRelay } from "./hostLogRelay.js";
+import { ingestCliResourceSample } from "./processResourceCliSource.js";
+import { ingestHostSelfResourceSample } from "./processResourceSelfHeapSource.js";
 import { resolveHostResourceUsageResult } from "./resourceManagerHostSampling.js";
 import {
   registerHostAgentProcess,
@@ -62,6 +74,7 @@ import {
   unregisterHostAgentProcess,
   unregisterHostProcess,
 } from "./resourceManagerWindow.js";
+import type { RemoteAssetDirs } from "./desktopRuntimeEnv.js";
 import type { TaskRealtimeBus } from "./taskRealtimeBus.js";
 
 export interface WindowBootstrapOptions {
@@ -70,16 +83,19 @@ export interface WindowBootstrapOptions {
   initialWorkspacePath?: string;
   initialWorkspacePurpose?: WorkspacePurpose;
   unavailableWorkspacePath?: string;
-  windowKind?: "main";
+  windowKind?: "main" | "update-status";
   locale?: string;
 }
 
 export interface HostInitMessage {
+  browserBackendIdentity?: { id: string; generation: number };
+  browserExtensionBackends?: BrowserBackendDescriptor[];
   type: typeof HostMessageTypes.InitLocal;
   hostId?: string;
   databaseStartupId?: string;
   deliveryKind?: TaskRealtimeHostDeliveryKind;
   deviceMid?: string;
+  feedbackApiBase?: string;
   workspacePath?: string;
   workspaceIdentity?: string;
   agentWarmupTargets?: Array<{
@@ -90,7 +106,7 @@ export interface HostInitMessage {
   remoteAssets?: RemoteAssetDirs;
   /** Main 持有的 Agent 回复语言（null 为未设置）；后续变化由 reply-language-changed 推送。 */
   replyLanguage: string | null;
-  /** Main 解析后的 ZxCode Built-in Provider Config 路径；Host/Services 不感知 Electron 安装布局。 */
+  /** Main 解析后的 ZCode Built-in Provider Config 路径；Host/Services 不感知 Electron 安装布局。 */
   zcodeBuiltinProviderConfigFilePath: string;
   /** 构建固定目标，不包含安装状态；本机 Host 用共享纯函数解析记录地址。 */
   /** Main 提前异步采集并过滤的本机 runtime 环境；只允许传给 InitLocal。 */
@@ -120,7 +136,7 @@ export function listDisposingHostProcesses(): ElectronUtilityProcess[] {
 
 export function loadWindow(
   win: BrowserWindow,
-  page: "index" = "index",
+  page: "index" | "login" = "index",
   bootstrap?: WindowBootstrapOptions,
 ): Promise<void> {
   const query = Object.fromEntries(
@@ -148,7 +164,7 @@ export function loadWindow(
   // 生产包不能信任继承环境中的开发服务器地址，否则会被本机开发会话劫持为空白页。
   if (!app.isPackaged && process.env["ELECTRON_RENDERER_URL"]) {
     const base = process.env["ELECTRON_RENDERER_URL"];
-    const url = new URL(base);
+    const url = new URL(page === "login" ? `${base}/login.html` : base);
     for (const [key, value] of Object.entries(query)) {
       url.searchParams.set(key, value);
     }
@@ -166,8 +182,8 @@ export function spawnHostProcess(
   initMessage: HostInitMessage,
   dependencies: {
     hostProcessLocalEnv: Record<string, string>;
-    /** 读当前「工作流（实验）」用户设置；用 getter 而非快照，保证晚开的窗口拿到最新值。 */
-    resolveDynamicWorkflowUserEnabled: () => boolean;
+    /** Main 进程已完成服务端灰度裁决；Host 只消费这个快照，不自行请求或分桶。 */
+    desktopContextPromptEnabled?: () => boolean;
     logger: {
       info: (...args: unknown[]) => void;
       warn: (...args: unknown[]) => void;
@@ -178,6 +194,10 @@ export function spawnHostProcess(
     hostRunningTaskCountMap: Map<ElectronUtilityProcess, number>;
     /** 每个 Host 当前阻止退出的事项（docs/git/worktree.md §6.4）；空集合时删除条目。 */
     hostQuitBlockersMap: Map<ElectronUtilityProcess, HostQuitBlocker[]>;
+    onDataBaseDirUpdateResult?: (
+      child: ElectronUtilityProcess,
+      result: HostDataBaseDirUpdateResult,
+    ) => void;
     onWorkspaceRunningTaskCountChanged?: (
       child: ElectronUtilityProcess,
       event: {
@@ -191,32 +211,15 @@ export function spawnHostProcess(
     onAgentProcessException?: (event: HostAgentProcessExceptionResponse) => void;
     onAgentProcessReady?: (event: HostAgentProcessReadyResponse) => void;
     onAgentProcessSpawned?: (event: HostAgentProcessSpawnedResponse) => void;
+    onMcpTelemetry?: (event: HostMcpTelemetryResponse) => void;
+    onPluginTelemetry?: (event: HostPluginTelemetryResponse) => void;
+    onRemoteConversationTelemetry?: (event: HostRemoteConversationTelemetryResponse) => void;
+    onSessionCreateTelemetry?: (event: HostSessionCreateTelemetryResponse) => void;
     onCuaOperationStateChanged?: (
       source: ElectronUtilityProcess,
       event: HostCuaOperationStateResponse,
     ) => void;
     onCuaOperationStateSourceExited?: (source: ElectronUtilityProcess) => void;
-    handleBotRemoteWorkspaceReconnectRequest?: (params: {
-      win: BrowserWindow;
-      requestId: string;
-      workspacePath: string;
-      workspaceIdentity: string;
-      target: RemoteTarget;
-    }) => Promise<{ ok: boolean; sessionId?: string; error?: string }>;
-    handleBotRemoteWorkspaceConnectionStatusRequest?: (params: {
-      win: BrowserWindow;
-      requestId: string;
-      workspacePath: string;
-      workspaceIdentity: string;
-      target: RemoteTarget;
-    }) => Promise<{ ok: boolean; connected?: boolean; error?: string }>;
-    handleBotRemoteWorkspaceRuntimePortRequest?: (params: {
-      win: BrowserWindow;
-      requestId: string;
-      workspacePath: string;
-      workspaceIdentity: string;
-      target: RemoteTarget;
-    }) => Promise<{ ok: boolean; port?: MessagePortMain; error?: string }>;
     /** host → main：定时任务派发结果，转交给 cron scheduler 结算调度状态机。 */
     onCronRunResult?: (result: {
       runId: string;
@@ -226,14 +229,27 @@ export function spawnHostProcess(
       error?: string;
       failureKind?: "transient" | "permanent";
     }) => void;
+    /** host → main：闲时任务派发结果，转交给 scheduler 结算（与 cron 独立）。 */
+    onOffPeakRunResult?: (result: {
+      offPeakTaskId: string;
+      ok: boolean;
+      lifecycleManaged?: true;
+      conversationId?: string;
+      sessionId?: string;
+      error?: string;
+      failureKind?: "transient" | "permanent";
+    }) => void;
     /** host 中 manual run 落库后请求 main 立即唤醒 scheduler。 */
     onCronSchedulerWakeRequested?: (automationId: string) => void;
+    /** host 中闲时任务翻 schedulable 后请求 main 立即唤醒 scheduler。 */
+    onOffPeakSchedulerWakeRequested?: (offPeakTaskId?: string) => void;
     // browser-use：main 用 WebContentsView+CDP 执行一条命令。实现由宿主注入；缺省则 backend_unavailable。
     handleBrowserExecuteRequest?: (params: {
       win: BrowserWindow;
       requestId: string;
       browserId?: string;
       browserGeneration?: number;
+      controlScopeId?: string;
       sessionId: string;
       turnId?: string;
       workspaceKey?: string;
@@ -250,6 +266,14 @@ export function spawnHostProcess(
     registerPluginSandbox?: (
       input: PluginSandboxRegisterRequestPayload,
     ) => PluginSandboxHandle | Promise<PluginSandboxHandle>;
+    /** 数据同步页经本机 Host 读取 / 重试 Main 协调器的 Provisioning lane（按 sourceServerId）。 */
+    providerProvisioningLanes?: {
+      getStatus(
+        sourceServerId: string,
+        options: { waitForIdle: boolean },
+      ): Promise<ProviderProvisioningLaneStatus>;
+      retry(sourceServerId: string): Promise<ProviderProvisioningLaneStatus>;
+    };
   },
   options?: SpawnHostProcessOptions,
 ): ElectronUtilityProcess {
@@ -259,26 +283,30 @@ export function spawnHostProcess(
   const credentialCipher = createSystemCredentialCipher({ filePath: getCredentialsFilePath() });
   const glmBinaryPath = resolveBundledGlmBinaryPath();
   const execArgv = [
-    ...(RUNTIME_ZXCODE_DEBUG ? [`--inspect-brk=${RUNTIME_ZXCODE_DEBUG}`] : []),
+    ...(RUNTIME_ZCODE_DEBUG ? [`--inspect-brk=${RUNTIME_ZCODE_DEBUG}`] : []),
     "--no-warnings",
   ];
   const child = electronUtilityProcess.fork(hostModulePath, [], {
     serviceName: formatZCodeHostProcessName(label),
     execArgv,
     env: {
-      ...buildHostProcessEnv(
-        dependencies.hostProcessLocalEnv,
-        dependencies.resolveDynamicWorkflowUserEnabled(),
-      ),
+      ...buildHostProcessEnv(dependencies.hostProcessLocalEnv),
       ...buildHostE2ECoverageEnv(),
-      ZXCODE_PROCESS_LABEL: label,
+      ZCODE_PROCESS_LABEL: label,
       // macOS-only: the Computer Use Helper launcher runs inside this forked host utilityProcess, whose
-      // code-signing identity is a nested Electron helper (NOT dev.zxcode.app). Publish THIS (main
-      // Electron) process's pid — which IS dev.zxcode.app — so helperLauncher passes it as
+      // code-signing identity is a nested Electron helper (NOT dev.zcode.app). Publish THIS (main
+      // Electron) process's pid — which IS dev.zcode.app — so helperLauncher passes it as
       // `--launcher-pid` and the Helper's signature/peer verification succeeds instead of
       // health-timing out. Env-name mirror of services' LAUNCHER_PID_ENV. Not set on
       // Windows/Linux (CUA is macOS-only; nothing reads it there) to keep the host env pristine.
-      ...(process.platform === "darwin" ? { ZXCODE_CUA_LAUNCHER_PID: String(process.pid) } : {}),
+      ...(process.platform === "darwin" ? { ZCODE_CUA_LAUNCHER_PID: String(process.pid) } : {}),
+      ...(dependencies.desktopContextPromptEnabled
+        ? {
+            [ZCODE_DESKTOP_CONTEXT_PROMPT_ENABLED_ENV]: dependencies.desktopContextPromptEnabled()
+              ? "1"
+              : "0",
+          }
+        : {}),
     },
   });
 
@@ -287,6 +315,10 @@ export function spawnHostProcess(
   );
   dependencies.logger.info(`[spawnHostProcess] host module path: ${hostModulePath}`);
   dependencies.logger.info(`[spawnHostProcess] glm binary path: ${glmBinaryPath ?? "<not found>"}`);
+  dependencies.logger.info(
+    `[spawnHostProcess] BIGMODEL_OAUTH_APP_SECRET source: ${process.env.BIGMODEL_OAUTH_APP_SECRET ? "process" : dependencies.hostProcessLocalEnv.BIGMODEL_OAUTH_APP_SECRET ? "dotenv" : "fallback"}`,
+  );
+
   // 远程连接与本地服务共享 window Host，进程级 stdout 没有请求身份。
   // 连接进度改由 HostResponseTypes.RemoteWorkspaceConnectionLog 按 requestId 上报。
   const hostLogRelay = createHostLogRelay(
@@ -312,6 +344,11 @@ export function spawnHostProcess(
       return;
     }
 
+    if (result.data.type === HostResponseTypes.DataBaseDirUpdateResult) {
+      dependencies.onDataBaseDirUpdateResult?.(child, result.data);
+      return;
+    }
+
     if (result.data.type === HostResponseTypes.CredentialCipherRequest) {
       const { type: _type, ...request } = result.data;
       void executeCredentialCipherRequest(credentialCipher, request)
@@ -331,11 +368,9 @@ export function spawnHostProcess(
       // 修复原因（ZCT-2120723935487688704）：切换数据存储路径只复制凭据文件，新根缺少系统条目，
       // 重启后掉登录且无法重新登录。Host 只提供数据根；凭据路径由 Main 按 copyDataDirectory 的
       // 目标布局推导，密钥不离开 Main，也不开放对目标目录的加解密。
-      // Bugfix：rebrand 劈叉残留。copyDataDirectory 复制的是 {base}/.zxcode/v2（paths.ts），
-      // 密钥登记却写 .zcode——登记到不存在的路径，重现上面注释要修的"重启掉登录"。
       const share = isAbsolute(targetBaseDir)
         ? credentialCipher.shareKeyWithCopiedCredentials(
-            join(targetBaseDir, ".zxcode", "v2", "credentials.json"),
+            join(targetBaseDir, ".zcode", "v2", "credentials.json"),
           )
         : Promise.reject(new Error("Data root must be absolute"));
       void share
@@ -369,13 +404,65 @@ export function spawnHostProcess(
       return;
     }
 
+    if (result.data.type === HostResponseTypes.NetworkTelemetryBatch) {
+      ingestHostNetworkObservations(result.data.observations);
+      return;
+    }
     if (result.data.type === HostResponseTypes.NetworkCaptureBatch) {
       ingestHostNetworkCapture(result.data.batch, child.pid ?? 0);
+      return;
+    }
+    // CLI 自采的 60 秒样本：按 services 打的 lane 归入 cli_chat / cli_aux 角色。
+    if (result.data.type === HostResponseTypes.AgentResourceSample) {
+      ingestCliResourceSample(
+        result.data.sample,
+        result.data.runtimeSurface,
+        result.data.environmentKey,
+      );
+      return;
+    }
+
+    // Host 自采的 60 秒样本：main 只取 heap 作 host 角色事件的 heap 维度。
+    if (result.data.type === HostResponseTypes.HostResourceSample) {
+      ingestHostSelfResourceSample(result.data.sample);
       return;
     }
 
     if (result.data.type === HostResponseTypes.ResourceUsageSnapshotResult) {
       resolveHostResourceUsageResult(label, result.data);
+      return;
+    }
+
+    if (result.data.type === HostResponseTypes.ToolExecResource) {
+      ingestToolExecResource(result.data.sample, result.data.runtimeSurface);
+      return;
+    }
+
+    if (result.data.type === HostResponseTypes.McpResourceSamples) {
+      ingestMcpResourceSamples(
+        result.data.samples,
+        result.data.runtimeSurface,
+        result.data.environmentKey,
+      );
+      return;
+    }
+
+    if (result.data.type === HostResponseTypes.McpTelemetry) {
+      dependencies.onMcpTelemetry?.(result.data);
+      return;
+    }
+
+    if (result.data.type === HostResponseTypes.PluginTelemetry) {
+      dependencies.onPluginTelemetry?.(result.data);
+      return;
+    }
+
+    if (result.data.type === HostResponseTypes.RemoteConversationTelemetry) {
+      dependencies.onRemoteConversationTelemetry?.(result.data);
+      return;
+    }
+    if (result.data.type === HostResponseTypes.SessionCreateTelemetry) {
+      dependencies.onSessionCreateTelemetry?.(result.data);
       return;
     }
 
@@ -445,6 +532,58 @@ export function spawnHostProcess(
       return;
     }
 
+    if (result.data.type === HostResponseTypes.ProviderProvisioningLaneRequest) {
+      const request = result.data;
+      const lanes = dependencies.providerProvisioningLanes;
+      const reply = (status: ProviderProvisioningLaneStatus) =>
+        child.postMessage({
+          type: HostMessageTypes.ProviderProvisioningLaneResult,
+          requestId: request.requestId,
+          status,
+        });
+      // 没有协调器（例如未接线的测试宿主）时回「无 lane」：Host 请求总有应答，不靠超时收尾。
+      if (!lanes) {
+        reply({ lane: "none" });
+        return;
+      }
+      void (
+        request.action === "retry"
+          ? lanes.retry(request.sourceServerId)
+          : lanes.getStatus(request.sourceServerId, { waitForIdle: request.action === "wait" })
+      ).then(reply, (error: unknown) => {
+        // 协调器的查询与重试不会抛出；万一抛出也要应答，避免 Renderer 一直停在「同步中」。
+        dependencies.logger.warn("[provider-provisioning] lane request failed", {
+          action: request.action,
+          error: error instanceof Error ? error.message : String(error),
+        });
+        reply({ lane: "none" });
+      });
+      return;
+    }
+
+    if (result.data.type === HostResponseTypes.FeedbackLogArchiveRequest) {
+      const request = result.data;
+      void createFeedbackLogArchiveFromExportLogs(request.sourceDir)
+        .then((archive) => {
+          child.postMessage({
+            type: HostMessageTypes.FeedbackLogArchiveResult,
+            requestId: request.requestId,
+            ok: true,
+            path: archive.path,
+            size: archive.size,
+          });
+        })
+        .catch((error) => {
+          child.postMessage({
+            type: HostMessageTypes.FeedbackLogArchiveResult,
+            requestId: request.requestId,
+            ok: false,
+            error: error instanceof Error ? error.message : String(error),
+          });
+        });
+      return;
+    }
+
     if (result.data.type === HostResponseTypes.BrowserExecuteRequest) {
       // browser-use：main 用 WebContentsView+CDP 执行命令（handleBrowserExecuteRequest）。
       // 缺省实现时返回 backend_unavailable，保证通道打通但不阻塞。
@@ -463,6 +602,7 @@ export function spawnHostProcess(
           ? handler({
               win,
               requestId,
+              controlScopeId: result.data.controlScopeId,
               browserId: result.data.browserId,
               browserGeneration: result.data.browserGeneration,
               sessionId: result.data.sessionId,
@@ -539,12 +679,29 @@ export function spawnHostProcess(
       return;
     }
 
+    if (result.data.type === HostResponseTypes.OffPeakRunResult) {
+      dependencies.onOffPeakRunResult?.({
+        offPeakTaskId: result.data.offPeakTaskId,
+        ok: result.data.ok,
+        lifecycleManaged: result.data.lifecycleManaged,
+        conversationId: result.data.conversationId,
+        sessionId: result.data.sessionId,
+        error: result.data.error,
+        failureKind: result.data.failureKind,
+      });
+      return;
+    }
+
     if (result.data.type === HostResponseTypes.CronSchedulerWakeRequest) {
       dependencies.onCronSchedulerWakeRequested?.(result.data.automationId);
       return;
     }
 
-    // fork：OffPeakSchedulerWakeRequest（off-peak 域）不处理；QuitBlockersChanged（受管 worktree 创建计数）采纳。
+    if (result.data.type === HostResponseTypes.OffPeakSchedulerWakeRequest) {
+      dependencies.onOffPeakSchedulerWakeRequested?.(result.data.offPeakTaskId);
+      return;
+    }
+
     if (result.data.type === HostResponseTypes.QuitBlockersChanged) {
       if (result.data.blockers.length > 0) {
         dependencies.hostQuitBlockersMap.set(child, result.data.blockers);
@@ -572,139 +729,6 @@ export function spawnHostProcess(
         workspaceIdentity: result.data.workspaceIdentity,
         runningTaskCount: result.data.runningTaskCount,
       });
-      return;
-    }
-
-    if (result.data.type === HostResponseTypes.BotRemoteWorkspaceReconnectRequest) {
-      const request = result.data;
-      const handler = dependencies.handleBotRemoteWorkspaceReconnectRequest;
-      if (!handler) {
-        child.postMessage({
-          type: HostMessageTypes.BotRemoteWorkspaceReconnectResult,
-          requestId: request.requestId,
-          ok: false,
-          // Bugfix: /reconnect 需要 main 侧 bridge，缺 handler 时返回明确原因，避免继续显示笼统的不可访问。
-          error: "未注入 Bot 远端 workspace 重连处理器。",
-        });
-        return;
-      }
-
-      void handler({
-        win,
-        requestId: request.requestId,
-        workspacePath: request.workspacePath,
-        workspaceIdentity: request.workspaceIdentity,
-        target: request.target,
-      })
-        .then((reconnectResult) => {
-          child.postMessage({
-            type: HostMessageTypes.BotRemoteWorkspaceReconnectResult,
-            requestId: request.requestId,
-            ok: reconnectResult?.ok === true,
-            sessionId: reconnectResult?.sessionId,
-            error: reconnectResult?.error,
-          });
-        })
-        .catch((error) => {
-          child.postMessage({
-            type: HostMessageTypes.BotRemoteWorkspaceReconnectResult,
-            requestId: request.requestId,
-            ok: false,
-            error: error instanceof Error ? error.message : String(error),
-          });
-        });
-      return;
-    }
-
-    if (result.data.type === HostResponseTypes.BotRemoteWorkspaceConnectionStatusRequest) {
-      const request = result.data;
-      const handler = dependencies.handleBotRemoteWorkspaceConnectionStatusRequest;
-      if (!handler) {
-        child.postMessage({
-          type: HostMessageTypes.BotRemoteWorkspaceConnectionStatusResult,
-          requestId: request.requestId,
-          ok: false,
-          error: "未注入 Bot 远端 workspace 连接状态处理器。",
-        });
-        return;
-      }
-
-      void handler({
-        win,
-        requestId: request.requestId,
-        workspacePath: request.workspacePath,
-        workspaceIdentity: request.workspaceIdentity,
-        target: request.target,
-      })
-        .then((statusResult) => {
-          child.postMessage({
-            type: HostMessageTypes.BotRemoteWorkspaceConnectionStatusResult,
-            requestId: request.requestId,
-            ok: statusResult?.ok === true,
-            connected: statusResult?.connected,
-            error: statusResult?.error,
-          });
-        })
-        .catch((error) => {
-          child.postMessage({
-            type: HostMessageTypes.BotRemoteWorkspaceConnectionStatusResult,
-            requestId: request.requestId,
-            ok: false,
-            error: error instanceof Error ? error.message : String(error),
-          });
-        });
-      return;
-    }
-
-    if (result.data.type === HostResponseTypes.BotRemoteWorkspaceRuntimePortRequest) {
-      const request = result.data;
-      const handler = dependencies.handleBotRemoteWorkspaceRuntimePortRequest;
-      if (!handler) {
-        child.postMessage({
-          type: HostMessageTypes.BotRemoteWorkspaceRuntimePort,
-          requestId: request.requestId,
-          ok: false,
-          // Bugfix: 远端 Bot 不能在缺少 runtime bridge 时回落到本地 ZxCode Agent，
-          // 否则会把 remote workspace 的任务写到本地并触发错误模型。
-          error: "未注入 Bot 远端 workspace runtime 处理器。",
-        });
-        return;
-      }
-
-      void handler({
-        win,
-        requestId: request.requestId,
-        workspacePath: request.workspacePath,
-        workspaceIdentity: request.workspaceIdentity,
-        target: request.target,
-      })
-        .then((runtimeResult) => {
-          if (runtimeResult.ok && runtimeResult.port) {
-            child.postMessage(
-              {
-                type: HostMessageTypes.BotRemoteWorkspaceRuntimePort,
-                requestId: request.requestId,
-                ok: true,
-              },
-              [runtimeResult.port],
-            );
-            return;
-          }
-          child.postMessage({
-            type: HostMessageTypes.BotRemoteWorkspaceRuntimePort,
-            requestId: request.requestId,
-            ok: false,
-            error: runtimeResult.error ?? "unknown",
-          });
-        })
-        .catch((error) => {
-          child.postMessage({
-            type: HostMessageTypes.BotRemoteWorkspaceRuntimePort,
-            requestId: request.requestId,
-            ok: false,
-            error: error instanceof Error ? error.message : String(error),
-          });
-        });
       return;
     }
   });
@@ -766,9 +790,9 @@ export function spawnHostProcess(
     dependencies.hostRunningTaskCountMap.delete(child);
     dependencies.hostQuitBlockersMap.delete(child);
     if (shouldRegisterBroadcast) {
-      dependencies.broadcastHub.unregister(windowId, child);
+      dependencies.broadcastHub.unregister(windowId);
     }
-    unregisterHostProcess(label, child);
+    unregisterHostProcess(label);
     for (const [wcId, process] of dependencies.windowHostProcessMap) {
       if (process === child) {
         dependencies.windowHostProcessMap.delete(wcId);

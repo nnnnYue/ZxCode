@@ -370,8 +370,8 @@ describe("background task control", () => {
           async run() {
             throw new Error("run should not be called");
           },
-          async stopTask(taskId) {
-            stoppedTaskIds.push(taskId);
+          async stopTask(taskId, options) {
+            stoppedTaskIds.push(`${taskId}:${options?.initiator}`);
             return {
               agentId: taskId,
               agentType: "general-purpose",
@@ -388,7 +388,8 @@ describe("background task control", () => {
 
     const result = await runtime.cancelBackgroundTask("agent_bg");
 
-    expect(stoppedTaskIds).toEqual(["agent_bg"]);
+    // GUI 入口是用户的停止：停止者随 stopTask 传给 subagent，终态通知据此写 "was stopped by user"。
+    expect(stoppedTaskIds).toEqual(["agent_bg:user"]);
     expect(result).toMatchObject({
       cancelled: true,
       status: "cancelled",
@@ -471,6 +472,7 @@ describe("background task control", () => {
     const aborted = deferred();
     let abortObserved = false;
     const notifications: string[] = [];
+    const notificationOriginMetas: unknown[] = [];
     const notificationArtifactStates: Array<{ exists: boolean; content: string }> = [];
     const emittedEvents: Array<{ type: SessionEventType; payload: unknown }> = [];
     const backgroundCompletedAbortStates: boolean[] = [];
@@ -490,21 +492,21 @@ describe("background task control", () => {
           content: outputFile && existsSync(outputFile) ? readFileSync(outputFile, "utf8") : "",
         });
         notifications.push(notification.text);
+        notificationOriginMetas.push(notification.originMeta);
       },
       outputRootDir,
       runtimeTaskRegistry: registry,
       async runExploreAgent(request, options) {
         await request.onSessionReady?.();
         return await new Promise((_, reject) => {
-          options?.signal?.addEventListener(
-            "abort",
-            () => {
-              abortObserved = true;
-              aborted.resolve();
-              reject(options.signal?.reason ?? new Error("aborted"));
-            },
-            { once: true },
-          );
+          const onAbort = () => {
+            abortObserved = true;
+            aborted.resolve();
+            reject(options?.signal?.reason ?? new Error("aborted"));
+          };
+          // 停止入口在提交 killed 的同一段同步代码里取消 child，可能早于这里挂上监听。
+          if (options?.signal?.aborted) onAbort();
+          else options?.signal?.addEventListener("abort", onAbort, { once: true });
         });
       },
     });
@@ -527,7 +529,7 @@ describe("background task control", () => {
         workspaceRoot: outputRootDir,
       });
 
-      const stopped = await port.stopTask?.("agent_stop");
+      const stopped = await port.stopTask?.("agent_stop", { initiator: "model" });
       await aborted.promise;
 
       expect(stopped).toMatchObject({
@@ -539,13 +541,26 @@ describe("background task control", () => {
         status: "killed",
       });
       expect(notifications).toHaveLength(1);
-      expect(notifications[0]).toContain("<status>stopped</status>");
-      expect(notificationArtifactStates).toEqual([
-        expect.objectContaining({
-          exists: true,
-          content: expect.stringContaining("Background agent task stopped."),
-        }),
+      expect(notifications[0]).toContain("<status>killed</status>");
+      // TaskStop 传入的停止者进入通知；killed 通知不带 usage。
+      expect(notifications[0]).toContain('<summary>Agent "Stop me" was stopped by ZCode</summary>');
+      expect(notifications[0]).not.toContain("<usage>");
+      // 终态随 originMeta 结构化下发；killed 不带 error。
+      expect(notificationOriginMetas).toEqual([
+        {
+          backgroundSource: "subagent",
+          title: "Stop me",
+          workId: "agent_stop",
+          subagentResult: { status: "killed" },
+        },
       ]);
+      // killed 通知与提交 killed 在同一段同步代码里入队，停止产物之后才写（07-subagent.md 后台流程第 7 步
+      // 「停止的顺序」）：入队时文件还不存在，停止结束时已写好。
+      expect(notificationArtifactStates).toEqual([{ exists: false, content: "" }]);
+      const stoppedOutputFile = notifications[0]!.match(
+        /<output-file>([^<]+)<\/output-file>/u,
+      )?.[1];
+      expect(readFileSync(stoppedOutputFile!, "utf8")).toContain("Background agent task stopped.");
       expect(backgroundCompletedAbortStates).toEqual([true]);
       expect(
         emittedEvents.filter((event) => event.type === SessionEventType.BackgroundTaskCompleted),
@@ -554,6 +569,93 @@ describe("background task control", () => {
       await rm(outputRootDir, { force: true, recursive: true });
     }
   });
+
+  // 停止者全链路：停止入口 → runtime.stopBackgroundTask → subagent stopTask → killed 通知 summary。
+  it.each([
+    { initiator: "model", summary: "was stopped by ZCode" },
+    { initiator: "user", summary: "was stopped by user" },
+  ])(
+    "carries the $initiator stop initiator from the stop entry into the killed notification",
+    async ({ initiator, summary }) => {
+      const sessionId = createSessionId(`background-control-agent-initiator-${initiator}`);
+      const turnId = createTurnId(`turn_background_control_agent_initiator_${initiator}`);
+      const outputRootDir = await mkdtemp(
+        join(tmpdir(), "zcode-background-control-agent-initiator-"),
+      );
+      const aborted = deferred();
+      const notifications: string[] = [];
+      const registry = new InMemoryRuntimeTaskRegistry();
+      const port = createExploreSubagentPort({
+        createAgentId: () => "agent_initiator",
+        emitParentEvent: async () => {},
+        enqueueParentTaskNotification: (notification) => {
+          notifications.push(notification.text);
+        },
+        outputRootDir,
+        runtimeTaskRegistry: registry,
+        async runExploreAgent(request, options) {
+          await request.onSessionReady?.();
+          return await new Promise((_, reject) => {
+            const onAbort = () => {
+              aborted.resolve();
+              reject(options?.signal?.reason ?? new Error("aborted"));
+            };
+            // 停止入口在提交 killed 的同一段同步代码里取消 child，可能早于这里挂上监听。
+            if (options?.signal?.aborted) onAbort();
+            else options?.signal?.addEventListener("abort", onAbort, { once: true });
+          });
+        },
+      });
+      const runtime = createTestAgentRuntime(
+        sessionId,
+        { mode: "build" },
+        {
+          eventStore: createTestSessionEventStore(),
+          runtimeTaskRegistry: registry,
+          subagentPort: port,
+        },
+      );
+
+      try {
+        await port.start?.({
+          agentType: "general-purpose",
+          description: "Stop me",
+          parentToolCallId: "tool_agent_initiator",
+          prompt: "Wait until stopped",
+          sessionId,
+          trace: {
+            traceId: "trace_background_control_agent_initiator",
+            spanId: "span_background_control_agent_initiator",
+            sessionId,
+            turnId,
+          },
+          turnId,
+          workingDirectory: outputRootDir,
+          workspaceRoot: outputRootDir,
+        });
+
+        if (initiator === "model") {
+          // 模型入口：TaskStop 用 runtime 交给工具执行上下文的同一个绑定。
+          await taskStopToolEntry.handler({ task_id: "agent_initiator" }, {
+            backgroundTaskControlPort: {
+              stopBackgroundTask: runtime.stopBackgroundTask.bind(runtime),
+            },
+            toolCallId: "tool_task_stop",
+          } as never);
+        } else {
+          // App 入口：v4 cancelBackgroundWork 调 cancelBackgroundTask。
+          await runtime.cancelBackgroundTask("agent_initiator");
+        }
+        await aborted.promise;
+
+        expect(registry.get("agent_initiator")).toMatchObject({ status: "killed" });
+        expect(notifications).toHaveLength(1);
+        expect(notifications[0]).toContain(`<summary>Agent "Stop me" ${summary}</summary>`);
+      } finally {
+        await rm(outputRootDir, { force: true, recursive: true });
+      }
+    },
+  );
 
   it("cleans up a background subagent when startup event emission fails before run starts", async () => {
     const sessionId = createSessionId("background-control-agent-startup-failure");
@@ -630,15 +732,14 @@ describe("background task control", () => {
       async runExploreAgent(request, options) {
         await request.onSessionReady?.();
         return await new Promise((_, reject) => {
-          options?.signal?.addEventListener(
-            "abort",
-            () => {
-              abortObserved = true;
-              aborted.resolve();
-              reject(options.signal?.reason ?? new Error("aborted"));
-            },
-            { once: true },
-          );
+          const onAbort = () => {
+            abortObserved = true;
+            aborted.resolve();
+            reject(options?.signal?.reason ?? new Error("aborted"));
+          };
+          // 停止入口在提交 killed 的同一段同步代码里取消 child，可能早于这里挂上监听。
+          if (options?.signal?.aborted) onAbort();
+          else options?.signal?.addEventListener("abort", onAbort, { once: true });
         });
       },
     });
@@ -827,14 +928,13 @@ describe("background task control", () => {
       async runExploreAgent(request, options) {
         await request.onSessionReady?.();
         return await new Promise((_, reject) => {
-          options?.signal?.addEventListener(
-            "abort",
-            () => {
-              aborted.resolve();
-              reject(options.signal?.reason ?? new Error("aborted"));
-            },
-            { once: true },
-          );
+          const onAbort = () => {
+            aborted.resolve();
+            reject(options?.signal?.reason ?? new Error("aborted"));
+          };
+          // 停止入口在提交 killed 的同一段同步代码里取消 child，可能早于这里挂上监听。
+          if (options?.signal?.aborted) onAbort();
+          else options?.signal?.addEventListener("abort", onAbort, { once: true });
         });
       },
     });
@@ -921,9 +1021,10 @@ describe("background task control", () => {
       async runExploreAgent(request, options) {
         await request.onSessionReady?.();
         return await new Promise((_, reject) => {
-          options?.signal?.addEventListener("abort", () => reject(options.signal?.reason), {
-            once: true,
-          });
+          const onAbort = () => reject(options?.signal?.reason);
+          // 停止入口在提交 killed 的同一段同步代码里取消 child，可能早于这里挂上监听。
+          if (options?.signal?.aborted) onAbort();
+          else options?.signal?.addEventListener("abort", onAbort, { once: true });
         });
       },
     });
@@ -1005,9 +1106,10 @@ describe("background task control", () => {
       async runExploreAgent(request, options) {
         await request.onSessionReady?.();
         return await new Promise((_, reject) => {
-          options?.signal?.addEventListener("abort", () => reject(options.signal?.reason), {
-            once: true,
-          });
+          const onAbort = () => reject(options?.signal?.reason);
+          // 停止入口在提交 killed 的同一段同步代码里取消 child，可能早于这里挂上监听。
+          if (options?.signal?.aborted) onAbort();
+          else options?.signal?.addEventListener("abort", onAbort, { once: true });
         });
       },
     });
@@ -1065,9 +1167,10 @@ describe("background task control", () => {
       async runExploreAgent(request, options) {
         await request.onSessionReady?.();
         return await new Promise((_, reject) => {
-          options?.signal?.addEventListener("abort", () => reject(options.signal?.reason), {
-            once: true,
-          });
+          const onAbort = () => reject(options?.signal?.reason);
+          // 停止入口在提交 killed 的同一段同步代码里取消 child，可能早于这里挂上监听。
+          if (options?.signal?.aborted) onAbort();
+          else options?.signal?.addEventListener("abort", onAbort, { once: true });
         });
       },
     });
@@ -2799,4 +2902,81 @@ describe("dwf 停止分支记录 stopInitiator", () => {
     expect(plain).toEqual(["dwfrun-stop:none"]);
     expect(system.registry.get("dwfrun-stop")?.stopInitiator).toBeUndefined();
   });
+});
+
+it("hasRuntimeTask 只读本实例的登记表：有记录就算有，终态也算，移除后没有", () => {
+  // 子代理目录查询用它判断「父会话当前 runtime 没有这个任务」（ZCT-2124781830852980736）。
+  const sessionId = createSessionId("background-control-has-runtime-task");
+  const registry = new InMemoryRuntimeTaskRegistry();
+  const runtime: AgentRuntime = createTestAgentRuntime(
+    sessionId,
+    { workingDirectory: "/tmp/zcode-background-control" },
+    { eventStore: createTestSessionEventStore(), runtimeTaskRegistry: registry },
+  );
+
+  expect(runtime.hasRuntimeTask("agent_has_task")).toBe(false);
+  // 不写 isBackgrounded：父 runtime 的停滞提醒钟只跟踪「后台运行中」的 Agent，而下面的 startedAt 是 1970 年，
+  // 钟会立即到期。登记表里有没有记录与这个字段无关，不去招惹这口钟。
+  registry.register({
+    agentId: "agent_has_task",
+    agentType: "general-purpose",
+    description: "Review",
+    startedAt: new Date(1),
+    status: "running",
+    taskId: "agent_has_task",
+    type: "local_agent",
+  });
+  expect(runtime.hasRuntimeTask("agent_has_task")).toBe(true);
+
+  // 终态记录仍算有：收尾先认领终态、后写 metadata.json，这段时间文件可能还是旧值，不能据它取状态。
+  registry.update("agent_has_task", (task) => ({
+    ...task,
+    completedAt: new Date(2),
+    status: "completed",
+  }));
+  expect(runtime.hasRuntimeTask("agent_has_task")).toBe(true);
+  expect(runtime.hasRunningBackgroundTasks()).toBe(false);
+
+  registry.remove("agent_has_task");
+  expect(runtime.hasRuntimeTask("agent_has_task")).toBe(false);
+});
+
+it("hasRuntimeTask 不把 SendMessage 冷恢复失败后写回的占位快照算作本实例的任务", () => {
+  // 修复原因（2026-11-24，终审）：冷恢复失败时 runner 把按 metadata.json 重建的终态快照写回登记表。
+  // 本实例没有它的任何事件；子代理目录把它当作「有记录」，停在工具调用上的子代理又显示成 running。
+  // 完整链路的回归见 bootstrap tests/subagent-directory-runtime-rebuild.test.ts。
+  const sessionId = createSessionId("background-control-restored-snapshot");
+  const registry = new InMemoryRuntimeTaskRegistry();
+  const runtime: AgentRuntime = createTestAgentRuntime(
+    sessionId,
+    { workingDirectory: "/tmp/zcode-background-control" },
+    { eventStore: createTestSessionEventStore(), runtimeTaskRegistry: registry },
+  );
+
+  registry.register({
+    agentId: "agent_restored",
+    agentType: "general-purpose",
+    description: "Review",
+    isBackgrounded: true,
+    startedAt: new Date(1),
+    status: "killed",
+    taskId: "agent_restored",
+    type: "local_agent",
+    restoredFromRunMetadata: true,
+  });
+  // 快照仍在登记表里：之后的 SendMessage 还要读它。
+  expect(registry.get("agent_restored")).toBeDefined();
+  expect(runtime.hasRuntimeTask("agent_restored")).toBe(false);
+
+  // 恢复成功时登记的是新的 running 快照，不带标记：它才是本实例的任务。不写 isBackgrounded 的原因见上一条用例。
+  registry.register({
+    agentId: "agent_restored",
+    agentType: "general-purpose",
+    description: "Review",
+    startedAt: new Date(2),
+    status: "running",
+    taskId: "agent_restored",
+    type: "local_agent",
+  });
+  expect(runtime.hasRuntimeTask("agent_restored")).toBe(true);
 });

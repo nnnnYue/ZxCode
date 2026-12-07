@@ -1,9 +1,4 @@
-/* eslint-disable max-lines */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { BROWSER_VIEW_DRAFT_SESSION_ID, createUuid } from "@zcode/shared";
 import { useZCodeSessionStore } from "@/store/zcodeSessionStore.js";
-import { useOptionalTabStore } from "@/store/TabStoreProvider.js";
-import { clearBrowserRecentVisitsForTask } from "@/store/browserRecentVisitsStore.js";
 
 import { forgetWorkspaceConversation } from "@/v4/workspaceConnectionRegistry.js";
 import type { IDisposable } from "@zcode/rpc";
@@ -12,11 +7,15 @@ import type {
   IZCodeTaskService,
   WindowHostTasksRemovedSignal,
 } from "@zcode/services";
+import { useOptionalTabStore } from "@/store/TabStoreProvider.js";
 import {
   openFileManagerSidePane,
   navigateFileManagerSidePane,
   type FileManagerTarget,
 } from "@/lib/workspaceSidePane.js";
+/* eslint-disable max-lines */
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { BROWSER_VIEW_DRAFT_SESSION_ID, createUuid } from "@zcode/shared";
 import type { EmbeddedBrowserOpenUrlRequest, IPlatformService } from "@zcode/shared";
 import type { CodeViewerSource } from "@/lib/codeViewer.js";
 // 保活：side pane terminal 跨 workspace 会话上移到模块级 registry。
@@ -30,10 +29,8 @@ import {
   saveTaskSidePaneMemoryState,
 } from "@/lib/taskSidePaneMemory.js";
 import {
+  ensureSidePaneTab,
   closeSidePaneTab,
-  closeSidePaneTabForParent,
-  closeVisibleOtherSidePaneTabs,
-  closeVisibleSidePaneTabs,
   closeSidePaneTabForScope,
   closeSidePaneTabs,
   isSidePaneTabOwnedByTask,
@@ -53,6 +50,7 @@ import {
   openWorkflowActorSessionSidePane,
   openWorkflowWorkspaceSidePane,
   openWorkflowArtifactSidePane,
+  openAttachmentPreviewSidePane,
   activateDeveloperToolsSidePane,
   activateExtensionViewSidePane,
   moveAppScopedExtensionViewTabs,
@@ -69,7 +67,6 @@ import {
   BROWSER_USE_OPERATION_INDICATOR_DURATION_MS,
   openCodeViewerSidePane,
   openCodeViewerSidePanes,
-  resolveReusableCodeViewerSidePaneTabId,
   markCodeViewerFocusRequestApplied,
   activateGitSidePane,
   getActiveSidePaneTab,
@@ -84,6 +81,7 @@ import {
   syncSubagentSessionSidePaneTabs,
   toggleBrowserSidePane,
   toggleGitSidePane,
+  shouldCloseGitSidePaneOnToggle,
   updateBrowserSidePaneTab,
   stampSidePaneTabsOwnership,
   type BrowserSidePaneMetadata,
@@ -98,11 +96,11 @@ import {
   type OpenScopedWorkflowRunDirectorySideTabRequest,
   type OpenScopedWorkflowActorSessionSideTabRequest,
   type OpenScopedWorkflowArtifactSideTabRequest,
+  type OpenScopedAttachmentPreviewSideTabRequest,
   type OpenScopedWorkflowWorkspaceSideTabRequest,
   type WorkspaceSidePaneState,
   type WorkspaceSidePaneTab,
 } from "@/lib/workspaceSidePane.js";
-import { isSidePaneTabVisibleForParent } from "@/lib/workspaceSidePane.js";
 import {
   buildPluginUiSidePaneTabId,
   openPluginUiSidePane,
@@ -121,9 +119,6 @@ import { useOptionalPlatform } from "@/hooks/usePlatform.js";
 import { areWorkspaceFilePathsEqual } from "@/workspace-file-tree/model.js";
 import { logger } from "@/logger.js";
 import { getPathLeaf, joinFilePath, toFileUrl } from "@/lib/path.js";
-import { useZCodeIntl } from "@/i18n/IntlProvider.js";
-import { useConfirmDialogStore } from "@/store/confirmDialogStore.js";
-import { getPreviewEditGuard } from "@/store/previewEditGuardStore.js";
 import { shouldOpenWorkflowArtifactInBrowser } from "@/lib/workflowArtifactOpen.js";
 import { useWhiteboardStore } from "@/store/whiteboardStore.js";
 import { useModelTrajectoryOpenBridge } from "@/hooks/useModelTrajectoryOpenBridge.js";
@@ -262,7 +257,6 @@ export function useAppPanels(options: {
   } = options;
   const supportsEmbeddedBrowser = explicitSupportsEmbeddedBrowser ?? Boolean(isDesktop);
   const activeWorkspaceKey = workspaceIdentity?.trim() || workspaceAbsPath;
-  // 插件面板按 pane 的有效 session（含草稿预热）归属；scope 解析与打开动作都使用该投影。
   const pluginUiTarget = usePluginUiPaneTarget({
     workspacePath: workspaceAbsPath,
     workspaceIdentity,
@@ -278,7 +272,6 @@ export function useAppPanels(options: {
   pluginUiScopeRef.current = { pluginUiSessionId: pluginUiTarget.sessionId, pluginUiWorkspaceKey };
   const services = useServices();
   const { zcodeAgentService, zcodeSessionService } = services;
-  const { intl } = useZCodeIntl();
   // 插件声明的文件查看器（file.viewer）：只在调用时读静态表，不随贡献表增量重渲染。
   const routeFileViewer = useFileViewerRouter({
     workspacePath: workspaceAbsPath,
@@ -307,7 +300,7 @@ export function useAppPanels(options: {
   const [sidePaneState, setSidePaneState] = useState<WorkspaceSidePaneState | null>(
     initialSidePaneMemoryState.sidePaneState,
   );
-  const [isSidePaneCollapsed, setIsSidePaneCollapsed] = useState(
+  const [isSidePaneCollapsed, setIsSidePaneCollapsedState] = useState(
     getSidePaneCollapsedPreference(initialSidePaneMemoryState, sidePaneOwnerId) ??
       initialSidePaneMemoryState.isSidePaneCollapsed,
   );
@@ -344,8 +337,29 @@ export function useAppPanels(options: {
     isSidePaneCollapsed,
   };
 
-  // 合并修复：v3.18 上游新增——侧栏 tab 的 scope 快照（workspaceKey + ownerTaskId + pluginUi scope），
-  // 关闭/收起判断按当前 owner 过滤 tab；下游 currentSidePaneScope() 调用已随上游带入，此处补回定义。
+  const mountedRef = useRef(true);
+  useLayoutEffect(() => {
+    mountedRef.current = true;
+    // 关闭等异步操作可能晚于 App 重挂；同步撤销旧实例，避免旧快照覆盖新实例的标签和折叠态。
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  // 折叠态参与同一批事件的后续决策，统一同步 ref，避免 React 提交前读到旧值。
+  const setIsSidePaneCollapsed = useCallback((value: boolean | ((current: boolean) => boolean)) => {
+    if (!mountedRef.current) return;
+    const next =
+      typeof value === "function"
+        ? value(latestSidePaneMemoryRef.current.isSidePaneCollapsed)
+        : value;
+    latestSidePaneMemoryRef.current.isSidePaneCollapsed = next;
+    saveTaskSidePaneMemoryState(activeSidePaneMemoryKeyRef.current, {
+      isSidePaneCollapsed: next,
+    });
+    setIsSidePaneCollapsedState(next);
+  }, []);
+
   const currentSidePaneScope = useCallback(
     () => ({
       workspaceKey: activeWorkspaceKeyRef.current,
@@ -357,10 +371,6 @@ export function useAppPanels(options: {
 
   const revealSidePaneForCurrentOwner = useCallback(() => {
     setIsSidePaneCollapsed(false);
-    latestSidePaneMemoryRef.current = {
-      ...latestSidePaneMemoryRef.current,
-      isSidePaneCollapsed: false,
-    };
     saveTaskSidePaneCollapsedPreference(
       activeSidePaneMemoryKeyRef.current,
       sidePaneOwnerIdRef.current,
@@ -370,7 +380,13 @@ export function useAppPanels(options: {
 
   const commitSidePaneState = useCallback(
     (updater: (current: WorkspaceSidePaneState | null) => WorkspaceSidePaneState | null) => {
+      if (!mountedRef.current) return latestSidePaneMemoryRef.current.sidePaneState;
       const next = updater(latestSidePaneMemoryRef.current.sidePaneState);
+      // 关闭末标签必须收敛到收起态；在此补建入口会让 Cmd/Ctrl+W 永远关闭不完。
+      // 仅显式展开空面板时创建 new-tab，后台关闭也不能重新展开面板。
+      if (getVisibleSidePaneTabs(next?.tabs ?? [], currentSidePaneScope()).length === 0) {
+        setIsSidePaneCollapsed(true);
+      }
       // 普通侧栏交互和 BrowserView IPC 可在同一 React batch 内相邻到达。
       // 若只有 BrowserView 更新同步 ref，后到的具体值会覆盖尚未提交的打开、激活或排序更新。
       // 所有侧栏写入口统一先提交 canonical ref，保证交互与 lifecycle 严格按接收顺序合并。
@@ -378,23 +394,53 @@ export function useAppPanels(options: {
         ...latestSidePaneMemoryRef.current,
         sidePaneState: next,
       };
+      // bridge 换代时，新组件先 render，旧组件后 cleanup；等卸载才保存会让新实例读到旧标签，
+      // 留下仍存活却失去入口的 PTY。状态提交时同步写入既有 memory，使重挂读取同一份已提交状态。
+      saveTaskSidePaneMemoryState(
+        activeSidePaneMemoryKeyRef.current,
+        latestSidePaneMemoryRef.current,
+      );
       setSidePaneState(next);
       return next;
     },
-    [],
+    [currentSidePaneScope],
   );
 
   const commitOpenedSidePaneState = useCallback(
     (updater: (current: WorkspaceSidePaneState | null) => WorkspaceSidePaneState | null) => {
-      commitSidePaneState((current) =>
-        stampSidePaneTabsOwnership(updater(current), {
+      commitSidePaneState((current) => {
+        const next = stampSidePaneTabsOwnership(updater(current), {
           ownerTaskId: sidePaneOwnerIdRef.current,
           workspaceKey: activeWorkspaceKeyRef.current,
           remoteSessionId: workspaceRemoteSessionId ?? null,
-        }),
-      );
+        });
+        const launcher = getActiveSidePaneTab(current);
+        const opened = getActiveSidePaneTab(next);
+        const scope = currentSidePaneScope();
+        // 新标签页被内容替换，保留原位置；后台或其他对话的打开事件不能消费当前入口。
+        // 插件市场保留返回入口，不属于在新标签页内启动的工具。
+        if (
+          !next ||
+          launcher?.type !== "new-tab" ||
+          !opened ||
+          opened.type === "new-tab" ||
+          opened.type === "plugin-market" ||
+          !isSidePaneTabVisibleInScope(launcher, scope) ||
+          !isSidePaneTabVisibleInScope(opened, scope)
+        )
+          return next;
+        const alreadyOpen = current?.tabs.some((tab) => tab.id === opened.id);
+        return {
+          ...next,
+          tabs: alreadyOpen
+            ? next.tabs.filter((tab) => tab.id !== launcher.id)
+            : next.tabs.flatMap((tab) =>
+                tab.id === launcher.id ? [opened] : tab.id === opened.id ? [] : [tab],
+              ),
+        };
+      });
     },
-    [commitSidePaneState, workspaceRemoteSessionId],
+    [commitSidePaneState, currentSidePaneScope, workspaceRemoteSessionId],
   );
 
   useEffect(() => {
@@ -403,10 +449,8 @@ export function useAppPanels(options: {
       return;
     }
 
-    // side pane 原来是 workspace 组件内的瞬时状态，跨 workspace 切换会被新渲染覆盖。
-    // 这里在 key 变更前先把旧 workspace 的 tabs/折叠态写入内存，再恢复新 workspace，避免不同 workspace 串状态。
+    // tabs/折叠态已在提交时保存，切换只恢复目标 workspace，不再用旧组件快照覆盖 memory。
     // 同一 workspace 内切换 task 不应该影响 side pane，所以 key 已经不再按 task 维度切分。
-    saveTaskSidePaneMemoryState(previousKey, latestSidePaneMemoryRef.current);
     const restored = readTaskSidePaneMemoryState(sidePaneMemoryKey);
     // app 作用域的扩展视图标签（docs/plugins/extension-host.md §18.1 H5）跟着当前工作区走：
     // 从旧工作区的记录移走、接到新工作区，标签 id 不变，内容不卸载，实例不重建。
@@ -432,38 +476,6 @@ export function useAppPanels(options: {
   const markSidePaneDraftPromotion = useCallback((sessionId: string) => {
     pendingDraftPromotionRef.current = sessionId;
   }, []);
-
-  useEffect(() => {
-    return () => {
-      saveTaskSidePaneMemoryState(
-        activeSidePaneMemoryKeyRef.current,
-        latestSidePaneMemoryRef.current,
-      );
-    };
-  }, []);
-
-  const hasVisibleSidePaneTabs = useCallback(
-    (next: WorkspaceSidePaneState | null) =>
-      Boolean(
-        next &&
-        getVisibleSidePaneTabs(next.tabs, {
-          workspaceKey: activeWorkspaceKey,
-          ownerTaskId: sidePaneOwnerId,
-        }).length,
-      ),
-    [activeWorkspaceKey, sidePaneOwnerId],
-  );
-
-  const syncSidePaneCollapsedWithTabs = useCallback(
-    (next: WorkspaceSidePaneState | null) => {
-      if (!hasVisibleSidePaneTabs(next)) {
-        // 生命周期收口不能因为仍有其他可见 tab 就展开面板，否则会覆盖用户对当前
-        // owner 的主动收起偏好；只有没有可见内容时才强制收起空面板。
-        setIsSidePaneCollapsed(true);
-      }
-    },
-    [hasVisibleSidePaneTabs],
-  );
 
   useEffect(() => {
     const previousScope = previousSidePaneScopeRef.current;
@@ -592,52 +604,9 @@ export function useAppPanels(options: {
     pluginUiWorkspaceKey,
   ]);
 
-  // 未保存守卫：编辑中的 code-viewer tab 在被关闭或原位刷新前逐个弹三选确认框。
-  // 合并修复：v3.18 上游把一次性文件管理导航信箱放在消费点之前声明；
-  // 冲突解决时顺序错乱导致 useCallback 依赖数组先于声明引用（TS2448），按上游顺序恢复。
-  const requestFileManager = useOptionalTabStore((state) => state.requestFileManager);
   const pendingFileManagerTarget = useOptionalTabStore((state) => state.pendingFileManagerTarget);
+  const requestFileManager = useOptionalTabStore((state) => state.requestFileManager);
   const consumeFileManager = useOptionalTabStore((state) => state.consumeFileManager);
-  // 保存失败的错误 toast 由 PreviewPane 内部负责（draft 保持编辑态），这里只负责中止流程。
-  const confirmCleanCodeViewerTabsClose = useCallback(
-    async (tabs: readonly WorkspaceSidePaneTab[]): Promise<boolean> => {
-      for (const tab of tabs) {
-        if (tab.type !== "code-viewer") {
-          continue;
-        }
-        const guard = getPreviewEditGuard(tab.id);
-        if (!guard || !guard.isDirty()) {
-          continue;
-        }
-        const choice = await useConfirmDialogStore.getState().requestChoice({
-          title: intl.formatMessage({ id: "codeViewer.unsavedTitle" }),
-          description: intl.formatMessage(
-            { id: "codeViewer.unsavedDescription" },
-            { file: tab.source.path ? getPathLeaf(tab.source.path) : tab.source.title },
-          ),
-          confirmLabel: intl.formatMessage({ id: "codeViewer.unsavedSaveAndClose" }),
-          discardLabel: intl.formatMessage({ id: "codeViewer.unsavedDiscard" }),
-        });
-        if (choice === "cancel" || choice === "dismiss") {
-          return false;
-        }
-        if (choice === "confirm" && !(await guard.save())) {
-          return false;
-        }
-      }
-      return true;
-    },
-    [
-      intl,
-      requestFileManager,
-      commitOpenedSidePaneState,
-      revealSidePaneForCurrentOwner,
-      workspaceAbsPath,
-      workspaceIdentity,
-      workspaceRemoteSessionId,
-    ],
-  );
-
   const handleOpenFileManager = useCallback(
     (target?: FileManagerTarget) => {
       if (
@@ -669,6 +638,7 @@ export function useAppPanels(options: {
       workspaceRemoteSessionId,
     ],
   );
+
   useEffect(() => {
     if (!pendingFileManagerTarget) return;
     const targetKey =
@@ -699,16 +669,6 @@ export function useAppPanels(options: {
     revealSidePaneForCurrentOwner();
     commitOpenedSidePaneState(activateExtensionLogsSidePane);
     logger.info("[App] 打开右侧面板 mode=extension-logs");
-  }, [commitOpenedSidePaneState, revealSidePaneForCurrentOwner]);
-
-  const handleOpenNewSidePaneTab = useCallback(() => {
-    revealSidePaneForCurrentOwner();
-    commitOpenedSidePaneState(activateNewTabSidePane);
-  }, [commitOpenedSidePaneState, revealSidePaneForCurrentOwner]);
-
-  const handleOpenPluginMarket = useCallback(() => {
-    revealSidePaneForCurrentOwner();
-    commitOpenedSidePaneState(activatePluginMarketSidePane);
   }, [commitOpenedSidePaneState, revealSidePaneForCurrentOwner]);
 
   /**
@@ -876,20 +836,6 @@ export function useAppPanels(options: {
 
   const handleOpenCodeViewer = useCallback(
     (source: CodeViewerSource) => {
-      // 同一 sourceKey 的重复打开会原位刷新既有 tab 的 source；编辑中的 draft 属于旧文件内容，
-      // 刷新前必须先过未保存守卫，否则编辑态会被静默重置。
-      const reusableTabId = resolveReusableCodeViewerSidePaneTabId(source);
-      const ownerKey = sidePaneOwnerKey(sidePaneOwnerIdRef.current);
-      const refreshedTab =
-        reusableTabId === null
-          ? undefined
-          : sidePaneState?.tabs.find(
-              (tab) =>
-                tab.type === "code-viewer" &&
-                tab.id === reusableTabId &&
-                sidePaneOwnerKey(tab.ownerTaskId) === ownerKey,
-            );
-      // 上游：office/插件查看器（file.viewer）优先分流，未接管时走内置 code-viewer。
       const fallback = () => {
         revealSidePaneForCurrentOwner();
         commitOpenedSidePaneState((current) => {
@@ -902,32 +848,14 @@ export function useAppPanels(options: {
           );
           return next;
         });
-        void (async () => {
-          if (refreshedTab && !(await confirmCleanCodeViewerTabsClose([refreshedTab]))) {
-            return;
-          }
-          revealSidePaneForCurrentOwner();
-          commitOpenedSidePaneState((current) => {
-            const next = openCodeViewerSidePane(current, source, sidePaneOwnerIdRef.current);
-            const activeTab = getActiveSidePaneTab(next);
-            const activePath =
-              activeTab?.type === "code-viewer" ? (activeTab.source.path ?? "none") : "none";
-            logger.info(
-              `[App] 切换右侧面板 mode=code-viewer workspace=${workspaceAbsPath} title=${source.title} path=${activePath} tabs=${next.tabs.length}`,
-            );
-            return next;
-          });
-        })();
       };
       if (routeOfficeViewerFile(source, fallback)) return;
       fallback();
     },
     [
       commitOpenedSidePaneState,
-      confirmCleanCodeViewerTabsClose,
       revealSidePaneForCurrentOwner,
       routeOfficeViewerFile,
-      sidePaneState?.tabs,
       workspaceAbsPath,
     ],
   );
@@ -935,40 +863,16 @@ export function useAppPanels(options: {
   const handleOpenCodeViewers = useCallback(
     (sources: readonly CodeViewerSource[]) => {
       if (sources.length === 0) return;
-      // 批量打开同样可能原位刷新编辑中的 tab，逐个过守卫后再提交。
-      const ownerKey = sidePaneOwnerKey(sidePaneOwnerIdRef.current);
-      const refreshedTabs = sources
-        .map(resolveReusableCodeViewerSidePaneTabId)
-        .filter((tabId): tabId is string => tabId !== null)
-        .flatMap((tabId) =>
-          (sidePaneState?.tabs ?? []).filter(
-            (tab) =>
-              tab.type === "code-viewer" &&
-              tab.id === tabId &&
-              sidePaneOwnerKey(tab.ownerTaskId) === ownerKey,
-          ),
+      revealSidePaneForCurrentOwner();
+      commitOpenedSidePaneState((current) => {
+        const next = openCodeViewerSidePanes(current, sources, sidePaneOwnerIdRef.current, 0);
+        logger.info(
+          `[App] 批量打开右侧预览 workspace=${workspaceAbsPath} sources=${sources.length} tabs=${next.tabs.length}`,
         );
-      void (async () => {
-        if (!(await confirmCleanCodeViewerTabsClose(refreshedTabs))) {
-          return;
-        }
-        revealSidePaneForCurrentOwner();
-        commitOpenedSidePaneState((current) => {
-          const next = openCodeViewerSidePanes(current, sources, sidePaneOwnerIdRef.current, 0);
-          logger.info(
-            `[App] 批量打开右侧预览 workspace=${workspaceAbsPath} sources=${sources.length} tabs=${next.tabs.length}`,
-          );
-          return next;
-        });
-      })();
+        return next;
+      });
     },
-    [
-      commitOpenedSidePaneState,
-      confirmCleanCodeViewerTabsClose,
-      revealSidePaneForCurrentOwner,
-      sidePaneState?.tabs,
-      workspaceAbsPath,
-    ],
+    [commitOpenedSidePaneState, revealSidePaneForCurrentOwner, workspaceAbsPath],
   );
 
   const handleOpenBrowserUrl = useCallback(
@@ -1022,8 +926,7 @@ export function useAppPanels(options: {
               initialUrl: payload.url,
               ownerTaskId: sourceSessionId,
               workspaceKey: sourceWorkspaceKey,
-              // 这两条路径都带 ownerTaskId，stampSidePaneTabsOwnership 不会再补 scope，
-              // remoteSessionId 必须在创建时就冻结，否则远程下这个 tab 关不掉。
+              // 这两条路径已有 owner，remoteSessionId 不从当前 UI 借用；必须在创建时冻结。
               ...(sourceRemoteSessionId ? { remoteSessionId: sourceRemoteSessionId } : {}),
               activate: isCurrentOwner,
               agentOpened,
@@ -1056,9 +959,7 @@ export function useAppPanels(options: {
         sidePaneOwnerIdRef.current,
         workspaceRemoteSessionId,
       );
-      if (closingActiveBrowser) {
-        syncSidePaneCollapsedWithTabs(next);
-      } else {
+      if (!closingActiveBrowser) {
         revealSidePaneForCurrentOwner();
       }
       const nextActiveTab = getActiveSidePaneTab(next);
@@ -1071,7 +972,6 @@ export function useAppPanels(options: {
     commitOpenedSidePaneState,
     revealSidePaneForCurrentOwner,
     supportsEmbeddedBrowser,
-    syncSidePaneCollapsedWithTabs,
     workspaceAbsPath,
     workspaceRemoteSessionId,
   ]);
@@ -1266,21 +1166,18 @@ export function useAppPanels(options: {
         const nextState = closeSidePaneTab(stored.sidePaneState, targetId);
         saveTaskSidePaneMemoryState(targetWorkspaceKey, {
           sidePaneState: nextState,
-          isSidePaneCollapsed: nextState ? stored.isSidePaneCollapsed : true,
+          isSidePaneCollapsed: stored.isSidePaneCollapsed,
         });
         return;
       }
 
-      let didClose = false;
-      const next = commitSidePaneState((current) => {
+      commitSidePaneState((current) => {
         const targetId = findTargetId(current);
         if (!targetId) return current;
-        didClose = true;
-        return closeSidePaneTabForParent(current, targetId, sidePaneOwnerIdRef.current);
+        return closeSidePaneTabForScope(current, targetId, currentSidePaneScope());
       });
-      if (didClose) syncSidePaneCollapsedWithTabs(next);
     });
-  }, [commitSidePaneState, isDesktop, platform, syncSidePaneCollapsedWithTabs]);
+  }, [commitSidePaneState, currentSidePaneScope, isDesktop, platform]);
 
   useEffect(() => {
     if (!isDesktop || !platform?.onBrowserViewSuspend) return;
@@ -1312,11 +1209,11 @@ export function useAppPanels(options: {
   const handleToggleGit = useCallback(() => {
     commitOpenedSidePaneState((current) => {
       if (isOfficeMode && !current?.tabs.some((tab) => tab.type === "git")) return current;
-      const closingActiveGit = getActiveSidePaneTab(current)?.type === "git";
+      // 原先重复判断排除了显式 Review：标签已关闭，却再次展开并写错 owner 偏好。
+      // 和状态转换共用关闭判据，关闭路径不能执行 reveal。
+      const closingActiveGit = shouldCloseGitSidePaneOnToggle(current);
       const next = toggleGitSidePane(current);
-      if (closingActiveGit) {
-        syncSidePaneCollapsedWithTabs(next);
-      } else {
+      if (!closingActiveGit) {
         revealSidePaneForCurrentOwner();
       }
       const activeTab = getActiveSidePaneTab(next);
@@ -1325,13 +1222,7 @@ export function useAppPanels(options: {
       );
       return next;
     });
-  }, [
-    isOfficeMode,
-    commitOpenedSidePaneState,
-    revealSidePaneForCurrentOwner,
-    syncSidePaneCollapsedWithTabs,
-    workspaceAbsPath,
-  ]);
+  }, [isOfficeMode, commitOpenedSidePaneState, revealSidePaneForCurrentOwner, workspaceAbsPath]);
 
   const handleOpenGit = useCallback(() => {
     commitOpenedSidePaneState((current) => {
@@ -1382,6 +1273,16 @@ export function useAppPanels(options: {
     workspaceAbsPath,
     workspaceIdentity,
   ]);
+
+  const handleOpenNewSidePaneTab = useCallback(() => {
+    revealSidePaneForCurrentOwner();
+    commitOpenedSidePaneState(activateNewTabSidePane);
+  }, [commitOpenedSidePaneState, revealSidePaneForCurrentOwner]);
+
+  const handleOpenPluginMarket = useCallback(() => {
+    revealSidePaneForCurrentOwner();
+    commitOpenedSidePaneState(activatePluginMarketSidePane);
+  }, [commitOpenedSidePaneState, revealSidePaneForCurrentOwner]);
 
   const handleOpenDeveloperTools = useCallback(() => {
     revealSidePaneForCurrentOwner();
@@ -1673,7 +1574,7 @@ export function useAppPanels(options: {
           // 归属显式冻结，不靠 stampSidePaneTabsOwnership 盖当前 owner：中枢的产物 chip
           // 先 handleSelectTaskInChat 再 handleOpenWorkflowArtifact，同一个同步块里
           // sidePaneOwnerIdRef 还停在上一条会话上。browser tab 的可见性按 ownerTaskId 收窄
-          // （getVisibleSidePaneTabsByScope 的默认分支），盖错了这个 tab 切换落定后就再也看不见。
+          // （isSidePaneTabVisibleInScope 的默认分支），盖错了这个 tab 切换落定后就再也看不见。
           // 产物 tab 不怕这一手，是因为它按 parentSessionId 收窄。
           ownerTaskId: params.ownerTaskId,
           workspaceKey: params.workspaceKey,
@@ -1691,6 +1592,22 @@ export function useAppPanels(options: {
    * （状态帧体积，见 `workflowRunArtifactSummarySchema`）。缺席时这里补查一次 journal。
    * 查询失败、老 CLI 没有这条查询、产物根本没有出处，全部退回产物 tab —— 点击绝不落空。
    */
+  // 附件预览 tab（docs/ui/chat-file-attachments.md「附件预览落点」）：点击方只发出打开意图，
+  // 读取由 tab 组件负责；同身份 tab 已打开时只激活。
+  const handleOpenAttachmentPreview = useCallback(
+    (request: OpenScopedAttachmentPreviewSideTabRequest) => {
+      const workspaceKey = request.workspaceIdentity?.trim() || request.workspacePath;
+      revealSidePaneForCurrentOwner();
+      commitOpenedSidePaneState((current) =>
+        openAttachmentPreviewSidePane(current, { ...request, workspaceKey }),
+      );
+      logger.info(
+        `[App] 打开附件预览右侧 tab kind=${request.source.kind} mediaType=${request.mediaType} workspace=${workspaceKey}`,
+      );
+    },
+    [commitOpenedSidePaneState, revealSidePaneForCurrentOwner],
+  );
+
   const handleOpenWorkflowArtifact = useCallback(
     (request: OpenScopedWorkflowArtifactSideTabRequest) => {
       const workspaceKey = request.workspaceIdentity?.trim() || request.workspacePath;
@@ -1824,12 +1741,6 @@ export function useAppPanels(options: {
             workspaceIdentity: signal.workspaceIdentity,
           });
           for (const taskId of signal.taskIds) {
-            if (signal.permanentlyDeleted) {
-              clearBrowserRecentVisitsForTask(
-                signal.workspaceIdentity?.trim() || signal.workspacePath,
-                taskId,
-              );
-            }
             useZCodeSessionStore
               .getState()
               .removeTaskState(signal.workspacePath, taskId, signal.workspaceIdentity);
@@ -1928,59 +1839,36 @@ export function useAppPanels(options: {
   }, []);
 
   const handleToggleSidePaneCollapse = useCallback(() => {
-    setIsSidePaneCollapsed((collapsed) => {
-      const nextCollapsed = !collapsed;
-      // tabs 按 workspace 复用，但顶部收起是用户对当前对话的明确选择；
-      // 记录 owner 偏好，避免切换对话后 scope 解析又被可见 tab 自动展开覆盖。
-      saveTaskSidePaneCollapsedPreference(
-        activeSidePaneMemoryKeyRef.current,
-        sidePaneOwnerIdRef.current,
-        nextCollapsed,
-      );
-      latestSidePaneMemoryRef.current = {
-        ...latestSidePaneMemoryRef.current,
-        isSidePaneCollapsed: nextCollapsed,
-      };
-      logger.info(
-        `[App] ${nextCollapsed ? "收起" : "展开"}右侧面板 workspace=${workspaceAbsPath} tabs=${sidePaneState?.tabs.length ?? 0}`,
-      );
-      return nextCollapsed;
-    });
-  }, [sidePaneState, workspaceAbsPath]);
+    const nextCollapsed = !latestSidePaneMemoryRef.current.isSidePaneCollapsed;
+    setIsSidePaneCollapsed(nextCollapsed);
+    saveTaskSidePaneCollapsedPreference(
+      activeSidePaneMemoryKeyRef.current,
+      sidePaneOwnerIdRef.current,
+      nextCollapsed,
+    );
+    // 与显隐在同一交互内提交，避免先显示特殊空态再由 effect 补建标签。
+    if (!nextCollapsed)
+      commitSidePaneState((current) => ensureSidePaneTab(current, currentSidePaneScope()));
+    logger.info(
+      `[App] ${nextCollapsed ? "收起" : "展开"}右侧面板 workspace=${workspaceAbsPath} tabs=${latestSidePaneMemoryRef.current.sidePaneState?.tabs.length ?? 0}`,
+    );
+  }, [commitSidePaneState, currentSidePaneScope, setIsSidePaneCollapsed, workspaceAbsPath]);
 
   const handleCloseCodeViewer = useCallback(() => {
     logger.info(`[App] 关闭右侧面板 mode=code-viewer workspace=${workspaceAbsPath}`);
-    const activeTab = getActiveSidePaneTab(sidePaneState);
-    void (async () => {
-      // 活动 tab 是编辑中且脏的 code-viewer 时，先经三选确认再真正关闭。
-      if (
-        activeTab?.type === "code-viewer" &&
-        !(await confirmCleanCodeViewerTabsClose([activeTab]))
-      ) {
-        return;
-      }
-      commitSidePaneState((current) => {
-        const next = closeCodeViewerSidePane(current);
-        syncSidePaneCollapsedWithTabs(next);
-        return next;
-      });
-    })();
-  }, [
-    commitSidePaneState,
-    confirmCleanCodeViewerTabsClose,
-    sidePaneState,
-    syncSidePaneCollapsedWithTabs,
-    workspaceAbsPath,
-  ]);
+    commitSidePaneState((current) => {
+      const next = closeCodeViewerSidePane(current);
+      return next;
+    });
+  }, [commitSidePaneState, currentSidePaneScope, setIsSidePaneCollapsed, workspaceAbsPath]);
 
   const handleCloseGit = useCallback(() => {
     logger.info(`[App] 关闭右侧面板 mode=git workspace=${workspaceAbsPath}`);
     commitSidePaneState((current) => {
       const next = closeGitSidePane(current);
-      syncSidePaneCollapsedWithTabs(next);
       return next;
     });
-  }, [commitSidePaneState, syncSidePaneCollapsedWithTabs, workspaceAbsPath]);
+  }, [commitSidePaneState, currentSidePaneScope, setIsSidePaneCollapsed, workspaceAbsPath]);
 
   const handleActivateSidePaneTab = useCallback(
     (tabId: string) => {
@@ -2033,7 +1921,8 @@ export function useAppPanels(options: {
 
   const rememberClosedSidePaneTabs = useCallback((tabs: WorkspaceSidePaneTab[]) => {
     const restorableTabs = tabs.filter(
-      (tab) => tab.type !== "selection-side-chat" && tab.type !== "browser-use",
+      (tab) =>
+        tab.type !== "selection-side-chat" && tab.type !== "browser-use" && tab.type !== "new-tab",
     );
     if (restorableTabs.length === 0) {
       return;
@@ -2094,139 +1983,94 @@ export function useAppPanels(options: {
     [isDesktop, platform, workspaceRemoteSessionId],
   );
 
-  const handleCloseSidePaneTab = useCallback(
-    (tabId: string) => {
-      const closingTab = sidePaneState?.tabs.find((tab) => tab.id === tabId);
-      if (closingTab?.type === "selection-side-chat") {
-        closeSelectionSideChatRuntime(closingTab);
+  const closeSelectedSidePaneTabs = useCallback(
+    async (closingTabs: WorkspaceSidePaneTab[], preferredTabId?: string) => {
+      if (closingTabs.length === 0) return;
+      const scope = currentSidePaneScope();
+      if (!(await closeBrowserTabsWithAuthority(closingTabs))) return;
+      for (const tab of closingTabs) {
+        if (tab.type === "selection-side-chat") closeSelectionSideChatRuntime(tab);
+        if (tab.type === "terminal") sidePaneTerminalSessionRegistry.release(tab.id);
       }
-      void (async () => {
-        // 未保存守卫必须先于 browser authority 与状态提交：取消关闭时不能有任何副作用落地。
-        if (!(await confirmCleanCodeViewerTabsClose(closingTab ? [closingTab] : []))) {
-          return;
-        }
-        const authorized = await closeBrowserTabsWithAuthority(closingTab ? [closingTab] : []);
-        if (!authorized) return;
-        if (closingTab) rememberClosedSidePaneTabs([closingTab]);
-        // 保活：显式关闭 terminal tab 必须真回收 PTY/xterm（registry 常驻，不会随卸载自动回收）。
-        if (closingTab?.type === "terminal") {
-          sidePaneTerminalSessionRegistry.release(tabId);
-        }
-        const next = commitSidePaneState((current) =>
-          closeSidePaneTabForParent(
+      rememberClosedSidePaneTabs(closingTabs);
+      const closingIds = closingTabs.map((tab) => tab.id);
+      // Bug 原因：main 确认关闭期间可能切换对话/工作区或新建 tab。归属与关闭目标在点击时
+      // 冻结，完成后写回原 registry；当前可见范围与活动标签则按完成时的 scope 解析。
+      // 原实例卸载后 ref 不再代表当前标签；仍完成关闭，但只在最新 memory 中删除原选定标签。
+      if (!mountedRef.current || scope.workspaceKey !== activeWorkspaceKeyRef.current) {
+        const stored = readTaskSidePaneMemoryState(scope.workspaceKey);
+        const next = closeSidePaneTabs(stored.sidePaneState, closingIds, scope, preferredTabId);
+        saveTaskSidePaneMemoryState(scope.workspaceKey, {
+          sidePaneState: next,
+          isSidePaneCollapsed: stored.isSidePaneCollapsed,
+        });
+      } else {
+        const liveScope = currentSidePaneScope();
+        commitSidePaneState((current) =>
+          closeSidePaneTabs(
             current,
-            tabId,
-            activeTaskId,
-            activeTaskId ? lastActiveSubagentTabByRootRef.current.get(activeTaskId) : null,
+            closingIds,
+            liveScope,
+            liveScope.ownerTaskId === scope.ownerTaskId
+              ? (preferredTabId ??
+                  (liveScope.ownerTaskId
+                    ? lastActiveSubagentTabByRootRef.current.get(liveScope.ownerTaskId)
+                    : null))
+              : undefined,
           ),
         );
-        syncSidePaneCollapsedWithTabs(next);
-        const activeTab = getActiveSidePaneTab(next);
-        logger.info(
-          `[App] 关闭右侧面板 tab=${tabId} mode=${activeTab?.type ?? "none"} workspace=${workspaceAbsPath} tabs=${next?.tabs.length ?? 0}`,
-        );
-      })();
+      }
+      logger.info("[App] 关闭右侧面板标签", { tabIds: closingIds, ...scope });
     },
     [
-      activeTaskId,
-      closeSelectionSideChatRuntime,
       closeBrowserTabsWithAuthority,
+      closeSelectionSideChatRuntime,
       commitSidePaneState,
-      confirmCleanCodeViewerTabsClose,
+      currentSidePaneScope,
       rememberClosedSidePaneTabs,
-      sidePaneState?.tabs,
-      syncSidePaneCollapsedWithTabs,
-      workspaceAbsPath,
     ],
+  );
+
+  const visibleSidePaneTabs = useCallback(
+    () =>
+      getVisibleSidePaneTabs(
+        latestSidePaneMemoryRef.current.sidePaneState?.tabs ?? [],
+        currentSidePaneScope(),
+      ),
+    [currentSidePaneScope],
+  );
+
+  const handleCloseSidePaneTab = useCallback(
+    (tabId: string) => {
+      void closeSelectedSidePaneTabs(visibleSidePaneTabs().filter((tab) => tab.id === tabId));
+    },
+    [closeSelectedSidePaneTabs, visibleSidePaneTabs],
   );
 
   const handleCloseOtherSidePaneTabs = useCallback(
     (tabId: string) => {
-      const visibleTabs =
-        sidePaneState?.tabs.filter((tab) => isSidePaneTabVisibleForParent(tab, activeTaskId)) ?? [];
-      const targetExists = visibleTabs.some((tab) => tab.id === tabId);
-      const closingTabs = targetExists ? visibleTabs.filter((tab) => tab.id !== tabId) : [];
-      void (async () => {
-        // 批量关闭中包含编辑中且脏的 code-viewer tab 时，逐个确认后再提交。
-        if (!(await confirmCleanCodeViewerTabsClose(closingTabs))) {
-          return;
-        }
-        const authorized = await closeBrowserTabsWithAuthority(closingTabs);
-        if (!authorized) return;
-        for (const tab of closingTabs) {
-          if (tab.type === "selection-side-chat") closeSelectionSideChatRuntime(tab);
-        }
-        // 保活：批量关闭其他 tab 时，回收其中 terminal tab 的常驻 PTY/xterm。
-        for (const tab of closingTabs) {
-          if (tab.type === "terminal") {
-            sidePaneTerminalSessionRegistry.release(tab.id);
-          }
-        }
-        rememberClosedSidePaneTabs(closingTabs);
-        commitSidePaneState((current) => {
-          const next = closeVisibleOtherSidePaneTabs(current, tabId, activeTaskId);
-          logger.info(
-            `[App] 关闭其他右侧面板 tab=${tabId} workspace=${workspaceAbsPath} tabs=${next?.tabs.length ?? 0}`,
-          );
-          return next;
-        });
-      })();
+      const tabs = visibleSidePaneTabs();
+      if (!tabs.some((tab) => tab.id === tabId)) return;
+      void closeSelectedSidePaneTabs(
+        tabs.filter((tab) => tab.id !== tabId),
+        tabId,
+      );
     },
-    [
-      activeTaskId,
-      closeSelectionSideChatRuntime,
-      closeBrowserTabsWithAuthority,
-      commitSidePaneState,
-      confirmCleanCodeViewerTabsClose,
-      rememberClosedSidePaneTabs,
-      sidePaneState?.tabs,
-      workspaceAbsPath,
-    ],
+    [closeSelectedSidePaneTabs, visibleSidePaneTabs],
   );
 
   const handleCloseAllSidePaneTabs = useCallback(() => {
-    const visibleTabs =
-      sidePaneState?.tabs.filter((tab) => isSidePaneTabVisibleForParent(tab, activeTaskId)) ?? [];
-    void (async () => {
-      // 关闭全部同样先过未保存守卫，避免编辑中的 code-viewer tab 被静默丢弃。
-      if (!(await confirmCleanCodeViewerTabsClose(visibleTabs))) {
-        return;
-      }
-      const authorized = await closeBrowserTabsWithAuthority(visibleTabs);
-      if (!authorized) return;
-      for (const tab of visibleTabs) {
-        if (tab.type === "selection-side-chat") closeSelectionSideChatRuntime(tab);
-      }
-      // 保活：关闭全部 tab 时，回收其中 terminal tab 的常驻 PTY/xterm。
-      for (const tab of visibleTabs) {
-        if (tab.type === "terminal") {
-          sidePaneTerminalSessionRegistry.release(tab.id);
-        }
-      }
-      rememberClosedSidePaneTabs(visibleTabs);
-      commitSidePaneState((current) => {
-        logger.info(`[App] 关闭全部右侧面板 tabs workspace=${workspaceAbsPath}`);
-        const next = closeVisibleSidePaneTabs(current, activeTaskId);
-        syncSidePaneCollapsedWithTabs(next);
-        return next;
-      });
-    })();
-  }, [
-    activeTaskId,
-    closeSelectionSideChatRuntime,
-    closeBrowserTabsWithAuthority,
-    commitSidePaneState,
-    confirmCleanCodeViewerTabsClose,
-    rememberClosedSidePaneTabs,
-    sidePaneState?.tabs,
-    syncSidePaneCollapsedWithTabs,
-    workspaceAbsPath,
-  ]);
+    void closeSelectedSidePaneTabs(visibleSidePaneTabs());
+  }, [closeSelectedSidePaneTabs, visibleSidePaneTabs]);
 
   const handleReopenClosedSidePaneTab = useCallback(
     (tabId: string) => {
       const item = allRecentClosedSidePaneTabs.find((entry) => entry.tab.id === tabId);
-      if (!item || (isOfficeMode && (item.tab.type === "terminal" || item.tab.type === "git")))
+      if (
+        !item ||
+        !isSidePaneTabVisibleInScope(item.tab, currentSidePaneScope()) ||
+        (isOfficeMode && (item.tab.type === "terminal" || item.tab.type === "git"))
+      )
         return;
 
       // 交互说明：最近关闭列表里的 tab 被点回打开时，需要同步展开右侧面板。
@@ -2256,6 +2100,7 @@ export function useAppPanels(options: {
     [
       isOfficeMode,
       allRecentClosedSidePaneTabs,
+      currentSidePaneScope,
       commitSidePaneState,
       revealSidePaneForCurrentOwner,
       workspaceAbsPath,
@@ -2279,10 +2124,13 @@ export function useAppPanels(options: {
     () =>
       allRecentClosedSidePaneTabs.filter(
         (item) =>
-          isSidePaneTabVisibleForParent(item.tab, activeTaskId) &&
+          isSidePaneTabVisibleInScope(item.tab, {
+            workspaceKey: activeWorkspaceKey,
+            ownerTaskId: sidePaneOwnerId,
+          }) &&
           (!isOfficeMode || (item.tab.type !== "terminal" && item.tab.type !== "git")),
       ),
-    [activeTaskId, allRecentClosedSidePaneTabs, isOfficeMode],
+    [activeWorkspaceKey, sidePaneOwnerId, allRecentClosedSidePaneTabs, isOfficeMode],
   );
 
   return {
@@ -2297,10 +2145,12 @@ export function useAppPanels(options: {
     isSidebarVisible,
     browserNavigationRequest,
     setBrowserNavigationRequest,
+    handleOpenFileManager,
+    handleNavigateFileManager,
+    handleCodeViewerFocusRequestApplied,
     // 回调
     handleOpenCodeViewer,
     handleOpenCodeViewers,
-    handleCodeViewerFocusRequestApplied,
     handleOpenBrowserUrl,
     handleToggleBrowser,
     handleOpenBrowserTab,
@@ -2312,8 +2162,6 @@ export function useAppPanels(options: {
     handleOpenDeveloperTools,
     handleOpenExtensionView,
     handleOpenExtensionLogs,
-    handleOpenFileManager,
-    handleNavigateFileManager,
     handleOpenPluginMarket,
     handleOpenNewSidePaneTab,
     handleOpenTerminalTab,
@@ -2330,6 +2178,7 @@ export function useAppPanels(options: {
     handleOpenWorkflowActorSession,
     handleOpenWorkflowWorkspace,
     handleOpenWorkflowArtifact,
+    handleOpenAttachmentPreview,
     handleToggleTerminal,
     handleToggleSidebar,
     handleToggleSidePaneCollapse,

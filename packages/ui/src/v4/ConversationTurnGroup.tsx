@@ -2,6 +2,7 @@ import { buildEditCodeViewerSource } from "@/ToolCallBlocks/renderers/edit.js";
 import { CollapsedChangeSummary } from "@/ToolCallBlocks/renderers.js";
 import { SummaryGroupBoundaryContext } from "@/v4/conversationRowContext.js";
 import { ConsecutiveSummaryGroup } from "@/ToolCallBlocks/ToolSummaryRow.js";
+import { useShallow } from "zustand/react/shallow";
 import { BotTopicPreparation } from "@/v4/BotTopicPreparation.js";
 import { useBotTopicInterruption } from "@/v4/botGroupDeliveryContext.js";
 import { ConnectedBotGroupDeliveryAction } from "@/v4/BotGroupDeliveryAction.js";
@@ -16,25 +17,24 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { ChevronRightIcon } from "lucide-react";
+import { ChevronRightIcon, EyeIcon } from "lucide-react";
+import {
+  zcodeProviderRuntimeHeadersErrorCode,
+  type HighspeedMessageMeta,
+  type ZCodeApiRetryStatus,
+} from "@zcode/shared";
 import {
   TID_CHAT_ASSISTANT_HISTORY_CONTENT,
   TID_CHAT_ASSISTANT_HISTORY_TRIGGER,
   TID_CHAT_BACKGROUND_RESULT_TITLE,
   TID_CHAT_LOADING,
   testId,
-  type HighspeedMessageMeta,
-  type ZCodeApiRetryStatus,
-} from "@zcode/shared";
-import type {
-  ApiRetryState,
-  AttachmentRef,
-  CommandAck,
-  ConversationRowTarget,
-} from "@zcode/shared/zcode-protocol-v4";
+} from "@zcode/shared/test-ids";
+import type { ApiRetryState, ConversationRowTarget } from "@zcode/shared/zcode-protocol-v4";
 import { ChatLoading } from "@/components/ai-elements/chat-loading.js";
 import { ChatApiRetryStatus } from "@/chat-input-toolbar/display.js";
 import { cn } from "@/components/lib/utils.js";
+import { Button } from "@/components/ui/button.js";
 import { MessageActions } from "@/components/ai-elements/message.js";
 import {
   Collapsible,
@@ -47,11 +47,21 @@ import {
   readCronCreateAutomationSummary,
   type CronCreateAutomationSummary,
 } from "@/ToolCallBlocks/renderers/cron-create.js";
-import { useZCodeIntl } from "@/i18n/IntlProvider.js";
 import {
+  isOffPeakCreateToolCall,
+  OffPeakCreateTaskCard,
+  readOffPeakCreateTaskSummary,
+  type OffPeakCreateTaskSummary,
+} from "@/ToolCallBlocks/renderers/offpeak-create.js";
+import { useZCodeIntl } from "@/i18n/IntlProvider.js";
+import { HighspeedShareDialog } from "@/highspeed/HighspeedShareNoticeCard.js";
+import { isHighspeedShareEligible } from "@/highspeed/highspeedShare.js";
+import {
+  aggregateHighspeedCardMetrics,
   getHighspeedTurnByCommandId,
-  getHighspeedTurnVersion,
+  getHighspeedTurnDependencies,
   subscribeHighspeedTurns,
+  type HighspeedShareMetrics,
 } from "@/highspeed/highspeedTurnStore.js";
 import type { AssistantPreviewCard } from "@/lib/assistantPreviewCards.js";
 import { useAssistantCodeCommentFeatureEnabled } from "@/AssistantCodeCommentFeatureProvider.js";
@@ -75,8 +85,8 @@ import {
 import { ConversationAgentToolCallRow } from "@/v4/ConversationAgentToolCallRow.js";
 import { ConversationFileSummaryPanel } from "@/v4/ConversationFileSummaryPanel.js";
 import {
-  workflowRowNotification,
   WorkflowNotificationToolRow,
+  workflowRowNotification,
   type WorkflowRowNotification,
 } from "@/v4/WorkflowNotificationToolRow.js";
 import { ConversationWorkflowDigests } from "@/v4/ConversationWorkflowDigests.js";
@@ -122,13 +132,31 @@ interface CronAutomationTurnCard {
   automation: CronCreateAutomationSummary;
 }
 
+interface OffPeakTurnCard {
+  rowId: number;
+  toolCallId: string;
+  task: OffPeakCreateTaskSummary;
+}
+
 const MIN_VISIBLE_API_RETRY_ATTEMPT = 3;
 
 interface HighspeedOutputFooterProps {
   generatedLabel: string;
+  shareLabel: string;
+  shareAriaLabel: string;
+  shareEnabled: boolean;
+  sharePending: boolean;
+  onShare: () => void;
 }
 
-function HighspeedOutputFooter({ generatedLabel }: HighspeedOutputFooterProps) {
+function HighspeedOutputFooter({
+  generatedLabel,
+  shareLabel,
+  shareAriaLabel,
+  shareEnabled,
+  sharePending,
+  onShare,
+}: HighspeedOutputFooterProps) {
   return (
     <div
       data-highspeed-output-footer="true"
@@ -137,6 +165,26 @@ function HighspeedOutputFooter({ generatedLabel }: HighspeedOutputFooterProps) {
       <div aria-hidden="true" className="absolute inset-x-0 top-1/2 border-t border-border" />
       <div className="relative flex items-center gap-2 bg-background px-3">
         <span className="text-ui-base text-foreground-subtle">{generatedLabel}</span>
+        {shareEnabled ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="default"
+            className="h-7 gap-1 rounded-[8px] bg-black/5 px-2 py-1 text-ui-base font-medium leading-5 text-foreground hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10"
+            data-highspeed-output-share="true"
+            disabled={sharePending}
+            aria-label={shareAriaLabel}
+            onClick={onShare}
+          >
+            <EyeIcon
+              className="size-4 text-foreground/85"
+              strokeWidth={4 / 3}
+              aria-hidden="true"
+              data-highspeed-output-share-icon="true"
+            />
+            {shareLabel}
+          </Button>
+        ) : null}
       </div>
     </div>
   );
@@ -168,11 +216,16 @@ function TurnChatLoadingSlot({
 }) {
   const { intl, locale } = useZCodeIntl();
   const retryStatus = useMemo(() => (apiRetry ? toRetryStatus(apiRetry) : null), [apiRetry]);
-  // 前两次短暂恢复对用户等价于普通加载；保留 apiRetry 运行态，但只在
+  // 配置读取尚未发出模型请求，首次恢复就显示进度，避免用户误以为消息已发送。
+  // 其余前两次短暂恢复对用户等价于普通加载；保留 apiRetry 运行态，但只在
   // 第三次重试开始后显示计数。必须在 retry/loading 分支前收敛，否则会留下空 slot，
   // 而不是回退到 ChatLoading。
   const visibleRetryStatus =
-    retryStatus && retryStatus.attempt >= MIN_VISIBLE_API_RETRY_ATTEMPT ? retryStatus : null;
+    retryStatus &&
+    (apiRetry?.reasonCode === zcodeProviderRuntimeHeadersErrorCode.configNetwork ||
+      retryStatus.attempt >= MIN_VISIBLE_API_RETRY_ATTEMPT)
+      ? retryStatus
+      : null;
   if (!visibleRetryStatus && !eligible) return null;
   return (
     <div data-zcode-chat-loading-slot="true" className="min-h-5">
@@ -385,6 +438,36 @@ function resolveCronAutomationTurnCards(
   return cards;
 }
 
+// 只收本轮 status==="success" 的 OffPeakCreate；同 id 重复输出保留最新一次。
+// 刻意不复用 resolveCronAutomationTurnCards——那套带 CronDelete 撤销过滤语义，闲时无对应工具。
+function resolveOffPeakTurnCards(rows: readonly AssistantWorkRow[]): OffPeakTurnCard[] {
+  let cards: OffPeakTurnCard[] = [];
+
+  for (const row of rows) {
+    if (row.kind !== "toolCall" || row.status !== "success") {
+      continue;
+    }
+    const node = toolCallRowToLegacyNode(row);
+    if (!isOffPeakCreateToolCall(node.toolCall)) {
+      continue;
+    }
+    const task = readOffPeakCreateTaskSummary(node.toolCall);
+    if (!task) {
+      continue;
+    }
+    if (task.offPeakTaskId) {
+      cards = cards.filter((card) => card.task.offPeakTaskId !== task.offPeakTaskId);
+    }
+    cards.push({
+      rowId: row.rowId,
+      toolCallId: row.toolCallId,
+      task,
+    });
+  }
+
+  return cards;
+}
+
 function parseJsonRecord(value: unknown): Record<string, unknown> | null {
   let candidate = value;
   if (typeof candidate === "string") {
@@ -429,6 +512,30 @@ function CronAutomationTurnCards({
         <CronCreateAutomationCard
           key={`${card.rowId}:${card.toolCallId}`}
           automation={card.automation}
+          onOpenAutomationsMain={context.onOpenAutomationsMain}
+        />
+      ))}
+    </div>
+  );
+}
+
+function OffPeakTurnCards({
+  cards,
+  context,
+}: {
+  cards: readonly OffPeakTurnCard[];
+  context: ConversationRowRenderContext;
+}) {
+  if (cards.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="flex flex-col gap-3">
+      {cards.map((card) => (
+        <OffPeakCreateTaskCard
+          key={`${card.rowId}:${card.toolCallId}`}
+          task={card.task}
           onOpenAutomationsMain={context.onOpenAutomationsMain}
         />
       ))}
@@ -627,12 +734,12 @@ function ConversationWorkSegmentFlow({
     (item) => item.kind !== "userInput",
   );
   let historyChunkIndex = 0;
-  const open = segment.assistantHistoryDefaultOpen ? true : historyOpen;
+  const open = turnRunning || segment.assistantHistoryDefaultOpen || historyOpen;
 
   return (
     <Collapsible
       open={open}
-      onOpenChange={segment.assistantHistoryDefaultOpen ? undefined : setHistoryOpen}
+      onOpenChange={turnRunning || segment.assistantHistoryDefaultOpen ? undefined : setHistoryOpen}
       // 外层 flex gap 不属于 Radix 测量的 content 高度，收起到 0 后会在
       // display:none 的最后一帧再少 20px。普通兄弟用外边距保持原盒模型，history
       // 的间距则放进动画层。
@@ -643,7 +750,7 @@ function ConversationWorkSegmentFlow({
         let content: React.ReactNode;
 
         if (item.kind === "userInput") {
-          content = (
+          const userRow = (
             <ConversationTurnRow
               row={item.row}
               context={context}
@@ -651,8 +758,7 @@ function ConversationWorkSegmentFlow({
               editWorkspaceRewindAvailability={editWorkspaceRewindAvailability}
             />
           );
-          // 合并修复：上游把本分支拆成 const userRow 变量再赋值，与 fork 直接赋值式合并后
-          // 残留孤儿行 content = userRow（引用未声明变量）；按 fork HEAD 删除该残留。
+          content = userRow;
         } else if (item.kind === "assistantHistory") {
           const chunkKey =
             historyChunkIndex === 0 ? segment.key : `${segment.key}:chunk-${historyChunkIndex}`;
@@ -978,8 +1084,7 @@ function ConversationBackgroundResultWork({
     fetchFileChanges: context.fetchFileChanges,
   });
 
-  // 后台结果已经由独立唤醒轮总结过；复用普通 assistant 的工时折叠
-  // 会显示不准确的分段耗时，并让一段短总结产生没有意义的收起状态。
+  // 后台唤醒轮与普通回复使用相同的完成态折叠；耗时只统计本次唤醒轮。
   //
   // workflow run 的 workflow 通知带结构化载荷时改渲染既有工具卡语法的通知行（替换裸标题行）；
   // 载荷缺席（批量轮、旧 transcript、bash/subagent）→ 原样退回标题行。
@@ -1064,7 +1169,7 @@ function ConversationBackgroundResultWork({
           }
         />
       ) : (
-        <div className="flex w-full border-b border-[var(--color-border)]/50 pb-2">
+        <div className="flex w-full">
           <div
             data-testid={testId(TID_CHAT_BACKGROUND_RESULT_TITLE, unit.key)}
             className="min-w-0 whitespace-pre-wrap break-words text-left text-ui-base text-[var(--color-foreground-subtle)]"
@@ -1120,11 +1225,16 @@ function ConversationTurnGroupImpl({
   onFeedbackChange,
   onEdit,
 }: ConversationTurnGroupProps) {
-  const { intl } = useZCodeIntl();
   const isOfficeMode = useIsOfficeMode();
+  const { intl } = useZCodeIntl();
   const visibleUserRows = useMemo(() => unit.visibleUserInputs, [unit.visibleUserInputs]);
-  useSyncExternalStore(subscribeHighspeedTurns, getHighspeedTurnVersion, getHighspeedTurnVersion);
   const sourceCommandId = unit.header?.sourceCommandId ?? visibleUserRows[0]?.sourceCommandId;
+  const selectHighspeed = useShallow(getHighspeedTurnDependencies);
+  const highspeedState = useSyncExternalStore(
+    subscribeHighspeedTurns,
+    () => selectHighspeed(sourceCommandId),
+    () => selectHighspeed(sourceCommandId),
+  );
   const highspeedTurn = getHighspeedTurnByCommandId(sourceCommandId);
   // Bug 根因：历史标识过去只依赖 Renderer 内存；卡过期或冷恢复后记录不可用，
   // 即使 transcript 已持久化 highspeed metadata，也会把 accelerated output 渲染成普通工时。
@@ -1140,6 +1250,49 @@ function ConversationTurnGroupImpl({
   const highspeedMeta = unit.isRunning
     ? undefined
     : visibleUserRows.find((row) => row.highspeed)?.highspeed;
+  const highspeedShareTarget = useMemo(() => {
+    let target: { cardId: string; metrics: HighspeedShareMetrics } | null = null;
+    if (
+      highspeedTurn?.metrics &&
+      highspeedTurn.metricsPersistedAt !== undefined &&
+      highspeedTurn.metrics.regularTps > 0 &&
+      highspeedTurn.metrics.highspeedTps !== undefined &&
+      highspeedTurn.metrics.highspeedTps > 0
+    ) {
+      target = {
+        cardId: highspeedTurn.card.cardId,
+        metrics: aggregateHighspeedCardMetrics(highspeedTurn.card.cardId),
+      };
+    } else if (unit.highspeedOutputFooterTarget) {
+      target = unit.highspeedOutputFooterTarget;
+    } else if (
+      highspeedMeta?.outputTokens !== undefined &&
+      highspeedMeta.outputTokens > 0 &&
+      highspeedMeta.highspeedTps !== undefined &&
+      highspeedMeta.highspeedTps > 0 &&
+      highspeedMeta.regularTps !== undefined &&
+      highspeedMeta.regularTps > 0
+    ) {
+      // Bug 原因：冷恢复后 Renderer 内存记录为空，但 transcript 已持久化完整分享统计；
+      // 只依赖 highspeedTurn 会让可见的历史分享按钮永久 disabled。
+      target = {
+        cardId: highspeedMeta.cardId,
+        metrics: {
+          outputTokens: highspeedMeta.outputTokens,
+          // 分享接口不要求 durationMs；缺失时仅让本地耗时降级为 0，不阻塞分享。
+          durationMs: highspeedMeta.durationMs ?? 0,
+          regularTps: highspeedMeta.regularTps,
+          highspeedTps: highspeedMeta.highspeedTps,
+          ...(highspeedMeta.savedDurationMs !== undefined
+            ? { savedDurationMs: highspeedMeta.savedDurationMs }
+            : {}),
+        },
+      };
+    }
+    // 卡片和历史标识继续保留，但不超过 1.2x 或缺少完整耗时数据时不提供分享入口。
+    return target && isHighspeedShareEligible(target.metrics) ? target : null;
+  }, [highspeedMeta, highspeedTurn, highspeedState, unit.highspeedOutputFooterTarget]);
+  const [highspeedShareDialogOpen, setHighspeedShareDialogOpen] = useState(false);
   const firstReasoningRowId = useMemo(
     () => unit.assistantWorkRows.find((row) => row.kind === "reasoning")?.rowId,
     [unit.assistantWorkRows],
@@ -1195,7 +1348,7 @@ function ConversationTurnGroupImpl({
     () =>
       codeCommentCardsEnabled &&
       assistantRawCopyText !== undefined &&
-      // 卡片与 zxcode-file-citation 的预览卡片保持一致：流式期间只投影正文，
+      // 卡片与 zcode-file-citation 的预览卡片保持一致：流式期间只投影正文，
       // 只有终态 row 才生成卡片，避免运行中卡片先出现又因模型续写而回滚。
       (latestAssistantTextRow?.state === "complete" ||
         latestAssistantTextRow?.state === "interrupted")
@@ -1247,6 +1400,10 @@ function ConversationTurnGroupImpl({
         : resolveWorkflowTurnCompletion(unit.header, { byRunId: workflowRunByRunId }),
     [unit.header, unit.isRunning, workflowRunByRunId],
   );
+  const offPeakTurnCards = useMemo(
+    () => (unit.isRunning ? [] : resolveOffPeakTurnCards(unit.assistantWorkRows)),
+    [unit.assistantWorkRows, unit.isRunning],
+  );
   const canRenderAssistantActions =
     !unit.timelineOnly &&
     latestAssistantTextRow?.state === "complete" &&
@@ -1274,9 +1431,11 @@ function ConversationTurnGroupImpl({
     : unit.assistantWorkRows.length > 0 ||
       unit.workSegments?.some((segment) => segment.workStatus?.state === "running") === true ||
       unit.workStatus?.state === "running";
+  // checkpoint 为胶囊实时更新文件事实；消息轮尾摘要必须等本轮终态，不能随首次修改提前出现。
+  const showFileSummary = !isOfficeMode && !unit.isRunning && Boolean(unit.header?.fileChanges);
   const hasAssistantTurnContent =
     hasAssistantWorkContent ||
-    Boolean(unit.header?.fileChanges) ||
+    showFileSummary ||
     canRenderAssistantActions ||
     hasHookActions ||
     showHighspeedOutputFooter ||
@@ -1332,7 +1491,7 @@ function ConversationTurnGroupImpl({
         data-turn-key={unit.key}
         data-highspeed-gradient={showHighspeedAnimatedGradient ? "true" : undefined}
         className={cn(
-          "relative mx-auto flex w-full flex-col gap-5 px-4 @md/conversation:px-6 pb-5",
+          "relative mx-auto flex w-full flex-col gap-5 px-[var(--v4-message-inline-padding,16px)] @md/conversation:px-[var(--v4-message-inline-padding,24px)] pb-5",
           startsWithoutUserBubble ? "pt-0" : "pt-14",
           showHighspeedAnimatedGradient && "highspeed-animated-gradient-text",
         )}
@@ -1415,8 +1574,8 @@ function ConversationTurnGroupImpl({
             {/* 修复原因：CronCreate/CronUpdate 工具本身仍按普通工具行展示；成功卡片属于整轮
               完成后的结果摘要，必须等回复结束再跟随最终 assistant 正文收尾。 */}
             <CronAutomationTurnCards cards={cronAutomationTurnCards} context={context} />
-            {/* fork 剥除 OffPeakTurnCards（off-peak 激活面属剔除域）。 */}
-            {!isOfficeMode && unit.header?.fileChanges ? (
+            <OffPeakTurnCards cards={offPeakTurnCards} context={context} />
+            {showFileSummary && unit.header ? (
               <ConversationFileSummaryPanel
                 header={unit.header}
                 context={context}
@@ -1442,6 +1601,7 @@ function ConversationTurnGroupImpl({
                 createdAt={latestAssistantTextRow.createdAt}
                 compactForRemoteControl={context.compactForRemoteControl}
                 feedback={readAssistantFeedback(latestAssistantTextRow)}
+                sessionId={context.sessionId}
                 onFork={canForkLatestAssistant ? onFork : undefined}
                 onRetry={canRetryLatestAssistant ? onRetry : undefined}
                 onFeedbackChange={onFeedbackChange}
@@ -1478,6 +1638,18 @@ function ConversationTurnGroupImpl({
             {showHighspeedOutputFooter ? (
               <HighspeedOutputFooter
                 generatedLabel={intl.formatMessage({ id: "chat.highspeed.generatedBy" })}
+                shareLabel={intl.formatMessage({ id: "chat.highspeed.viewAction" })}
+                shareAriaLabel={intl.formatMessage({ id: "chat.highspeed.share" })}
+                shareEnabled={highspeedShareTarget !== null}
+                sharePending={false}
+                onShare={() => setHighspeedShareDialogOpen(true)}
+              />
+            ) : null}
+            {highspeedShareTarget ? (
+              <HighspeedShareDialog
+                metrics={highspeedShareTarget.metrics}
+                open={highspeedShareDialogOpen}
+                onOpenChange={setHighspeedShareDialogOpen}
               />
             ) : null}
             {unit.assistantTailRows.length > 0 ? (

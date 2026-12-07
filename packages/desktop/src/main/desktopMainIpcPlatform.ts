@@ -1,5 +1,6 @@
 /* eslint-disable max-lines -- 桌面平台 IPC 集中装配，拆散会让权限边界更难审计；行数随平台能力增长。 */
-import { BrowserWindow, dialog, ipcMain, nativeTheme } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, nativeTheme } from "electron";
+import { isAbsolute } from "node:path";
 import { readZCodeStdioTapDevState } from "@zcode/services/node";
 import {
   DesktopCommandIds,
@@ -8,6 +9,7 @@ import {
   localeSchema,
   nonEmptyStringSchema,
   PlatformChannels,
+  updateDataBaseDirPathSchema,
   rendererLogPayloadSchema,
   stringArraySchema,
   webRemoteControlTaskTargetsSchema,
@@ -63,6 +65,7 @@ import { applyWindowsTitleBarTheme, getWindowOverlayTheme } from "./desktopWindo
 import { syncWindowControlsOverlayForZoomLevel } from "./desktopWindowButtonPosition.js";
 import { resolveDesktopZoomLevelFromFactor } from "./desktopZoom.js";
 import { resolveDesktopWindowChromeState } from "./desktopWindowChromeState.js";
+import { isWindowTransforming } from "./desktopWindowTransform.js";
 import { handleWindowUnreadCountSync } from "./desktopWindowLifecycle.js";
 import { captureWindowScreenshot, openPathInFileManager } from "./desktopMainIpcHelpers.js";
 import { registerCuaPermissionIpcHandlers } from "./desktopCuaPermissionIpc.js";
@@ -93,6 +96,7 @@ export function registerPlatformIpcHandlers(options: {
     warn: (...args: unknown[]) => void;
   };
   applyApplicationLocale: (locale: Locale) => Promise<void>;
+  updateDataBaseDir: (win: BrowserWindow, dataBaseDir: string | undefined) => Promise<void>;
   /** 系统关联应用打开可执行类文件前的用户确认（见 file-open-apps/executableOpenGuard）。 */
   confirmExecutableFileOpen: ConfirmExecutableFileOpen;
   /** 保存 Agent 回复语言并推送给各窗口 Host；写盘失败时抛出。 */
@@ -159,6 +163,18 @@ export function registerPlatformIpcHandlers(options: {
   /** Browser tab 关闭、挂起、恢复与跨重启 shell IPC。 */
   browserViewResidencyHandlers?: BrowserViewResidencyIpcHandlers;
 }) {
+  ipcMain.handle(PlatformChannels.UpdateDataBaseDir, (event, payload: unknown) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+    if (!win || win.webContents !== event.sender || event.senderFrame !== event.sender.mainFrame) {
+      throw new Error("Data directory migration requires a desktop window");
+    }
+    const parsed = updateDataBaseDirPathSchema.safeParse(payload);
+    if (!parsed.success || (parsed.data !== undefined && !isAbsolute(parsed.data))) {
+      throw new Error("Invalid data directory");
+    }
+    return options.updateDataBaseDir(win, parsed.data);
+  });
+
   ipcMain.handle(PlatformChannels.SelectDirectory, async () => {
     const result = await dialog.showOpenDialog({
       properties: ["openDirectory", "createDirectory"],
@@ -327,6 +343,11 @@ export function registerPlatformIpcHandlers(options: {
   });
 
   ipcMain.handle(PlatformChannels.GetSystemLocale, () => options.resolveSystemLocale());
+  // macOS 系统语言为中文时 app.getLocale() 可能仍是 en-US，所以优先读系统首选语言列表。
+  ipcMain.handle(
+    PlatformChannels.GetSystemLanguageTag,
+    () => app.getPreferredSystemLanguages?.()[0] ?? app.getLocale() ?? null,
+  );
 
   ipcMain.on(PlatformChannels.SyncWindowTabs, (event, paths: string[]) => {
     const result = stringArraySchema.safeParse(paths);
@@ -499,7 +520,12 @@ export function registerPlatformIpcHandlers(options: {
   });
   ipcMain.handle(PlatformChannels.GetDesktopWindowChromeState, (event) => {
     const senderWindow = BrowserWindow.fromWebContents(event.sender);
-    return resolveDesktopWindowChromeState(senderWindow?.isMaximized() ?? false);
+    return resolveDesktopWindowChromeState(
+      senderWindow?.isMaximized() ?? false,
+      undefined,
+      undefined,
+      isWindowTransforming(senderWindow),
+    );
   });
   // 自定义打开方式不进 editors.ts 的静态缓存（注册表可随时增删），在 IPC 边界现读合并；
   // 所有 open-with 消费面（workspace 头部、文件树、任务右键）因此同步可见。

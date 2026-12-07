@@ -17,6 +17,7 @@ import type {
   MigrateLegacyCommonMcpResult,
   SaveCliMcpToUserDirectoryRequest,
 } from "./mcp.js";
+import type { OAuthStateRegistration } from "./oauth.js";
 import type {
   WebRemoteControlAuthStateChange,
   WebRemoteControlContext,
@@ -36,7 +37,15 @@ import type {
   ExtensionNotificationPayload,
   NotificationsShowResult,
 } from "#src/extension-host/notifications.js";
-// fork：telemetry.js / rendererActionTrace.js 的 import 不引入（遥测域剔除）。
+import type {
+  ArmsCustomEventPayload,
+  RendererTelemetryEventPayload,
+  TelemetryRendererContext,
+} from "./telemetry.js";
+import type {
+  RendererActionTraceBatchV1,
+  RendererActionTraceConfigV1,
+} from "./rendererActionTrace.js";
 import type { RendererHeapSample } from "./validation.js";
 import type {
   CuaAccessibilitySettingsResult,
@@ -44,6 +53,17 @@ import type {
   PrepareCuaHelperPermissionDragResult,
 } from "./cuaAccessibilitySettings.js";
 import type { BrowserViewportSize } from "./browser-use/command-metadata.js";
+import type { BrowserUseExtensionBrowser } from "./browser-use/backend.js";
+import type {
+  PostUpdateReleaseNotesPayload,
+  UpdateCheckResultPayload,
+  UpdateStatePayload,
+} from "./update.js";
+export type {
+  PostUpdateReleaseNotesPayload,
+  UpdateCheckResultPayload,
+  UpdateStatePayload,
+} from "./update.js";
 
 export interface AppNavigationTarget {
   workspacePath: string;
@@ -136,7 +156,7 @@ export interface BrowserViewPromoteDraftTabsRequest {
 export const LOCAL_MEDIA_PREVIEW_SCHEME = "zcode-media";
 export const BROWSER_LOCAL_PREVIEW_SCHEME = "zcode-html";
 
-/** 仅还原展示/外部打开地址；目录授权和签名校验始终由 main 执行。 */
+/** 仅还原展示地址，不验签；外部打开、设计写回等特权动作改用 main 验签的 resolveBrowserPreviewSource。 */
 export function browserPreviewSourceUrl(input: string): string {
   try {
     const url = new URL(input);
@@ -261,15 +281,6 @@ export interface EditorInfo {
   iconDataUrl: string;
 }
 
-/** 自定义打开方式条目的 id 前缀。注册表所有者是 desktop main（specs/open-with-custom-apps.md），
- *  UI 只用该前缀区分条目来源，不持有注册表。 */
-export const CUSTOM_EDITOR_ID_PREFIX = "custom:";
-
-/** 判断一个 EditorInfo 是否为用户注册的自定义打开方式条目。 */
-export function isCustomEditorInfo(editor: EditorInfo): boolean {
-  return editor.id.startsWith(CUSTOM_EDITOR_ID_PREFIX);
-}
-
 /** 系统对当前文件类型注册的应用；id 仅由宿主解析，不能当作命令执行。 */
 export interface FileApplicationInfo {
   id: string;
@@ -370,9 +381,25 @@ export interface PrintPageToPdfResult {
   error?: string;
 }
 
-// fork：MicrophoneAccessResult / MicrophoneAccessResetResult / MicrophoneSettingsTarget 与
-// IPlatformService.microphone 均属 voice-input 云 ASR 域，随域整体剔除，不引入
-// （上游 v3.18.0 新增，v3.18.x 追加 resetAccess，随域一并不引入）。
+/**
+ * 系统麦克风权限检查结果（docs/chat/composer-voice-input.md「麦克风权限」）。
+ * - granted：可以调用 getUserMedia
+ * - denied：系统拒绝，需要用户到系统设置开启
+ * - unsupported：系统没有权限接口（Linux），由 getUserMedia 的错误决定
+ */
+export type MicrophoneAccessResult = "granted" | "denied" | "unsupported";
+
+/**
+ * macOS「重新授权」结果（docs/chat/composer-voice-input.md「权限引导浮层」）。
+ * - granted：已获得权限
+ * - denied：重置后系统弹框中用户仍选择拒绝
+ * - restart-required：重置后当前进程仍读到 denied，重启 ZCode 后才会弹框
+ * - failed：不能重置（非 macOS、MDM 限制、tccutil 失败），改由系统设置页开启
+ */
+export type MicrophoneAccessResetResult = "granted" | "denied" | "restart-required" | "failed";
+
+/** privacy：系统麦克风隐私页；sound：系统声音输入设备页 */
+export type MicrophoneSettingsTarget = "privacy" | "sound";
 
 /** guest 视口内的裁剪区域，全部是 guest CSS px；视口宽高用于换算实际帧的像素比例。 */
 export interface CaptureBrowserGuestPageClip {
@@ -493,6 +520,28 @@ export interface ChromeBrowserDataImportOptions {
   allowElevatedChromeDecryption?: boolean;
 }
 
+/** Chrome 扩展连接器状态：只含设置页展示所需的非敏感信息。 */
+export interface ChromeExtensionBridgeStatus {
+  /** 本机桥接端口是否在监听；候选端口全部被占用时为 false。 */
+  listening: boolean;
+  /** 用户在浏览器扩展页加载未打包扩展时选择的目录（ZCode 数据目录下的稳定副本）。 */
+  extensionDirectory: string;
+  /** 已完成握手的 Chrome 实例（一个 Chrome 用户资料对应一个）。 */
+  browsers: Array<{ name: string; browserVersion?: string; extensionVersion: string }>;
+}
+
+export interface ChromeExtensionDirectoryOpenResult {
+  success: boolean;
+  directory?: string;
+  error?: string;
+}
+
+/** opened：已在该浏览器中打开扩展页；copied：地址已写入剪贴板，需用户粘贴到浏览器地址栏。 */
+export interface BrowserExtensionsPageOpenResult {
+  result: "opened" | "copied";
+  url: string;
+}
+
 /** Chrome 浏览器数据导入只返回数量和状态；Cookie/LocalStorage 值和解密材料不得跨进程。 */
 export interface ChromeBrowserDataImportResult {
   success: boolean;
@@ -547,6 +596,11 @@ export interface DesktopCloseToTrayCapability {
 
 export interface DesktopWindowChromeState {
   isMaximized: boolean;
+  /**
+   * Linux 窗口正在被拖动或缩放（最后一次 resize / move 之后 400ms 内）。外壳只在这期间加 clip-path 兜底圆角，
+   * 静止时不加，免得外壳成为层叠上下文、盖住 Composer。其他平台恒为 false。
+   */
+  isTransforming?: boolean;
   /** 本机 macOS 主版本；非 macOS 或无法解析时为 null。 */
   macOSMajorVersion?: number | null;
   supportsNativeRoundedCorners: boolean;
@@ -586,11 +640,6 @@ export interface RemoteSessionReconnectedEvent {
   sessionId: string;
   workspacePath: string;
   workspaceIdentity: string;
-}
-
-/** fork：Bot 重连事件类型别名（fork UI 用旧名引用 RemoteSessionReconnectedEvent）。 */
-export interface BotRemoteWorkspaceReconnectedEvent extends RemoteSessionReconnectedEvent {
-  target?: import("./remoteTarget.js").RemoteTarget;
 }
 
 export interface EmbeddedBrowserOpenUrlRequest {
@@ -751,11 +800,11 @@ export const DesktopCommandIds = {
   ZoomOut: "zoomOut",
   ShowAbout: "showAbout",
   OpenChangelog: "openChangelog",
-  // 修复原因：v3.17.2 合并缝合时误随剔除域一起删除；web 平台实现与 Desktop 平台仍在消费。
-  OpenFeedback: "openFeedback",
+  CheckForUpdates: "checkForUpdates",
   RelaunchApp: "relaunchApp",
-  // 上游 v4.0.0：renderer 崩溃恢复重启；desktop main 的 case 与 renderer main.tsx 均已保留。
   RestartAfterCrash: "restartAfterCrash",
+  OpenFeedback: "openFeedback",
+  OpenCommunity: "openCommunity",
   ExportLogs: "exportLogs",
   PullMobileLogs: "pullMobileLogs",
   ToggleDevTools: "toggleDevTools",
@@ -766,6 +815,7 @@ export const DesktopCommandIds = {
   SetZCodeEndpointCustom: "setZCodeEndpointCustom",
   ResetZCodeEndpoint: "resetZCodeEndpoint",
   ClearAllData: "clearAllData",
+  ClearCodingPlanWebviewStorage: "clearCodingPlanWebviewStorage",
   GetCuaOsSupport: "getCuaOsSupport",
 } as const;
 
@@ -784,34 +834,8 @@ export type CuaOsSupport =
   | { kind: "macos-below-minimum"; minimumMacOs: string; currentMacOs: string }
   | { kind: "not-applicable" };
 
-/** 自部署手机远控 relay 的桌面侧连接状态快照（UI 展示用）。 */
-export interface MobileRelayStatus {
-  /** 当前平台是否支持手机远控 relay（Desktop true，普通 Web false）。 */
-  supported: boolean;
-  enabled: boolean;
-  connected: boolean;
-  serverUrl?: string;
-  /** 最近一次控制连接失败原因；连上后清空。 */
-  lastError?: string;
-}
-/** 请求签发一次性手机远控授权链接的入参；main 侧会按窗口 workspace 映射校验。 */
-export interface MobileRelayGrantRequest {
-  workspacePath: string;
-  workspaceIdentity?: string;
-  /** 远程 workspace 的 logical session；本地工作区留空。 */
-  remoteSessionId?: string;
-}
-/** 授权链接签发结果；url 形如 https://<relay>/?remote=<grantId>。 */
-export interface MobileRelayGrantResult {
-  success: boolean;
-  url?: string;
-  /** epoch ms；到期后 grant 失效。 */
-  expiresAt?: number;
-  error?: string;
-}
-
 /**
- * 平台操作接口 —— 替代直接访问 window.zxcode
+ * 平台操作接口 —— 替代直接访问 window.zcode
  *
  * 定义需要宿主环境（Electron main / Web server）参与的操作。
  * Desktop 和 Web 各自提供不同的实现，UI 层通过此接口统一消费。
@@ -839,6 +863,9 @@ export interface IPlatformService {
   /** 打开系统目录选择框，返回选中路径或 null */
   selectDirectory(): Promise<string | null>;
 
+  /** Desktop Main 负责准入，交由发起窗口的 Host 迁移数据目录。 */
+  updateDataBaseDir?(dataBaseDir: string | undefined): Promise<void>;
+
   /** 打开系统多目录选择框，返回 Host 可访问的本地路径；取消返回空数组，Web 不提供 */
   selectDirectories?(): Promise<string[]>;
 
@@ -858,6 +885,17 @@ export interface IPlatformService {
   printPageToPdf?(): Promise<PrintPageToPdfResult>;
 
   /**
+   * 麦克风系统权限（仅 Desktop 实现）。macOS 未询问过时弹出系统授权；
+   * openSettings 只打开固定的系统设置地址，返回 false 表示当前系统没有可跳转的页面。
+   */
+  microphone?: {
+    ensureAccess(): Promise<MicrophoneAccessResult>;
+    /** macOS：重置 ZCode 自己的麦克风授权记录并重新请求；其他系统返回 failed */
+    resetAccess(): Promise<MicrophoneAccessResetResult>;
+    openSettings(target: MicrophoneSettingsTarget): Promise<boolean>;
+  };
+
+  /**
    * 在 main 进程截取内置浏览器 guest 当前可见视口为 PNG。renderer 侧 `<webview>.capturePage()`
    * 会让 renderer 原生崩溃（V8 FATAL），与 Agent 截图一样只能由 main 取帧；仅 Desktop 实现。
    */
@@ -875,7 +913,7 @@ export interface IPlatformService {
   createLocalMediaPreviewUrl?(path: string): string;
 
   /**
-   * 在宿主 ~/.zxcode 临时目录创建文本附件文件。
+   * 在宿主 ~/.zcode 临时目录创建文本附件文件。
    * 手机远控必须通过 shared-host/platform proxy 写到桌面宿主，避免大文本进入 prompt payload。
    */
   createTempTextAttachment?(
@@ -898,10 +936,6 @@ export interface IPlatformService {
 
   /** 订阅 Source transport 自动重连后的 logical session 换代事件。 */
   onRemoteSessionReconnected?(handler: (event: RemoteSessionReconnectedEvent) => void): () => void;
-  /** fork：Bot 重连事件（onRemoteSessionReconnected 别名，fork UI 用旧名）。 */
-  onBotRemoteWorkspaceReconnected?(
-    handler: (event: BotRemoteWorkspaceReconnectedEvent) => void,
-  ): () => void;
 
   /** 检查目录是否已在其他窗口打开；如果是则激活该窗口并切到对应 tab */
   activateOrSetWorkspace(path: string): Promise<{ activated: boolean }>;
@@ -943,11 +977,6 @@ export interface IPlatformService {
 
   /** 为当前 workspace 开启 Web 远程控制能力 */
   startWebRemoteControl(
-    context: WebRemoteControlContext,
-  ): Promise<WebRemoteControlStartOperationResult>;
-
-  /** 清除旧配对材料并重新生成 Web 远程控制二维码 */
-  refreshWebRemoteControlPairing(
     context: WebRemoteControlContext,
   ): Promise<WebRemoteControlStartOperationResult>;
 
@@ -1001,8 +1030,20 @@ export interface IPlatformService {
     request: string | ApplicationIconRequest,
   ): Promise<ApplicationIconInfo | null>;
 
-  /** 打开反馈入口，由平台自行解析最终地址（v3.17.2 合并缝合时误删后补回） */
+  /** 打开反馈入口，由平台自行解析最终地址 */
   openFeedback(): Promise<void>;
+
+  /** 订阅 main 进程打开内置反馈对话框事件（Desktop） */
+  onOpenFeedbackDialog?(handler: () => void): () => void;
+
+  /** 订阅 main 进程打开我的工单面板事件（Desktop） */
+  onOpenTicketsPanel?(handler: () => void): () => void;
+
+  /** 打开用户社群入口，由平台自行解析当前语言对应渠道 */
+  openCommunity(): Promise<void>;
+
+  /** 查询当前语言下是否存在可用的用户社群入口 */
+  canOpenCommunity(locale: Locale): Promise<boolean>;
 
   /** 在系统文件管理器中打开指定路径 */
   openInFileManager(path: string): Promise<{ success: boolean; error?: string }>;
@@ -1010,7 +1051,7 @@ export interface IPlatformService {
   /** 使用系统默认应用打开本地文件；普通 Web 平台返回 unsupported。 */
   openExternalFile?(path: string): Promise<{ success: boolean; error?: string }>;
 
-  /** 打开 ZxCode Computer Use 的完整权限引导。Desktop only。 */
+  /** 打开 ZCode Computer Use 的完整权限引导。Desktop only。 */
   openCuaPermissionOnboarding?(
     options?: OpenCuaPermissionOnboardingOptions,
   ): Promise<CuaAccessibilitySettingsResult>;
@@ -1025,27 +1066,26 @@ export interface IPlatformService {
   /** 从权限浮窗把 Helper.app 拖进 macOS 权限列表。Desktop only。 */
   startCuaHelperPermissionDrag?(): void;
 
+  /** 上报 OAuth state 给 main process，用于 deep link 路由 */
+  registerOAuthState(payload: OAuthStateRegistration): void;
+
+  /**
+   * 注册 OAuth deep link 回调监听
+   * @returns disposer 函数，调用后只移除当前回调
+   */
+  onOAuthCallback(callback: (url: string) => void): () => void;
+
+  /**
+   * 注册支付 deep link 回调监听
+   * @returns disposer 函数，调用后只移除当前回调
+   */
+  onPaymentCallback(callback: (url: string) => void): () => void;
+
+  /** 注册 `zcode://share/import?code=...` 导入意图。 */
+  onShareImport?(callback: (payload: { shareCode: string }) => void): () => void;
+
   /** 通知 main process renderer 已就绪，触发缓存的冷启动 deep link 转发 */
   notifyRendererReady(): void;
-
-  /** 查询自部署手机远控 relay 的连接状态；普通 Web 平台返回 supported:false。 */
-  getMobileRelayStatus?(): Promise<MobileRelayStatus>;
-  /** 上报当前窗口 active workspace 三元组（手机远控 relay presence 数据源）。 */
-  syncWindowWorkspace?(payload: {
-    workspacePath: string;
-    workspaceIdentity?: string;
-    workspaceKey: string;
-  }): void;
-  /**
-   * 请求 relay 签发一次性手机远控授权链接（TTL 内单次使用）。
-   * 普通平台未实现；Desktop 由 main 的 relay 客户端经控制连接签发。
-   */
-  requestMobileRelayGrant?(payload: MobileRelayGrantRequest): Promise<MobileRelayGrantResult>;
-  /** 弹出系统对话框选择一个本地应用（macOS .app / Windows .exe）注册为自定义打开方式。
-   *  仅桌面端提供；用户取消或路径非法返回 null。 */
-  selectAndAddCustomEditor?(): Promise<EditorInfo | null>;
-  /** 删除一个已注册的自定义打开方式（editorId 以 "custom:" 开头）。仅桌面端提供。 */
-  removeCustomEditor?(editorId: string): Promise<{ success: boolean }>;
 
   /** 触发任务状态对应的系统通知，由宿主环境决定是否真正展示 */
   showTaskNotification(payload: TaskNotificationPayload): void;
@@ -1061,8 +1101,24 @@ export interface IPlatformService {
   /** 用户点了扩展通知：Main 恢复并聚焦窗口后回调，带要打开的视图。返回 disposer。 */
   onExtensionNotificationClick?(handler: (click: ExtensionNotificationClick) => void): () => void;
 
-  // fork：syncTelemetryContext / reportTelemetryEvent / reportArmsCustomEvent /
-  // RendererActionTrace* / reportLocalTtftBatch 接口不引入（遥测域剔除）。
+  /** 同步当前 UI 上下文，供宿主启动/日活事件使用；Web 可不实现。 */
+  syncTelemetryContext?(context: TelemetryRendererContext): void;
+
+  /** 通过宿主环境统一上报 UI 侧 telemetry 事件 */
+  reportTelemetryEvent(payload: RendererTelemetryEventPayload): Promise<void>;
+
+  /** 通过宿主环境上报 ARMS 自定义事件；Web 端当前为空实现 */
+  reportArmsCustomEvent(payload: ArmsCustomEventPayload): Promise<void>;
+
+  /** 读取 Desktop Renderer 用户操作 Trace 的当前灰度配置；Web/手机不实现。 */
+  getRendererActionTraceConfig?(): Promise<RendererActionTraceConfigV1>;
+  /** 订阅 Main 推送的 Renderer 用户操作 Trace 配置；Web/手机不实现。 */
+  onRendererActionTraceConfigChanged?(
+    callback: (config: RendererActionTraceConfigV1) => void,
+  ): () => void;
+  /** Renderer → Main：发送已结束的 ui_action batch；严格旁路、fire-and-forget。 */
+  reportRendererActionTraceBatch?(batch: RendererActionTraceBatchV1): void;
+  reportLocalTtftBatch?(batch: import("./local-ttft/contract.js").LocalTtftBatch): void;
 
   /**
    * Renderer → Main：主窗口 renderer 每 60 秒的 heap 读数，进 `renderer_main` 角色事件。单向 send、fire-and-forget；
@@ -1072,11 +1128,6 @@ export interface IPlatformService {
 
   /** 同步当前窗口所有 tab 的 workspace 路径到 main 进程（用于跨窗口去重） */
   syncWindowTabs(paths: string[]): void;
-
-  /** fork：同步当前窗口可供 Web 远程控制展示的 task 快照（手机任务列表）；Web 不实现。 */
-  syncWebRemoteControlTasks?(
-    tasks: import("./web-remote-control.js").WebRemoteControlTaskTarget[],
-  ): void;
 
   /** 同步当前窗口里 Web 远程控制允许切换的 workspace；Web fallback 可忽略 */
   syncWebRemoteControlWorkspaces?(workspaces: WebRemoteControlWorkspaceTarget[]): void;
@@ -1211,6 +1262,12 @@ export interface IPlatformService {
   /** 注册 main 进程通过 deep link 直接打开本地工作区目录的回调，返回 disposer */
   onOpenWorkspacePath?(handler: (path: string) => void): () => void;
 
+  /**
+   * 注册系统「用 ZCode 打开」文件的回调（仅桌面端），返回 disposer。
+   * 没有订阅者时 preload 先缓存，第一个订阅者注册时回放，冷启动不丢文件。
+   */
+  onOpenAttachmentPaths?(handler: (paths: string[]) => void): () => void;
+
   /** 注册窗口全屏状态变化回调，返回 disposer */
   onWindowFullscreenChanged(handler: (isFullscreen: boolean) => void): () => void;
 
@@ -1242,7 +1299,7 @@ export interface IPlatformService {
   /** 显式 App 导航能力：只在桌面导航 owner 挂载时注册，返回真实导航提交结果。 */
   onAppControlNavigation?(handler: AppNavigationHandler): () => void;
 
-  /** 导出日志：打包 ~/.zxcode/v2 及外部 agent 日志为 zip 并在系统文件浏览器中显示 */
+  /** 导出日志：打包 ~/.zcode/v2 及外部 agent 日志为 zip 并在系统文件浏览器中显示 */
   exportLogs(): Promise<{ success: boolean; path?: string; error?: string }>;
 
   /** 截取当前窗口，用于错误反馈携带现场画面；Web fallback 可返回 null */
@@ -1250,6 +1307,12 @@ export interface IPlatformService {
 
   /** 可信宿主导航自己承载的 guest；main 负责本地 HTML 的目录授权。 */
   browserViewLoadUrl?(payload: { webContentsId: number; url: string }): Promise<void>;
+
+  /**
+   * main 验签后把预览地址还原为源 HTML 的 file URL；伪造、非预览地址或非 HTML 为 null。
+   * 页面能改写自己的地址，外部打开、设计写回等特权动作只能用这个结果，不能用 browserPreviewSourceUrl。
+   */
+  resolveBrowserPreviewSource?(url: string): Promise<string | null>;
 
   /** `<webview>` guest 上报；active=true 表示 agent 无 tabId 命令优先读取当前可见页。 */
   browserViewAttachGuest?(payload: {
@@ -1300,6 +1363,54 @@ export interface IPlatformService {
   /** 清理内置浏览器持久化分区；cache 模式保留认证数据，all 模式清理全部站点数据。 */
   clearEmbeddedBrowserData?(mode: "cache" | "all"): Promise<EmbeddedBrowserDataClearResult>;
 
+  /** Chrome 扩展连接器状态；仅桌面端提供。 */
+  getChromeExtensionBridgeStatus?(): Promise<ChromeExtensionBridgeStatus>;
+
+  /** Chrome 扩展连接/断开时推送最新状态，返回 disposer。 */
+  onChromeExtensionBridgeStatusChanged?(
+    callback: (status: ChromeExtensionBridgeStatus) => void,
+  ): () => void;
+
+  /** 把随包扩展同步到稳定目录并在系统文件管理器中打开，供用户在 Chrome 中加载。 */
+  openChromeExtensionDirectory?(): Promise<ChromeExtensionDirectoryOpenResult>;
+
+  /** 打开所选浏览器的扩展页（chrome://extensions 等）；仅桌面端提供。 */
+  openBrowserExtensionsPage?(
+    browser: BrowserUseExtensionBrowser,
+  ): Promise<BrowserExtensionsPageOpenResult>;
+
+  /** 注册新版本已下载完毕的回调，参数为新版本号，返回 disposer */
+  onUpdateReady(callback: (version: string) => void): () => void;
+
+  /** 注册"手动检查更新"结果的回调（用于 toast 反馈），返回 disposer */
+  onUpdateCheckResult(callback: (payload: UpdateCheckResultPayload) => void): () => void;
+
+  /** 注册自动更新持续状态变化的回调，返回 disposer */
+  onUpdateStateChanged?(callback: (payload: UpdateStatePayload) => void): () => void;
+
+  /** 主动读取当前自动更新状态，用于菜单打开时补偿异步事件丢失 */
+  getUpdateState?(): Promise<UpdateStatePayload>;
+
+  /** 用户在更新弹窗中确认开始下载当前已发现版本 */
+  downloadUpdate(): Promise<void>;
+
+  /** 用户在更新弹窗中取消当前下载中的更新 */
+  cancelUpdateDownload(): Promise<void>;
+
+  /** 打开桌面端独立更新窗口；非桌面端可不实现并回退到内嵌弹窗 */
+  openUpdateStatusWindow?(): Promise<void>;
+
+  /** 读取桌面端自动更新偏好；非桌面端可返回默认值 */
+  getAutoUpdatePreferences?(): Promise<{
+    autoDownloadAndInstallUpdates: boolean;
+  }>;
+
+  /** 写入“以后自动下载并安装更新”偏好；非桌面端可 no-op */
+  setAutoDownloadAndInstallUpdates?(enabled: boolean): Promise<void>;
+
+  /** 用户跳过当前已发现版本；main 进程负责按当前通道持久化 */
+  skipUpdateVersion(version: string): Promise<void>;
+
   /** 查询桌面端当前正在运行的会话数量；非桌面端可返回 0 */
   getDesktopSessionActivity?(): Promise<{
     runningAgentSessionCount: number;
@@ -1319,6 +1430,21 @@ export interface IPlatformService {
 
   /** 宿主系统语言；桌面端由 main 进程读取，Web 端可回退到 navigator.language。 */
   getSystemLocale?(): Promise<Locale>;
+
+  /**
+   * 操作系统首选语言的原始标签（如 zh-Hans-CN、zh-TW）；和 getSystemLocale 不同，不映射成界面语言，
+   * 能区分简体和繁体。登录页用它决定默认区域。
+   */
+  getSystemLanguageTag?(): Promise<string | null>;
+
+  /** 注册更新完成后的版本说明，返回 disposer */
+  onPostUpdateReleaseNotes(callback: (payload: PostUpdateReleaseNotesPayload) => void): () => void;
+
+  /** 标记当前版本说明已读，允许 main 进程清理持久化状态 */
+  acknowledgePostUpdateReleaseNotes(version: string): Promise<void>;
+
+  /** 用户确认重启安装更新 */
+  quitAndInstallUpdate(): Promise<void>;
 
   /** 获取已安装编辑器/终端；传文件路径时追加匹配类型的本机应用（含图标）。 */
   getInstalledEditors(filePath?: string): Promise<EditorInfo[]>;

@@ -11,6 +11,8 @@ import {
   RESPOND_TO_COORDINATOR_TOOL_NAME,
   RESUME_WORKFLOW_RUN_TOOL_NAME,
   SAVE_WORKFLOW_TOOL_NAME,
+  TASK_OUTPUT_TOOL_NAME,
+  TASK_STOP_TOOL_NAME,
 } from "@zcode/contracts";
 import { createSessionId } from "@zcode/contracts";
 import { describe, expect, it } from "vitest";
@@ -100,6 +102,8 @@ describe("resolveRuntimeDisallowedTools", () => {
       RESUME_WORKFLOW_RUN_TOOL_NAME,
       RESOLVE_WORKFLOW_QUESTION_TOOL_NAME,
       FILL_WORKFLOW_HOLE_TOOL_NAME,
+      LIST_WORKFLOW_RUNS_TOOL_NAME,
+      GET_WORKFLOW_RUN_TOOL_NAME,
     ]);
   });
 
@@ -116,6 +120,8 @@ describe("resolveRuntimeDisallowedTools", () => {
       RESUME_WORKFLOW_RUN_TOOL_NAME,
       RESOLVE_WORKFLOW_QUESTION_TOOL_NAME,
       FILL_WORKFLOW_HOLE_TOOL_NAME,
+      LIST_WORKFLOW_RUNS_TOOL_NAME,
+      GET_WORKFLOW_RUN_TOOL_NAME,
     ]);
   });
 
@@ -131,14 +137,83 @@ describe("resolveRuntimeDisallowedTools", () => {
       RESUME_WORKFLOW_RUN_TOOL_NAME,
       RESOLVE_WORKFLOW_QUESTION_TOOL_NAME,
       FILL_WORKFLOW_HOLE_TOOL_NAME,
+      LIST_WORKFLOW_RUNS_TOOL_NAME,
+      GET_WORKFLOW_RUN_TOOL_NAME,
     ]);
   });
 
-  it("leaves other task types on their configured disallowlist", () => {
-    expect(resolveRuntimeDisallowedTools(config({ taskType: "subagent_child" }))).toBeUndefined();
+  // 修复原因：run 内省两件套经 dwf run 端口读取，子 runtime 按不变式不持有端口，在那里只会报
+  // workflow_introspection_unavailable（线上 10-20：workflow child 调用 155 次全部失败）。
+  // subagent 另有 TaskOutput 一条（见下方「TaskOutput 只给 workflow actor」）。
+  it.each([
+    { taskType: "subagent_child", taskOutput: [TASK_OUTPUT_TOOL_NAME] },
+    { taskType: "nested_workflow_child", taskOutput: [] },
+  ] as const)(
+    "removes the run introspection tools from a $taskType runtime, which holds no run port",
+    ({ taskType, taskOutput }) => {
+      expect(
+        resolveRuntimeDisallowedTools(config({ taskType, toolDisallowlist: ["CronCreate"] })),
+      ).toEqual([
+        "CronCreate",
+        ...taskOutput,
+        LIST_WORKFLOW_RUNS_TOOL_NAME,
+        GET_WORKFLOW_RUN_TOOL_NAME,
+      ]);
+    },
+  );
+
+  it("keeps the run introspection tools registered in a main runtime", () => {
+    const main = createToolRegistry();
+    registerBuiltInTools(main, { disallowedTools: resolveRuntimeDisallowedTools(config({})) });
+    expect(main.has(LIST_WORKFLOW_RUNS_TOOL_NAME)).toBe(true);
+    expect(main.has(GET_WORKFLOW_RUN_TOOL_NAME)).toBe(true);
+
+    const child = createToolRegistry();
+    registerBuiltInTools(child, {
+      disallowedTools: resolveRuntimeDisallowedTools(config({ taskType: "subagent_child" })),
+    });
+    expect(child.has(LIST_WORKFLOW_RUNS_TOOL_NAME)).toBe(false);
+    expect(child.has(GET_WORKFLOW_RUN_TOOL_NAME)).toBe(false);
+    // ListSavedWorkflows 读的是定义清单，不经 run 端口，子 runtime 照常保留。
+    expect(child.has(LIST_SAVED_WORKFLOWS_TOOL_NAME)).toBe(true);
+  });
+
+  it("leaves other task types on their configured disallowlist plus TaskOutput", () => {
+    expect(resolveRuntimeDisallowedTools(config({}))).toEqual([TASK_OUTPUT_TOOL_NAME]);
     expect(resolveRuntimeDisallowedTools(config({ toolDisallowlist: ["CronCreate"] }))).toEqual([
       "CronCreate",
+      TASK_OUTPUT_TOOL_NAME,
     ]);
+  });
+
+  // main 与 subagent 等后台工作的方式是结束本轮、等完成通知；TaskOutput(block) 让本轮阻塞在后台任务上，
+  // 连续超时时整轮卡住。workflow actor 必须在这次 ask 里交出结果，本轮结束后没有读通知的一方，所以只有它
+  // 保留（07-subagent.md「ZCode 当前实现」）。
+  describe("TaskOutput 只给 workflow actor", () => {
+    it.each([
+      { taskType: undefined, registered: false },
+      { taskType: "interactive", registered: false },
+      { taskType: "fork", registered: false },
+      { taskType: "subagent_child", registered: false },
+      { taskType: "workflow_child", registered: true },
+      { taskType: "nested_workflow_child", registered: true },
+    ] as const)("taskType $taskType", ({ taskType, registered }) => {
+      const registry = createToolRegistry();
+      registerBuiltInTools(registry, {
+        disallowedTools: resolveRuntimeDisallowedTools(config({ taskType })),
+      });
+      expect(registry.has(TASK_OUTPUT_TOOL_NAME)).toBe(registered);
+      // 其他后台任务工具不受影响。
+      expect(registry.has(TASK_STOP_TOOL_NAME)).toBe(true);
+    });
+
+    // 禁令按 taskType 判，不进 main 的 toolDisallowlist：/expert 节点展开 main 的配置，也照样有 TaskOutput。
+    it("keeps TaskOutput in a workflow child that spreads a main runtime config", () => {
+      const main = config({ taskType: "interactive", toolDisallowlist: ["CronCreate"] });
+      expect(
+        resolveRuntimeDisallowedTools(config({ ...main, taskType: "workflow_child" })),
+      ).not.toContain(TASK_OUTPUT_TOOL_NAME);
+    });
   });
 
   // 结构性那一半：禁令按 **taskType** 生效，因此不依赖 persona 档位是否恰好收窄掉它。
@@ -412,6 +487,24 @@ describe("AgentRuntime：分支刷新后结构性禁用仍然成立", () => {
     expect(runtime.getToolRegistry().has("Read")).toBe(true);
   });
 
+  // TaskOutput 只给 workflow actor：首次装配与分支刷新用同一条规则。
+  it.each(TASK_TYPES)("shell 初始化前后 $taskType 的 TaskOutput 注册不变", ({ taskType }) => {
+    const registered = taskType === "workflow_child" || taskType === "nested_workflow_child";
+    const runtime = new AgentRuntime(
+      createSessionId(`task-output-shell-${taskType ?? "main"}`),
+      { taskType },
+      { eventStore: createTestSessionEventStore(), toolRegistry: createToolRegistry() },
+    );
+    const visible = () => runtime.getTools().some((tool) => tool.name === TASK_OUTPUT_TOOL_NAME);
+    expect(runtime.getToolRegistry().has(TASK_OUTPUT_TOOL_NAME)).toBe(registered);
+    expect(visible()).toBe(registered);
+
+    expect(runtime.initializeSessionShellEnvironmentIfNeeded(CMD_SHELL_SELECTION)).toBe(true);
+
+    expect(runtime.getToolRegistry().has(TASK_OUTPUT_TOOL_NAME)).toBe(registered);
+    expect(visible()).toBe(registered);
+  });
+
   it.each(TASK_TYPES)(
     "按需激活后 $taskType 只拿到未被禁用的工作流工具",
     async ({ taskType, banned }) => {
@@ -461,4 +554,21 @@ describe("Agent / Task 描述随灰度门增删工作流那一行", () => {
     expect(agent).toContain("CreateWorkflow");
     expect(task).toContain("CreateWorkflow");
   });
+});
+
+it("normalizes LocalToolSearch scope rules to the existing search capability", () => {
+  const allowedTools = resolveBuiltInToolAllowlist(
+    config({
+      toolset: "explore",
+      toolAllowlist: ["LocalToolSearch", "Read"],
+    }),
+  );
+  expect(allowedTools).toEqual(["ToolSearch", "Read"]);
+  const registry = createToolRegistry();
+  registerBuiltInTools(registry, { allowedTools });
+  expect(registry.get("LocalToolSearch")).toBe(registry.get("ToolSearch"));
+  const denied = createToolRegistry();
+  registerBuiltInTools(denied, { disallowedTools: ["LocalToolSearch"] });
+  expect(denied.has("ToolSearch")).toBe(false);
+  expect(denied.has("LocalToolSearch")).toBe(false);
 });

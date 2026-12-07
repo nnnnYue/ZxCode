@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import type { MarkdownSelectionTarget } from "@/lib/conversationSelectionReference.js";
 /* eslint-disable max-lines -- PreviewPane 当前同时承载文件读取、图片与 Office 预览、markdown/code 渲染和顶部路径面包屑；后续需按 header/body 边界继续拆分。 */
 import {
@@ -11,25 +12,14 @@ import {
   useRef,
   useState,
 } from "react";
-import type { EditorInfo } from "@zcode/shared";
-import {
-  ChevronRightIcon,
-  Ellipsis,
-  EyeIcon,
-  ExternalLinkIcon,
-  FileCode2Icon,
-  CopyIcon,
-  Pencil,
-  Save,
-  Undo2,
-} from "lucide-react";
+import { ChevronRightIcon, Ellipsis, EyeIcon, FileCode2Icon } from "lucide-react";
 import { nanoid } from "nanoid";
 import { Button } from "@/components/ui/button.js";
 import { toast } from "@/components/ui/toast.js";
-import { PreviewPaneFileEditContent } from "@/previewPaneFileEditContent.js";
 import { cn } from "@/components/lib/utils.js";
 import type { FileBinaryPreview, FileMediaPreview, FileTextSlice } from "@zcode/shared";
-import { TID_PREVIEW_PANE } from "@zcode/shared/test-ids";
+import type { IFileService, IMediaPreviewService } from "@zcode/services";
+import { TID_PREVIEW_PANE, TID_PREVIEW_PANE_PARTIAL_HINT } from "@zcode/shared/test-ids";
 import { useWorkspaceServices } from "@/hooks/useWorkspaceServices.js";
 import { usePptxFileWatch } from "@/hooks/usePptxFileWatch.js";
 import { useZCodeIntl } from "@/i18n/IntlProvider.js";
@@ -37,7 +27,6 @@ import { usePdfViewerLabels, usePptxViewerLabels } from "@/hooks/usePreviewViewe
 import {
   FILE_VIEWER_MAX_TEXT_BYTES,
   createDiffSourceFilePreviewSource,
-  inferCodeLanguage,
   inferImageMediaType,
   inferMediaPreview,
   isPdfPreviewPath,
@@ -50,15 +39,7 @@ import { normalizeCodeViewerSource } from "@/lib/codeViewerSource.js";
 import { FileDisplayIcon, resolveFileDisplayDescriptor } from "@/lib/fileDisplay.js";
 import { getPathLeaf, isAbsoluteFilePath } from "@/lib/path.js";
 import { decodeBase64ToArrayBuffer, getOfficeFilePreviewKind } from "@/lib/officeFilePreview.js";
-import { usePlatform } from "@/hooks/usePlatform.js";
-import { useFileContextActions } from "@/hooks/useFileContextActions.js";
-import { useWorkspaceOpenInEditorTarget } from "@/hooks/useWorkspaceOpenInEditorTarget.js";
-import { useTabStore } from "@/store/TabStoreProvider.js";
-import { isWorkspaceReadOnly } from "@/store/tabStore.js";
-import {
-  registerPreviewEditGuard,
-  unregisterPreviewEditGuard,
-} from "@/store/previewEditGuardStore.js";
+import { OpenSplitButton } from "@/OpenSplitButton.js";
 import { logger } from "@/logger.js";
 import { useZCodeStore } from "@/store/StoreProvider.js";
 import { useCodeCommentPreviewStore } from "@/store/codeCommentPreviewStore.js";
@@ -67,14 +48,12 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu.js";
-import { readLastSelectedEditorId } from "@/lib/editorPreference.js";
 import { PreviewPaneContent } from "@/previewPaneContent.js";
 import {
   dispatchCodeCommentAddToChat,
@@ -83,8 +62,11 @@ import {
   type CodeCommentPreview,
   type CodeCommentRange,
 } from "@/lib/codeCommentContext.js";
-import { getWorkspaceFileRelativePath } from "@/workspace-file-tree/model.js";
-import { resolveWorkspaceEditorSelection } from "@/lib/workspaceEditorSelection.js";
+import {
+  getWorkspaceFileRelativePath,
+  isWorkspaceFilePathInside,
+} from "@/workspace-file-tree/model.js";
+import type { WorkspaceFileDragPayload } from "@/lib/workspaceFileDrag.js";
 import {
   assertPptxPreviewDataComplete,
   isPptxPreviewIncompleteFileError,
@@ -220,23 +202,28 @@ export function readPreviewPaneScrollMetrics(
 export function resolvePreviewPaneTextFileResult(result: FileTextSlice): {
   filePreview: FileTextSlice | null;
   fileTooLarge: boolean;
+  /** 文件超过上限，只显示从 offset 0 开始的前部分完整行；顶栏据此提示。 */
+  filePartial: boolean;
 } {
-  if (result.isBinary) {
-    return {
-      filePreview: result,
-      fileTooLarge: false,
-    };
+  if (result.isBinary || !result.truncated) {
+    return { filePreview: result, fileTooLarge: false, filePartial: false };
   }
 
-  return result.truncated
-    ? {
-        filePreview: null,
-        fileTooLarge: true,
-      }
-    : {
-        filePreview: result,
-        fileTooLarge: false,
-      };
+  // 07-28 的 7a920f57c2 去掉过局部展示：当时把多个传输分块拼起来渲染，分块会切在 UTF-8
+  // 字符中间产生乱码，且每块行号从 1 重置。现在只展示从 offset 0 开始的单段，并截到最后一个
+  // '\n'（含）为止：行号自然从 1 连续；'\n' 是单字节 ASCII，不会落在多字节字符中间。
+  // service 用 utf-8 解码，末尾被上限切开的多字节字符会变成 U+FFFD，但它一定在最后一个
+  // 换行符之后，一并截掉。
+  const lastNewline = result.content.lastIndexOf("\n");
+  if (lastNewline < 0) {
+    // 前部分没有换行符（单行巨型文件）：无法按完整行截断，沿用整页过大提示，不展示内容。
+    return { filePreview: null, fileTooLarge: true, filePartial: false };
+  }
+  return {
+    filePreview: { ...result, content: result.content.slice(0, lastNewline + 1) },
+    fileTooLarge: false,
+    filePartial: true,
+  };
 }
 
 function isSvgFilePath(path?: string): boolean {
@@ -247,6 +234,9 @@ function getFileImageMediaType(path?: string): string | null {
   const mediaType = inferImageMediaType(path);
   return mediaType && mediaType !== "image/svg+xml" ? mediaType : null;
 }
+
+// 面包屑内容区左右各 px-3（12px），文件名段保留宽度时一并算上。
+const BREADCRUMB_FILE_LABEL_PADDING_PX = 24;
 
 // 与 service 层 readFileRange 的默认分段大小对齐，一次 range 请求对应一次 RPC 调用。
 const PDF_RANGE_CHUNK_BYTES = 256 * 1024;
@@ -479,7 +469,13 @@ function buildCodeViewerBreadcrumb(
 
   const sourceSegments = normalizeBreadcrumbPathSegments(normalizedSourcePath);
   return {
-    rootLabel: sourcePath.startsWith("/") ? "/" : (sourceSegments[0] ?? null),
+    // 只有文件名的相对路径（如无本地路径的附件）没有根目录；过去把文件名同时当成根和文件，
+    // 面包屑显示成「a.md > a.md」。
+    rootLabel: sourcePath.startsWith("/")
+      ? "/"
+      : sourceSegments.length > 1
+        ? (sourceSegments[0] ?? null)
+        : null,
     parentSegments: sourcePath.startsWith("/")
       ? sourceSegments.slice(0, -1)
       : sourceSegments.slice(1, -1),
@@ -488,16 +484,61 @@ function buildCodeViewerBreadcrumb(
   };
 }
 
+export function resolvePreviewPaneImageFileReference(
+  source: CodeViewerSource | null,
+  workspacePath?: string,
+  targetWorkspaceKey?: string,
+): WorkspaceFileDragPayload | undefined {
+  const sourceWorkspacePath = source?.workspacePath ?? workspacePath;
+  const workspaceIdentity = source?.workspaceIdentity?.trim();
+  if (!source?.path || !sourceWorkspacePath) return undefined;
+  const sourceWorkspaceKey = workspaceIdentity || sourceWorkspacePath;
+  const sourceIsRemote = Boolean(workspaceIdentity || source.workspaceRemoteSessionId);
+  const targetIsRemote = Boolean(
+    workspacePath && targetWorkspaceKey && targetWorkspaceKey !== workspacePath,
+  );
+  // 本地文件沿用文件树的跨工作区绝对引用；远端必须匹配身份，不能把另一 Host 的 path 交给当前草稿。
+  if ((sourceIsRemote || targetIsRemote) && sourceWorkspaceKey !== targetWorkspaceKey)
+    return undefined;
+  return {
+    type: "file",
+    workspacePath: sourceWorkspacePath,
+    ...(workspaceIdentity ? { workspaceIdentity } : {}),
+    path: source.path,
+    // 预览允许工作区外路径；文件树的相对路径 helper 对外部文件只返回文件名，会误指向同名文件。
+    relativePath: isWorkspaceFilePathInside(sourceWorkspacePath, source.path)
+      ? getWorkspaceFileRelativePath(sourceWorkspacePath, source.path)
+      : source.path,
+    name: getPathLeaf(source.path) || source.title,
+  };
+}
+
+/**
+ * PreviewPane 的文件读取来源（docs/ui/preview-pane.md「读取来源」）。
+ * 缺省为当前 workspace 的服务：工作区文件、远程工作区都走这里，行为不变。
+ * 附件预览等不在 workspace 里的内容注入自己的实现；注入后按只读快照处理：
+ * 不显示文件动作（打开方式、在文件夹中显示）、不能加代码评论、不监听文件变化。
+ */
+export interface PreviewPaneReadSource {
+  fileService: Pick<
+    IFileService,
+    "stat" | "readTextFile" | "readFileRange" | "readMediaPreview" | "readBinaryPreview"
+  >;
+  mediaPreviewService: IMediaPreviewService | null;
+}
+
 export function PreviewPane({
   source: rawSource,
   workspacePath,
   onOpenBrowserUrl,
   onOpenCodeViewer,
   renderHeavyContent = true,
+  headerContainer,
   markdownSelectionTarget,
-  sidePaneTabId,
   appliedFocusRequestId,
   onFocusRequestApplied,
+  readSource,
+  defaultMarkdownViewMode = "preview",
 }: {
   source: CodeViewerSource | null;
   onClose: () => void;
@@ -505,15 +546,18 @@ export function PreviewPane({
   onOpenBrowserUrl?: (url: string) => void;
   onOpenCodeViewer?: (source: CodeViewerSource) => void;
   renderHeavyContent?: boolean;
+  /** 文件管理器将面包屑与目录开关放在同一工具栏，仍由预览维护文件操作。 */
+  headerContainer?: HTMLElement | null;
   markdownSelectionTarget?: MarkdownSelectionTarget;
-  /** 所属 side pane tab id；编辑态用它登记未保存守卫，关闭/刷新 tab 前由 useAppPanels 拦截。 */
-  sidePaneTabId?: string;
   /** 该预览 tab 已执行过的文件链接定位请求；与 source.focusRequestId 相同时不再滚动，只保留高亮。 */
   appliedFocusRequestId?: string;
   /** 文件链接定位成功后回报请求 id，由侧边面板状态记到 tab 上。 */
   onFocusRequestApplied?: (requestId: string) => void;
+  /** 外部读取来源；缺省用当前 workspace 的服务。需保持引用稳定，变化会触发重新读取。 */
+  readSource?: PreviewPaneReadSource;
+  /** Markdown 打开时的默认视图；附件预览传 code（先看原文），工作区文件保持 preview。 */
+  defaultMarkdownViewMode?: "preview" | "code";
 }) {
-  const platform = usePlatform();
   const { intl } = useZCodeIntl();
   const theme = useZCodeStore((state) => state.theme);
   const codePreviewSettings = useZCodeStore((state) => state.codePreviewSettings);
@@ -522,25 +566,34 @@ export function PreviewPane({
     [rawSource],
   );
   const sourceWorkspacePath = source?.workspacePath ?? workspacePath;
-  const matchedOpenContext = useWorkspaceOpenInEditorTarget({
-    workspacePath: sourceWorkspacePath,
-    workspaceIdentity: source?.workspaceIdentity,
-    workspaceRemoteSessionId: source?.workspaceRemoteSessionId,
-  });
-  const openInEditorRemoteTarget = matchedOpenContext.remoteTarget;
-  const isRemoteSource = Boolean(
-    source?.workspaceIdentity ||
-    source?.workspaceRemoteSessionId ||
-    matchedOpenContext.isRemoteWorkspace,
+  const imageFileReference = useMemo(
+    () =>
+      readSource
+        ? undefined
+        : resolvePreviewPaneImageFileReference(
+            source,
+            workspacePath,
+            markdownSelectionTarget?.workspaceKey,
+          ),
+    [readSource, source, workspacePath, markdownSelectionTarget?.workspaceKey],
   );
-  const fileActions = useFileContextActions();
-  const { fileService, fileWatcherService, mediaPreviewService } = useWorkspaceServices(
+  const workspaceServices = useWorkspaceServices(
     sourceWorkspacePath,
     source?.workspaceRemoteSessionId,
     source?.workspaceIdentity,
   );
+  const fileWatcherService = workspaceServices.fileWatcherService;
+  const { fileService, mediaPreviewService } = readSource ?? workspaceServices;
+  const sourceFilePath = source?.path;
+  const loadImageDownloadSource = useCallback(async () => {
+    if (!sourceFilePath) throw new Error("Image source path is unavailable");
+    // SVG 文本预览按 UTF-8 解码；下载必须从同一来源 Host 读取原字节，保留其他编码及 XML 声明。
+    const original = await fileService.readMediaPreview({ path: sourceFilePath });
+    return `data:${original.mediaType};base64,${original.dataBase64}`;
+  }, [fileService, sourceFilePath]);
   const [filePreview, setFilePreview] = useState<FileTextSlice | null>(null);
   const [fileTooLarge, setFileTooLarge] = useState(false);
+  const [filePartial, setFilePartial] = useState(false);
   const [loadingInitial, setLoadingInitial] = useState(false);
   const [loadingImagePreview, setLoadingImagePreview] = useState(false);
   const [imagePreview, setImagePreview] = useState<FileMediaPreview | null>(null);
@@ -566,19 +619,11 @@ export function PreviewPane({
   const [validatedPptxReferenceNavigationRequestId, setValidatedPptxReferenceNavigationRequestId] =
     useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [installedEditors, setInstalledEditors] = useState<EditorInfo[]>([]);
-  const [preferredEditorId] = useState<string | null>(() => readLastSelectedEditorId());
-  const [markdownViewMode, setMarkdownViewMode] = useState<"preview" | "code">("preview");
+  const [markdownViewMode, setMarkdownViewMode] = useState<"preview" | "code">(
+    defaultMarkdownViewMode,
+  );
   const [svgViewMode, setSvgViewMode] = useState<"preview" | "code">("preview");
   const [wrapLongLinesOverride, setWrapLongLinesOverride] = useState<boolean | null>(null);
-  // 编辑态状态机：预览（只读）⇄ 编辑（draft 可写）。draft/baseline 唯一属于本组件顶层 state，
-  // 切 tab 不卸载（TabsContent forceMount），编辑内容跨 tab 切换存活；tab 被关闭由守卫拦截。
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState("");
-  const [baseline, setBaseline] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
-  const draftRef = useRef("");
-  const baselineRef = useRef<string | null>(null);
   const [breadcrumbMaskState, setBreadcrumbMaskState] = useState<BreadcrumbMaskState>("none");
   const breadcrumbScrollRef = useRef<HTMLDivElement | null>(null);
   const breadcrumbContentRef = useRef<HTMLDivElement | null>(null);
@@ -602,10 +647,13 @@ export function PreviewPane({
   const showDocumentHeaderDivider = shouldShowPreviewPaneHeaderDivider(source);
   const pptxSourcePath = pptxSource?.path ?? null;
   const pptxReferenceNavigation = pptxSource?.referenceNavigation ?? null;
-  const { ready: pptxFileWatchReady, reloadGeneration: pptxReloadGeneration } = usePptxFileWatch({
-    filePath: pptxSourcePath,
+  const pptxFileWatch = usePptxFileWatch({
+    // 外部读取来源是只读快照，不监听 workspace 文件变化。
+    filePath: readSource ? null : pptxSourcePath,
     fileWatcherService,
   });
+  const pptxFileWatchReady = readSource ? true : pptxFileWatch.ready;
+  const pptxReloadGeneration = pptxFileWatch.reloadGeneration;
   const diffFilePreviewSource = useMemo(
     () =>
       source?.type === "patch" || source?.type === "multi-file-diff"
@@ -624,14 +672,14 @@ export function PreviewPane({
       : null;
   const codeCommentBucket = useMemo(
     () =>
-      source?.type !== "code-review" && source?.path && sourceWorkspacePath
+      !readSource && source?.type !== "code-review" && source?.path && sourceWorkspacePath
         ? {
             workspacePath: sourceWorkspacePath,
             workspaceIdentity: source.workspaceIdentity,
             sourcePath: source.path,
           }
         : null,
-    [source, sourceWorkspacePath],
+    [readSource, source, sourceWorkspacePath],
   );
   const codeComments = useCodeCommentPreviewStore((state) =>
     // code-review 不读取 Composer 评论 store，但这里每次 selector 求值都不能返回新的 []，
@@ -644,21 +692,10 @@ export function PreviewPane({
     () => (source ? buildCodeViewerBreadcrumb(source, sourceWorkspacePath) : null),
     [source, sourceWorkspacePath],
   );
-  const editorSelection = useMemo(
-    () =>
-      resolveWorkspaceEditorSelection({
-        installedEditors: isRemoteSource && !openInEditorRemoteTarget ? [] : installedEditors,
-        selectedEditorId: preferredEditorId,
-        remoteTarget: openInEditorRemoteTarget,
-      }),
-    [installedEditors, isRemoteSource, openInEditorRemoteTarget, preferredEditorId],
-  );
-  const selectedEditor = editorSelection.selectedEditor;
-  const canOpenInEditor = Boolean(source?.path && selectedEditor);
   const canOpenDiffFilePreview = Boolean(diffFilePreviewSource && onOpenCodeViewer);
   const wrapLongLines = wrapLongLinesOverride ?? codePreviewSettings.wrapLongLines;
   const canCreateCodeComment = Boolean(
-    source?.type !== "code-review" && source?.path && sourceWorkspacePath,
+    !readSource && source?.type !== "code-review" && source?.path && sourceWorkspacePath,
   );
   const displayOptions = useMemo(
     () =>
@@ -670,26 +707,23 @@ export function PreviewPane({
   );
   const { canToggleCodeWrap, canToggleMarkdownView, canToggleSvgView, hasMoreMenu } =
     displayOptions;
-  const workspaceTabs = useTabStore((state) => state.tabs);
-  const workspaceWritable = useMemo(
-    () =>
-      !sourceWorkspacePath ||
-      !isWorkspaceReadOnly({ tabs: workspaceTabs }, sourceWorkspacePath, source?.workspaceIdentity),
-    [source?.workspaceIdentity, sourceWorkspacePath, workspaceTabs],
+  // 超过上限的 SVG 在渲染预览模式下不能用前部分：截断的 XML 拼成 data URL 后 <img> 解析失败，
+  // 只会显示破图。渲染模式沿用整页过大提示（与 512KB 改动前一致），切到代码视图才显示前部分。
+  // 判定条件与 PreviewPaneContent 中进入 SvgPreviewContent 的分支保持一致。
+  const partialSvgRenderBlocked =
+    filePartial &&
+    source?.type !== "code-review" &&
+    isSvgFilePath(source?.path) &&
+    svgViewMode === "preview";
+  const showPartialHint = filePartial && !partialSvgRenderBlocked;
+  // 顶栏「打开」主按钮的动作，由 OpenSplitButton 回报；按钮没渲染或不可用（Web、手机远控、只读外部来源）
+  // 时为 null。部分显示横条只用这一个来源决定是否显示「打开」，并直接调用它，不另写打开逻辑。
+  const [headerOpenAction, setHeaderOpenAction] = useState<(() => void) | null>(null);
+  // 函数不能直接交给 setState（会被当成 updater 调用），包一层。
+  const handleHeaderOpenActionChange = useCallback(
+    (action: (() => void) | null) => setHeaderOpenAction(() => action),
+    [],
   );
-  // 可编辑 = 纯文本文件 source + 本地可写 workspace + 读取结果完整非二进制。
-  // 图片/PDF/Office/PPTX/媒体已在 fileSource 排除；截断（>256KB）与二进制保存会丢内容，必须排除。
-  const canEditFile = Boolean(
-    fileSource &&
-    source?.type === "file" &&
-    source.path &&
-    !isRemoteSource &&
-    workspaceWritable &&
-    filePreview !== null &&
-    !filePreview.isBinary &&
-    !fileTooLarge,
-  );
-  const editDirty = editing && draft !== baseline;
   const codeCommentLabels = useMemo(
     () => ({
       addComment: intl.formatMessage({ id: "codeViewer.comment.add" }),
@@ -712,102 +746,6 @@ export function PreviewPane({
   const pdfViewerLabels = usePdfViewerLabels();
   const pptxViewerLabels = usePptxViewerLabels();
 
-  const handleExitPreviewEdit = useCallback(() => {
-    draftRef.current = "";
-    baselineRef.current = null;
-    setDraft("");
-    setBaseline(null);
-    setEditing(false);
-  }, []);
-
-  const handleEnterPreviewEdit = useCallback(() => {
-    if (!filePreview || filePreview.isBinary) {
-      return;
-    }
-    draftRef.current = filePreview.content;
-    baselineRef.current = filePreview.content;
-    setDraft(filePreview.content);
-    setBaseline(filePreview.content);
-    setEditing(true);
-  }, [filePreview]);
-
-  const handleSavePreviewEdits = useCallback(async (): Promise<boolean> => {
-    const savePath = source?.type === "file" ? source.path : null;
-    if (!savePath || saving) {
-      return false;
-    }
-    const content = draftRef.current;
-    setSaving(true);
-    try {
-      await fileService.writeTextFile({ path: savePath, content });
-      const savedBytes = new TextEncoder().encode(content).length;
-      // 保存成功后用刚落盘的内容就地更新预览缓存（避免额外回读 RPC），
-      // bytesRead/totalBytes 同步为保存后的文件大小，保持 FileTextSlice 语义一致。
-      setFilePreview((prev) =>
-        prev
-          ? {
-              ...prev,
-              content,
-              bytesRead: savedBytes,
-              totalBytes: savedBytes,
-              truncated: false,
-              isBinary: false,
-            }
-          : prev,
-      );
-      handleExitPreviewEdit();
-      toast(intl.formatMessage({ id: "codeViewer.saved" }));
-      return true;
-    } catch (saveError) {
-      // 保存失败必须保持编辑态：draft 不清空，未保存守卫继续拦截关闭。
-      toast(
-        intl.formatMessage(
-          { id: "codeViewer.saveFailed" },
-          { error: getPreviewPaneSafeErrorMessage(saveError, savePath) },
-        ),
-      );
-      return false;
-    } finally {
-      setSaving(false);
-    }
-  }, [fileService, handleExitPreviewEdit, intl, saving, source]);
-
-  useEffect(() => {
-    if (!sidePaneTabId || !editing) {
-      return;
-    }
-    registerPreviewEditGuard(sidePaneTabId, {
-      isDirty: () => draftRef.current !== baselineRef.current,
-      save: () => handleSavePreviewEdits(),
-    });
-    return () => {
-      unregisterPreviewEditGuard(sidePaneTabId);
-    };
-  }, [editing, handleSavePreviewEdits, sidePaneTabId]);
-
-  useEffect(() => {
-    let disposed = false;
-
-    platform
-      .getInstalledEditors()
-      .then((editors) => {
-        if (disposed) {
-          return;
-        }
-
-        setInstalledEditors(editors);
-      })
-      .catch((platformError) => {
-        logger.warn("[PreviewPane] 获取已安装编辑器列表失败", {
-          error: platformError instanceof Error ? platformError.message : String(platformError),
-        });
-      });
-
-    return () => {
-      disposed = true;
-    };
-  }, [platform]);
-
   useEffect(() => {
     if (!source) {
       return;
@@ -815,7 +753,7 @@ export function PreviewPane({
 
     setMarkdownViewMode(
       source.type !== "code-review" && (isMarkdownSource(source) || isMarkdownFilePath(source.path))
-        ? "preview"
+        ? defaultMarkdownViewMode
         : "code",
     );
     setSvgViewMode(
@@ -824,9 +762,7 @@ export function PreviewPane({
         : "code",
     );
     setWrapLongLinesOverride(null);
-    // 切换 source（含同一 tab 原位刷新 source）必须退出编辑：draft 属于旧文件内容。
-    handleExitPreviewEdit();
-  }, [handleExitPreviewEdit, source]);
+  }, [defaultMarkdownViewMode, source]);
 
   const handleSubmitCodeComment = useCallback(
     (params: { range: CodeCommentRange; selectedText: string; comment: string }) => {
@@ -924,7 +860,7 @@ export function PreviewPane({
     return () => {
       cancelAnimationFrame(frameId);
     };
-  }, [breadcrumb]);
+  }, [breadcrumb, headerContainer]);
 
   useLayoutEffect(() => {
     const viewport = breadcrumbScrollRef.current;
@@ -935,6 +871,12 @@ export function PreviewPane({
     }
 
     const updateMaskState = () => {
+      // 面包屑会把父级目录滚出左侧，但至少保留末段文件名的宽度（上限为顶栏一半，保证「打开」
+      // 按钮放得下）。这样顶栏空间不够时，先收缩、省略的是部分显示提示，而不是文件名。
+      const fileLabel = content.lastElementChild;
+      if (fileLabel instanceof HTMLElement) {
+        viewport.style.minWidth = `min(${fileLabel.offsetWidth + BREADCRUMB_FILE_LABEL_PADDING_PX}px, 50%)`;
+      }
       const maxScrollLeft = viewport.scrollWidth - viewport.clientWidth;
       if (maxScrollLeft <= 1) {
         setBreadcrumbMaskState("none");
@@ -954,9 +896,23 @@ export function PreviewPane({
       );
     };
 
+    // Bugfix：面包屑变窄（面板缩窄、部分显示提示出现）时 scrollLeft 不变，末段文件名会被挤出右侧。
+    // 用户没有主动往左滚时保持贴住最右侧；用户滚开后不再强行回弹。
+    let pinnedToEnd = true;
+    const handleScroll = () => {
+      pinnedToEnd = viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 1;
+      updateMaskState();
+    };
+    const handleResize = () => {
+      if (pinnedToEnd) {
+        viewport.scrollLeft = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+      }
+      updateMaskState();
+    };
+
     // RAF-based debounce to coalesce resize events
     let rafId: number | null = null;
-    let latestCallback = updateMaskState;
+    let latestCallback = handleResize;
     const debouncedUpdate = () => {
       if (rafId !== null) return;
       rafId = requestAnimationFrame(() => {
@@ -966,19 +922,19 @@ export function PreviewPane({
     };
 
     updateMaskState();
-    viewport.addEventListener("scroll", updateMaskState, { passive: true });
+    viewport.addEventListener("scroll", handleScroll, { passive: true });
 
     if (typeof ResizeObserver === "undefined") {
       window.addEventListener("resize", debouncedUpdate);
       return () => {
-        viewport.removeEventListener("scroll", updateMaskState);
+        viewport.removeEventListener("scroll", handleScroll);
         window.removeEventListener("resize", debouncedUpdate);
         if (rafId !== null) cancelAnimationFrame(rafId);
       };
     }
 
     const resizeObserver = new ResizeObserver(() => {
-      latestCallback = updateMaskState;
+      latestCallback = handleResize;
       debouncedUpdate();
     });
     resizeObserver.observe(viewport);
@@ -986,12 +942,12 @@ export function PreviewPane({
     window.addEventListener("resize", debouncedUpdate);
 
     return () => {
-      viewport.removeEventListener("scroll", updateMaskState);
+      viewport.removeEventListener("scroll", handleScroll);
       resizeObserver.disconnect();
       window.removeEventListener("resize", debouncedUpdate);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, [breadcrumb]);
+  }, [breadcrumb, headerContainer]);
 
   useEffect(() => {
     let disposed = false;
@@ -1002,6 +958,7 @@ export function PreviewPane({
     };
     setFilePreview(null);
     setFileTooLarge(false);
+    setFilePartial(false);
     setError(null);
     setLoadingInitial(Boolean(fileSource));
     if (scrollContainerRef.current) {
@@ -1015,8 +972,8 @@ export function PreviewPane({
     }
 
     // 把传输分块直接当成多个文档解码和渲染，会在 UTF-8 字符中间产生乱码，
-    // 同时让每块行号从 1 重置。文本预览现在只读取 service 允许的完整上限；
-    // 非二进制结果返回 truncated 时丢弃局部文本并提示文件过大，不再拼接分块。
+    // 同时让每块行号从 1 重置。文本预览只从 offset 0 读取 service 允许的上限这一段，不拼接分块；
+    // 超过上限时由 resolvePreviewPaneTextFileResult 截到完整行并标记为部分显示。
     void fileService
       .readTextFile({
         path: fileSource.path,
@@ -1031,6 +988,7 @@ export function PreviewPane({
         const nextFileState = resolvePreviewPaneTextFileResult(result);
         setFilePreview(nextFileState.filePreview);
         setFileTooLarge(nextFileState.fileTooLarge);
+        setFilePartial(nextFileState.filePartial);
       })
       .catch((readError: unknown) => {
         if (disposed) {
@@ -1599,36 +1557,6 @@ export function PreviewPane({
     return null;
   }
 
-  const handleOpenInEditor = async () => {
-    if (!source.path || !selectedEditor) {
-      return;
-    }
-
-    try {
-      // 远程能力过滤产生的 fallback 只用于本次打开；不能把它写回面板偏好，
-      // 否则同一 PreviewPane 切回本地文件时仍会错误沿用远程 VS Code。
-      const result = await platform.openInEditor(selectedEditor.id, source.path, {
-        pathKind: "file",
-        remoteTarget: openInEditorRemoteTarget,
-        workspaceIdentity: source.workspaceIdentity,
-      });
-      if (result.success) {
-        return;
-      }
-
-      logger.warn("[PreviewPane] 用编辑器打开文件失败", {
-        editorId: selectedEditor.id,
-        path: source.path,
-        error: result.error ?? "unknown-error",
-      });
-    } catch (platformError) {
-      logger.warn("[PreviewPane] 打开文件失败", {
-        path: source.path,
-        error: platformError instanceof Error ? platformError.message : String(platformError),
-      });
-    }
-  };
-
   const handleOpenDiffFilePreview = () => {
     if (!diffFilePreviewSource) {
       return;
@@ -1644,343 +1572,275 @@ export function PreviewPane({
         }
       : undefined;
 
+  const viewMenuItems = hasMoreMenu ? (
+    <>
+      {canToggleMarkdownView ? (
+        <>
+          <DropdownMenuLabel>
+            {intl.formatMessage({ id: "codeViewer.markdownMode" })}
+          </DropdownMenuLabel>
+          <DropdownMenuRadioGroup
+            value={markdownViewMode}
+            onValueChange={(value) => {
+              setMarkdownViewMode(value as "preview" | "code");
+            }}
+          >
+            <DropdownMenuRadioItem value="preview">
+              <EyeIcon className="size-4" />
+              {intl.formatMessage({
+                id: "codeViewer.markdownPreview",
+              })}
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="code">
+              <FileCode2Icon className="size-4" />
+              {intl.formatMessage({
+                id: "codeViewer.markdownSource",
+              })}
+            </DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </>
+      ) : null}
+      {canToggleSvgView ? (
+        <>
+          {canToggleMarkdownView ? <DropdownMenuSeparator /> : null}
+          <DropdownMenuLabel>{intl.formatMessage({ id: "codeViewer.svgMode" })}</DropdownMenuLabel>
+          <DropdownMenuRadioGroup
+            value={svgViewMode}
+            onValueChange={(value) => {
+              setSvgViewMode(value as "preview" | "code");
+            }}
+          >
+            <DropdownMenuRadioItem value="preview">
+              <EyeIcon className="size-4" />
+              {intl.formatMessage({ id: "codeViewer.svgPreview" })}
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="code">
+              <FileCode2Icon className="size-4" />
+              {intl.formatMessage({ id: "codeViewer.svgSource" })}
+            </DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </>
+      ) : null}
+      {canToggleCodeWrap ? (
+        <>
+          {canToggleMarkdownView || canToggleSvgView ? <DropdownMenuSeparator /> : null}
+          <DropdownMenuCheckboxItem
+            checked={wrapLongLines}
+            onCheckedChange={(checked) => {
+              setWrapLongLinesOverride(Boolean(checked));
+            }}
+          >
+            <FileCode2Icon className="size-4" />
+            {intl.formatMessage({ id: "codeViewer.wrapLines" })}
+          </DropdownMenuCheckboxItem>
+        </>
+      ) : null}
+    </>
+  ) : null;
+
+  const header = (
+    <div
+      className={cn(
+        "flex h-10 min-w-0 shrink-0 items-center gap-2",
+        !headerContainer && "bg-surface/30",
+        !headerContainer && showDocumentHeaderDivider && "border-b border-border",
+      )}
+    >
+      <div
+        ref={breadcrumbScrollRef}
+        className={cn(
+          "min-w-0 flex-1 overflow-x-auto !scrollbar-hide",
+          BREADCRUMB_MASK_CLASS_BY_STATE[breadcrumbMaskState],
+        )}
+      >
+        <div
+          ref={breadcrumbContentRef}
+          className="flex min-w-max items-center px-3 gap-0.5 text-ui-base text-foreground-subtle"
+        >
+          {breadcrumb?.rootLabel ? (
+            <span className="shrink-0 text-foreground-subtle">{breadcrumb.rootLabel}</span>
+          ) : null}
+          {breadcrumb?.rootLabel ? (
+            <ChevronRightIcon className="size-3.5 shrink-0 text-foreground-subtlest" />
+          ) : null}
+          {breadcrumb?.parentSegments.map((segment, index) => (
+            <Fragment key={`${segment}-${index}`}>
+              <span className="shrink-0">{segment}</span>
+              <ChevronRightIcon className="size-3.5 shrink-0 text-foreground-subtlest" />
+            </Fragment>
+          ))}
+
+          <span className="inline-flex min-w-0 items-center gap-1 text-foreground">
+            {breadcrumb?.fileIconSrc ? (
+              <FileDisplayIcon src={breadcrumb.fileIconSrc} size={14} className="shrink-0" />
+            ) : null}
+            <span className="truncate">{breadcrumb?.fileLabel ?? source.title}</span>
+          </span>
+        </div>
+      </div>
+
+      {showPartialHint ? (
+        // 部分显示提示放在「打开」左边。面包屑最小宽度保住文件名（见 breadcrumb 宽度 effect），
+        // 右侧按钮组 shrink-0；空间不够时只剩这条提示收缩并省略。
+        <span
+          data-testid={TID_PREVIEW_PANE_PARTIAL_HINT}
+          className="min-w-0 truncate text-ui-sm text-warning"
+          title={intl.formatMessage({ id: "codeViewer.partialPreviewHint" })}
+        >
+          {intl.formatMessage({ id: "codeViewer.partialPreview" })}
+        </span>
+      ) : null}
+
+      <div className="flex shrink-0 pr-1.5 items-center gap-2">
+        {canOpenDiffFilePreview ? (
+          <Button
+            type="button"
+            size="default"
+            variant="ghost"
+            className="shrink-0 rounded-lg text-foreground-subtle hover:text-foreground"
+            data-diff-source-preview-trigger
+            onClick={handleOpenDiffFilePreview}
+            title={intl.formatMessage({
+              id: "codeViewer.openSourcePreview",
+            })}
+            aria-label={intl.formatMessage({
+              id: "codeViewer.openSourcePreview",
+            })}
+          >
+            <FileCode2Icon className="size-3.5" data-icon="inline-start" />
+            <span>
+              {intl.formatMessage({
+                id: "codeViewer.openSourcePreview",
+              })}
+            </span>
+          </Button>
+        ) : null}
+        {/* 无路径内容和外部只读来源没有文件动作；保留唯一的视图入口。有路径文件统一收进 Open 下拉。 */}
+        {(!source.path || readSource) && viewMenuItems ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                type="button"
+                size="icon-md"
+                variant="ghost"
+                className="shrink-0 text-foreground-subtle hover:text-foreground"
+                aria-label={intl.formatMessage({ id: "common.more" })}
+                title={intl.formatMessage({ id: "common.more" })}
+              >
+                <Ellipsis className="size-3.5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-64 max-w-[calc(100vw-1rem)]">
+              {viewMenuItems}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : null}
+        {source.path && !readSource && (
+          <OpenSplitButton
+            openDefaultOnPrimary
+            viewMenuItems={viewMenuItems}
+            target={{
+              type: "file",
+              path: source.path,
+              title: source.title,
+              label: getPathLeaf(source.path),
+              // 文件菜单沿用预览已解析的工作区，避免仅传入外层 workspacePath 时丢失来源。
+              previewSource:
+                source.type === "repository-review"
+                  ? source
+                  : { ...source, workspacePath: sourceWorkspacePath },
+            }}
+            onOpenCodeViewer={onOpenCodeViewer}
+            onPrimaryActionChange={handleHeaderOpenActionChange}
+          />
+        )}
+      </div>
+    </div>
+  );
+
   return (
     <aside
       data-testid={TID_PREVIEW_PANE}
       className="flex h-full flex-col overflow-hidden bg-background"
     >
-      <div
-        className={cn(
-          "flex h-10 items-center gap-8 bg-surface/30",
-          showDocumentHeaderDivider && "border-b border-border",
-        )}
-      >
-        <div
-          ref={breadcrumbScrollRef}
-          className={cn(
-            "min-w-0 flex-1 overflow-x-auto !scrollbar-hide",
-            BREADCRUMB_MASK_CLASS_BY_STATE[breadcrumbMaskState],
-          )}
-        >
-          <div
-            ref={breadcrumbContentRef}
-            className="flex min-w-max items-center px-3 gap-0.5 text-ui-base text-foreground-subtle"
-          >
-            {breadcrumb?.rootLabel ? (
-              <span className="shrink-0 text-foreground-subtle">{breadcrumb.rootLabel}</span>
-            ) : null}
-            {breadcrumb?.rootLabel ? (
-              <ChevronRightIcon className="size-3.5 shrink-0 text-foreground-subtlest" />
-            ) : null}
-            {breadcrumb?.parentSegments.map((segment, index) => (
-              <Fragment key={`${segment}-${index}`}>
-                <span className="shrink-0">{segment}</span>
-                <ChevronRightIcon className="size-3.5 shrink-0 text-foreground-subtlest" />
-              </Fragment>
-            ))}
-
-            <span className="inline-flex min-w-0 items-center gap-1 text-foreground">
-              {breadcrumb?.fileIconSrc ? (
-                <FileDisplayIcon src={breadcrumb.fileIconSrc} size={14} className="shrink-0" />
-              ) : null}
-              <span className="truncate">{breadcrumb?.fileLabel ?? source.title}</span>
-            </span>
-          </div>
-        </div>
-
-        <div className="flex shrink-0 pr-1.5 items-center gap-2">
-          {canOpenDiffFilePreview ? (
-            <Button
-              type="button"
-              size="default"
-              variant="ghost"
-              className="shrink-0 rounded-lg text-foreground-subtle hover:text-foreground"
-              data-diff-source-preview-trigger
-              onClick={handleOpenDiffFilePreview}
-              title={intl.formatMessage({
-                id: "codeViewer.openSourcePreview",
-              })}
-              aria-label={intl.formatMessage({
-                id: "codeViewer.openSourcePreview",
-              })}
-            >
-              <FileCode2Icon className="size-3.5" data-icon="inline-start" />
-              <span>
-                {intl.formatMessage({
-                  id: "codeViewer.openSourcePreview",
-                })}
-              </span>
-            </Button>
-          ) : null}
-          {/* 编辑入口按产品规则固定在 more 按钮左侧；编辑态同一按钮切换为保存。 */}
-          {canEditFile ? (
-            <Button
-              type="button"
-              size="icon-md"
-              variant="ghost"
-              className="shrink-0 text-foreground-subtle hover:text-foreground disabled:text-foreground-subtlest"
-              disabled={saving || (editing && !editDirty)}
-              onClick={() => {
-                if (editing) {
-                  void handleSavePreviewEdits();
-                } else {
-                  handleEnterPreviewEdit();
-                }
-              }}
-              title={intl.formatMessage({ id: editing ? "codeViewer.save" : "codeViewer.edit" })}
-              aria-label={intl.formatMessage({
-                id: editing ? "codeViewer.save" : "codeViewer.edit",
-              })}
-              data-testid={editing ? "preview-pane-save" : "preview-pane-edit"}
-            >
-              {editing ? <Save className="size-3.5" /> : <Pencil className="size-3.5" />}
-            </Button>
-          ) : null}
-          {/* 图片和 patch 这类预览没有任何显示选项，继续渲染触发器会打开空菜单，所以只在存在菜单项时显示更多按钮。*/}
-          {hasMoreMenu || source.path ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  type="button"
-                  size="icon-md"
-                  variant="ghost"
-                  className="shrink-0 text-foreground-subtle hover:text-foreground"
-                  aria-label={intl.formatMessage({ id: "common.more" })}
-                  title={intl.formatMessage({ id: "common.more" })}
-                >
-                  <Ellipsis className="size-3.5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48">
-                {editing ? (
-                  <>
-                    <DropdownMenuItem onSelect={handleExitPreviewEdit} disabled={saving}>
-                      <Undo2 className="size-4" />
-                      {intl.formatMessage({ id: "codeViewer.discardChanges" })}
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                  </>
-                ) : null}
-                {!editing && canToggleMarkdownView ? (
-                  <>
-                    <DropdownMenuLabel>
-                      {intl.formatMessage({ id: "codeViewer.markdownMode" })}
-                    </DropdownMenuLabel>
-                    <DropdownMenuRadioGroup
-                      value={markdownViewMode}
-                      onValueChange={(value) => {
-                        setMarkdownViewMode(value as "preview" | "code");
-                      }}
-                    >
-                      <DropdownMenuRadioItem value="preview">
-                        <EyeIcon className="size-4" />
-                        {intl.formatMessage({
-                          id: "codeViewer.markdownPreview",
-                        })}
-                      </DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="code">
-                        <FileCode2Icon className="size-4" />
-                        {intl.formatMessage({
-                          id: "codeViewer.markdownSource",
-                        })}
-                      </DropdownMenuRadioItem>
-                    </DropdownMenuRadioGroup>
-                  </>
-                ) : null}
-                {!editing && canToggleSvgView ? (
-                  <>
-                    {canToggleMarkdownView ? <DropdownMenuSeparator /> : null}
-                    <DropdownMenuLabel>
-                      {intl.formatMessage({ id: "codeViewer.svgMode" })}
-                    </DropdownMenuLabel>
-                    <DropdownMenuRadioGroup
-                      value={svgViewMode}
-                      onValueChange={(value) => {
-                        setSvgViewMode(value as "preview" | "code");
-                      }}
-                    >
-                      <DropdownMenuRadioItem value="preview">
-                        <EyeIcon className="size-4" />
-                        {intl.formatMessage({ id: "codeViewer.svgPreview" })}
-                      </DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="code">
-                        <FileCode2Icon className="size-4" />
-                        {intl.formatMessage({ id: "codeViewer.svgSource" })}
-                      </DropdownMenuRadioItem>
-                    </DropdownMenuRadioGroup>
-                  </>
-                ) : null}
-                {!editing && canToggleCodeWrap ? (
-                  <>
-                    {canToggleMarkdownView || canToggleSvgView ? <DropdownMenuSeparator /> : null}
-                    <DropdownMenuCheckboxItem
-                      checked={wrapLongLines}
-                      onCheckedChange={(checked) => {
-                        setWrapLongLinesOverride(Boolean(checked));
-                      }}
-                    >
-                      <FileCode2Icon className="size-4" />
-                      {intl.formatMessage({ id: "codeViewer.wrapLines" })}
-                    </DropdownMenuCheckboxItem>
-                  </>
-                ) : null}
-                {source.path ? (
-                  <>
-                    {hasMoreMenu && !editing ? <DropdownMenuSeparator /> : null}
-                    <DropdownMenuItem
-                      onSelect={() => void fileActions.copyAbsolutePath({ path: source.path! })}
-                    >
-                      <CopyIcon className="size-4" />
-                      {intl.formatMessage({ id: "fileActions.copyAbsolutePath" })}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onSelect={() =>
-                        void fileActions.copyRelativePath({
-                          path: source.path!,
-                          relativePath: sourceWorkspacePath
-                            ? getWorkspaceFileRelativePath(sourceWorkspacePath, source.path!)
-                            : source.path!,
-                        })
-                      }
-                    >
-                      <CopyIcon className="size-4" />
-                      {intl.formatMessage({ id: "fileActions.copyRelativePath" })}
-                    </DropdownMenuItem>
-                  </>
-                ) : null}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : null}
-          {/* 第一期 PPTX 明确为只读预览，不展示任何编辑入口。 */}
-          <Button
-            type="button"
-            size="icon-md"
-            variant="ghost"
-            className="shrink-0 text-foreground-subtle hover:text-foreground disabled:text-foreground-subtlest"
-            onClick={() => {
-              void handleOpenInEditor();
-            }}
-            disabled={!canOpenInEditor}
-            title={
-              selectedEditor
-                ? intl.formatMessage(
-                    { id: "appHeader.openInEditor" },
-                    { editor: selectedEditor.name },
-                  )
-                : intl.formatMessage({ id: "chat.changeSummary.openInEditor" })
-            }
-            aria-label={
-              selectedEditor
-                ? intl.formatMessage(
-                    { id: "appHeader.openInEditor" },
-                    { editor: selectedEditor.name },
-                  )
-                : intl.formatMessage({ id: "chat.changeSummary.openInEditor" })
-            }
-          >
-            <ExternalLinkIcon className="size-3.5" />
-          </Button>
-        </div>
-      </div>
+      {headerContainer ? createPortal(header, headerContainer) : header}
       <div className="min-h-0 flex-1">
         {renderHeavyContent ? (
-          editing && filePreview !== null && !filePreview.isBinary ? (
-            <div className="h-full min-h-0 overflow-hidden bg-background p-3">
-              <PreviewPaneFileEditContent
-                initialValue={draft}
-                onChange={(value) => {
-                  // 与保存/守卫共用 draftRef 真源：先写 ref 再同步 state。
-                  draftRef.current = value;
-                  setDraft(value);
-                }}
-                onSaveShortcut={() => {
-                  // Cmd/Ctrl+S 门控与保存按钮一致（有改动且未在保存中）。
-                  if (!saving && draftRef.current !== baselineRef.current) {
-                    void handleSavePreviewEdits();
+          <PreviewPaneContent
+            source={pptxSource ?? imageSource ?? pdfSource ?? mediaSource ?? source}
+            filePreview={filePreview}
+            fileTooLarge={fileTooLarge || partialSvgRenderBlocked}
+            filePartial={showPartialHint}
+            onOpenPartialFile={headerOpenAction ?? undefined}
+            loadingInitial={loadingInitial}
+            loadingImagePreview={loadingImagePreview}
+            imagePreview={imagePreview}
+            imageFileReference={imageFileReference}
+            loadImageDownloadSource={sourceFilePath ? loadImageDownloadSource : undefined}
+            mediaSource={mediaSource}
+            loadingMediaPreview={loadingMediaPreview}
+            mediaPreviewUrl={mediaPreviewUrl}
+            onMediaError={handleMediaError}
+            onMediaLoadedMetadata={handleMediaLoadedMetadata}
+            loadingPdfPreview={loadingPdfPreview}
+            pdfViewerSource={pdfViewerSource}
+            pdfViewerLabels={pdfViewerLabels}
+            loadingOfficePreview={loadingOfficePreview}
+            officePreview={officePreview}
+            officePreviewKind={officePreviewKind}
+            loadingPptxPreview={loadingPptxPreview}
+            pptxPreviewData={pptxPreviewData}
+            pptxViewerLabels={pptxViewerLabels}
+            pptxReferenceSource={
+              pptxSource && sourceWorkspacePath
+                ? {
+                    workspacePath: sourceWorkspacePath,
+                    ...(pptxSource.workspaceIdentity
+                      ? { workspaceIdentity: pptxSource.workspaceIdentity }
+                      : {}),
+                    ...(pptxSource.workspaceRemoteSessionId
+                      ? { remoteSessionId: pptxSource.workspaceRemoteSessionId }
+                      : {}),
+                    sourcePath: pptxSource.path,
+                    sourceTitle: pptxSource.title,
                   }
-                }}
-                readOnly={saving}
-                language={inferCodeLanguage(source.path, filePreview.content)}
-                codeTheme={codeTheme}
-                settings={codePreviewSettings}
-                aria-label={intl.formatMessage({ id: "codeViewer.edit" })}
-                data-testid="preview-pane-file-editor"
-                loadingLabel={intl.formatMessage({ id: "codeViewer.editorLoading" })}
-              />
-            </div>
-          ) : (
-            <PreviewPaneContent
-              source={pptxSource ?? imageSource ?? pdfSource ?? mediaSource ?? source}
-              filePreview={filePreview}
-              fileTooLarge={fileTooLarge}
-              loadingInitial={loadingInitial}
-              loadingImagePreview={loadingImagePreview}
-              imagePreview={imagePreview}
-              mediaSource={mediaSource}
-              loadingMediaPreview={loadingMediaPreview}
-              mediaPreviewUrl={mediaPreviewUrl}
-              onMediaError={handleMediaError}
-              onMediaLoadedMetadata={handleMediaLoadedMetadata}
-              loadingPdfPreview={loadingPdfPreview}
-              pdfViewerSource={pdfViewerSource}
-              pdfViewerLabels={pdfViewerLabels}
-              loadingOfficePreview={loadingOfficePreview}
-              officePreview={officePreview}
-              officePreviewKind={officePreviewKind}
-              loadingPptxPreview={loadingPptxPreview}
-              pptxPreviewData={pptxPreviewData}
-              pptxViewerLabels={pptxViewerLabels}
-              pptxReferenceSource={
-                pptxSource && sourceWorkspacePath
-                  ? {
-                      workspacePath: sourceWorkspacePath,
-                      ...(pptxSource.workspaceIdentity
-                        ? { workspaceIdentity: pptxSource.workspaceIdentity }
-                        : {}),
-                      ...(pptxSource.workspaceRemoteSessionId
-                        ? { remoteSessionId: pptxSource.workspaceRemoteSessionId }
-                        : {}),
-                      sourcePath: pptxSource.path,
-                      sourceTitle: pptxSource.title,
-                    }
-                  : null
-              }
-              pptxReferenceNavigation={pptxReferenceNavigation}
-              pptxReferenceNavigationReady={
-                pptxReferenceNavigation !== null &&
-                validatedPptxReferenceNavigationRequestId === pptxReferenceNavigation.requestId
-              }
-              error={error}
-              codePreviewSettings={codePreviewSettings}
-              codeTheme={codeTheme}
-              resolvedTheme={resolvedTheme}
-              theme={theme}
-              workspacePath={sourceWorkspacePath}
-              onOpenBrowserUrl={onOpenBrowserUrl}
-              markdownSelectionTarget={
-                markdownSelectionTarget &&
-                (source.workspaceIdentity?.trim() || sourceWorkspacePath) ===
-                  markdownSelectionTarget.workspaceKey
-                  ? markdownSelectionTarget
-                  : undefined
-              }
-              markdownViewMode={markdownViewMode}
-              svgViewMode={svgViewMode}
-              wrapLongLines={wrapLongLines}
-              codeComments={codeComments}
-              enableCodeLineSelection={canCreateCodeComment}
-              enableCodeGutterUtility={canCreateCodeComment}
-              codeCommentLabels={codeCommentLabels}
-              onSubmitCodeComment={handleSubmitCodeComment}
-              onDeleteCodeComment={handleDeleteCodeComment}
-              // PreviewPane 外层只是 flex 壳，真实滚动发生在具体内容组件的 overflow 容器。
-              // 折叠侧边面板卸载重内容前必须保存该容器的位置。
-              onScroll={handlePreviewContentScroll}
-              scrollContainerRef={scrollContainerRef}
-              appliedFocusRequestId={appliedFocusRequestId}
-              onFocusRequestApplied={onFocusRequestApplied}
-            />
-          )
+                : null
+            }
+            pptxReferenceNavigation={pptxReferenceNavigation}
+            pptxReferenceNavigationReady={
+              pptxReferenceNavigation !== null &&
+              validatedPptxReferenceNavigationRequestId === pptxReferenceNavigation.requestId
+            }
+            error={error}
+            codePreviewSettings={codePreviewSettings}
+            codeTheme={codeTheme}
+            resolvedTheme={resolvedTheme}
+            theme={theme}
+            workspacePath={sourceWorkspacePath}
+            onOpenBrowserUrl={onOpenBrowserUrl}
+            markdownSelectionTarget={
+              markdownSelectionTarget &&
+              (source.workspaceIdentity?.trim() || sourceWorkspacePath) ===
+                markdownSelectionTarget.workspaceKey
+                ? markdownSelectionTarget
+                : undefined
+            }
+            markdownViewMode={markdownViewMode}
+            svgViewMode={svgViewMode}
+            wrapLongLines={wrapLongLines}
+            codeComments={codeComments}
+            enableCodeLineSelection={canCreateCodeComment}
+            enableCodeGutterUtility={canCreateCodeComment}
+            codeCommentLabels={codeCommentLabels}
+            onSubmitCodeComment={handleSubmitCodeComment}
+            onDeleteCodeComment={handleDeleteCodeComment}
+            // PreviewPane 外层只是 flex 壳，真实滚动发生在具体内容组件的 overflow 容器。
+            // 折叠侧边面板卸载重内容前必须保存该容器的位置。
+            onScroll={handlePreviewContentScroll}
+            scrollContainerRef={scrollContainerRef}
+            appliedFocusRequestId={appliedFocusRequestId}
+            onFocusRequestApplied={onFocusRequestApplied}
+          />
         ) : (
           <PreviewPaneDeferredHeavyContent style={deferredBodyStyle} />
         )}

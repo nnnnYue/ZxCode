@@ -1,4 +1,20 @@
-import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
+import { useSourceServerDisplayNames } from "@/hooks/useSourceServerDisplayNames.js";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import type { ProjectTaskRef, TaskRevealRequest } from "@/project-sidebar/contract.js";
+import { useTabStoreApi } from "@/store/TabStoreProvider.js";
+import { isWorkspaceTab } from "@/store/tabStore.js";
+import { useZCodeSessionStore } from "@/store/zcodeSessionStore.js";
+import { matchesRevealTask } from "@/project-sidebar/task-reveal.js";
 import { useOptionalPlatform } from "@/hooks/usePlatform.js";
 import {
   countUnreadTasksSinceBaseline,
@@ -12,10 +28,6 @@ import { useTaskGroups } from "@/project-sidebar/useTaskGroups.js";
 import { selectSortedProjects } from "@/project-sidebar/view.js";
 import { useProjectDisplayOrderSync } from "@/project-sidebar/useProjectDisplayOrderSync.js";
 
-// fork 适配：deviceNames 原来自 source-server 显示名注册表（useSourceServerDisplayNames，
-// 剔除域）。remoteProjectService 是空目录桩、无远端设备，恒给空注册表保持消费方形状。
-const EMPTY_DEVICE_NAMES: ReadonlyMap<string, string> = new Map();
-
 // 角标基线锚定 renderer 进程生命周期而不是组件生命周期：owner 可能因 services 切换
 // 重挂（Root/RootWorkspaceContent/WorkspaceShellLayout 三处挂载点靠 context 去重，同一
 // 时刻只有一个实例）——ref 随重挂重建会把本次运行已点亮的新未读吸收进新基线、角标
@@ -25,8 +37,8 @@ const unreadBaseline: UnreadAtBaseline = new Map();
 
 function useDirectoryState(isDesktop: boolean) {
   const result = useProjectTree(isDesktop);
-  void isDesktop;
-  const deviceNames = EMPTY_DEVICE_NAMES;
+  // 手机有项目目录不代表拥有 Source 管理权限；名称注册表仅在桌面订阅，手机沿用 Host 目录标签。
+  const deviceNames = useSourceServerDisplayNames(isDesktop);
   const groups = useTaskGroups(result.factTree);
   const sortedProjects = useMemo(
     () => selectSortedProjects(result.factTree),
@@ -37,6 +49,63 @@ function useDirectoryState(isDesktop: boolean) {
     result.loading,
     result.availability,
   );
+  const [revealRequest, setRevealRequest] = useState<TaskRevealRequest | null>(null);
+  const tabs = useTabStoreApi();
+  const viewRef = useRef(preferences.view);
+  useLayoutEffect(() => {
+    viewRef.current = preferences.view;
+  }, [preferences.view]);
+  const isActiveRevealTarget = useCallback(
+    (target: ProjectTaskRef) => {
+      const { activeTabId, tabs: openTabs } = tabs.getState();
+      const tab = openTabs.find((item) => item.id === activeTabId);
+      if (!tab || !isWorkspaceTab(tab)) return false;
+      const activeTaskId = useZCodeSessionStore
+        .getState()
+        .getWorkspaceState(tab.workspacePath, tab.workspaceIdentity).activeTaskId;
+      return Boolean(
+        activeTaskId &&
+        matchesRevealTask(
+          {
+            taskId: activeTaskId,
+            workspacePath: tab.workspacePath,
+            workspaceIdentity: tab.workspaceIdentity,
+          },
+          target,
+        ),
+      );
+    },
+    [tabs],
+  );
+  const finishReveal = useCallback((request: TaskRevealRequest) => {
+    setRevealRequest((current) => (current === request ? null : current));
+  }, []);
+  const revealTask = useCallback(
+    (target: ProjectTaskRef, expectedGroupId?: string | null) => {
+      // 分屏后台首发或被拒绝的导航不能覆盖当前会话的定位意图。
+      if (!isActiveRevealTarget(target) || viewRef.current === "unread") return;
+      const request = { target, view: viewRef.current, expectedGroupId };
+      setRevealRequest(request);
+      // 仅等待分组归属的定位需要组织失败取消；不干扰其他视图已可用的定位。
+      if (request.view === "grouped" && expectedGroupId) return () => finishReveal(request);
+    },
+    [isActiveRevealTarget, finishReveal],
+  );
+  useLayoutEffect(() => {
+    if (!revealRequest) return;
+    // 设置页或手机详情可能卸载侧栏；取消资格仍由常驻目录 owner 判断。
+    const check = () => {
+      if (!isActiveRevealTarget(revealRequest.target) || viewRef.current !== revealRequest.view)
+        finishReveal(revealRequest);
+    };
+    const unsubscribeTabs = tabs.subscribe(check);
+    const unsubscribeSessions = useZCodeSessionStore.subscribe(check);
+    check();
+    return () => {
+      unsubscribeTabs();
+      unsubscribeSessions();
+    };
+  }, [revealRequest, preferences.view, tabs, isActiveRevealTarget, finishReveal]);
   const projects = useMemo(() => {
     const sorted = preferences.sort(sortedProjects);
     return [...sorted.filter((p) => p.pinned), ...sorted.filter((p) => !p.pinned)];
@@ -45,8 +114,17 @@ function useDirectoryState(isDesktop: boolean) {
   useProjectDisplayOrderSync(projects, isDesktop && !result.loading);
   // Context 不受消费方 memo 保护；父级更新 children 时，等价目录不能再次广播。
   return useMemo(
-    () => ({ ...result, preferences, projects, groups, deviceNames }),
-    [result, preferences, projects, groups, deviceNames],
+    () => ({
+      ...result,
+      preferences,
+      projects,
+      groups,
+      deviceNames,
+      revealRequest,
+      revealTask,
+      finishReveal,
+    }),
+    [result, preferences, projects, groups, deviceNames, revealRequest, revealTask, finishReveal],
   );
 }
 type DirectoryState = ReturnType<typeof useDirectoryState>;
@@ -54,6 +132,7 @@ const Context = createContext<DirectoryState | null>(null);
 type DirectoryActions = {
   commitCreatedTask: DirectoryState["commitCreatedTask"];
   refreshTaskGroups: DirectoryState["groups"]["refresh"];
+  revealTask: DirectoryState["revealTask"];
 };
 const ActionsContext = createContext<DirectoryActions | null>(null);
 type ProjectSelection = Pick<
@@ -84,6 +163,7 @@ function DirectoryOwner({ children, isDesktop }: { children: ReactNode; isDeskto
   // 全量目录 Context 会让任务活动穿透 memo；在同一 owner 上按消费职责拆分广播。
   const {
     commitCreatedTask,
+    revealTask,
     groups,
     projects,
     availability,
@@ -96,8 +176,8 @@ function DirectoryOwner({ children, isDesktop }: { children: ReactNode; isDeskto
     tree,
   } = directory;
   const actions = useMemo(
-    () => ({ commitCreatedTask, refreshTaskGroups: groups.refresh }),
-    [commitCreatedTask, groups.refresh],
+    () => ({ commitCreatedTask, refreshTaskGroups: groups.refresh, revealTask }),
+    [commitCreatedTask, groups.refresh, revealTask],
   );
   const projectSelection = useMemo(
     () => ({

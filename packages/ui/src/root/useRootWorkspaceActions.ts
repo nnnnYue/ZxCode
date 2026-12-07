@@ -1,42 +1,57 @@
+import { stageV4ComposerDraftAttachments } from "@/v4/composer/composerDraftWorkspaceTransfer.js";
+import { readProjectSidebarView } from "@/project-sidebar/index.js";
 /* eslint-disable max-lines -- Root workspace action hook 集中编排项目、远程和 conversation 入口；合并期保持动作边界完整，后续按领域拆分。 */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { type IPlatformService, type RemoteTarget, type ZCodeTaskClientMode } from "@zcode/shared";
+import {
+  DesktopCommandIds,
+  remoteHostIdFromWorkspaceIdentity,
+  type AppSettings,
+  type IPlatformService,
+  type UserInfo,
+  type ZCodeTaskClientMode,
+} from "@zcode/shared";
 import type { IServiceAccessor } from "@zcode/services";
-import type { CreateTaskOptions, CreateTaskRequest } from "@/app-shell/types.js";
+import type {
+  CreateTaskOptions,
+  CreateTaskRequest,
+  RemoteConnectionOpenPreference,
+} from "@/app-shell/types.js";
 import { useConfirmDialog } from "@/hooks/useConfirmDialog.js";
+import { reportAppTelemetryEvent } from "@/lib/appTelemetry.js";
+import { resolveLogoutProviderFamilyDomain } from "@/lib/providerFamilyDomainSettings.js";
 import { isRendererReloadNavigation } from "@/lib/rendererNavigation.js";
 import { parseWslUncWorkspacePath } from "@/lib/wslUncWorkspace.js";
 import { logger } from "@/logger.js";
+import { toast } from "@/components/ui/toast.js";
+import { formatRemoteWorkspaceActionError } from "@/lib/remoteConnectionPresentation.js";
 import { ensureTaskNavigationWorkspace } from "@/app-shell/taskNavigationWorkspace.js";
-import { notifyTaskNavigationCommitted } from "@/store/zcodeSessionStoreNavigation.js";
 import { useComposerClientNamespace } from "@/hooks/useServices.js";
+import {
+  resolveComposerScope,
+  ensurePendingTaskDraft,
+  bindPendingTaskDraft,
+  rememberComposerWorkspaceScope,
+  readComposerWorkspaceScope,
+} from "@/v4/composer/composerDraftStore.js";
 import { openFolderFromWorkspaceEntry } from "@/root/openWorkspaceFolderEntry.js";
 import { useConversationWorkspaceActions } from "@/root/useConversationWorkspaceActions.js";
 import { useZCodeSessionStore } from "@/store/zcodeSessionStore.js";
-import { isWorkspaceReadOnly, type TabStore, type TabStoreState } from "@/store/tabStore.js";
+import { notifyTaskNavigationCommitted } from "@/store/zcodeSessionStoreNavigation.js";
+import { type TabStore, type TabStoreState } from "@/store/tabStore.js";
 import type { RootProps } from "@/root/types.js";
 import {
   hadPersistedPaneLayoutAtModuleLoad,
   INITIAL_PANE_LAYOUT,
   usePaneLayoutStore,
 } from "@/v4/paneLayoutStore.js";
-import { resolveWorkbenchNewTaskTarget } from "@/v4/workbenchNewTaskTarget.js";
-import type { WorkbenchNewTaskTarget } from "@/v4/workbenchNewTaskTarget.js";
+import { resolveWorkbenchNewTaskTarget } from "@/conversation-workspace-target/workbenchTarget.js";
+import type { WorkbenchNewTaskTarget } from "@/conversation-workspace-target/workbenchTarget.js";
 import { useWorkbenchGroupStore } from "@/v4/workbenchGroupStore.js";
 import {
-  ensurePendingTaskDraft,
   persistV4ComposerDraft,
-  resolveComposerScope,
+  readV4ComposerDraft,
   V4_DRAFT_SCOPE_ROOT,
 } from "@/v4/composer/composerDraftStore.js";
-import { readProjectSidebarView } from "@/project-sidebar/index.js";
-import { remoteHostIdFromWorkspaceIdentity } from "@/project-sidebar/contract.js";
-import { toast } from "@/components/ui/toast.js";
-
-export interface OpenRemoteConnectionPreference {
-  preferredKind?: RemoteTarget["kind"];
-  preferredWslDistro?: string;
-}
 
 /** 新任务落点：identity 缺省一律归一化为 null，供只读校验、focus/addTab 统一消费。 */
 export interface NewTaskTargetResolution {
@@ -79,9 +94,17 @@ export function useRootWorkspaceActions({
   activeWorkspacePath,
   activeWorkspaceIdentity,
   supportsSettings,
+  isDesktop = false,
   allowOpenWorkspace,
   preferDirectoryBrowser,
   openDirectoryBrowser,
+  refreshProviderState,
+  updateAppSettings,
+  setOAuthError,
+  setUser,
+  onProviderFamilyDomainClearedAfterLogout,
+  setLogoutRelaunchPending,
+  userId,
   onOpenRemoteConnection,
   openRemoteProjectWorkspace,
   openMobileProjectDraft,
@@ -95,11 +118,19 @@ export function useRootWorkspaceActions({
   activeWorkspacePath: string | null;
   activeWorkspaceIdentity: string | null;
   supportsSettings: boolean;
+  isDesktop?: boolean;
   allowOpenWorkspace: NonNullable<RootProps["allowOpenWorkspace"]>;
   preferDirectoryBrowser: boolean;
   openDirectoryBrowser?: () => void;
-  onOpenRemoteConnection?: (preference?: OpenRemoteConnectionPreference) => void;
-  /** 远端项目的显式打开入口（Root 的 attachRemoteProjectWorkspace 通道）。 */
+  refreshProviderState: () => Promise<void>;
+  updateAppSettings: (patch: Partial<AppSettings>) => Promise<void>;
+  setOAuthError: (error: string | null) => void;
+  setUser: (user: UserInfo | null) => void;
+  onProviderFamilyDomainClearedAfterLogout?: () => void;
+  /** 桌面端退出流程露出登录入口前到 App 重启的阻断态；为 true 时 Root 只渲染启动画面。 */
+  setLogoutRelaunchPending: (pending: boolean) => void;
+  userId?: string;
+  onOpenRemoteConnection?: (preference?: RemoteConnectionOpenPreference) => void;
   openRemoteProjectWorkspace?: (target: {
     hostId: string;
     workspacePath: string;
@@ -108,10 +139,10 @@ export function useRootWorkspaceActions({
     projectId: string | null;
     isCurrent?: () => boolean;
   }) => Promise<void>;
-  /** 手机目录 admission 完成后，在 prewarm 前接收项目和输入草稿。 */
   openMobileProjectDraft?: (request: CreateTaskOptions) => Promise<void>;
   workbenchGroupClientMode?: ZCodeTaskClientMode;
 }) {
+  const navigationSequence = useRef(0);
   const [workspaceActionError, setWorkspaceActionError] = useState<string | null>(null);
   const requestConfirmation = useConfirmDialog();
   // Root 的远端装配依赖本 hook 返回的动作，函数引用每轮都会变化；它只用于点击执行，
@@ -119,18 +150,6 @@ export function useRootWorkspaceActions({
   const remoteProjectOpener = useRef(openRemoteProjectWorkspace);
   useLayoutEffect(() => {
     remoteProjectOpener.current = openRemoteProjectWorkspace;
-  });
-  const composerClientNamespace = useComposerClientNamespace();
-  const navigationSequence = useRef(0);
-  const {
-    handleSelectConversationWorkspace,
-    handleResolveConversationWorkspace,
-    handleEnsureConversationWorkspace,
-    handleCreateConversationTask,
-  } = useConversationWorkspaceActions({
-    services,
-    addTab,
-    setWorkspaceActionError,
   });
 
   useEffect(() => {
@@ -158,76 +177,85 @@ export function useRootWorkspaceActions({
     }
   }, [workbenchGroupClientMode]);
 
+  const composerClientNamespace = useComposerClientNamespace();
   const startDraftInWorkspace = useCallback(
-    (workspacePath: string, workspaceIdentity?: string) => {
+    (workspacePath: string, workspaceIdentity?: string, options?: CreateTaskOptions) => {
+      const projectId =
+        options?.projectId !== undefined
+          ? options.projectId
+          : (readComposerWorkspaceScope(workspacePath, workspaceIdentity, composerClientNamespace)
+              ?.projectId ?? null);
+      const scope = resolveComposerScope(projectId, workspaceIdentity, composerClientNamespace);
+      const savedDraft = readV4ComposerDraft(
+        workspacePath,
+        workspaceIdentity,
+        V4_DRAFT_SCOPE_ROOT,
+        scope,
+      );
+      const taskGroupId =
+        options?.taskGroupId !== undefined
+          ? options.taskGroupId
+          : (savedDraft?.taskGroupId ?? null);
+      rememberComposerWorkspaceScope(workspacePath, workspaceIdentity, scope);
+      if (options?.draftId) bindPendingTaskDraft(scope, options.draftId, workspacePath);
+      persistV4ComposerDraft(
+        workspacePath,
+        workspaceIdentity,
+        V4_DRAFT_SCOPE_ROOT,
+        {
+          text: "",
+          ...(options?.initialComposerDraft?.draft ?? savedDraft),
+          projectId,
+          taskGroupId,
+        },
+        scope,
+      );
       if (workbenchGroupClientMode === "desktop-continuous") {
         useWorkbenchGroupStore.getState().deactivateActiveGroup();
         usePaneLayoutStore.getState().resetToPrimaryPane();
       }
-      useZCodeSessionStore.getState().startDraft(workspacePath, undefined, workspaceIdentity);
+      useZCodeSessionStore
+        .getState()
+        .startDraft(workspacePath, options?.provider, workspaceIdentity, {
+          projectId,
+          taskGroupId,
+        });
+      if (options?.initialComposerDraft) {
+        stageV4ComposerDraftAttachments(
+          workspacePath,
+          workspaceIdentity,
+          useZCodeSessionStore.getState().getWorkspaceState(workspacePath, workspaceIdentity)
+            .draftFocusVersion,
+          options.initialComposerDraft,
+        );
+      }
+      // 项目草稿只由接收目录的 Root 初始化；mention 的尾空格属于编辑内容。
+      const initialPrompt = options?.initialPrompt;
+      if (initialPrompt?.trim()) {
+        const mention = options?.initialPromptMention;
+        persistV4ComposerDraft(
+          workspacePath,
+          workspaceIdentity,
+          V4_DRAFT_SCOPE_ROOT,
+          {
+            text: initialPrompt,
+            projectId,
+            taskGroupId,
+            ...(mention ? { mention } : {}),
+          },
+          scope,
+        );
+        useZCodeSessionStore
+          .getState()
+          .requestComposerTextInsert(workspacePath, initialPrompt, workspaceIdentity, mention);
+      }
     },
-    [workbenchGroupClientMode],
+    [workbenchGroupClientMode, composerClientNamespace],
   );
 
   const startNewTaskFromActiveWorkspace = useCallback(
     async (source: string, request?: CreateTaskRequest) => {
-      const state = tabStoreApi.getState();
-      const {
-        activeWorkspacePath: currentActiveWorkspacePath,
-        activeWorkspaceIdentity: currentActiveWorkspaceIdentity,
-        activateTabByPath: focusWorkspace,
-      } = state;
-      const workbenchGroupState = useWorkbenchGroupStore.getState();
-      const activeGroup =
-        workbenchGroupClientMode === "desktop-continuous" && workbenchGroupState.activeGroupId
-          ? (workbenchGroupState.groups[workbenchGroupState.activeGroupId] ?? null)
-          : null;
-      // 跨项目发起已保存工作流时，新任务必须落在工作流归属项目，而非活动项目
-      // request 显式带 targetWorkspace 时采用它，
-      // 否则惰性回退到 workbench 焦点解析，无 target 时行为与旧版逐字节一致。
-      const newTaskTarget = resolveNewTaskTargetFromRequest(request, () =>
-        resolveWorkbenchNewTaskTarget({
-          activeWorkspacePath: currentActiveWorkspacePath,
-          activeWorkspaceIdentity: currentActiveWorkspaceIdentity,
-          activeGroup,
-          // remote 虽然不显示 paneLayout，但 renderer 里可能仍有 desktop
-          // focused secondary；新任务必须按可见 shell workspace 定位，不能消费隐藏 pane。
-          paneLayout:
-            workbenchGroupClientMode === "desktop-continuous"
-              ? usePaneLayoutStore.getState()
-              : INITIAL_PANE_LAYOUT,
-        }),
-      );
-
-      if (
-        typeof request === "object" &&
-        request.expectedWorkspaceKey &&
-        request.expectedWorkspaceKey !==
-          (newTaskTarget?.workspaceIdentity?.trim() || newTaskTarget?.workspacePath)
-      ) {
-        return;
-      }
-      if (!newTaskTarget) {
-        logger.error(`[Root] ${source} failed: no active workspace`);
-        setWorkspaceActionError(intl.formatMessage({ id: "workspace.noActiveForNewTask" }));
-        return;
-      }
-
-      // 仅禁用按钮无法覆盖桌面菜单和快捷键；启动期失效 workspace
-      // 必须在动作边界再次校验，避免历史只读页被隐式切回可发送草稿态。
-      if (
-        isWorkspaceReadOnly(
-          state,
-          newTaskTarget.workspacePath,
-          newTaskTarget.workspaceIdentity ?? undefined,
-        )
-      ) {
-        return;
-      }
-
-      // ---- 侧栏换骨架 Phase 3c：项目归属解析 + 目录准备（上游 v3.17.2 同名动作）----
-      // 项目树是唯一组织视图：新任务先解析项目归属（显式 projectId / 活动任务继承 /
-      // 草稿 draftProjectId），projectService.prepareSession 准备执行目录后再提交导航。
+      const openRemoteProjectWorkspace = remoteProjectOpener.current;
       const sequence = ++navigationSequence.current;
       const originTab = tabStoreApi.getState().activeTabId;
       const originWorkspace = activeWorkspacePath
@@ -241,15 +269,16 @@ export function useRootWorkspaceActions({
         tabStoreApi.getState().activeTabId === originTab &&
         (!activeWorkspacePath ||
           (() => {
-            const ws = useZCodeSessionStore
+            const state = useZCodeSessionStore
               .getState()
               .getWorkspaceState(activeWorkspacePath, activeWorkspaceIdentity ?? undefined);
             return (
-              ws.activeTaskId === originWorkspace?.activeTaskId &&
-              ws.draftFocusVersion === originWorkspace?.draftFocusVersion
+              state.activeTaskId === originWorkspace?.activeTaskId &&
+              state.draftFocusVersion === originWorkspace?.draftFocusVersion
             );
           })());
       try {
+        // 在第一次 await 前捕获活动任务/草稿；快捷键和侧栏新建共用同一组织意图。
         const requestOptions = typeof request === "string" ? { provider: request } : { ...request };
         if (
           requestOptions.taskGroupId === undefined &&
@@ -257,7 +286,6 @@ export function useRootWorkspaceActions({
           readProjectSidebarView() === "grouped" &&
           activeWorkspacePath
         ) {
-          // grouped 视图的新建继承组织意图：活动任务取其分组，草稿取草稿分组；未归类为 null。
           const taskId = originWorkspace?.activeTaskId;
           const draftGroupId = originWorkspace?.draftTaskGroupId;
           const structure = taskId ? await services.taskGroupService?.read() : undefined;
@@ -283,6 +311,18 @@ export function useRootWorkspaceActions({
           typeof request === "object" &&
           request !== null &&
           ("projectId" in request || Boolean(request.targetWorkspace?.projectId));
+        const newTaskTarget = resolveNewTaskTargetFromRequest(request, () =>
+          resolveWorkbenchNewTaskTarget({
+            activeWorkspacePath,
+            activeWorkspaceIdentity,
+            activeGroup: useWorkbenchGroupStore.getState().activeGroupId
+              ? (useWorkbenchGroupStore.getState().groups[
+                  useWorkbenchGroupStore.getState().activeGroupId!
+                ] ?? null)
+              : null,
+            paneLayout: usePaneLayoutStore.getState(),
+          }),
+        );
         if (!hasExplicitProject && newTaskTarget) {
           // 原因：仅远程继承项目会让本地快捷键落入未归类。按任务完整身份读取归属，不能由 cwd 猜项目。
           if (newTaskTarget.workspaceIdentity) {
@@ -345,10 +385,6 @@ export function useRootWorkspaceActions({
         const target = await services.projectService.prepareSession({
           ...(projectId ? { projectId } : {}),
           ...(hostId ? { hostId } : {}),
-          // worktree 模式由 Host 新建受管 worktree 并返回其中的 cwd；不复用未归类草稿目录。
-          ...(typeof request === "object" && request.worktree && projectId
-            ? { worktree: request.worktree }
-            : {}),
           // 显式 local 与省略 Host 是同一入口，不能漏掉待发送身份而另建目录。
           ...(pendingDraft
             ? { draftId: pendingDraft.draftId, reuseDraft: Boolean(pendingDraft.workspacePath) }
@@ -356,9 +392,9 @@ export function useRootWorkspaceActions({
         });
         if (!isCurrent()) return;
         if (hostId && hostId !== "local") {
-          if (!target.workspaceIdentity || !remoteProjectOpener.current)
+          if (!target.workspaceIdentity || !openRemoteProjectWorkspace)
             throw new Error("project.remote-navigation-unavailable");
-          await remoteProjectOpener.current({
+          await openRemoteProjectWorkspace({
             ...target,
             hostId,
             isCurrent,
@@ -366,71 +402,24 @@ export function useRootWorkspaceActions({
               ? { expectedMembershipId: request.remoteProjectMembershipId }
               : {}),
           });
-          if (typeof request === "object") request.onComplete?.();
-          return;
         }
         // 目录准备成功才提交导航；失败保留当前会话和分屏。
-        const provider = typeof request === "string" ? request : request?.provider;
-        if (
-          !focusWorkspace(
-            target.workspacePath,
-            target.workspaceIdentity ? { workspaceIdentity: target.workspaceIdentity } : undefined,
-          )
-        ) {
+        if (!hostId || hostId === "local")
           addTab(target.workspacePath, {
             workspacePurpose: target.projectId ? "project" : "conversation",
             ...(target.workspaceIdentity ? { workspaceIdentity: target.workspaceIdentity } : {}),
           });
-        }
-
+        startDraftInWorkspace(target.workspacePath, target.workspaceIdentity, {
+          ...(typeof request === "string" ? { provider: request } : request),
+          ...(pendingDraft ? { draftId: pendingDraft.draftId } : {}),
+          projectId: target.projectId,
+        });
+        if (typeof request === "object") request.onComplete?.();
         setWorkspaceActionError(null);
-        const rawInitialPrompt = typeof request === "string" ? undefined : request?.initialPrompt;
-        // Skill mention 后的尾空格决定光标落在 chip 之后；直接 trim 后再保存
-        // 会把结构化 mention 的可编辑间隔吞掉。这里只用 trim 判空，非空草稿保留调用方原文。
-        const initialPrompt = rawInitialPrompt?.trim() ? rawInitialPrompt : undefined;
-        const initialPromptMention =
-          typeof request === "string" ? undefined : request?.initialPromptMention;
-        logger.info(`[Root] ${source}:`, target.workspacePath, provider ?? "default-provider");
-        // Cmd/Ctrl+N 是创建新的单 panel 草稿，不是在当前 workbench
-        // group / paneLayout 中继续拆一个 draft；目标 workspace 取 focused pane。
-        useWorkbenchGroupStore.getState().deactivateActiveGroup();
-        usePaneLayoutStore.getState().resetToPrimaryPane();
-        useZCodeSessionStore
-          .getState()
-          .startDraft(target.workspacePath, provider, target.workspaceIdentity ?? undefined, {
-            createSource: typeof request === "string" ? undefined : request?.createSource,
-            projectId: target.projectId,
-            ...(typeof request === "object" && request.taskGroupId !== undefined
-              ? { taskGroupId: request.taskGroupId }
-              : {}),
-            ...(pendingDraft ? { draftId: pendingDraft.draftId } : {}),
-          });
-        if (initialPrompt) {
-          // insert request 被首个 composer 消费后会清空；如果随后因 pane/config
-          // 切换 remount，新 composer 会从空的 __draft__ 恢复并覆盖预填。先写草稿事实源，
-          // 再发即时插入请求：当前 composer 立即可见，后续 remount 也恢复同一文本。
-          // 原因：v3.18.0 合并后写侧漏传 scope，root 草稿落到 per-workspace key + 裸 __draft__，
-          // 而读侧（useDraftConfigControl/SessionPane）按 resolveComposerScope(null, identity)
-          // 读 project key，预填永远读不到。写读必须构造同一个 scope（specs/composer-initial-prompt-prefill.md）。
-          persistV4ComposerDraft(
-            target.workspacePath,
-            target.workspaceIdentity ?? undefined,
-            V4_DRAFT_SCOPE_ROOT,
-            {
-              text: initialPrompt,
-              ...(initialPromptMention ? { mention: initialPromptMention } : {}),
-            },
-            resolveComposerScope(null, target.workspaceIdentity ?? undefined),
-          );
-          useZCodeSessionStore
-            .getState()
-            .requestComposerTextInsert(
-              target.workspacePath,
-              initialPrompt,
-              target.workspaceIdentity ?? undefined,
-              initialPromptMention,
-            );
-        }
+        logger.info(`[Root] ${source}`, {
+          workspacePath: target.workspacePath,
+          projectId: target.projectId,
+        });
       } catch (error) {
         if (!isCurrent()) return;
         logger.error("[Root] 准备新任务失败", error);
@@ -438,6 +427,7 @@ export function useRootWorkspaceActions({
         else {
           // 原因：原错误状态无人展示，目录移走后顶部新建和快捷键只会静默失败。
           // 在仍有效的动作出口反馈；有 onError 的调用方继续负责展示，避免重复提示。
+          // 手机 bridge 返回普通错误对象，不能用 instanceof Error 丢掉 message。
           const message =
             error &&
             typeof error === "object" &&
@@ -445,17 +435,17 @@ export function useRootWorkspaceActions({
             typeof error.message === "string"
               ? error.message
               : String(error);
+          // 远程 workspace 报错带公开错误码时按码翻译，不再原样显示 message（见 formatRemoteWorkspaceActionError）。
           toast(
             message === "project.primaryRootMissing" || message === "project.primaryRootUnavailable"
               ? intl.formatMessage({ id: message })
-              : message,
+              : formatRemoteWorkspaceActionError(error, intl.formatMessage),
           );
         }
       }
     },
     [
       services.projectService,
-      services.taskGroupService,
       intl,
       composerClientNamespace,
       activeWorkspacePath,
@@ -464,12 +454,139 @@ export function useRootWorkspaceActions({
       addTab,
       openMobileProjectDraft,
       workbenchGroupClientMode,
+      startDraftInWorkspace,
     ],
   );
 
+  const {
+    handleSelectConversationWorkspace,
+    handleResolveConversationWorkspace,
+    handleEnsureConversationWorkspace,
+    handleCreateConversationTask,
+  } = useConversationWorkspaceActions({
+    services,
+    addTab,
+    createTask: startNewTaskFromActiveWorkspace,
+    setWorkspaceActionError,
+  });
+
+  const handleLogout = useCallback(async () => {
+    let runningAgentSessionCount: number | null = null;
+    try {
+      const sessionActivity = await platform.getDesktopSessionActivity?.();
+      runningAgentSessionCount =
+        typeof sessionActivity?.runningAgentSessionCount === "number"
+          ? sessionActivity.runningAgentSessionCount
+          : null;
+    } catch (error) {
+      logger.warn("[Root] 查询桌面运行中会话数量失败，使用保守退出登录文案", { error });
+    }
+
+    const confirmed = await requestConfirmation({
+      title: intl.formatMessage({ id: "logout.confirm.title" }),
+      description:
+        runningAgentSessionCount !== null && runningAgentSessionCount > 0
+          ? intl.formatMessage(
+              { id: "logout.confirm.descriptionWithRunningSessions" },
+              { count: String(runningAgentSessionCount) },
+            )
+          : intl.formatMessage({ id: "logout.confirm.descriptionDefault" }),
+      confirmLabel: intl.formatMessage({ id: "logout.confirm.ok" }),
+      cancelLabel: intl.formatMessage({ id: "logout.confirm.cancel" }),
+    });
+    if (!confirmed) {
+      return;
+    }
+
+    // Bug 原因：telemetry 是辅助链路；等待网络重试会延迟退出登录，甚至在旧的无超时实现里
+    // 无限阻塞主流程。这里只调度事件，Main 侧负责有界重试与退出 drain。
+    void reportAppTelemetryEvent(
+      platform,
+      {
+        elementName: "app_user_logout",
+        eventRegion: "app_profile",
+        eventType: "ck",
+        eventExtraDetail: {},
+        userId,
+      },
+      "Root",
+    );
+    const settingsBeforeLogout = await services.settingService.get();
+    const nextProviderFamilyDomain = resolveLogoutProviderFamilyDomain({
+      currentDomain: settingsBeforeLogout.providerFamilyDomain,
+    });
+    await services.oauthService.logout();
+    await updateAppSettings({
+      providerFamilyDomain: (nextProviderFamilyDomain ?? "") as AppSettings["providerFamilyDomain"],
+      providerFamilyDomainUpdatedAt: Date.now(),
+      providerFamilyDomainMigrated: true,
+    });
+    // Bug 原因：OAuth flow 只保存在当前 Host 内存中。旧流程在下面打开登录页、setUser(null) 后就露出
+    // 登录入口，约 1.5 秒后才执行 RelaunchApp；用户在这段时间发起的登录随 Host 退出丢失，浏览器
+    // 授权完成后新进程只能报“OAuth state 不匹配或已过期”。桌面端在登录入口出现之前进入退出中
+    // 阻断态，直到 App 重启。阻断态会卸载工作区，所以不在确认时就进入：更早的步骤失败时保持原界面，
+    // 不丢失仅存于内存的界面状态。Web 的 RelaunchApp 是 no-op，退出后直接展示登录入口，不进入阻断态。
+    if (isDesktop) setLogoutRelaunchPending(true);
+    try {
+      if (!nextProviderFamilyDomain) {
+        onProviderFamilyDomainClearedAfterLogout?.();
+      }
+      // ZAI/BigModel provider 已恢复为 App 登录镜像。
+      // 派生 Coding/Start key 由 OAuth logout 的 host hook 统一清理，Root 只负责刷新展示态。
+      setOAuthError(null);
+      setUser(null);
+      // 退出登录后刷新 Account Source 与 Registry，避免继续展示退出前的 Provider 状态。
+      await refreshProviderState();
+      // Coding Plan 官网 webview 使用独立持久 partition，App logout 必须同步清理。
+      await platform.executeDesktopCommand(DesktopCommandIds.ClearCodingPlanWebviewStorage);
+      await platform.executeDesktopCommand(DesktopCommandIds.RelaunchApp);
+    } catch (error) {
+      // 重启前任一步失败都不会再重启；必须解除阻断态，否则界面停在启动画面。
+      // 此时用户已清空，解除后展示登录入口，与修复前失败后的界面一致。
+      setLogoutRelaunchPending(false);
+      throw error;
+    }
+  }, [
+    intl,
+    isDesktop,
+    requestConfirmation,
+    refreshProviderState,
+    onProviderFamilyDomainClearedAfterLogout,
+    platform,
+    services.oauthService,
+    services.modelSelectionService,
+    services.settingService,
+    setLogoutRelaunchPending,
+    setOAuthError,
+    setUser,
+    updateAppSettings,
+    userId,
+  ]);
+
   const handleSelectProject = useCallback(
-    async (path: string) => {
+    async (path: string, activateOtherWindow = true) => {
       logger.info("[Root] handleSelectProject called with path:", path);
+      const sequence = ++navigationSequence.current;
+      const origin = tabStoreApi.getState();
+      const readOriginDraft = () =>
+        origin.activeWorkspacePath
+          ? useZCodeSessionStore
+              .getState()
+              .getWorkspaceState(
+                origin.activeWorkspacePath,
+                origin.activeWorkspaceIdentity ?? undefined,
+              )
+          : undefined;
+      const originDraft = readOriginDraft();
+      const isCurrent = () => {
+        const current = readOriginDraft();
+        return (
+          sequence === navigationSequence.current &&
+          tabStoreApi.getState().activeTabId === origin.activeTabId &&
+          current?.activeTaskId === originDraft?.activeTaskId &&
+          current?.draftFocusVersion === originDraft?.draftFocusVersion
+        );
+      };
       try {
         const wslUncWorkspace = parseWslUncWorkspacePath(path);
         if (wslUncWorkspace && onOpenRemoteConnection) {
@@ -497,8 +614,22 @@ export function useRootWorkspaceActions({
           }
         }
 
+        if (!isCurrent()) return;
+        // 项目模型迁移后，单独 addTab 不再赋予项目归属。桌面目录入口必须先由
+        // Host 原子复用/创建项目，再初始化草稿，不能沿用该目录的旧草稿归属。
+        let projectId: string | undefined;
+        if (isDesktop) {
+          if (!services.projectService) throw new Error("project.service-unavailable");
+          projectId = (
+            await services.projectService.saveProject({ roots: [path], reuseExistingRoot: true })
+          ).id;
+        }
+        if (!isCurrent()) return;
         // 桌面端：检查是否已有其他窗口打开了该目录，如果是则激活该窗口对应 tab
-        const result = await platform.activateOrSetWorkspace(path);
+        const result = activateOtherWindow
+          ? await platform.activateOrSetWorkspace(path)
+          : { activated: false };
+        if (!isCurrent()) return;
         if (result.activated) {
           logger.info("[Root] 目录已在其他窗口打开，已激活该窗口对应 tab，跳过重复打开");
           return;
@@ -508,27 +639,13 @@ export function useRootWorkspaceActions({
         addTab(path);
         // 打开 workspace 是 workspace-only 意图，不是“继续上次会话”。
         // 即使命中已存在 tab，也必须清掉该 workspace 的 activeTaskId 并回到单 pane 草稿。
-        startDraftInWorkspace(path);
+        startDraftInWorkspace(path, undefined, projectId ? { projectId } : undefined);
         setWorkspaceActionError(null);
-
-        // 更新最近项目列表
-        if (supportsSettings) {
-          // 远程窗口的 host 不提供 settingService，之前这里仍然会更新 recentProjects，
-          // 导致 SSH 场景在打开项目后再次命中不存在的 setting channel。
-          // 只有本地窗口才维护最近项目，远程窗口只负责打开当前 workspace。
-          logger.info("[Root] calling settingService.get()...");
-          const settings = await services.settingService.get();
-          const updated = [
-            path,
-            ...settings.recentProjects.filter((projectPath) => projectPath !== path),
-          ].slice(0, 10);
-          await services.settingService.update({ recentProjects: updated });
-          // Dock/Jump List 的系统最近文档入口已经下线，这里只保留应用内 recentProjects，
-          // 避免系统最近项和项目选择页列表重复维护，造成两个入口内容漂移。
-          logger.info("[Root] settingService.update() done");
-        }
+        logger.info("[Root] 已打开目录", { path, projectId });
       } catch (err) {
+        if (!isCurrent()) return;
         logger.error("[Root] handleSelectProject error:", err);
+        setWorkspaceActionError(err instanceof Error ? err.message : String(err));
       }
     },
     [
@@ -537,9 +654,10 @@ export function useRootWorkspaceActions({
       onOpenRemoteConnection,
       platform,
       requestConfirmation,
-      services.settingService,
+      services.projectService,
+      isDesktop,
       startDraftInWorkspace,
-      supportsSettings,
+      tabStoreApi,
     ],
   );
 
@@ -637,7 +755,7 @@ export function useRootWorkspaceActions({
 
   const handleCreateTask = useCallback(
     (request?: CreateTaskRequest) => {
-      startNewTaskFromActiveWorkspace("sidebar new task", request);
+      return startNewTaskFromActiveWorkspace("sidebar new task", request);
     },
     [startNewTaskFromActiveWorkspace],
   );
@@ -649,12 +767,22 @@ export function useRootWorkspaceActions({
 
     // 设置页返回最近 workspace 时不能只按 path 激活。
     // 同一路径可能存在不同远端身份，丢掉 activeWorkspaceIdentity 会把远程工作区切到 path-only 桶。
-    tabStoreApi
+    const activated = tabStoreApi
       .getState()
       .activateTabByPath(
         activeWorkspacePath,
         activeWorkspaceIdentity ? { workspaceIdentity: activeWorkspaceIdentity } : undefined,
       );
+    const taskId = useZCodeSessionStore
+      .getState()
+      .getWorkspaceState(activeWorkspacePath, activeWorkspaceIdentity ?? undefined).activeTaskId;
+    if (activated && taskId) {
+      notifyTaskNavigationCommitted({
+        workspacePath: activeWorkspacePath,
+        workspaceIdentity: activeWorkspaceIdentity ?? undefined,
+        taskId,
+      });
+    }
   }, [activeWorkspaceIdentity, activeWorkspacePath, tabStoreApi]);
 
   // 设置页（分享管理）跳到指定会话：与自动化「打开会话」共用 workspace 解析，
@@ -688,6 +816,7 @@ export function useRootWorkspaceActions({
     setWorkspaceActionError,
     startDraftInWorkspace,
     startNewTaskFromActiveWorkspace,
+    handleLogout,
     handleSelectProject,
     handleSelectConversationWorkspace,
     handleResolveConversationWorkspace,

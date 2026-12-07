@@ -31,6 +31,8 @@ export const TID_LOGIN_API_KEY_ERROR = "login-api-key-error";
 export const TID_OAUTH_LOGIN_BUTTON = "oauth-login-button";
 /** OAuth 弹窗取消按钮 */
 export const TID_OAUTH_CANCEL = "oauth-cancel";
+/** OAuth 等待态复制登录链接按钮 */
+export const TID_OAUTH_COPY_LOGIN_LINK = "oauth-copy-login-link";
 /** OAuth 错误提示文本 */
 export const TID_OAUTH_ERROR = "oauth-error";
 
@@ -46,6 +48,25 @@ export const TID_LOGOUT_BUTTON = "logout-button";
 /** 终端显隐切换按钮 */
 export const TID_TERMINAL_TOGGLE = "terminal-toggle";
 export const TID_SIDE_PANE_TOGGLE = "side-pane-toggle";
+/** 右侧面板「附件预览」tab 正文（docs/ui/chat-file-attachments.md「附件预览落点」） */
+export const TID_ATTACHMENT_PREVIEW_PANE = "attachment-preview-pane";
+/** Side Pane 完整视图：进入/退出按钮、对话 tab、对话宿主与浮窗各部件 */
+export const TID_SIDE_PANE_FULL_VIEW_TOGGLE = "side-pane-full-view-toggle";
+export const TID_SIDE_PANE_FULL_VIEW_CONVERSATION_TAB = "side-pane-full-view-conversation-tab";
+export const TID_SIDE_PANE_FULL_VIEW_HOST = "side-pane-full-view-host";
+export const TID_SIDE_PANE_FULL_VIEW_HEADER = "side-pane-full-view-floating-header";
+export const TID_SIDE_PANE_FULL_VIEW_DRAWER = "side-pane-full-view-floating-drawer";
+export const TID_SIDE_PANE_FULL_VIEW_EXPAND = "side-pane-full-view-floating-expand";
+export const TID_SIDE_PANE_FULL_VIEW_RUNNING = "side-pane-full-view-floating-running";
+export const TID_SIDE_PANE_FULL_VIEW_MINIMIZE = "side-pane-full-view-floating-minimize";
+export const TID_SIDE_PANE_FULL_VIEW_HANDLE = "side-pane-full-view-floating-handle";
+export const TID_SIDE_PANE_FULL_VIEW_BUBBLE = "side-pane-full-view-floating-bubble";
+export const TID_SIDE_PANE_FULL_VIEW_ANSWER_BUBBLE = "side-pane-full-view-answer-bubble";
+export const TID_SIDE_PANE_FULL_VIEW_ANSWER_BUBBLE_CLOSE =
+  "side-pane-full-view-answer-bubble-close";
+export const TID_SIDE_PANE_FULL_VIEW_MENU_OPEN_CONVERSATION =
+  "side-pane-full-view-menu-open-conversation";
+export const TID_SIDE_PANE_FULL_VIEW_MENU_MINIMIZE = "side-pane-full-view-menu-minimize";
 /** 终端面板关闭按钮 */
 export const TID_TERMINAL_CLOSE_BUTTON = "terminal-close-button";
 /** 浏览器显隐切换按钮 */
@@ -165,6 +186,12 @@ export const TID_BROWSER_LOAD_ERROR = "browser-load-error";
 export const TID_BROWSER_LOAD_ERROR_CERT_HINT = "browser-load-error-cert-hint";
 /** 预览面板容器 */
 export const TID_PREVIEW_PANE = "preview-pane";
+/** 预览面板顶栏「只显示前 512 KB」部分显示提示 */
+export const TID_PREVIEW_PANE_PARTIAL_HINT = "preview-pane-partial-hint";
+/** 预览面板部分显示时内容底部的警告横条 */
+export const TID_PREVIEW_PANE_PARTIAL_BANNER = "preview-pane-partial-banner";
+/** 预览面板部分显示警告横条里的「打开」按钮 */
+export const TID_PREVIEW_PANE_PARTIAL_BANNER_OPEN = "preview-pane-partial-banner-open";
 /** 预览面板关闭按钮 */
 export const TID_PREVIEW_CLOSE_BUTTON = "preview-close-button";
 /** 预览面板上一段按钮 */
@@ -201,6 +228,12 @@ export const TID_SSH_PORT_INPUT = "ssh-port-input";
 export const TID_SSH_USERNAME_INPUT = "ssh-username-input";
 /** SSH config alias 选择框 */
 export const TID_SSH_CONFIG_ALIAS_SELECT = "ssh-config-alias-select";
+/** 设置入口「从 SSH config 导入」按钮。 */
+export const TID_SSH_CONFIG_IMPORT = "remote-ssh-config-import";
+/** 已关联 SSH config Host 的标签。 */
+export const TID_SSH_CONFIG_ALIAS_CHIP = "remote-ssh-config-alias-chip";
+/** 新建连接表单头部的实时目标预览。 */
+export const TID_REMOTE_NEW_CONNECTION_PREVIEW = "remote-new-connection-preview";
 /** SSH 密码输入框 */
 export const TID_SSH_PASSWORD_INPUT = "ssh-password-input";
 /** SSH 私钥路径输入框 */
@@ -233,22 +266,36 @@ export const TID_SSH_CANCEL_BUTTON = "ssh-cancel-button";
 // Sidebar
 /** 侧边栏容器 */
 export const TID_SIDEBAR = "sidebar";
-/** 侧边栏打开工作区按钮 */
-export const TID_WORKSPACE_OPEN_BUTTON = "workspace-open-button";
-/** 侧边栏工作区列表 */
-export const TID_WORKSPACE_LIST = "workspace-list";
-/** 侧边栏工作区条目（动态后缀为 workspacePath） */
-export const TID_WORKSPACE_ITEM = "workspace-item";
-/** 侧边栏关闭工作区按钮（动态后缀为 workspacePath） */
-export const TID_WORKSPACE_CLOSE = "workspace-close";
 /** 项目视图里的对话二级分区 */
 export const TID_CONVERSATION_SECTION = "conversation-section";
 /** 项目视图里的项目二级分区 */
 export const TID_PROJECT_SECTION = "project-section";
-/** 对话分区新建任务按钮 */
-export const TID_CONVERSATION_NEW_TASK = "conversation-new-task";
-/** 项目分区添加菜单按钮 */
-export const TID_PROJECT_ADD = "project-add";
+/** 项目分区新建项目按钮 */
+export const TID_VIRTUAL_PROJECT_ADD = "virtual-project-add";
+/** 任务分区新建任务按钮（全局新建，cwd 为默认执行目录） */
+export const TID_VIRTUAL_PROJECT_NEW_TASK = "virtual-project-new-task";
+/** 项目行（父级 section 带 data-project-id / data-project-name） */
+export const TID_VIRTUAL_PROJECT_ROW = "virtual-project-row";
+/** 项目行展开/收起触发器（aria-expanded 表示任务列表是否展开） */
+export const TID_VIRTUAL_PROJECT_TOGGLE = "virtual-project-toggle";
+/** 项目行折叠态未读指示 */
+export const TID_VIRTUAL_PROJECT_UNREAD = "virtual-project-unread";
+/** 项目行任务列表容器 */
+export const TID_VIRTUAL_PROJECT_TASKS = "virtual-project-tasks";
+/** 项目行 hover 操作区 */
+export const TID_VIRTUAL_PROJECT_ACTIONS = "virtual-project-actions";
+/** 项目行更多菜单触发器 */
+export const TID_VIRTUAL_PROJECT_MENU = "virtual-project-menu";
+/** 项目行打开文件树按钮（多 root 时为下拉触发器） */
+export const TID_VIRTUAL_PROJECT_FILES = "virtual-project-files";
+/** 项目行新建任务按钮（cwd = 项目主要目录） */
+export const TID_VIRTUAL_PROJECT_CREATE_TASK = "virtual-project-create-task";
+/** 项目行菜单 / 右键动作前缀，见 virtualProjectActionTestId */
+export const TID_VIRTUAL_PROJECT_ACTION_PREFIX = "virtual-project";
+/** 全局置顶任务区 */
+export const TID_PROJECT_PINNED_TASKS = "project-pinned-tasks";
+/** 远端 host 分组（data-host-id 为 host id） */
+export const TID_REMOTE_PROJECT_HOST = "remote-project-host";
 /** Composer workspace 选择触发器 */
 export const TID_COMPOSER_WORKSPACE_TRIGGER = "composer-workspace-trigger";
 /** Composer workspace 菜单的远程连接入口 */
@@ -363,7 +410,17 @@ export const TID_SETTINGS_PAGE = "settings-page";
 export const TID_SETTINGS_BACK_BUTTON = "settings-back-button";
 /** 设置页左侧分区入口（动态后缀为 section id） */
 export const TID_SETTINGS_SECTION_NAV = "settings-section-nav";
+/** 个性化（用户自定义指令）编辑器 */
+export const TID_SETTINGS_PERSONALIZATION_EDITOR = "settings-personalization-editor";
+/** 个性化保存按钮 */
+export const TID_SETTINGS_PERSONALIZATION_SAVE = "settings-personalization-save";
+/** 个性化取消按钮 */
+export const TID_SETTINGS_PERSONALIZATION_CANCEL = "settings-personalization-cancel";
+/** 个性化内容超限提示 */
+export const TID_SETTINGS_PERSONALIZATION_SIZE_HINT = "settings-personalization-size-hint";
 /** 常规设置中的增强 Find/Grep 开关 */
+export const TID_SETTINGS_TOOL_SEARCH_SELECT = "settings-tool-search-select";
+export const TID_SETTINGS_TOOL_SEARCH_OPTION = "settings-tool-search-option";
 export const TID_SETTINGS_NATIVE_SEARCH_SWITCH = "settings-native-search-switch";
 /** 行为与工具中的 token 预算提醒开关 */
 export const TID_SETTINGS_TOTAL_TOKENS_REMINDER_SWITCH = "settings-total-tokens-reminder-switch";
@@ -380,14 +437,6 @@ export const TID_SETTINGS_DATA_BASE_DIR_BROWSE = "settings-data-base-dir-browse"
 export const TID_SETTINGS_DATA_BASE_DIR_SAVE = "settings-data-base-dir-save";
 /** 常规设置中的数据存储路径复制/待重启/失败状态 */
 export const TID_SETTINGS_DATA_BASE_DIR_STATUS = "settings-data-base-dir-status";
-/** 个性化（用户自定义指令）编辑器 */
-export const TID_SETTINGS_PERSONALIZATION_EDITOR = "settings-personalization-editor";
-/** 个性化保存按钮 */
-export const TID_SETTINGS_PERSONALIZATION_SAVE = "settings-personalization-save";
-/** 个性化取消按钮 */
-export const TID_SETTINGS_PERSONALIZATION_CANCEL = "settings-personalization-cancel";
-/** 个性化内容超限提示 */
-export const TID_SETTINGS_PERSONALIZATION_SIZE_HINT = "settings-personalization-size-hint";
 /** 资源管理器顶部 tab（suffix=cpu|memory|storage） */
 export const TID_RESOURCE_MANAGER_TAB = "resource-manager-tab";
 /** 资源管理器「存储」tab：分区容器 */
@@ -460,6 +509,17 @@ export const TID_SETTINGS_MEMORY_PREVIEW = "settings-memory-preview";
 /** 常规设置中的 AskUserQuestion 自动继续开关 */
 export const TID_SETTINGS_ASK_USER_QUESTION_AUTO_RESOLUTION_SWITCH =
   "settings-ask-user-question-auto-resolution-switch";
+/** 浏览器设置「默认浏览器」下拉触发器 */
+export const TID_SETTINGS_BROWSER_DEFAULT_BROWSER_TRIGGER =
+  "settings-browser-default-browser-trigger";
+/** 浏览器设置「默认浏览器」下拉项（动态后缀为 iab / chrome / edge） */
+export const TID_SETTINGS_BROWSER_DEFAULT_BROWSER_ITEM = "settings-browser-default-browser-item";
+/** 浏览器设置「控制我的 Chrome / Edge」行（动态后缀为 chrome / edge） */
+export const TID_SETTINGS_BROWSER_EXTENSION_ROW = "settings-browser-extension-row";
+/** 「控制我的 Chrome / Edge」行的连接状态文字 */
+export const TID_SETTINGS_BROWSER_EXTENSION_STATUS = "settings-browser-extension-status";
+/** 浏览器设置扩展连接行：安装步骤里可点击的扩展页地址 */
+export const TID_SETTINGS_BROWSER_EXTENSIONS_PAGE_LINK = "settings-browser-extensions-page-link";
 /** 设置页通用分区的界面语言下拉触发器 */
 export const TID_SETTINGS_LOCALE_SELECT_TRIGGER = "settings-locale-select-trigger";
 /** 设置页通用分区的界面语言下拉项（动态后缀为 locale preference） */
@@ -470,14 +530,16 @@ export const TID_MCP_SERVER_ROW = "mcp-server-row";
 export const TID_PLUGIN_MCP_SERVER_ROW = "plugin-mcp-server-row";
 /** MCP OAuth 授权按钮（动态后缀为 MCP runtime 名称） */
 export const TID_MCP_OPEN_AUTHORIZATION_BUTTON = "mcp-open-authorization-button";
+/** MCP 添加/编辑表单的「同项目会话共用进程」开关（isolation=workspace） */
+export const TID_MCP_FORM_ISOLATION_SWITCH = "mcp-form-isolation-switch";
+/** MCP 添加/编辑表单的保存按钮 */
+export const TID_MCP_FORM_SAVE_BUTTON = "mcp-form-save-button";
 /** 子智能体列表行（动态后缀为子智能体名称） */
 export const TID_SUBAGENT_ROW = "subagent-row";
 /** 内置子智能体模型选择控件（动态后缀为子智能体名称） */
 export const TID_SUBAGENT_BUILT_IN_MODEL_TRIGGER = "subagent-built-in-model-trigger";
 /** 设置页使用统计顶层 tab（动态后缀为 usage tab id） */
 export const TID_SETTINGS_USAGE_TAB = "settings-usage-tab";
-/** 侧边栏头像菜单剩余额度子菜单入口 */
-export const TID_SIDEBAR_USAGE_REMAINING_TRIGGER = "sidebar-usage-remaining-trigger";
 /** 侧边栏头像菜单使用统计入口 */
 export const TID_SIDEBAR_CODING_PLAN_USAGE_BUTTON = "sidebar-coding-plan-usage-button";
 
@@ -559,8 +621,6 @@ export const TID_WORKSPACE_MORE_BUTTON = "workspace-more-button";
 export const TID_WORKSPACE_HELP_MENU_TRIGGER = "workspace-help-menu-trigger";
 /** 问号帮助菜单里的「资源管理器」项（仅桌面端） */
 export const TID_WORKSPACE_HELP_MENU_RESOURCE_MANAGER = "workspace-help-menu-resource-manager";
-/** 侧边栏打开工作区文件树按钮（动态后缀为 workspacePath） */
-export const TID_WORKSPACE_FILE_TREE_BUTTON = "workspace-file-tree-button";
 /** 工作区文件树面板 */
 export const TID_WORKSPACE_FILE_TREE_PANEL = "workspace-file-tree-panel";
 /** 工作区文件树刷新按钮 */
@@ -578,8 +638,6 @@ export const TID_SSH_SUCCESS = "ssh-success";
 export const TID_V4_SESSION_PANE = "v4-session-pane";
 /** v4 消息时间线容器 */
 export const TID_V4_TIMELINE = "v4-timeline";
-/** v4 时间线空态占位 */
-export const TID_V4_TIMELINE_EMPTY = "v4-timeline-empty";
 /** v4 投影行（动态后缀为 rowId） */
 export const TID_V4_ROW = "v4-row";
 /** v4 composer 工作区 Hook 待审核入口与未读点 */
@@ -601,8 +659,6 @@ export const TID_V4_WORKSPACE_MCP_PENDING_DISMISS = "v4-workspace-mcp-pending-di
 export const TID_V4_COMPOSER = "v4-composer";
 /** v4 composer 文本输入 */
 export const TID_V4_COMPOSER_INPUT = "v4-composer-input";
-/** v4 composer 当前会话后台任务入口 */
-export const TID_V4_COMPOSER_BACKGROUND_WORK_TRIGGER = "v4-composer-background-work-trigger";
 /** v4 composer 电脑操作（CUA）常驻入口按钮 */
 export const TID_V4_COMPOSER_CUA_ENTRY = "v4-composer-cua-entry";
 /** v4 composer 发送按钮 */
@@ -772,8 +828,6 @@ export const TID_V4_SPLIT_CLOSE = "v4-split-close";
 export const TID_V4_SPLIT_DIVIDER = "v4-split-divider";
 /** v4 pane header 的 workspace 徽标（跨 workspace pane 显示归属） */
 export const TID_V4_PANE_WORKSPACE_BADGE = "v4-pane-workspace-badge";
-/** 侧栏会话项上下文菜单「在分屏打开」（仅桌面 shell，收尾） */
-export const TID_V4_TASK_OPEN_IN_SPLIT = "v4-task-open-in-split";
 /** v4 时间线「加载更早」按钮（游标分页；窗口首行未到全序首行时出现） */
 export const TID_V4_TIMELINE_LOAD_OLDER = "v4-timeline-load-older";
 /** v4 对话轮次全局导航 rail（宽屏 2+ 可导航 turn 时出现） */
@@ -805,6 +859,20 @@ export const TID_AUTOMATIONS_STATUS_FILTER = "automations-status-filter";
 export const TID_AUTOMATION_CREATE_MENU = "automation-create-menu";
 export const TID_AUTOMATION_CREATE_MANUALLY = "automation-create-manually";
 export const TID_AUTOMATION_CARD = "automation-card";
+// 闲时任务（off-peak，独立面）
+export const TID_OFFPEAK_CREATE_BUTTON = "offpeak-create-button";
+export const TID_OFFPEAK_CARD = "offpeak-card";
+/** 闲时卡片脚注：绑定会话标题（会话内创建）。 */
+export const TID_OFFPEAK_CARD_SESSION = "offpeak-card-session";
+export const TID_OFFPEAK_CARD_MENU = "offpeak-card-menu";
+export const TID_OFFPEAK_EDIT_VIEW = "offpeak-edit-view";
+export const TID_OFFPEAK_EDIT_SUBMIT = "offpeak-edit-submit";
+export const TID_OFFPEAK_FORM_TITLE = "offpeak-form-title";
+export const TID_OFFPEAK_FORM_INSTRUCTIONS = "offpeak-form-instructions";
+export const TID_OFFPEAK_ACTION_PAUSE = "offpeak-action-pause";
+export const TID_OFFPEAK_ACTION_CONTINUE = "offpeak-action-continue";
+export const TID_OFFPEAK_ACTION_DELETE = "offpeak-action-delete";
+export const TID_OFFPEAK_TAB = "offpeak-tab";
 export const TID_AUTOMATION_CARD_MENU = "automation-card-menu";
 export const TID_AUTOMATION_ACTION_TOGGLE = "automation-action-toggle";
 export const TID_AUTOMATION_ACTION_DELETE = "automation-action-delete";
@@ -841,6 +909,15 @@ export function testId(base: string, suffix: string): string {
   return `${base}-${suffix}`;
 }
 
+/**
+ * 项目行菜单 / 右键动作的 test id（动作 id 如 edit / pin / delete / remove-entry / create-task /
+ * files-<index>）。右键菜单里 create-task 与 files-* 带 `context-` 前缀，和更多菜单区分。
+ */
+export function virtualProjectActionTestId(actionId: string, context = false): string {
+  const scoped = context && (actionId.startsWith("files-") || actionId === "create-task");
+  return `${TID_VIRTUAL_PROJECT_ACTION_PREFIX}-${scoped ? "context-" : ""}${actionId}`;
+}
+
 /** 左侧栏头像上方的可手动领取 Start Plan banner。 */
 export const TID_MANUAL_CLAIM_PLAN_BANNER = "manual-claim-plan-banner";
 
@@ -852,60 +929,6 @@ export const TID_START_PLAN_RECOMMENDATION_DIALOG = "start-plan-recommendation-d
 
 /** 用户反馈的诊断日志授权开关 */
 export const TID_FEEDBACK_LOGS_OPT_IN = "feedback-logs-opt-in";
-
-// fork+上游 3.16：side-pane full view 等新增 test-id。
-export const TID_OFFPEAK_ACTION_CONTINUE = "offpeak-action-continue";
-export const TID_OFFPEAK_ACTION_DELETE = "offpeak-action-delete";
-export const TID_OFFPEAK_ACTION_PAUSE = "offpeak-action-pause";
-export const TID_OFFPEAK_CARD = "offpeak-card";
-export const TID_OFFPEAK_CARD_MENU = "offpeak-card-menu";
-export const TID_OFFPEAK_CARD_SESSION = "offpeak-card-session";
-export const TID_OFFPEAK_CREATE_BUTTON = "offpeak-create-button";
-export const TID_OFFPEAK_EDIT_SUBMIT = "offpeak-edit-submit";
-export const TID_OFFPEAK_EDIT_VIEW = "offpeak-edit-view";
-export const TID_OFFPEAK_FORM_INSTRUCTIONS = "offpeak-form-instructions";
-export const TID_OFFPEAK_FORM_TITLE = "offpeak-form-title";
-export const TID_OFFPEAK_TAB = "offpeak-tab";
-export const TID_PROJECT_PINNED_TASKS = "project-pinned-tasks";
-export const TID_REMOTE_NEW_CONNECTION_PREVIEW = "remote-new-connection-preview";
-export const TID_REMOTE_PROJECT_HOST = "remote-project-host";
-export const TID_SETTINGS_TOOL_SEARCH_OPTION = "settings-tool-search-option";
-export const TID_SETTINGS_TOOL_SEARCH_SELECT = "settings-tool-search-select";
-export const TID_SIDE_PANE_FULL_VIEW_ANSWER_BUBBLE = "side-pane-full-view-answer-bubble";
-export const TID_SIDE_PANE_FULL_VIEW_BUBBLE = "side-pane-full-view-floating-bubble";
-export const TID_SIDE_PANE_FULL_VIEW_CONVERSATION_TAB = "side-pane-full-view-conversation-tab";
-export const TID_SIDE_PANE_FULL_VIEW_DRAWER = "side-pane-full-view-floating-drawer";
-export const TID_SIDE_PANE_FULL_VIEW_EXPAND = "side-pane-full-view-floating-expand";
-export const TID_SIDE_PANE_FULL_VIEW_HANDLE = "side-pane-full-view-floating-handle";
-export const TID_SIDE_PANE_FULL_VIEW_HEADER = "side-pane-full-view-floating-header";
-export const TID_SIDE_PANE_FULL_VIEW_HOST = "side-pane-full-view-host";
-export const TID_SIDE_PANE_FULL_VIEW_MENU_MINIMIZE = "side-pane-full-view-menu-minimize";
-export const TID_SIDE_PANE_FULL_VIEW_MINIMIZE = "side-pane-full-view-floating-minimize";
-export const TID_SIDE_PANE_FULL_VIEW_RUNNING = "side-pane-full-view-floating-running";
-export const TID_SIDE_PANE_FULL_VIEW_TOGGLE = "side-pane-full-view-toggle";
-export const TID_SSH_CONFIG_ALIAS_CHIP = "remote-ssh-config-alias-chip";
-export const TID_SSH_CONFIG_IMPORT = "remote-ssh-config-import";
-export const TID_VIRTUAL_PROJECT_ACTIONS = "virtual-project-actions";
-export const TID_VIRTUAL_PROJECT_ACTION_PREFIX = "virtual-project";
-export const TID_VIRTUAL_PROJECT_ADD = "virtual-project-add";
-export const TID_VIRTUAL_PROJECT_CREATE_TASK = "virtual-project-create-task";
-export const TID_VIRTUAL_PROJECT_FILES = "virtual-project-files";
-export const TID_VIRTUAL_PROJECT_MENU = "virtual-project-menu";
-export const TID_VIRTUAL_PROJECT_NEW_TASK = "virtual-project-new-task";
-export const TID_VIRTUAL_PROJECT_ROW = "virtual-project-row";
-export const TID_VIRTUAL_PROJECT_TASKS = "virtual-project-tasks";
-export const TID_VIRTUAL_PROJECT_TOGGLE = "virtual-project-toggle";
-export const TID_VIRTUAL_PROJECT_UNREAD = "virtual-project-unread";
-
-// fork+上游 3.16 补齐缺失 test-id/helper。
-export function virtualProjectActionTestId(actionId: string, context = false): string {
-  const scoped = context && (actionId.startsWith("files-") || actionId === "create-task");
-  return `${TID_VIRTUAL_PROJECT_ACTION_PREFIX}-${scoped ? "context-" : ""}${actionId}`;
-}
-export const TID_SIDE_PANE_FULL_VIEW_ANSWER_BUBBLE_CLOSE =
-  "side-pane-full-view-answer-bubble-close";
-export const TID_SIDE_PANE_FULL_VIEW_MENU_OPEN_CONVERSATION =
-  "side-pane-full-view-menu-open-conversation";
 
 /** 扩展插槽（docs/plugins/extension-host.md §6）：输入框 composer.status 条目与启动页「扩展」分区。 */
 export const TID_EXTENSION_COMPOSER_STATUS = "extension-composer-status";
