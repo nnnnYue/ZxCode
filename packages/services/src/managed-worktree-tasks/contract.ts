@@ -2,12 +2,20 @@ import type { Event } from "@zcode/rpc";
 import type {
   ManagedWorktreeCreation,
   ManagedWorktreeCreationSettlement,
+  ManagedWorktreeEntry,
   ManagedWorktreeError,
   ManagedWorktreeStartRefs,
+  RemoveManagedWorktreeResult,
 } from "@zcode/shared";
 import { ServiceChannels } from "@zcode/shared";
 import type { CommandEnvelope } from "@zcode/shared/zcode-protocol-v4";
 import { createServiceDescriptor } from "#src/descriptors.js";
+
+/** 管理弹窗的分组：一个源仓库及其全部受管 worktree（fork 基线 §3.10）。 */
+export interface ManagedWorktreeGroup {
+  sourceRoot: string;
+  worktrees: ManagedWorktreeEntry[];
+}
 
 export interface ManagedWorktreeWorkspace {
   /** 任务所属 workspace（项目主目录）。 */
@@ -53,6 +61,16 @@ export interface IManagedWorktreeService {
   onDidChangeCreations: Event<ManagedWorktreeCreation[]>;
   /** 一次创建结束（会话已启动或已放弃）。 */
   onDidSettleCreation: Event<ManagedWorktreeCreationSettlement>;
+  /** 项目侧栏管理弹窗：按项目读取受管 worktree，按源仓库分组（fork 基线；设置页走 inventory）。 */
+  listWorktrees(params: { projectId: string }): Promise<{ groups: ManagedWorktreeGroup[] }>;
+  /** 占用检查通过后同步删除并返回结果；force 只允许用于没有任务使用的残留 worktree（§3.11）。 */
+  removeWorktree(params: {
+    projectId: string;
+    path: string;
+    force?: boolean;
+  }): Promise<RemoveManagedWorktreeResult>;
+  /** 清理目录已被手动删除的登记。 */
+  pruneWorktrees(params: { projectId: string; sourceRoot: string }): Promise<void>;
   /**
    * worktree 模式下分支胶囊的候选（项目主目录所在仓库），不执行 fetch。
    * workspaceIdentity 只给本机 router 选设备（§6.1）；所在设备的 Host 忽略它。

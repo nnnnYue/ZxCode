@@ -1,4 +1,3 @@
-import { requestSecurityMessagesEnUS } from "@/request-security-edition/messages.js";
 /** English translations */
 const enUS: Record<string, string> = {
   "codingPlan.credits.title": "Credits packs",
@@ -22,7 +21,6 @@ const enUS: Record<string, string> = {
   "codingPlan.credits.purchaseNoProducts": "No credits packs are currently available for purchase.",
   "codingPlan.credits.purchaseUnsupportedVersion":
     "This plan version does not support buying credits packs.",
-
   "newTab.unavailable": "Unavailable in this environment",
   "newTab.open": "Open",
   "newTab.recent": "Recently opened",
@@ -124,7 +122,6 @@ const enUS: Record<string, string> = {
   "chat.capsule.goal.verifying": "Verifying",
   "chat.capsule.goal.paused": "Paused",
   "chat.capsule.goal.notSatisfied": "Not achieved",
-
   "plugin.discovery.installAndEnable": "Install and enable in this workspace",
   "plugin.discovery.enableInWorkspace": "Enable in this workspace",
   "plugin.discovery.workspaceInstall":
@@ -149,58 +146,6 @@ const enUS: Record<string, string> = {
   "preview.image.copied": "Image copied",
   "preview.image.copyFailed": "Could not copy image. Check clipboard access and try again.",
   "archives.nav": "Archive management",
-  "conversationShare.manage.nav": "Shares",
-  "conversationShare.manage.loginTitle": "Sign in to manage your shares",
-  "conversationShare.manage.loginDescription":
-    "Sign in with the account you used to create the shares.",
-  "conversationShare.manage.login": "Sign in",
-  "conversationShare.manage.loading": "Loading…",
-  "conversationShare.manage.loadFailed": "Unable to load your shares.",
-  "conversationShare.manage.retry": "Retry",
-  "conversationShare.manage.emptyTitle": "No active shares",
-  "conversationShare.manage.emptyDescription":
-    "Conversations you share appear here. Expired shares are not shown.",
-  "conversationShare.manage.statusActive": "Active",
-  "conversationShare.manage.statusRevoked": "Stopped",
-  "conversationShare.manage.visibilityPrivate": "Only me",
-  "conversationShare.manage.visibilityLink": "Anyone with the link",
-  "conversationShare.manage.importReadonly": "View only",
-  "conversationShare.manage.importImportable": "Import & continue",
-  "conversationShare.manage.remainingDay": "1 day left",
-  "conversationShare.manage.remainingDays": "{count} days left",
-  "conversationShare.manage.remainingHour": "1 hour left",
-  "conversationShare.manage.remainingHours": "{count} hours left",
-  "conversationShare.manage.remainingLessThanHour": "Less than 1 hour left",
-  "conversationShare.manage.createdAt": "Created {time}",
-  "conversationShare.manage.expiresAt": "Expires {time}",
-  "conversationShare.manage.openConversation": "Go to conversation",
-  "conversationShare.manage.copyLink": "Copy link",
-  "conversationShare.manage.copied": "Copied",
-  "conversationShare.manage.open": "Open share page",
-  "conversationShare.manage.more": "More actions",
-  "conversationShare.manage.revoke": "Stop sharing",
-  "conversationShare.manage.restore": "Resume sharing",
-  "conversationShare.manage.remove": "Delete",
-  "conversationShare.manage.loadMore": "Load more",
-  "conversationShare.manage.loadingMore": "Loading…",
-  "conversationShare.manage.loadMoreFailed": "Unable to load more. Try again.",
-  "conversationShare.manage.cancel": "Cancel",
-  "conversationShare.manage.revokeTitle": "Stop this share?",
-  "conversationShare.manage.revokeDescription":
-    "The link stops working now. You can resume it later. Download links in pages that are already open expire shortly; imported copies are not affected.",
-  "conversationShare.manage.revokeDescriptionNoArtifactAccess":
-    "The link stops working now. You can resume it later. Imported copies are not affected.",
-  "conversationShare.manage.revokeDescriptionWithArtifactTtl":
-    "The link stops working now. You can resume it later. People who already opened this share can still download its attachments for up to {minutes} min; imported copies are not affected.",
-  "conversationShare.manage.removeTitle": "Delete this share?",
-  "conversationShare.manage.removeDescription":
-    "The link stops working permanently and the shared content is removed. You cannot undo this.",
-  "conversationShare.manage.removeDescriptionWithArtifactTtl":
-    "The link stops working permanently and the shared content is removed. You cannot undo this. People who already opened this share can still download its attachments for up to {minutes} min.",
-  "conversationShare.manage.rowFailed": "The action failed. Try again.",
-  "conversationShare.manage.rowRateLimited": "Too many requests. Try again later.",
-  "conversationShare.manage.rowRemovedNotice":
-    "A share is no longer available and was removed from the list.",
   "archives.checking": "Checking…",
   "archives.checkingProgress": "Checking sessions: {completed}/{total}…",
   "archives.checkingDescription":
@@ -819,16 +764,6 @@ const enUS: Record<string, string> = {
   "remote.phase.channel.ssh": "Connecting to SSH host",
   "remote.phase.channel.wsl": "Starting and connecting to distribution",
   "remote.phase.channel.docker": "Connecting to container",
-  "startPlan.recommendation.subagentDescription":
-    "Your Start Plan has quota available for {model}. Switch this subagent’s model to the Start Plan?",
-  "startPlan.recommendation.preferenceSaveFailed":
-    "Could not save “Don’t ask again”. Continuing with your choice for this operation.",
-  "startPlan.recommendation.title": "Start Plan quota available",
-  "startPlan.recommendation.description":
-    "Your Start Plan still has quota for {model}. Would you like to use it?",
-  "startPlan.recommendation.switch": "Switch plan",
-  "startPlan.recommendation.decline": "Not now",
-  "startPlan.recommendation.dismiss": "Don’t show again",
   "occupationOnboarding.stepMode": "UI mode",
   "occupationOnboarding.modeTitle": "Choose your UI mode",
   "occupationOnboarding.modeDescription": "How would you like ZCode to show its work?",
@@ -945,7 +880,6 @@ const enUS: Record<string, string> = {
     "The preparation process exited or disconnected. Exit and reopen ZCode to check the migration records again.",
   "startup.global.error.unsupported_runtime":
     "The configured Agent does not support storage preparation. Restore the bundled Agent, then reopen ZCode.",
-
   "startup.database.checking": "Checking history",
   "startup.database.waiting_for_lock": "Waiting for another window to prepare data",
   "startup.database.migrating": "Upgrading history",
@@ -972,7 +906,6 @@ const enUS: Record<string, string> = {
   "bashOutput.error.unsupported": "This runtime does not support background output",
   "bashOutput.error.read_failed": "Could not read the output file",
   "bashOutput.error.query_failed": "Could not connect to the task runtime",
-
   "purchase.entry.loading": "Loading plans…",
   "purchase.entry.retry": "Could not load plans. Retry",
   "bots.runtime.deliveryFailed": "Bot reply delivery failed",
@@ -1057,67 +990,7 @@ const enUS: Record<string, string> = {
   "bots.group.confirmReceived": "Checked: received",
   "bots.group.confirmNotReceived": "Checked: not received",
   "bots.group.resend": "Resend result",
-
   "bots.group.provider.feishu": "Feishu",
-  "manualClaimPlan.banner.aria": "Claimable trial plan",
-  "manualClaimPlan.banner.tag": "Limited-time offer",
-  "manualClaimPlan.banner.unit.tokens": "TOKENS",
-  "manualClaimPlan.banner.subtitle.daily": "{model} daily bonus",
-  "manualClaimPlan.banner.subtitle.oneTime": "{model} one-time bonus",
-  "manualClaimPlan.claim.ticket.benefit": "{model} {amount} {unit}",
-  "manualClaimPlan.claim.ticket.benefit.daily": "{model} daily {amount} {unit}",
-  "manualClaimPlan.banner.period.daily": "Daily",
-  "manualClaimPlan.banner.period.oneTime": "One-time",
-  "manualClaimPlan.banner.bonus": "bonus",
-  "manualClaimPlan.banner.close": "Close offer",
-  "manualClaimPlan.banner.claim": "Claim",
-  "manualClaimPlan.banner.dismissConfirm.title": "You’ll miss a claim opportunity",
-  "manualClaimPlan.banner.dismissConfirm.description":
-    "Claim opportunities for this offer are limited. If you close it, you may miss this opportunity. Would you like to claim it now?",
-  "manualClaimPlan.banner.dismissConfirm.claim": "Claim now",
-  "manualClaimPlan.banner.dismissConfirm.close": "Close anyway",
-  "manualClaimPlan.claim.success.title": "You now have access to {plan}",
-  "manualClaimPlan.claim.success.description": "Start Plan is ready to use.",
-  "manualClaimPlan.claim.success.description.prefix": "",
-  "manualClaimPlan.claim.success.description.suffix": " is ready to use.",
-  "manualClaimPlan.claim.success.pending.description.prefix": "",
-  "manualClaimPlan.claim.success.pending.description.beforeTime": " will be available on ",
-  "manualClaimPlan.claim.success.pending.description.afterTime": ".",
-  "manualClaimPlan.claim.failure.title": "Claim failed",
-  "manualClaimPlan.claim.failure.notFound": "This plan does not exist.",
-  "manualClaimPlan.claim.failure.unavailable": "This offer has ended or is unavailable.",
-  "manualClaimPlan.claim.failure.alreadyClaimed": "You have already claimed this plan.",
-  "manualClaimPlan.claim.failure.ineligible":
-    "Your account or app version is not eligible for this offer.",
-  "manualClaimPlan.claim.failure.quotaExhausted": "Today's claim quota has been exhausted.",
-  "manualClaimPlan.claim.failure.quotaExhausted.nextTime":
-    "Today's claim quota has been exhausted. Please check back next time.",
-  "manualClaimPlan.claim.failure.quotaExhausted.tomorrow":
-    "Today's claim quota has been exhausted. Please try again tomorrow.",
-  "manualClaimPlan.claim.failure.invalidRequest": "Invalid claim request. Refresh and try again.",
-  "manualClaimPlan.claim.failure.loginRequired": "Sign in before claiming this plan.",
-  "manualClaimPlan.claim.failure.generic": "Claim failed. Please try again later.",
-  "manualClaimPlan.claim.startUsingUnavailable":
-    "Start Plan is not ready yet. Your model settings were not changed; refresh and try again later.",
-  "manualClaimPlan.claim.dialog.confirm": "Start using",
-  "manualClaimPlan.claim.dialog.modelSettings": "View plan",
-  "manualClaimPlan.claim.dialog.acknowledge": "Got it",
-  "manualClaimPlan.claim.dialog.startsAt": "Starts",
-  "manualClaimPlan.claim.dialog.endsAt": "Valid until",
-  "manualClaimPlan.claim.dialog.replay": "Replay ticket animation",
-  "manualClaimPlan.claim.share.label": "Copy & share",
-  "manualClaimPlan.claim.share.close": "Close sharing",
-  "manualClaimPlan.claim.share.getImage": "Get image",
-  "manualClaimPlan.claim.share.saveImage": "Save image",
-  "manualClaimPlan.claim.share.copyImage": "Copy image",
-  "manualClaimPlan.claim.share.copyText": "Copy text",
-  "manualClaimPlan.claim.share.copyTextSucceeded": "Text copied",
-  "manualClaimPlan.claim.share.copyImageSucceeded": "Image copied",
-  "manualClaimPlan.claim.share.actionFailed": "Share action failed. Please try again.",
-  "manualClaimPlan.claim.share.twitterText":
-    "I claimed {subtitle} on ZCode. Download and install ZCode to claim yours. https://zcode.z.ai",
-  "manualClaimPlan.claim.share.twitterTextLabel": "Twitter/X post text",
-  // Common
   "common.loading": "Loading...",
   "common.listSeparator": ", ",
   "common.generating": "Generating...",
@@ -1135,342 +1008,7 @@ const enUS: Record<string, string> = {
   "common.saveChanges": "Save changes",
   "common.saving": "Saving...",
   "common.delete": "Delete",
-  "conversationShare.popover.title": "Share conversation",
-  "conversationShare.range.label": "Shared content",
-  "conversationShare.range.all": "All completed turns · {count}",
-  "conversationShare.range.selected": "{count} selected",
-  "conversationShare.range.exceeded": "{count} rows over limit",
-  "conversationShare.range.locate": "Locate conversation",
-  "conversationShare.range.adjust": "Adjust",
-  "conversationShare.range.confirm": "Confirm",
-  "conversationShare.trigger": "Share",
-  "conversationShare.artifact.notIncluded": "This artifact was not included",
-  "conversationShare.artifact.sourceUnavailable": "Source unavailable",
-  "conversationShare.artifact.unsupported": "Unsupported by this share",
-  "conversationShare.artifact.limitExceeded": "Share size limit exceeded",
-  "conversationShare.artifact.dashboardUnavailable": "Dashboard unavailable",
-  "conversationShare.artifact.dashboardInvalid": "Unable to display dashboard",
-  "conversationShare.artifact.openDownload": "Open / download",
-  "conversationShare.artifact.openFile": "Open file",
-  "conversationShare.artifact.resourceUnavailable": "Resource unavailable",
-  "conversationShare.artifact.previewFailed": "Preview failed; try opening the file",
-  "conversationShare.artifact.loading": "Loading…",
-  "conversationShare.workflowUnavailable": "Workflow snapshot unavailable",
-  "conversationShare.workflowPartial": "Some workflow data is unavailable in this snapshot",
-  "conversationShare.capturedSnapshot": "Snapshot at sharing",
-  "conversationShare.readonly.computerUse": "Computer use",
-  "conversationShare.readonly.explore": "Explore",
-  "conversationShare.readonly.execute": "Execute",
-  "conversationShare.readonly.changes": "Changes",
-  "conversationShare.readonly.artifactPreview": "Download file",
   "conversation.row.unreadable": "This message requires a newer version of ZCode",
-  "conversationShare.readonly.unsupportedRows": "Some content requires a newer version of ZCode",
-  "conversationShare.workflowSnapshot": "Snapshot at tool execution; does not update live",
-  "conversationShare.shareTitle": "Share title",
-  "conversationShare.permissionLabel": "Access",
-  "conversationShare.permission.private": "Only me",
-  "conversationShare.permission.linkViewer": "Link: view only",
-  "conversationShare.permission.linkViewerSummary": "Link: view only",
-  "conversationShare.permission.linkEditor": "Link: import & continue",
-  "conversationShare.permission.linkEditorSummary": "Link: import & continue",
-  "conversationShare.permission.privateSummary": "Only me",
-  "conversationShare.ttlLabel": "Expires after",
-  "conversationShare.ttl.hour": "1 hour",
-  "conversationShare.ttl.hours": "{count} hours",
-  "conversationShare.ttl.day": "1 day",
-  "conversationShare.ttl.days": "{count} days",
-  "conversationShare.error.shareRevoked": "This share was revoked. Generate a new link.",
-  "conversationShare.openLink": "Open share page",
-  "conversationShare.result.title": "Share created",
-  "conversationShare.result.openInBrowser": "View in browser",
-  "conversationShare.result.dismiss": "Close share result",
-  "conversationShare.generatingLink": "Generating share link",
-  "conversationShare.copyLink": "Copy link",
-  "conversationShare.copySucceeded": "Share link copied",
-  "conversationShare.publishSucceeded": "Share link created",
-  "conversationShare.publishSucceededWithSkips":
-    "Share link created; some content is not fully included",
-  "conversationShare.copyFailed": "Could not copy share link",
-  "conversationShare.error.serviceUnavailable":
-    "The sharing service is temporarily unavailable. Try again later.",
-  "conversationShare.error.safetyCheckRejected":
-    "Content did not pass the safety check. Adjust the selected conversation or files.",
-  "conversationShare.error.safetyCheckUnavailable":
-    "The safety check service is unavailable. Try again later.",
-  "conversationShare.error.preparationNotFound":
-    "Share preparation is no longer available. Generate a new link.",
-  "conversationShare.error.preparationExpired": "Share preparation expired. Generate a new link.",
-  "conversationShare.import.notAllowed":
-    "This share is view-only. Ask the author to enable importing.",
-  "conversationShare.import.unsupportedVersion": "This share format is unsupported. Update ZCode.",
-  "conversationShare.issue.ruleLabel": "Validation rule",
-  "conversationShare.issue.pathLabel": "Field path",
-  "conversationShare.issue.fieldLabel": "Field",
-  "conversationShare.issue.rowLabel": "Content row (starting at 1)",
-  "conversationShare.issue.rowKindLabel": "Content type",
-  "conversationShare.publishFailed": "Could not generate the share link. Try again.",
-  "conversationShare.error.authenticationRequired":
-    "Sign in to ZCode before sharing. If you're already signed in, sign in again and retry.",
-  "conversationShare.error.featureDisabled": "Sharing is currently unavailable. Try again later.",
-  "conversationShare.error.artifactNotAllowed":
-    "A previewed file type is not supported for sharing. Deselect that conversation and retry.",
-  "conversationShare.error.limitExceeded":
-    "The selected conversation or its files exceed the sharing limit. Select fewer conversations.",
-  "conversationShare.error.rateLimited": "Too many share attempts. Wait a moment, then try again.",
-  "conversationShare.error.rateLimitedWait":
-    "Too many share attempts. Try again in {seconds} seconds.",
-  "conversationShare.error.invalidContractHttp":
-    "The share service returned HTTP {status}. Retry, and provide the error details if the problem persists.",
-  "conversationShare.error.invalidContract":
-    "ZCode could not read the share service’s response, so sharing could not finish. Try again later. If it still fails, copy the request ID from Error details and contact support.",
-  "conversationShare.issue.clientRequestIdLabel": "Client request ID",
-  "conversationShare.issue.codeLabel": "Error code",
-  "conversationShare.error.network":
-    "The share connection was interrupted or timed out. Check your network and retry.",
-  "conversationShare.error.safetyCheckTimeout":
-    "The share safety check took too long. Try again later.",
-  "conversationShare.error.invalidSelection":
-    "The selected conversation changed. Reopen the share panel and select it again.",
-  "conversationShare.error.invalidConversation":
-    "The selected conversation cannot be published. Deselect the most recent turns and retry. If it still fails, copy the request ID from the error details and report it.",
-  "conversationShare.error.runningTurn":
-    "A selected turn is still running. Deselect it and wait for it to finish before sharing.",
-  "conversationShare.error.streamingRow":
-    "A selected response is still streaming. Wait for the turn to finish before sharing.",
-  "conversationShare.error.activeToolCall":
-    "A selected tool call is still active. Wait for it to finish before sharing.",
-  "conversationShare.error.activeSubagent":
-    "A selected subtask is still running. Wait for it to finish before sharing.",
-  "conversationShare.error.inputAttachment":
-    "A user-input attachment could not be shared. Check that it still exists and try again.",
-  "conversationShare.error.inlineToolImage":
-    "A selected turn contains an unsupported inline tool image. Deselect that turn and retry.",
-  "conversationShare.error.unsupportedTimeline":
-    "A selected turn contains an unsupported branch or restore record. Deselect that turn and retry.",
-  "conversationShare.error.unsafeUrl":
-    "The selected content contains a local or inline file URL. Remove it before sharing.",
-  "conversationShare.error.missingProductTurn":
-    "The selected conversation is incomplete. Reopen the share panel and select the turn again.",
-  "conversationShare.error.artifactTypeNotAllowed":
-    "A previewed file type is not allowed for sharing. Deselect its turn and retry.",
-  "conversationShare.error.artifactExtensionMissing":
-    "A previewed file has no valid extension. Check the file and retry.",
-  "conversationShare.error.artifactOutsideWorkspace":
-    "A previewed file is outside the current workspace. Regenerate or move it, then retry.",
-  "conversationShare.error.artifactChanged":
-    "A previewed file changed before sharing. Regenerate the preview file and retry.",
-  "conversationShare.error.artifactReadFailed":
-    "A previewed file could not be read. Check that it still exists and is accessible, then retry.",
-  "conversationShare.error.artifactSizeLimit":
-    "A file exceeds the per-file size limit. Deselect that turn or use a smaller file, then retry.",
-  "conversationShare.error.artifactManifest":
-    "The preview file manifest is incomplete. Regenerate the file and refresh the share panel.",
-  "conversationShare.error.payloadLimit":
-    "The selected conversation or files exceed the sharing limit. Select less and retry.",
-  "conversationShare.error.disclosureRequired":
-    "Review and confirm the shared content before creating the link.",
-  "conversationShare.error.uploadFailed":
-    "Upload is incomplete or the share state changed. Try again.",
-  "conversationShare.error.connectionUnavailable":
-    "Desktop connection is not ready. Reopen the share panel and try again.",
-  "conversationShare.error.noShareableContent":
-    "The current selection has no shareable content. Select different turns.",
-  "conversationShare.error.summary":
-    "Share failed: {count} issue(s) found. See the share panel for details.",
-  "conversationShare.issue.artifactTypeNotAllowed":
-    "Turn {turnOrdinal}: {artifactDisplayName} ({artifactType}) cannot be shared and will be skipped. Supported types: {allowedFormats}.",
-  "conversationShare.issue.artifactExtensionMissing":
-    "Turn {turnOrdinal}: the preview file has no valid extension. Check the file name and try again.",
-  "conversationShare.issue.artifactOutsideWorkspace":
-    "Turn {turnOrdinal}: the preview file is outside the current workspace. Move or regenerate it and try again.",
-  "conversationShare.issue.artifactChanged":
-    "Turn {turnOrdinal}: {artifactDisplayName} changed while it was being read. Regenerate the file and try again.",
-  "conversationShare.issue.contentUnavailable":
-    "Some workflow content is shared as a summary. See the availability notes in the share.",
-  "conversationShare.issue.artifactReadFailed":
-    "Turn {turnOrdinal}: {artifactDisplayName} could not be read. Check that it still exists and is accessible.",
-  "conversationShare.issue.inputAttachment":
-    "Turn {turnOrdinal} contains a user-input attachment, which is not supported in this version. Deselect this turn.",
-  "conversationShare.issue.inputAttachmentUnavailable":
-    "Turn {turnOrdinal} contains a user-input attachment that no longer exists or cannot be read.",
-  "conversationShare.issue.inlineToolImage":
-    "Turn {turnOrdinal} contains an inline tool image that cannot be included in a public share.",
-  "conversationShare.issue.runningTurn":
-    "Turn {turnOrdinal} is still running. Wait for it to finish or deselect it.",
-  "conversationShare.issue.streamingRow":
-    "Turn {turnOrdinal} is still generating. Wait for it to finish or deselect it.",
-  "conversationShare.issue.activeToolCall":
-    "Turn {turnOrdinal} has an unfinished tool call. Deselect this turn.",
-  "conversationShare.issue.activeSubagent":
-    "Turn {turnOrdinal} has a running subtask. Wait for it to finish or deselect it.",
-  "conversationShare.issue.unsupportedTimeline":
-    "Turn {turnOrdinal} contains a timeline record that cannot be included in a public share.",
-  "conversationShare.issue.noShareableContent":
-    "The current selection has no shareable content. Select different turns.",
-  "conversationShare.issue.unsafeUrl":
-    "Turn {turnOrdinal} contains a local or inline file address, which is not supported. Remove it and try again.",
-  "conversationShare.issue.missingProductTurn":
-    "The selection is missing a complete turn identity. Re-select the conversation.",
-  "conversationShare.issue.invalidSelection":
-    "The selected turns changed. Return to selection and choose them again.",
-  "conversationShare.issue.invalidConversation":
-    "The selected conversation is incomplete. Deselect the affected turn(s) and try again.",
-  "conversationShare.issue.staleConversation":
-    "The conversation changed while the share was prepared. Return to selection and try again.",
-  "conversationShare.issue.rowsLimit":
-    "The conversation has {actual} rows, above the limit of {limit}. Reduce the selected turns.",
-  "conversationShare.issue.artifactCountLimit":
-    "The conversation has {actual} artifacts, above the limit of {limit}. Reduce the selected turns.",
-  "conversationShare.issue.artifactSizeLimit":
-    "{artifactDisplayName} is {actual}, above the per-file limit of {limit}. Deselect the turn or regenerate a smaller file.",
-  "conversationShare.issue.artifactTotalSizeLimit":
-    "Artifacts total {actual}, above the limit of {limit}. Reduce artifacts or deselect the affected turn(s).",
-  "conversationShare.issue.payloadSizeLimit":
-    "The share request is {actual}, above the limit of {limit}. Reduce the selected turns or artifacts.",
-  "conversationShare.issue.artifactManifest":
-    "The preview artifact manifest is duplicated or incomplete. Regenerate files and refresh the share panel.",
-  "conversationShare.issue.uploadIncomplete":
-    "The upload acknowledgement for {artifactDisplayName} does not match the file. Ensure it did not change and try again.",
-  "conversationShare.issue.invalidServiceResponse":
-    "The share service returned an unreadable response. Try again later.",
-  "conversationShare.issue.unknown":
-    "Sharing failed; the cause could not be determined. Retry, and provide the error details if it persists.",
-  "conversationShare.issue.unsupportedContent":
-    "Some content in turn {turnOrdinal} is in a format the share service does not support. Update ZCode, or deselect the turn and share again.",
-  "conversationShare.issue.artifactTypeRejected":
-    "{artifactDisplayName} ({artifactType}) in turn {turnOrdinal} cannot be shared. Deselect the turn and try again.",
-  "conversationShare.issue.artifactFormatMismatch":
-    "The extension of {artifactDisplayName} in turn {turnOrdinal} does not match its actual format. Fix the extension or export the file again, or deselect the turn.",
-  "conversationShare.issue.artifactDimensionsExceeded":
-    "{artifactDisplayName} in turn {turnOrdinal} is too large (max 8192 pixels per side). Resize it and try again, or deselect the turn.",
-  "conversationShare.issue.artifactCorrupted":
-    "{artifactDisplayName} in turn {turnOrdinal} is damaged or incomplete. Export it again and retry, or deselect the turn.",
-  "conversationShare.issue.artifactEncodingInvalid":
-    "{artifactDisplayName} in turn {turnOrdinal} is not UTF-8 encoded. Convert it and try again, or deselect the turn.",
-  "conversationShare.issue.artifactUploadRejected":
-    "{artifactDisplayName} in turn {turnOrdinal} cannot be uploaded. Deselect the turn and try again. If it still fails, copy the request ID from the error details and report it.",
-  "conversationShare.issue.artifactUploadMissing":
-    "{artifactDisplayName} was not fully uploaded. Try again.",
-  "conversationShare.issue.artifactUploadMissingAny":
-    "Some files were not fully uploaded. Try again.",
-  "conversationShare.issue.contentBlocksLimit":
-    "The selection contains {actual} content blocks, above the limit of {limit}. Select fewer turns.",
-  "conversationShare.issue.preparationStale":
-    "This share attempt is no longer valid. Generate the link again.",
-  "conversationShare.issue.conversationSafetyRejected":
-    "The conversation text did not pass the safety check. Select fewer turns or adjust the selection, then try again.",
-  "conversationShare.issue.artifactSafetyRejected":
-    "{artifactDisplayName} in turn {turnOrdinal} did not pass the safety check. Deselect the turn or remove the file, then try again.",
-  "conversationShare.issue.details": "Error details",
-  "conversationShare.issue.requestIdLabel": "Server request ID",
-  "conversationShare.issue.requestId": "Server request ID: {requestId}",
-  "conversationShare.issue.requestIdMissing": "No server request ID was received.",
-  "conversationShare.issue.copyRequestId": "Copy request ID",
-  "conversationShare.issue.deselectTurn": "Deselect this turn",
-  "conversationShare.issue.retryPreflight": "Check again",
-  "conversationShare.issue.more": "{count} more issue(s) not shown.",
-  "conversationShare.warning.banner": "Some content is not fully included in the share",
-  "conversationShare.warning.details": "View details",
-  "conversationShare.warning.popoverTitle": "Content not fully included",
-  "conversationShare.warning.groupFiles": "Files not uploaded",
-  "conversationShare.warning.groupDegraded": "Shown in simplified form",
-  "conversationShare.warning.artifactSkipped":
-    "Turn {turnOrdinal}: {artifactDisplayName} could not be read, so it was skipped. If it should have been shared, regenerate the file and share again.",
-  "conversationShare.warning.inputAttachmentSkipped":
-    "Turn {turnOrdinal}: the input attachment is not included in the share; the turn's text is still shared.",
-  "conversationShare.warning.inputAttachmentUnavailable":
-    "Turn {turnOrdinal}: {artifactDisplayName} no longer exists or cannot be read and was skipped.",
-  "conversationShare.warning.artifactTypeSkipped":
-    "Turn {turnOrdinal}: {artifactDisplayName} ({artifactType}) is not supported and was skipped. Supported types: {allowedFormats}.",
-  "conversationShare.warning.artifactChangedSkipped":
-    "Turn {turnOrdinal}: {artifactDisplayName} changed before sharing and was skipped.",
-  "conversationShare.warning.toolPresentationUnavailable":
-    "Turn {turnOrdinal}: {actual} tool result(s), such as file diffs or terminal output, are shown as text only on the share page.",
-  "conversationShare.warning.toolPresentationLimit":
-    "{actual} tool result(s) exceed the share display limit ({limit} content blocks) and are shown as text only on the share page.",
-  "conversationShare.partial.panelLabel": "Select conversations to share",
-  "conversationShare.partial.empty": "There are no completed conversations to share",
-  "conversationShare.preflight.reviewIssues": "Review share issues",
-  "conversationShare.preflight.reviewSkipped": "Some content will be incomplete · Details",
-  "conversationShare.preflight.reviewDeferred": "Some files need checking · Details",
-  "conversationShare.partial.preflightChecking": "Checking share content…",
-  "conversationShare.partial.preflightUnavailable":
-    "Unable to check this share. Follow the instructions below.",
-  "conversationShare.partial.preflightBlocked":
-    "Some content cannot be shared. Fix the issues below first.",
-  "conversationShare.partial.preflightDeferred":
-    "Some files cannot be checked yet. They will be verified again when publishing.",
-  "conversationShare.publish.failedTitle": "Share publication failed",
-  "conversationShare.publish.failedDescription":
-    "Review the failure reason and error details below.",
-  "conversationShare.publish.retry": "Retry generation",
-  "conversationShare.publish.footerMeta": "Share {selected} conversation turn(s), {access}",
-  "conversationShare.publish.failedFooter":
-    "Your selection is preserved. Review the error and retry.",
-  "conversationShare.publish.failedFooterNeedsChange":
-    "Deselect the turns with issues or change the selection to generate the link again.",
-  "conversationShare.partial.selectAll": "Select all",
-  "conversationShare.partial.selectionCount": "{selected}/{total}",
-  "conversationShare.partial.cancel": "Cancel",
-  "conversationShare.partial.confirm": "Create share link",
-  "conversationShare.partial.publishing": "Generating…",
-  "conversationShare.progress.collecting": "Collecting conversation and artifacts…",
-  "conversationShare.progress.uploading": "Uploading artifacts…",
-  "conversationShare.progress.checking": "Confirming publication…",
-  "conversationShare.progress.collectingFailed": "Collecting conversation and artifacts failed",
-  "conversationShare.progress.uploadingFailed": "Uploading artifacts failed",
-  "conversationShare.progress.checkingFailed": "Publication confirmation failed",
-  "conversationShare.phase.collecting": "Prepare content",
-  "conversationShare.phase.uploading": "Upload artifacts",
-  "conversationShare.phase.checking": "Confirm publication",
-  "conversationShare.phase.collectingComplete": "Conversation and artifacts ready",
-  "conversationShare.phase.uploadingComplete": "Artifacts uploaded",
-  "conversationShare.phase.uploadingActive": "Uploading {completed} / {total}",
-  "conversationShare.phase.collectingPending": "Waiting to start",
-  "conversationShare.phase.uploadingPending": "Waiting for preparation",
-  "conversationShare.phase.checkingPending": "Waiting for upload",
-  "conversationShare.phase.failed": "Failed",
-  "conversationShare.disclosure.description": "No automatic checks.",
-  "conversationShare.disclosure.checkbox": "I've checked: no sensitive info.",
-  "conversationShare.disclosure.scope.trigger": "What to check",
-  "conversationShare.disclosure.scope.title": "Review scope",
-  "conversationShare.disclosure.scope.reviewLabel": "Review these areas",
-  "conversationShare.disclosure.scope.conversation":
-    "Conversation content: user messages, assistant replies, and task titles",
-  "conversationShare.disclosure.scope.tools":
-    "Tool inputs and outputs: commands, parameters, and results",
-  "conversationShare.disclosure.scope.generated":
-    "Generated content: code, files, and preview content",
-  "conversationShare.disclosure.scope.sensitiveLabel": "Check carefully",
-  "conversationShare.disclosure.scope.sensitive":
-    "Credentials, tokens, passwords, private keys, internal addresses, and personal information",
-  "conversationShare.disclosure.scope.note":
-    "The system does not scan or redact this content automatically. Review each item before sharing.",
-  "conversationShare.import.source": "Imported from share: {title}",
-  "conversationShare.import.dividerLabel": "Imported from share",
-  "conversationShare.import.fallbackRemoteWorkspace":
-    "Imported from share: {title}. The current workspace is remote, which import does not support yet, so the session was created in the local workspace {workspacePath}.",
-  "conversationShare.import.fallbackDefaultWorkspace":
-    "Imported from share: {title}. No target workspace was available, so the session was created in the default workspace {workspacePath}.",
-  "conversationShare.import.downloading": "Downloading shared files: {completed}/{total}",
-  "conversationShare.import.installing": "Installing shared files",
-  "conversationShare.import.committing": "Creating the shared conversation",
-  "conversationShare.import.complete": "Share import complete",
-  "conversationShare.import.loginRequired":
-    "This share cannot be imported anonymously. Sign in to ZCode and try again",
-  "conversationShare.import.notFound":
-    "Share not found or access denied. Check the link and your account.",
-  "conversationShare.import.expired": "The share expired. Ask the author to create a new one",
-  "conversationShare.import.revoked": "This share was revoked. Ask the author to share it again",
-  "conversationShare.import.integrityFailed":
-    "Share verification failed. Ask the author to create a new link.",
-  "conversationShare.import.failed":
-    "Share import failed. Try again later; if this persists, contact support.",
-  "conversationShare.import.integrityFailedWithArtifact":
-    "Verification failed for shared file {artifactDisplayName}; import stopped. Ask the author to create a new link.",
-  "conversationShare.import.failedWithArtifact":
-    "Downloading shared file {artifactDisplayName} failed. Check your network and retry.",
-  "conversationShare.import.retry": "Retry",
   "settings.resourceGroup.item.one": "{count} item",
   "settings.resourceGroup.item.other": "{count} items",
   "pluginCreator.add": "Add",
@@ -1579,7 +1117,6 @@ const enUS: Record<string, string> = {
   "extensions.view.unavailable": "This extension view is not available right now.",
   "extensions.view.unsupported": "Extension views are not supported here.",
   "extensions.view.failed": "The extension view failed to load: {reason}",
-  // Extension permissions (docs/plugins/extension-host.md 17.7). The dialog body follows the spec text.
   "extensions.grants.needsConsent": "Needs permission",
   "extensions.grants.grant": "Grant",
   "extensions.grants.tier.sessions.read": "Read sessions",
@@ -1605,7 +1142,6 @@ const enUS: Record<string, string> = {
   "extensions.grants.enable.bodyUnknown":
     "The granted session permissions could not be checked.\n\nExtension code runs in the same process as other extensions, with no isolation between them. Once “{plugin}” is enabled, its code can use any permission granted to any extension. Only enable plugins you trust.",
   "extensions.grants.enable.confirm": "Enable",
-  // Confirmation after installing from the plugin store, before activation (§17.7).
   "extensions.activation.needsConfirmation": "Needs confirmation",
   "extensions.activation.description": "Newly installed extension code, not running yet",
   "extensions.activation.review": "Review",
@@ -2008,8 +1544,6 @@ const enUS: Record<string, string> = {
   "bots.unbindSuccess": "Bot unbound",
   "bots.unbindFailed": "Failed to unbind bot: {error}",
   "bots.deleteFailed": "Failed to delete bot: {error}",
-
-  // Welcome / Login
   "welcome.title": "Welcome to ZCode",
   "welcome.username": "Username",
   "welcome.password": "Password",
@@ -2024,12 +1558,9 @@ const enUS: Record<string, string> = {
   "login.agreement.terms": "Terms of Service",
   "login.agreement.privacy": "Privacy Policy",
   "login.singleLogin.browserButton": "Login with Browser",
-  // 切换链接使用目标区域语言，和当前界面语言相反：给目标区域用户看的入口。
   "login.singleLogin.switchToGlobal": "Switch to Global",
   "login.singleLogin.switchToDomestic": "切换到中国",
   "login.singleLogin.waiting": "Waiting for browser authentication...",
-  "login.oauth.activeProviderHint":
-    "Current active provider: {provider}. Signing in again replaces the current identity.",
   "login.credentialStore.title": "Credential storage needs recovery",
   "login.credentialStore.description":
     "The credential file is damaged. You can back it up and create an empty credential store.",
@@ -2047,8 +1578,6 @@ const enUS: Record<string, string> = {
   "login.oauth.noProviders":
     "No account providers are available right now. Please try again later.",
   "login.oauth.button": "Continue with {provider}",
-  "login.oauth.button.zai": "Connect to Z.ai",
-  "login.oauth.button.bigmodel": "Connect to BigModel",
   "login.oauth.regionTag.zai": "Global",
   "login.oauth.regionTag.bigmodel": "CN",
   "login.oauth.waiting": "Waiting for {provider} authentication...",
@@ -2082,8 +1611,6 @@ const enUS: Record<string, string> = {
   "settings.onboardingDescription":
     "Choose your role, interface mode, and preferences again. Use Migration settings to import data.",
   "settings.onboardingOpen": "Open onboarding",
-
-  // App header
   "app.currentTheme": "Current: {theme}",
   "app.login": "Connect",
   "app.logout": "Disconnect",
@@ -2974,8 +2501,6 @@ const enUS: Record<string, string> = {
   "titleBar.menu.help.resourceManager": "Resource manager",
   "titleBar.menu.help.toggleZCodeStdioTap": "Capture agent stdio traffic",
   "titleBar.menu.help.clearAllData": "Clear all data",
-
-  // Directory browser
   "directoryBrowser.errorUnavailable":
     "Cannot open this folder. Check that it exists and you have access, or choose another folder.",
   "remote.directory.willOpen": "Will open {path}",
@@ -2989,8 +2514,6 @@ const enUS: Record<string, string> = {
   "directoryBrowser.opening": "Opening…",
   "directoryBrowser.errorSystem": "Failed to get system info",
   "directoryBrowser.errorReadDir": "Failed to read directory: {error}",
-
-  // Update ready button
   "updateReady.shortTitle": "Update",
   "updateReady.title": "Update v{version}",
   "updateReady.releaseNotesTitle": "v{version} Release Notes",
@@ -3045,7 +2568,6 @@ const enUS: Record<string, string> = {
   "desktopMenu.help.restartToUpdate": "Restart to update ({version})",
   "postUpdateReleaseNotes.title": "Release notes",
   "postUpdateReleaseNotes.acknowledge": "I know",
-
   "projectSelector.heroTitle": "Open fast. Stay focused.",
   "projectSelector.heroDescription": "Pick a workspace, jump back in, and keep the surface clean.",
   "appError.title": "The app ran into a problem",
@@ -3063,8 +2585,6 @@ const enUS: Record<string, string> = {
     "The error is isolated to this section, so the rest of the app can keep running. Try this section again first, and refresh the app if the issue keeps happening.",
   "appError.sectionRetry": "Try this section again",
   "appError.sectionHint": "Diagnostic details have been recorded to help investigation.",
-
-  // Workspace
   "workspace.openWorkspace": "Open workspace",
   "workspace.openFolder": "Open folder",
   "workspace.openPluginsSettings": "Plugin Marketplace",
@@ -3183,8 +2703,6 @@ const enUS: Record<string, string> = {
   "workspaceFileTree.openFailed": "Could not open this item",
   "workspaceFileTree.addToChat": "Add to chat",
   "workspaceFileTree.gitStatus.ignored": "Ignored",
-
-  // SSH dialog
   "ssh.trigger": "SSH Connection",
   "ssh.title": "SSH Remote connection",
   "ssh.host": "Host",
@@ -3761,15 +3279,9 @@ const enUS: Record<string, string> = {
   "docker.unavailable": "Docker is unavailable",
   "docker.noContainers": "No running containers",
   "docker.validation.required": "Container name or ID is required",
-
-  // Locale switch
   "locale.switchLanguage": "Switch language",
-
-  // File tree
   "fileTree.loading": "Loading...",
   "fileTree.error": "Failed to load",
-
-  // Terminal
   "terminal.exited": "[Process exited]",
   "terminal.title": "Terminal",
   "terminal.show": "Toggle terminal",
@@ -3791,7 +3303,6 @@ const enUS: Record<string, string> = {
   "chat.runtimeExit.generic":
     "The background runtime exited unexpectedly. Running tasks and subagents were interrupted.",
   "chat.runtimeExit.dismiss": "Dismiss",
-  // 软门禁（D4）：工作区 Hook 待审核时 composer 图标与浮层
   "chat.workspaceHookPending.label": "Workspace hooks pending review",
   "chat.workspaceHookPending.message":
     "{count} workspace hook(s) pending review; disabled for this session",
@@ -3802,8 +3313,6 @@ const enUS: Record<string, string> = {
     "{count} workspace MCP server(s) await trust. Trust changes apply to new or restarted chats; you can continue chatting.",
   "chat.workspaceMcpPending.review": "Review",
   "chat.workspaceMcpPending.dismiss": "Dismiss",
-
-  // Task list
   "taskList.title": "Task list",
   "taskList.newThread": "New task",
   "taskList.forkedUntitled": "New task",
@@ -3832,7 +3341,6 @@ const enUS: Record<string, string> = {
   "taskList.restart": "Restart task",
   "taskList.restarting": "Restarting task…",
   "taskList.restartFailed": "Restart failed. Check the task status and try again.",
-  // 命令说明沿用 CLI 英文目录；任务菜单名称仍按界面语言展示。
   "chat.slash.app.reload.description":
     "Reload the task runtime, preserving history and stopping current execution.",
   "taskList.markAsUnread": "Mark as unread",
@@ -3959,8 +3467,6 @@ const enUS: Record<string, string> = {
   "sidebar.exportLogs.pending": "Exporting logs...",
   "sidebar.exportLogs.error": "Failed to export logs: {error}",
   "sidebar.newTask": "New task",
-
-  // Settings
   "settings.title": "Settings",
   "settings.breadcrumbLabel": "Settings path",
   "settings.subtitle":
@@ -4124,7 +3630,6 @@ const enUS: Record<string, string> = {
   "settings.memory.workspaceMemory": "Workspace Memory",
   "settings.memoryDescription":
     "Save and reuse long-term context in workspaces. Applies to new sessions and may increase model requests and token costs.",
-  "settings.memory.viewer.disabled": "Enable Workspace Memory to view saved memories.",
   "settings.memory.viewer.remoteUnavailable":
     "Memory details for remote devices are not available yet.",
   "settings.memory.viewer.localOnly":
@@ -6163,7 +5668,6 @@ const enUS: Record<string, string> = {
   "settings.plugins.marketplacePlugins.install": "Install",
   "settings.plugins.marketplacePlugins.installed": "Installed",
   "settings.plugins.marketplace.searchPlaceholder": "Search Plugins, Skills, MCPs...",
-  "settings.plugins.marketplace.recommendTitle": "Recommend",
   "settings.plugins.marketplace.claudeCodePlugins": "Claude Code Plugins",
   "settings.plugins.marketplace.catalogLoading": "Loading plugins…",
   "settings.plugins.marketplace.sourceInfo.label": "Discover source information",
@@ -6385,7 +5889,6 @@ const enUS: Record<string, string> = {
   "settings.commands.import.resultList": "Command results",
   "settings.commands.import.resultEmpty": "No command results were returned.",
   "settings.commands.import.finish": "Done",
-
   "settings.hooks.review.trust": "Trust",
   "settings.hooks.review.notice":
     "Hooks can run outside of the sandbox so we ask you to review any recently installed or modified hooks",
@@ -6605,8 +6108,6 @@ const enUS: Record<string, string> = {
   "onboarding.finish.summary.agentsFile": "AGENTS.md",
   "onboarding.finish.summary.settings.detail":
     "Imported {imported}, skipped {skipped}, failed {failed}.",
-
-  // Chat
   "chat.empty.title": "Start a Conversation",
   "chat.empty.description": "Start a new task in {workspace}",
   "chat.empty.description.beforeWorkspace": "Start a new task in",
@@ -6969,7 +6470,6 @@ const enUS: Record<string, string> = {
   "chat.modelSwitch.contextWindowGuard.stillTooLarge":
     "After compression, the context used by this conversation is still larger than the target model's available context after reserving maximum output. Model switching was canceled.",
   "chat.toolbar.mode.label": "Switch mode",
-  // CUA composer entry button
   "chat.toolbar.computerUse.label": "Computer Use",
   "chat.toolbar.computerUse.tooltip.idle":
     "Computer Use is idle — it will start automatically on first use",
@@ -7232,7 +6732,6 @@ const enUS: Record<string, string> = {
     "{count} more subagents · list everyone in the run pane",
   "chat.toolCall.workflow.timeline.roster.door.list": "{count} more subagents · list them here",
   "chat.toolCall.workflow.timeline.roster.door.fold": "{count} more subagents · fold",
-  // 门后名单末尾的那一行：被淘汰的子代理没有行，差额在这里说明（本仓的轻量 intl 无 ICU 复数）。
   "chat.toolCall.workflow.timeline.roster.unlisted.one": "1 more subagent not listed",
   "chat.toolCall.workflow.timeline.roster.unlisted.many": "{count} more subagents not listed",
   "chat.toolCall.workflow.timeline.ledge.earlier": "{count} earlier phase(s), scrolled out of view",
@@ -7259,7 +6758,6 @@ const enUS: Record<string, string> = {
   "chat.toolCall.workflow.card.artifacts": "{count} artifacts",
   "chat.toolCall.workflow.digest.question": "{count} question",
   "chat.toolCall.workflow.digest.questions": "{count} questions",
-  // ── Holes (docs/dynamic-workflow/presentation.md "Holes on the timeline", transcript-and-notifications.md "The hole row's live state") ──
   "chat.toolCall.workflow.digest.hole": "{count} hole to fill",
   "chat.toolCall.workflow.digest.holes": "{count} holes to fill",
   "chat.toolCall.workflow.card.hole": "{count} hole",
@@ -7268,7 +6766,6 @@ const enUS: Record<string, string> = {
   "chat.toolCall.workflow.hole.head.title": "Hole “{name}” · filled by the agent · {time}",
   "chat.toolCall.workflow.hole.head.title.untimed": "Hole “{name}” · filled by the agent",
   "chat.toolCall.workflow.hole.open": "Open the fill of “{name}”",
-  // Kind words of the FillWorkflowHole row (same table as CreateWorkflow / AmendWorkflow).
   "chat.toolCall.workflow.hole.writing": "Filling hole",
   "chat.toolCall.workflow.hole.revising": "Revising hole fill",
   "chat.toolCall.workflow.hole.draft": "Hole draft",
@@ -7276,7 +6773,6 @@ const enUS: Record<string, string> = {
   "chat.toolCall.workflow.hole.ran": "Hole fill",
   "chat.toolCall.workflow.hole.filled": "Hole filled",
   "chat.toolCall.workflow.hole.phasesAdded": "{count} phases",
-  // The notification row's expanded body.
   "chat.toolCall.workflow.hole.stands.between":
     "The hole stands after “{before}” and before “{after}”;",
   "chat.toolCall.workflow.hole.stands.after": "The hole stands after “{before}”;",
@@ -7286,14 +6782,11 @@ const enUS: Record<string, string> = {
   "chat.backgroundResult.workflow.hole.waiting": "Workflow waiting for code",
   "chat.backgroundResult.workflow.hole.filled": "Hole filled",
   "chat.backgroundResult.workflow.hole.left": "Workflow left a hole",
-  // The run pane.
   "chat.toolCall.workflow.run.hole.waitingFor": "Waiting for the agent to fill it",
   "chat.toolCall.workflow.run.hole.filledAt": "Filled · {time}",
-  // The confirmation window.
   "chat.permission.workflow.hole.title": "Fill this hole?",
   "chat.permission.workflow.holes.label": "Holes",
   "chat.permission.workflow.holes.note": "The run pauses at a hole until the agent fills it.",
-  // The sidebar run line.
   "taskList.workflowRun.holeWaiting": "{name} · waiting",
   "chat.toolCall.workflow.digest.showAgents": "Show subagents",
   "chat.toolCall.workflow.digest.hideAgents": "Hide subagents",
@@ -7314,9 +6807,6 @@ const enUS: Record<string, string> = {
   "chat.workflowLaunch.settings.sessionModel": "session model",
   "chat.workflowLaunch.settings.defaultLimit": "default",
   "chat.workflowLaunch.settings.defaultLimitValue": "default {n}",
-  // ── 可复用工作流（docs/dynamic-workflow/launch.md）：SaveWorkflow / ListSavedWorkflows
-  // 的聊天卡。overwrite 这个词由保存确认窗共用——同一次保存在两个面上必须同名，
-  // 照 run 卡复用 chat.toolCall.workflow.run.status.* 词汇表的同一条先例。
   "chat.toolCall.workflow.save.saving": "Saving workflow",
   "chat.toolCall.workflow.save.saved": "Saved workflow",
   "chat.toolCall.workflow.save.overwrite": "overwrite",
@@ -7346,7 +6836,6 @@ const enUS: Record<string, string> = {
   "chat.toolCall.workflow.models.levelsNoDefault": "Thinking levels: {levels}",
   "chat.toolCall.workflow.models.noLevels": "No thinking levels",
   "chat.toolCall.workflow.models.truncated": "Not all models are shown",
-
   "automations.pageTab.ariaLabel": "Automations page",
   "automations.pageTab.automation": "Automations",
   "automations.pageTab.workflow": "Workflows",
@@ -7466,7 +6955,6 @@ const enUS: Record<string, string> = {
   "workflows.hub.reason.read_error": "File could not be read",
   "workflows.hub.time.duration.seconds": "{seconds}s",
   "workflows.hub.time.duration.minutes": "{minutes}m {seconds}s",
-  // ── Observation tool cards  ──
   "chat.toolCall.workflow.getRun.fetching": "Checking workflow status",
   "chat.toolCall.workflow.getRun.runningNodes": "{count} running nodes",
   "chat.toolCall.workflow.getRun.fetched": "Workflow status",
@@ -7553,21 +7041,17 @@ const enUS: Record<string, string> = {
   "chat.backgroundResult.workflow.completed": "Workflow completed",
   "chat.backgroundResult.workflow.errored": "Workflow errored",
   "chat.backgroundResult.workflow.stopped": "Workflow stopped",
-  // run 级停滞通知：run 还在跑，只是没有进展。
   "chat.backgroundResult.workflow.stall": "Workflow waiting on the model",
   "chat.backgroundResult.workflow.stall.body":
     "No model request in this run has succeeded for {minutes} min. It is still running and retrying with backoff; stop it from the run card if you no longer need it.",
   "chat.backgroundResult.workflow.stall.reason": "Retry reason",
   "chat.backgroundResult.workflow.stall.cap": "Max concurrency",
-  // 主代理闲着、run 还欠着决定时的提醒：计数词复用 digest.question(s) / card.hole(s)。
   "chat.backgroundResult.workflow.blocked": "Workflow waiting on the agent",
   "chat.backgroundResult.workflow.blocked.openFor": "open for {minutes} min",
   "chat.backgroundResult.workflow.waiting": "Subagent is waiting for an answer",
   "chat.backgroundResult.workflow.answered": "Subagent question answered",
   "chat.backgroundResult.workflow.asked": "Subagent asked a question",
   "chat.backgroundResult.workflow.artifacts.more": "+{count}",
-  // ── Escalation tool cards ──
-  // escalate：子代理把阻塞问题升级给主代理，停驻等答案。asking 相可能持续很久，措辞要平静。
   "chat.toolCall.workflow.escalate.asking": "Asking the main agent",
   "chat.toolCall.workflow.escalate.asked": "Asked the main agent",
   "chat.toolCall.workflow.escalate.question": "Question",
@@ -7586,7 +7070,6 @@ const enUS: Record<string, string> = {
   "chat.toolCall.workflow.run.status.completed": "Completed",
   "chat.toolCall.workflow.run.status.errored": "Errored",
   "chat.toolCall.workflow.run.status.stopped": "Stopped",
-  // stopped 的原因词，跟在状态词后。
   "chat.toolCall.workflow.run.stopReason.user": "by you",
   "chat.toolCall.workflow.run.stopReason.model": "by the agent",
   "chat.toolCall.workflow.run.stopReason.provider": "model error",
@@ -7601,8 +7084,6 @@ const enUS: Record<string, string> = {
   "chat.toolCall.workflow.run.usage.label": "Usage",
   "chat.toolCall.workflow.run.usage.tokens": "{tokens} tokens",
   "chat.toolCall.workflow.run.usage.value": "{tokens} tokens · {steps} steps",
-  // 实例表撞界后卡与详情页各有的那一句：停的是每一步的**详情**，不是 run，
-  // 它上面那些计数已经把表外的实例算进来了（docs/dynamic-workflow/presentation.md）。
   "chat.toolCall.workflow.run.truncated": "Details shown for {shown} of {total} steps",
   "chat.toolCall.workflow.run.cancel": "Stop run",
   "chat.toolCall.workflow.run.cancelling": "Stopping…",
@@ -7635,10 +7116,6 @@ const enUS: Record<string, string> = {
   "chat.toolCall.workflow.run.resume": "Resume run",
   "chat.toolCall.workflow.run.resumeHint":
     "Continue from where it stopped: finished steps are reused, interrupted steps run again.",
-  // 「配置」弹层（docs/dynamic-workflow/presentation.md「The settings popover」）：改子代理模型与最大并发数，
-  // 应用即一次 GUI 修订（新 run 接着跑，旧 run 停下，已完成的步骤作缓存带过去）。
-  // 完成卡与 run 侧板上的「保存 / 再次运行」（docs/dynamic-workflow/transcript-and-notifications.md
-  // 「Saving the run, and running it again」）。两条路：交给 ZCode 提炼，或按原样直接写下去。
   "chat.toolCall.workflow.saveRun.action": "Save",
   "chat.toolCall.workflow.saveRun.runAgain": "Run again",
   "chat.toolCall.workflow.saveRun.starting": "Starting…",
@@ -7702,7 +7179,6 @@ const enUS: Record<string, string> = {
     "Continues as a new run with these settings; finished steps are kept.",
   "chat.toolCall.workflow.run.settings.consequence.errored":
     "Retries as a new run with these settings; finished steps are kept.",
-  // 只改并发上限、而且运行正在跑：就地生效（docs/dynamic-workflow/concurrency.md）。
   "chat.toolCall.workflow.run.settings.consequence.concurrencyLive":
     "Applies to this run right away; no new run is started.",
   "chat.toolCall.workflow.run.settings.apply": "Apply",
@@ -7753,8 +7229,6 @@ const enUS: Record<string, string> = {
   "chat.toolCall.workflow.run.artifacts.previousVersion": "Previous version",
   "chat.toolCall.workflow.run.artifacts.nextVersion": "Next version",
   "chat.toolCall.workflow.run.artifacts.open": "Open artifact",
-  // 动作。「下载」（存到用户挑的位置）仍缺席；「作为文件打开」
-  // 落的是宿主 ~/.zcode/tmp 下的副本，不是用户挑的位置。
   "chat.toolCall.workflow.run.artifacts.reveal": "Reveal in workspace",
   "chat.toolCall.workflow.run.artifacts.copy": "Copy",
   "chat.toolCall.workflow.run.artifacts.copied": "Copied",
@@ -7777,8 +7251,6 @@ const enUS: Record<string, string> = {
   "chat.toolCall.workflow.run.artifacts.preset.otherColumn": "Other",
   "chat.toolCall.workflow.run.artifacts.preset.empty": "No data yet",
   "chat.toolCall.workflow.run.artifacts.preset.items": "{count} items",
-  // 待答问题区（升级问答）：actor 停驻在自己那次 ask 里等
-  // 主代理回话。只读——应答者是主代理，不是用户，所以文案不能读起来像在请用户作答。
   "chat.toolCall.workflow.run.questions.title": "Waiting on an answer",
   "chat.toolCall.workflow.run.graph.unavailable":
     "The workflow graph is not in this conversation's visible history.",
@@ -7832,7 +7304,6 @@ const enUS: Record<string, string> = {
   "chat.toolCall.workflow.run.event.nodeSettledCached": "Settled · {outcome} (cached)",
   "chat.toolCall.workflow.run.event.usageUpdated": "Usage updated",
   "chat.toolCall.workflow.run.event.log": "Log",
-  // amend-resume: the first workspace write closed the predecessor cache; later steps run live.
   "chat.toolCall.workflow.run.event.importCacheClosed": "Cache closed by a workspace write",
   "chat.toolCall.workflow.run.event.report": "Reported",
   "chat.toolCall.workflow.run.event.phaseEntered": "Entered phase",
@@ -7845,13 +7316,11 @@ const enUS: Record<string, string> = {
     "Waiting for provider ({reason}) · retry in {seconds}s",
   "chat.toolCall.workflow.run.event.nodeExecuting": "Request sent",
   "chat.toolCall.workflow.run.event.concurrencyChanged": "Concurrency {previous} → {next}",
-  // 上一条是治理器在压共享桶；这一条是用户改了这次 run 自己的上限（就地生效，不另起一次运行）。
   "chat.toolCall.workflow.run.event.runCapsChanged": "Concurrency limit {previous} → {next}",
   "chat.toolCall.workflow.run.throttle.reason.rateLimited": "rate limited",
   "chat.toolCall.workflow.run.throttle.reason.overloaded": "overloaded",
   "chat.toolCall.workflow.run.throttle.reason.offpeak": "off-peak queue",
   "chat.toolCall.workflow.run.throttle.reason.transient": "transient error",
-  // 芯片上的数是一条界（min(共享 cap, 本 run 的 limit)），不是此刻在跑的个数。
   "chat.toolCall.workflow.run.concurrency.label": "Max concurrency {cap}",
   "chat.toolCall.workflow.run.concurrency.cooldown": "cooling down until {time}",
   "chat.toolCall.workflow.run.subagentModel.label": "Subagents {model}",
@@ -8035,7 +7504,6 @@ const enUS: Record<string, string> = {
   "chat.slash.emptyUnavailable":
     "No slash commands have been broadcast for the current ZCode Agent session",
   "chat.slash.emptyResults": "No matching slash commands",
-  // Errors
   "chat.error.connectionLost": "Connection to agent lost",
   "chat.error.runtimeRecycledReconnectFailed":
     "The ZCode agent runtime was recycled and reconnecting failed",
@@ -8061,11 +7529,8 @@ const enUS: Record<string, string> = {
   "chat.error.sendFailed": "Failed to send. Try again later.",
   "chat.error.modelSettings": "Model settings",
   "chat.error.setModels": "Set",
-
   "chat.quota.personal.low": "Plan quota: {percent} left.",
   "chat.quota.personal.exhausted": "Plan quota exhausted.",
-
-  // Start Plan per-bucket quota reminders
   "chat.quota.startPlan.bucketDailyLow":
     "{model} has {percent} of its daily quota remaining ({remaining} tokens).",
   "chat.quota.startPlan.bucketActivityLow":
@@ -8099,8 +7564,6 @@ const enUS: Record<string, string> = {
   "chat.quota.action.switchModel": "Switch model",
   "chat.quota.action.switchProvider": "Switch provider",
   "chat.quota.action.refresh": "Refresh quota",
-
-  // Permissions
   "chat.permission.title": "Permission required",
   "chat.permission.awaitingApproval": "Awaiting approval",
   "chat.permission.approve": "Allow",
@@ -8142,11 +7605,7 @@ const enUS: Record<string, string> = {
   "chat.permission.workflow.amends.scriptUnchanged": "script unchanged",
   "chat.permission.workflow.maxConcurrency": "At most {count} subagents at once",
   "chat.permission.workflow.subagentModel": "Subagents run on {model}",
-  // 脚本给某些子代理点名了模型时（docs/dynamic-workflow/launch.md「Models the script names」）：那些
-  // 名字不列（作者模型的选择），这一句只改口「默认」——它不再替每一个子代理说话。
   "chat.permission.workflow.subagentModelDefault": "By default, subagents run on {model}",
-  // 确认窗里可调的两句（docs/dynamic-workflow/presentation.md「The confirmation window」）：句中的值
-  // 就是控件，所以句子被拆成控件前后的两截；改过的那一行句尾多一截「· 原为 X ↺」。
   "chat.permission.workflow.settings.model.lead": "Subagents run on",
   "chat.permission.workflow.settings.model.noCatalog": "Subagents stay on the session model",
   "chat.permission.workflow.settings.model.noCatalogReason": "this agent has no model catalog",
@@ -8158,14 +7617,9 @@ const enUS: Record<string, string> = {
   "chat.permission.workflow.settings.limit.none": "no limit of its own",
   "chat.permission.workflow.settings.was": "was {value}",
   "chat.permission.workflow.settings.reset": "Back to the proposed value",
-  // 改过设置后前两个选项换描述（docs/dynamic-workflow/launch.md「The options」）：会话免确认只管
-  // 「以后不再问」，调整只随这一次应答走。
   "chat.permission.workflow.allowOnce.adjusted": "Run once with the adjusted settings",
   "chat.permission.workflow.allowForSession.adjusted":
     "This run with the adjusted settings; later runs are not asked and carry their own",
-  // ── 可复用工作流（docs/dynamic-workflow/launch.md）──
-  // saved 来源徽标（运行确认窗）：只说明脚本来自哪个文件、带了什么实参。
-  // 它不表达任何信任——保存不产生信任，已保存的工作流照样过完整的运行确认。
   "chat.permission.workflow.saved.badge": "Saved workflow",
   "chat.permission.workflow.saved.scope.project": "project",
   "chat.permission.workflow.saved.args": "Arguments",
@@ -8196,8 +7650,6 @@ const enUS: Record<string, string> = {
   "chat.cuaPermission.openScreenRecording": "Open Screen Recording",
   "chat.cuaPermission.opening": "Opening...",
   "chat.cuaPermission.openFailed": "Could not open CUA permissions: {error}",
-
-  // Elicitation
   "chat.elicitation.title": "Input required",
   "chat.elicitation.keyboardHint": "Use Tab / arrow keys to choose, then Enter or Space to select",
   "chat.elicitation.customAnswer": "Custom answer",
@@ -8238,8 +7690,6 @@ const enUS: Record<string, string> = {
   "chat.permission.fileChange.addMany": "Creates {count} files",
   "chat.permission.fileChange.updateMany": "Updates {count} files",
   "chat.permission.fileChange.mixedMany": "Update {count} files",
-
-  // Modes
   "mode.default": "Default",
   "mode.plan": "Plan",
   "mode.acceptEdits": "Accept edits",
@@ -8291,8 +7741,6 @@ const enUS: Record<string, string> = {
   "planTool.panel.syncing": "Syncing plan…",
   "planTool.guidance.enterMode": "Entered plan mode",
   "chat.permission.switchMode.placeholder": "Implementation plan",
-
-  // ZCode Agent
   "zcode.unavailable": "AI agent not available",
   "zcode.initFailed": "Failed to start AI agent",
   "zcode.error.TASK_OWNED_BY_OTHER_HOST": "This task is already running in another connected view.",
@@ -8338,15 +7786,11 @@ const enUS: Record<string, string> = {
     "The upstream service is temporarily unavailable. Please try again later.",
   "zcode.error.providerBusiness.429":
     "You're sending requests too quickly. Please try again later.",
-
-  // Debug info bar
   "debugInfo.taskId": "Task ID",
   "debugInfo.traceId": "Trace ID",
   "debugInfo.sessionId": "Session ID",
   "debugInfo.provider": "Provider",
   "debugInfo.copied": "Copied",
-
-  // Resource manager
   "resourceManager.title": "Resource manager",
   "resourceManager.loading": "Reading resource usage...",
   "resourceManager.unavailable": "Resource manager bridge is unavailable",
@@ -8378,8 +7822,6 @@ const enUS: Record<string, string> = {
   "resourceManager.sampling": "Sampling metrics",
   "resourceManager.column.process": "Process",
   "resourceManager.column.pid": "PID",
-
-  // Feedback
   "feedback.center.title": "Feedback",
   "feedback.center.description": "Describe the issue and track progress after submitting.",
   "feedback.center.submitTitle": "Submit feedback",
@@ -8710,7 +8152,6 @@ const enUS: Record<string, string> = {
   "feedback.submission.logUploadPausedDetail":
     "Logs are required for investigation. Please continue the upload.",
   "feedback.submission.preparingUploadDetail": "Preparing upload",
-  // Forms
   "forms.labels.name": "Name",
   "forms.labels.description": "Description",
   "forms.labels.color": "Color",
@@ -8729,7 +8170,6 @@ const enUS: Record<string, string> = {
   "forms.validation.agentDescriptionHint": "Briefly describe the subagent's purpose",
   "forms.validation.agentSystemPromptHint": "Define the subagent's behavior and capabilities",
   "forms.validation.fileExists": "File {fileName} already exists",
-  // ---- Scheduled tasks / Automations ----
   "taskList.cronTaskLabel": "Scheduled task",
   "taskList.offPeakTaskLabel": "Idle-time task",
   "taskList.workflowRun.ariaLabel": "Workflow run {name}: {status}",
@@ -9026,7 +8466,6 @@ const enUS: Record<string, string> = {
   "automations.runs.delete": "Delete run",
   "automations.runs.prevPage": "Previous",
   "automations.runs.nextPage": "Next",
-  // CUA (Computer Use)
   "chat.cuaReadiness.toolsNotLoaded":
     "ZCode Computer Use is still preparing — its tools aren't loaded yet ({count} loaded). Grant the permissions below; tools appear once the helper is ready.",
   "chat.cuaReadiness.toolsPreparing":
@@ -9220,26 +8659,6 @@ const enUS: Record<string, string> = {
     "The Highspeed card has expired. The rest of this turn will continue with the original model.",
   "chat.highspeed.requestFailedFallback":
     "Highspeed is temporarily unavailable. The rest of this turn will continue with the original model.",
-  "globalNotice.highspeed.title": "Highspeed run completed",
-  "globalNotice.highspeed.summary": "{tokens} output tokens · {duration}s",
-  "globalNotice.highspeed.tagline": "Share a Highspeed moment",
-  "globalNotice.highspeed.sidebarTagline": "Share your speedup",
-  "globalNotice.highspeed.share": "Share",
-  "globalNotice.highspeed.view": "View",
-  "globalNotice.highspeed.imageCopied": "Acceleration stats copied",
-  "globalNotice.highspeed.imageCopyFailed": "Could not copy image. Try again.",
-  "globalNotice.highspeed.textCopied": "Share text copied",
-  "globalNotice.highspeed.textCopyFailed": "Could not copy share text. Try again.",
-  "globalNotice.highspeed.copyImage": "Copy image",
-  "globalNotice.highspeed.badge": "ZCode & Coding Plan Exclusive Benefits",
-  "globalNotice.highspeed.standardTaskSpeed": "Standard generation speed",
-  "globalNotice.highspeed.relativeTaskDuration": "Relative generation time",
-  "globalNotice.highspeed.speedSummary": "HighSpeed · {duration}",
-  "globalNotice.highspeed.lessWaiting": "{percent}% less waiting",
-  "globalNotice.highspeed.copySummary":
-    "I used the ZCode Highspeed card and saved {duration}s. Give it a try. Download ZCode https://zcode.z.ai",
-  "globalNotice.highspeed.imageSummary": "{tokens} tokens · {duration}s saved",
-  "globalNotice.highspeed.close": "Close Highspeed share card",
   "remoteSync.title": "Data sync",
   "remoteSync.description": "Sync local configuration to remote devices.",
   "remoteSync.rules.title": "Sync rules",
@@ -9416,7 +8835,105 @@ const enUS: Record<string, string> = {
   "voiceInput.error.audio_limit_exceeded":
     "The recording reached the maximum length. The recognized text was kept.",
   "voiceInput.error.failed": "Speech recognition failed. Try again.",
-  ...requestSecurityMessagesEnUS,
+
+
+
+
+
+  // Common
+  // Extension permissions (docs/plugins/extension-host.md 17.7). The dialog body follows the spec text.
+  // Confirmation after installing from the plugin store, before activation (§17.7).
+
+  // Welcome / Login
+  // 切换链接使用目标区域语言，和当前界面语言相反：给目标区域用户看的入口。
+
+  // App header
+
+  // Directory browser
+
+  // Update ready button
+
+
+  // Workspace
+
+  // SSH dialog
+
+  // Locale switch
+
+  // File tree
+
+  // Terminal
+  // 软门禁（D4）：工作区 Hook 待审核时 composer 图标与浮层
+
+  // Task list
+  // 命令说明沿用 CLI 英文目录；任务菜单名称仍按界面语言展示。
+
+  // Settings
+
+
+  // Chat
+  // CUA composer entry button
+  // 门后名单末尾的那一行：被淘汰的子代理没有行，差额在这里说明（本仓的轻量 intl 无 ICU 复数）。
+  // ── Holes (docs/dynamic-workflow/presentation.md "Holes on the timeline", transcript-and-notifications.md "The hole row's live state") ──
+  // Kind words of the FillWorkflowHole row (same table as CreateWorkflow / AmendWorkflow).
+  // The notification row's expanded body.
+  // The run pane.
+  // The confirmation window.
+  // The sidebar run line.
+  // ── 可复用工作流（docs/dynamic-workflow/launch.md）：SaveWorkflow / ListSavedWorkflows
+  // 的聊天卡。overwrite 这个词由保存确认窗共用——同一次保存在两个面上必须同名，
+  // 照 run 卡复用 chat.toolCall.workflow.run.status.* 词汇表的同一条先例。
+
+  // ── Observation tool cards  ──
+  // run 级停滞通知：run 还在跑，只是没有进展。
+  // 主代理闲着、run 还欠着决定时的提醒：计数词复用 digest.question(s) / card.hole(s)。
+  // ── Escalation tool cards ──
+  // escalate：子代理把阻塞问题升级给主代理，停驻等答案。asking 相可能持续很久，措辞要平静。
+  // stopped 的原因词，跟在状态词后。
+  // 实例表撞界后卡与详情页各有的那一句：停的是每一步的**详情**，不是 run，
+  // 它上面那些计数已经把表外的实例算进来了（docs/dynamic-workflow/presentation.md）。
+  // 「配置」弹层（docs/dynamic-workflow/presentation.md「The settings popover」）：改子代理模型与最大并发数，
+  // 应用即一次 GUI 修订（新 run 接着跑，旧 run 停下，已完成的步骤作缓存带过去）。
+  // 完成卡与 run 侧板上的「保存 / 再次运行」（docs/dynamic-workflow/transcript-and-notifications.md
+  // 「Saving the run, and running it again」）。两条路：交给 ZCode 提炼，或按原样直接写下去。
+  // 只改并发上限、而且运行正在跑：就地生效（docs/dynamic-workflow/concurrency.md）。
+  // 动作。「下载」（存到用户挑的位置）仍缺席；「作为文件打开」
+  // 落的是宿主 ~/.zcode/tmp 下的副本，不是用户挑的位置。
+  // 待答问题区（升级问答）：actor 停驻在自己那次 ask 里等
+  // 主代理回话。只读——应答者是主代理，不是用户，所以文案不能读起来像在请用户作答。
+  // amend-resume: the first workspace write closed the predecessor cache; later steps run live.
+  // 上一条是治理器在压共享桶；这一条是用户改了这次 run 自己的上限（就地生效，不另起一次运行）。
+  // 芯片上的数是一条界（min(共享 cap, 本 run 的 limit)），不是此刻在跑的个数。
+  // Errors
+
+
+  // Start Plan per-bucket quota reminders
+
+  // Permissions
+  // 脚本给某些子代理点名了模型时（docs/dynamic-workflow/launch.md「Models the script names」）：那些
+  // 名字不列（作者模型的选择），这一句只改口「默认」——它不再替每一个子代理说话。
+  // 确认窗里可调的两句（docs/dynamic-workflow/presentation.md「The confirmation window」）：句中的值
+  // 就是控件，所以句子被拆成控件前后的两截；改过的那一行句尾多一截「· 原为 X ↺」。
+  // 改过设置后前两个选项换描述（docs/dynamic-workflow/launch.md「The options」）：会话免确认只管
+  // 「以后不再问」，调整只随这一次应答走。
+  // ── 可复用工作流（docs/dynamic-workflow/launch.md）──
+  // saved 来源徽标（运行确认窗）：只说明脚本来自哪个文件、带了什么实参。
+  // 它不表达任何信任——保存不产生信任，已保存的工作流照样过完整的运行确认。
+
+  // Elicitation
+
+  // Modes
+
+  // ZCode Agent
+
+  // Debug info bar
+
+  // Resource manager
+
+  // Feedback
+  // Forms
+  // ---- Scheduled tasks / Automations ----
+  // CUA (Computer Use)
 };
 
 export default enUS;

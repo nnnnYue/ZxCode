@@ -4,7 +4,7 @@ import {
   validateModelSelectionOptions,
   type ModelSelectionView,
 } from "@zcode/provider";
-import { ZCODE_MODEL_REASONING_SEPARATOR } from "@zcode/shared";
+import { ZXCODE_MODEL_REASONING_SEPARATOR } from "@zcode/shared";
 import {
   SessionControlError,
   type AccessGrant,
@@ -190,7 +190,7 @@ function catalogMatches(view: ModelSelectionView, reference: string) {
  */
 function splitReasoningLevel(text: string): { reference: string; level?: string } {
   const searchFrom = text.indexOf("/") + 1;
-  const index = text.indexOf(ZCODE_MODEL_REASONING_SEPARATOR, searchFrom);
+  const index = text.indexOf(ZXCODE_MODEL_REASONING_SEPARATOR, searchFrom);
   if (index <= searchFrom || index >= text.length - 1) return { reference: text };
   return { reference: text.slice(0, index), level: text.slice(index + 1) };
 }

@@ -3,12 +3,16 @@ import { dirname, join } from "node:path";
 import { homedir } from "node:os";
 import type {
   AppSettings,
+  CustomModelRequestHeaderEntry,
   ProviderFamilyDomain,
   ProviderFamilyConnectionSelectionSettings,
 } from "@zcode/shared";
 import {
   appSettingsPatchSchema,
   appSettingsSchema,
+  buildModelRequestDefaultHeaders,
+  listModelRequestDefaultHeaderEntries,
+  ZXCODE_APP_VERSION_ENV,
   DATA_BASE_DIR_MIGRATION_CORRUPT_ERROR_CODE,
   DATA_BASE_DIR_MIGRATION_SYMLINK_ERROR_CODE,
   DATA_BASE_DIR_MIGRATION_UNVERIFIED_ERROR_CODE,
@@ -30,6 +34,7 @@ import {
   validateDataBaseDirTarget,
   verifyDataDirectoryMigrationOnStartup,
 } from "#src/paths.js";
+import { resolveRuntimeZCodeEndpointOrigin } from "@zcode/shared";
 import { isEffectiveDevelopmentNodeEnv } from "../runtime-tools/nodeEnv.js";
 import { maybeThrowInjectedFsFault } from "../fs/fsFaultInjection.js";
 import {
@@ -61,17 +66,22 @@ const debugLog = (...args: unknown[]) => {
 };
 
 function resolveUserHomeDir() {
-  // 独立桌面 Dev 实例已设置自己的 home，设置服务却仍写真实 HOME，
+  // 独立桌面 Dev/E2E 实例已设置自己的 home，设置服务却仍写真实 HOME，
   // 导致启动迁移和外观操作污染其他实例。与 Electron 的显式 home 覆盖保持一致。
+  // Bugfix：desktop（desktopRuntimeEnv.ts）与 E2E（wdio.conf.ts）设置的都是
+  // ZXCODE_DESKTOP_HOME_DIR（带 X），这里读旧名 ZCODE_ 前缀导致隔离从未生效。
   const envHome =
-    process.env.ZCODE_DESKTOP_HOME_DIR?.trim() ||
+    process.env.ZXCODE_DESKTOP_HOME_DIR?.trim() ||
     process.env.HOME?.trim() ||
     process.env.USERPROFILE?.trim();
   return envHome && envHome.length > 0 ? envHome : homedir();
 }
 
 function bootstrapSettingsFile(): string {
-  return join(resolveUserHomeDir(), ".zcode", "v2", "setting.json");
+  // Bugfix：rebrand 残留——曾写成 .zcode，fork 设置被写进上游官方 ZCode.app 的
+  // ~/.zcode/v2/setting.json（两端互相覆盖）；desktop main bootstrap 一直读 .zxcode，
+  // 本处必须与其一致（desktopDataBaseDirBootstrap.ts）。锚定 homedir，不随 dataBaseDir 走。
+  return join(resolveUserHomeDir(), ".zxcode", "v2", "setting.json");
 }
 
 export function verifyConfiguredDataDirectoryMigrationOnStartup(
@@ -527,6 +537,23 @@ export function createSettingServiceWithMigrations(dependencies: SettingServiceD
       await migrateDataBaseDir(newDir);
     },
 
+    async getModelRequestHeaderDefaults(): Promise<CustomModelRequestHeaderEntry[]> {
+      // 设置页预填值必须与 agent 实际发送的默认头一致（specs/custom-request-headers.md）：
+      // 版本号取 host env 的 ZXCODE_APP_VERSION（desktopRuntimeEnv 显式下发，agent 子进程继承同值）；
+      // origin 与 spawn 时 buildAgentEndpointOriginEnv 同语义（含 zcodeEndpointOrigin 设置覆盖）；
+      // X-Title 按桌面 host spawn 形态（app-server/agent-server）固定为 electron。
+      const current = await this.get();
+      return listModelRequestDefaultHeaderEntries(
+        buildModelRequestDefaultHeaders({
+          appVersion: process.env[ZXCODE_APP_VERSION_ENV],
+          endpointOrigin: resolveRuntimeZCodeEndpointOrigin(process.env, {
+            overrideOrigin: current.zcodeEndpointOrigin,
+          }),
+          sourceTitle: "electron",
+        }),
+      );
+    },
+
     async getUserInstructions(): Promise<{ content: string; filePath: string }> {
       // 读取等待已接纳的写入排空：保存后立即重开分区时不能把旧内容当基线。
       await userInstructionsWriteQueue;
@@ -557,7 +584,7 @@ export function createSettingServiceWithMigrations(dependencies: SettingServiceD
       }
       await enqueueUserInstructionsWrite(async () => {
         // 修复原因（评审 CR-01 回归）：acquireFileLock 以不带 recursive 的 mkdir(lockFile)
-        // 创建锁文件，父目录 ~/.zcode 不存在时会 ENOENT 抛出——建目录必须发生在取锁之前，
+        // 创建锁文件，父目录不存在时会 ENOENT 抛出——建目录必须发生在取锁之前，
         // 否则首次保存（目录尚不存在）永远失败。
         maybeThrowInjectedFsFault({ operation: "mkdir", path: dirname(userInstructionsFile) });
         await mkdir(dirname(userInstructionsFile), { recursive: true });

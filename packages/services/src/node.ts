@@ -1339,6 +1339,13 @@ export function createLocalServices(options: {
       activities: readonly import("@zcode/shared").ManagedWorktreeActivity[],
     ): void;
   };
+  /**
+   * 阻止退出的事项变化（docs/git/worktree.md §6.4）；桌面 Host 转发给 main 汇总确认。
+   * 与 worktreeActivityReporter 同源：由同一份 activity 清单按类型计数派生。
+   */
+  quitBlockerReporter?: {
+    onQuitBlockersChanged(blockers: import("@zcode/shared").HostQuitBlocker[]): void;
+  };
   /** workspace 文件搜索默认使用内置过滤器；后续规则来源只需在 Host 装配时注入最终实现。 */
   workspaceFileSearchFilter?: WorkspaceFileSearchFilter;
   forwardSessionMessageSendRequested?: (
@@ -2543,8 +2550,20 @@ export function createLocalServices(options: {
         return await zcodeAgentService.queryCommandResult(target);
       },
     },
-    reportActivity: (activities) =>
-      options?.worktreeActivityReporter?.onDidChangeWorktreeActivities(activities),
+    reportActivity: (activities) => {
+      options?.worktreeActivityReporter?.onDidChangeWorktreeActivities(activities);
+      // 同一清单按类型计数派生 quit blockers（fork Host 合同）：kind 顺序固定，保证事件稳定可比。
+      const counts = new Map<import("@zcode/shared").ManagedWorktreeActivity["kind"], number>();
+      for (const activity of activities) {
+        counts.set(activity.kind, (counts.get(activity.kind) ?? 0) + 1);
+      }
+      const blockers: import("@zcode/shared").HostQuitBlocker[] = [];
+      for (const kind of ["worktree-creating", "worktree-removing"] as const) {
+        const count = counts.get(kind);
+        if (count && count > 0) blockers.push({ kind, count });
+      }
+      options?.quitBlockerReporter?.onQuitBlockersChanged(blockers);
+    },
     afterChange: publishProjectChange,
   });
   // task wrapper 由 ZxCode task service adapter 提供；核心 session 状态由 ZxCode agent server 维护。

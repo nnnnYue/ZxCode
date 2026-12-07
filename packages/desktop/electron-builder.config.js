@@ -1,15 +1,11 @@
 /* eslint-disable max-lines -- Electron Builder config keeps related packaging hooks together so build order stays explicit. */
 import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { readdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { createRequire } from "node:module";
 import { HELPER_APP_NAME } from "@zcode/zcode-cua/broker/helperConstants";
 import { runCommand, runCommandAndReadStdout } from "../../scripts/spawn-command.mjs";
-import {
-  verifyRuntimeHostPe,
-  windowsUpdateSignatureFilename,
-} from "../../scripts/build-windows-runtime-host.mjs";
 import { loadBuiltinProviderConfig } from "../../scripts/builtin-provider-config.mjs";
 import { noticesFileName, stageElectronNotices } from "../../scripts/third-party-notices.mjs";
 import { resolveNativeSearchReleasePlan } from "../../scripts/native-search-tools-config.mjs";
@@ -89,7 +85,6 @@ const shouldPackageComputerUseHelper = isRealComputerUseProducerInstalled({ desk
 const HELPER_FILENAME = "zcode-browser-import-helper.exe";
 // 预装工具的 Windows 入口 shim 会被复制到用户的预装 bin 目录，由 Agent 直接运行，必须与 App 同一签名。
 const PREINSTALLED_ENTRY_SHIM = "preinstalled-entry-shim/zcode-preinstalled-entry-shim.exe";
-const WINDOWS_UPDATE_SIGNATURE = `windows-update-signature/${windowsUpdateSignatureFilename}`;
 const BROWSER_IMPORT_HELPER = `browser-import/${HELPER_FILENAME}`;
 const runtimeModuleLookupRoots = [
   desktopPackageRoot,
@@ -776,18 +771,10 @@ export default {
       await runTimedAsync("afterPack:writeWindowsInstallManifest", () =>
         writeWindowsInstallManifest(context),
       );
-      // extraResources 跳过缺失源文件时仍可能打包成功；缺失或架构不符的验签器会阻止所有更新。
-      await runTimedAsync("afterPack:assertWindowsUpdateSignature", async () => {
-        const helperPath = resolve(context.appOutDir, "resources", WINDOWS_UPDATE_SIGNATURE);
-        verifyRuntimeHostPe(await readFile(helperPath), actualWindowsTarget.arch);
-      });
       // 普通打包没有 APP_DIR_* 宏；makensis 前落盘按架构的 helper define（见函数注释）。
       await writeInstallerProcessHelperDefine(context, actualWindowsTarget.arch);
       signWindowsHelper(context, "tools/runtime-host/zcode-runtime-host.exe");
       signWindowsHelper(context, "tools/runtime-host/zcode-installer-process-helper.exe");
-      runTimedSync("afterPack:signWindowsUpdateSignature", () =>
-        signWindowsHelper(context, WINDOWS_UPDATE_SIGNATURE),
-      );
     }
     if (shouldPackageWindowsBrowserImportHelper) {
       runTimedSync("afterPack:signWindowsBrowserImportHelper", () =>
@@ -823,9 +810,6 @@ export default {
     if (context.electronPlatformName === "win32") {
       assertSignedWindowsHelper(context, "tools/runtime-host/zcode-runtime-host.exe");
       assertSignedWindowsHelper(context, "tools/runtime-host/zcode-installer-process-helper.exe");
-      runTimedSync("afterSign:assertSignedWindowsUpdateSignature", () =>
-        assertSignedWindowsHelper(context, WINDOWS_UPDATE_SIGNATURE),
-      );
       runTimedSync("afterSign:assertSignedPreinstalledEntryShim", () =>
         assertSignedWindowsHelper(context, PREINSTALLED_ENTRY_SHIM),
       );
@@ -849,10 +833,6 @@ export default {
           {
             from: `bundled-tools/${targetPlatform.key}/runtime-host/zcode-installer-process-helper.exe`,
             to: "tools/runtime-host/zcode-installer-process-helper.exe",
-          },
-          {
-            from: `bundled-tools/${targetPlatform.key}/runtime-host/${windowsUpdateSignatureFilename}`,
-            to: WINDOWS_UPDATE_SIGNATURE,
           },
         ]
       : []),
@@ -882,12 +862,6 @@ export default {
       from: "resources/chrome-extension",
       to: "chrome-extension",
       filter: ["**/*"],
-    },
-    {
-      // 正式包不能依赖仓库目录读取内置兜底配置。
-      // 显式放入 resources/config，与主进程的 process.resourcesPath 解析保持一致。
-      from: resolve(workspaceRoot, "config/default.json"),
-      to: "config/default.json",
     },
     {
       // Provider Registry 的 ZxCode Built-in Config 是静态 Provider/Model 事实的唯一内置来源。

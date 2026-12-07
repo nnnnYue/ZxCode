@@ -136,6 +136,12 @@ export function createManagedWorktreeRouter(options: {
     },
     onDidChangeCreations: changeEmitter.event,
     onDidSettleCreation: settleEmitter.event,
+    // fork 基线的按项目管理方法（侧栏弹窗固定从 base services 读取）：弹窗只传 projectId，
+    // router 没有 projectId → 设备的映射，交给本机服务按项目 roots 判定；非本机项目按
+    // "project.not-found" / "not-managed" 拒绝，远端设备的 worktree 仍走设置页的 inventory。
+    listWorktrees: (params) => options.local.listWorktrees(params),
+    removeWorktree: (params) => options.local.removeWorktree(params),
+    pruneWorktrees: (params) => options.local.pruneWorktrees(params),
     async listStartRefs(params) {
       return await requireServiceOf(params.workspaceIdentity).listStartRefs(params);
     },

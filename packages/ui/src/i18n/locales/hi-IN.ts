@@ -107,57 +107,6 @@ const hiIN: Record<string, string> = {
   "preview.image.copied": "इमेज कॉपी हो गई",
   "preview.image.copyFailed": "इमेज कॉपी नहीं हो सकी। क्लिपबोर्ड की अनुमति जाँचें और फिर कोशिश करें।",
   "archives.nav": "आर्काइव प्रबंधन",
-  "conversationShare.manage.nav": "शेयर किए गए लिंक",
-  "conversationShare.manage.loginTitle": "अपने शेयर किए गए लिंक प्रबंधित करने के लिए लॉगिन करें",
-  "conversationShare.manage.loginDescription": "उसी खाते से लॉगिन करें जिससे आपने शेयर लिंक बनाए थे।",
-  "conversationShare.manage.login": "लॉगिन करें",
-  "conversationShare.manage.loading": "लोड हो रहा है...",
-  "conversationShare.manage.loadFailed": "आपके शेयर किए गए लिंक लोड नहीं हो सके।",
-  "conversationShare.manage.retry": "फिर कोशिश करें",
-  "conversationShare.manage.emptyTitle": "कोई सक्रिय शेयर लिंक नहीं है",
-  "conversationShare.manage.emptyDescription":
-    "आप जो बातचीत शेयर करते हैं, वह यहाँ दिखती है। जिन शेयर लिंक की समय सीमा समाप्त हो चुकी है, वे यहाँ नहीं दिखते।",
-  "conversationShare.manage.statusActive": "सक्रिय",
-  "conversationShare.manage.statusRevoked": "बंद",
-  "conversationShare.manage.visibilityPrivate": "सिर्फ़ मैं",
-  "conversationShare.manage.visibilityLink": "कोई भी जिसके पास लिंक है",
-  "conversationShare.manage.importReadonly": "सिर्फ़ देखें",
-  "conversationShare.manage.importImportable": "इम्पोर्ट करें और जारी रखें",
-  "conversationShare.manage.remainingDay": "1 दिन बाकी",
-  "conversationShare.manage.remainingDays": "{count} दिन बाकी",
-  "conversationShare.manage.remainingHour": "1 घंटा बाकी",
-  "conversationShare.manage.remainingHours": "{count} घंटे बाकी",
-  "conversationShare.manage.remainingLessThanHour": "1 घंटे से कम बाकी",
-  "conversationShare.manage.createdAt": "बनाया गया: {time}",
-  "conversationShare.manage.expiresAt": "समय सीमा: {time}",
-  "conversationShare.manage.openConversation": "बातचीत पर जाएँ",
-  "conversationShare.manage.copyLink": "लिंक कॉपी करें",
-  "conversationShare.manage.copied": "कॉपी हो गया",
-  "conversationShare.manage.open": "शेयर पेज खोलें",
-  "conversationShare.manage.more": "और विकल्प",
-  "conversationShare.manage.revoke": "शेयर करना बंद करें",
-  "conversationShare.manage.restore": "शेयर करना फिर शुरू करें",
-  "conversationShare.manage.remove": "हटाएँ",
-  "conversationShare.manage.loadMore": "और लोड करें",
-  "conversationShare.manage.loadingMore": "लोड हो रहा है...",
-  "conversationShare.manage.loadMoreFailed": "और लिंक लोड नहीं हो सके। फिर कोशिश करें।",
-  "conversationShare.manage.cancel": "रद्द करें",
-  "conversationShare.manage.revokeTitle": "इसे शेयर करना बंद करें?",
-  "conversationShare.manage.revokeDescription":
-    "लिंक तुरंत काम करना बंद कर देगा। आप बाद में इसे फिर चालू कर सकते हैं। पहले से खुले पेजों के डाउनलोड लिंक कुछ ही देर में काम करना बंद कर देंगे। इम्पोर्ट की गई कॉपियों पर असर नहीं पड़ेगा।",
-  "conversationShare.manage.revokeDescriptionNoArtifactAccess":
-    "लिंक तुरंत काम करना बंद कर देगा। आप बाद में इसे फिर चालू कर सकते हैं। इम्पोर्ट की गई कॉपियों पर असर नहीं पड़ेगा।",
-  "conversationShare.manage.revokeDescriptionWithArtifactTtl":
-    "लिंक तुरंत काम करना बंद कर देगा। आप बाद में इसे फिर चालू कर सकते हैं। जिन लोगों ने यह शेयर पहले ही खोल लिया है, वे अधिकतम {minutes} मिनट तक इसके अटैचमेंट डाउनलोड कर सकते हैं। इम्पोर्ट की गई कॉपियों पर असर नहीं पड़ेगा।",
-  "conversationShare.manage.removeTitle": "यह शेयर लिंक हटाएँ?",
-  "conversationShare.manage.removeDescription":
-    "लिंक हमेशा के लिए काम करना बंद कर देगा और शेयर की गई सामग्री हटा दी जाएगी। यह कार्रवाई वापस नहीं ली जा सकती।",
-  "conversationShare.manage.removeDescriptionWithArtifactTtl":
-    "लिंक हमेशा के लिए काम करना बंद कर देगा और शेयर की गई सामग्री हटा दी जाएगी। यह कार्रवाई वापस नहीं ली जा सकती। जिन लोगों ने यह शेयर पहले ही खोल लिया है, वे अधिकतम {minutes} मिनट तक इसके अटैचमेंट डाउनलोड कर सकते हैं।",
-  "conversationShare.manage.rowFailed": "कार्रवाई विफल रही। फिर कोशिश करें।",
-  "conversationShare.manage.rowRateLimited": "बहुत ज़्यादा अनुरोध आए हैं। बाद में फिर कोशिश करें।",
-  "conversationShare.manage.rowRemovedNotice":
-    "एक शेयर लिंक अब उपलब्ध नहीं है, इसलिए उसे सूची से हटा दिया गया है।",
   "archives.checking": "जाँच हो रही है...",
   "archives.checkingProgress": "सेशन की जाँच हो रही है: {completed}/{total}...",
   "archives.checkingDescription":
@@ -750,16 +699,6 @@ const hiIN: Record<string, string> = {
   "remote.phase.channel.ssh": "SSH होस्ट से कनेक्शन बन रहा है",
   "remote.phase.channel.wsl": "डिस्ट्रिब्यूशन शुरू हो रहा है और उससे कनेक्शन बन रहा है",
   "remote.phase.channel.docker": "कंटेनर से कनेक्शन बन रहा है",
-  "startPlan.recommendation.subagentDescription":
-    "आपके Start Plan में {model} के लिए कोटा उपलब्ध है। क्या इस सबएजेंट के मॉडल के लिए Start Plan इस्तेमाल करें?",
-  "startPlan.recommendation.preferenceSaveFailed":
-    "“दोबारा न पूछें” सेटिंग सहेजी नहीं जा सकी। यह कार्रवाई आपकी पसंद के अनुसार जारी है।",
-  "startPlan.recommendation.title": "Start Plan में कोटा उपलब्ध है",
-  "startPlan.recommendation.description":
-    "आपके Start Plan में {model} के लिए अभी भी कोटा बचा है। क्या आप इसका इस्तेमाल करना चाहेंगे?",
-  "startPlan.recommendation.switch": "प्लान बदलें",
-  "startPlan.recommendation.decline": "अभी नहीं",
-  "startPlan.recommendation.dismiss": "दोबारा न दिखाएँ",
   "occupationOnboarding.stepMode": "UI मोड",
   "occupationOnboarding.modeTitle": "अपना UI मोड चुनें",
   "occupationOnboarding.modeDescription": "आप चाहते हैं कि ZCode अपने काम की प्रक्रिया कैसे दिखाए?",
@@ -985,64 +924,6 @@ const hiIN: Record<string, string> = {
   "bots.group.confirmNotReceived": "जाँच की: संदेश नहीं मिला",
   "bots.group.resend": "परिणाम फिर भेजें",
   "bots.group.provider.feishu": "Feishu",
-  "manualClaimPlan.banner.aria": "पाने के लिए उपलब्ध ट्रायल प्लान",
-  "manualClaimPlan.banner.tag": "सीमित समय का ऑफ़र",
-  "manualClaimPlan.banner.unit.tokens": "टोकन",
-  "manualClaimPlan.banner.subtitle.daily": "{model} का दैनिक बोनस",
-  "manualClaimPlan.banner.subtitle.oneTime": "{model} का एक बार मिलने वाला बोनस",
-  "manualClaimPlan.claim.ticket.benefit": "{model} {amount} {unit}",
-  "manualClaimPlan.claim.ticket.benefit.daily": "{model} के लिए रोज़ {amount} {unit}",
-  "manualClaimPlan.banner.period.daily": "दैनिक",
-  "manualClaimPlan.banner.period.oneTime": "एक बार",
-  "manualClaimPlan.banner.bonus": "बोनस",
-  "manualClaimPlan.banner.close": "ऑफ़र बंद करें",
-  "manualClaimPlan.banner.claim": "प्राप्त करें",
-  "manualClaimPlan.banner.dismissConfirm.title": "आप ऑफ़र पाने का एक मौका खो देंगे",
-  "manualClaimPlan.banner.dismissConfirm.description":
-    "यह ऑफ़र पाने के मौके सीमित हैं। इसे बंद करने पर आप यह मौका खो सकते हैं। क्या आप अभी ऑफ़र प्राप्त करना चाहते हैं?",
-  "manualClaimPlan.banner.dismissConfirm.claim": "अभी प्राप्त करें",
-  "manualClaimPlan.banner.dismissConfirm.close": "फिर भी बंद करें",
-  "manualClaimPlan.claim.success.title": "अब आपके पास {plan} का एक्सेस है",
-  "manualClaimPlan.claim.success.description": "Start Plan इस्तेमाल के लिए तैयार है।",
-  "manualClaimPlan.claim.success.description.prefix": "",
-  "manualClaimPlan.claim.success.description.suffix": " इस्तेमाल के लिए तैयार है।",
-  "manualClaimPlan.claim.success.pending.description.prefix": "",
-  "manualClaimPlan.claim.success.pending.description.beforeTime": ", ",
-  "manualClaimPlan.claim.success.pending.description.afterTime": " से उपलब्ध होगा।",
-  "manualClaimPlan.claim.failure.title": "प्लान प्राप्त नहीं हो सका",
-  "manualClaimPlan.claim.failure.notFound": "यह प्लान मौजूद नहीं है।",
-  "manualClaimPlan.claim.failure.unavailable": "यह ऑफ़र समाप्त हो गया है या उपलब्ध नहीं है।",
-  "manualClaimPlan.claim.failure.alreadyClaimed": "आप यह प्लान पहले ही प्राप्त कर चुके हैं।",
-  "manualClaimPlan.claim.failure.ineligible": "आपका खाता या ऐप वर्शन इस ऑफ़र के लिए पात्र नहीं है।",
-  "manualClaimPlan.claim.failure.quotaExhausted": "आज प्लान पाने का कोटा पूरा हो गया है।",
-  "manualClaimPlan.claim.failure.quotaExhausted.nextTime":
-    "आज प्लान पाने का कोटा पूरा हो गया है। अगली बार फिर जाँचें।",
-  "manualClaimPlan.claim.failure.quotaExhausted.tomorrow":
-    "आज प्लान पाने का कोटा पूरा हो गया है। कल दोबारा कोशिश करें।",
-  "manualClaimPlan.claim.failure.invalidRequest":
-    "प्लान पाने का अनुरोध अमान्य है। रीफ़्रेश करके दोबारा कोशिश करें।",
-  "manualClaimPlan.claim.failure.loginRequired": "यह प्लान पाने के लिए पहले लॉगिन करें।",
-  "manualClaimPlan.claim.failure.generic": "प्लान प्राप्त नहीं हो सका। बाद में दोबारा कोशिश करें।",
-  "manualClaimPlan.claim.startUsingUnavailable":
-    "Start Plan अभी तैयार नहीं है। आपकी मॉडल सेटिंग्स में कोई बदलाव नहीं हुआ है। बाद में रीफ़्रेश करके दोबारा कोशिश करें।",
-  "manualClaimPlan.claim.dialog.confirm": "इस्तेमाल शुरू करें",
-  "manualClaimPlan.claim.dialog.modelSettings": "प्लान देखें",
-  "manualClaimPlan.claim.dialog.acknowledge": "ठीक है",
-  "manualClaimPlan.claim.dialog.startsAt": "शुरुआत",
-  "manualClaimPlan.claim.dialog.endsAt": "इस समय तक मान्य",
-  "manualClaimPlan.claim.dialog.replay": "टिकट का ऐनिमेशन फिर चलाएँ",
-  "manualClaimPlan.claim.share.label": "कॉपी करें और शेयर करें",
-  "manualClaimPlan.claim.share.close": "शेयरिंग बंद करें",
-  "manualClaimPlan.claim.share.getImage": "इमेज प्राप्त करें",
-  "manualClaimPlan.claim.share.saveImage": "इमेज सहेजें",
-  "manualClaimPlan.claim.share.copyImage": "इमेज कॉपी करें",
-  "manualClaimPlan.claim.share.copyText": "टेक्स्ट कॉपी करें",
-  "manualClaimPlan.claim.share.copyTextSucceeded": "टेक्स्ट कॉपी हो गया",
-  "manualClaimPlan.claim.share.copyImageSucceeded": "इमेज कॉपी हो गई",
-  "manualClaimPlan.claim.share.actionFailed": "शेयर नहीं हो सका। फिर कोशिश करें।",
-  "manualClaimPlan.claim.share.twitterText":
-    "मैंने ZCode पर {subtitle} प्राप्त किया। आप भी इसे पाने के लिए ZCode डाउनलोड और इंस्टॉल करें। https://zcode.z.ai",
-  "manualClaimPlan.claim.share.twitterTextLabel": "Twitter/X पोस्ट का टेक्स्ट",
   "common.loading": "लोड हो रहा है...",
   "common.listSeparator": ", ",
   "common.generating": "जनरेट हो रहा है...",
@@ -1060,337 +941,7 @@ const hiIN: Record<string, string> = {
   "common.saveChanges": "बदलाव सहेजें",
   "common.saving": "सहेजा जा रहा है...",
   "common.delete": "हटाएँ",
-  "conversationShare.popover.title": "बातचीत शेयर करें",
-  "conversationShare.range.label": "शेयर की जाने वाली सामग्री",
-  "conversationShare.range.all": "बातचीत के सभी पूरे हुए टर्न · {count}",
-  "conversationShare.range.selected": "{count} चुने गए",
-  "conversationShare.range.exceeded": "सीमा से {count} पंक्तियाँ अधिक",
-  "conversationShare.range.locate": "बातचीत पर जाएँ",
-  "conversationShare.range.adjust": "चयन बदलें",
-  "conversationShare.range.confirm": "पुष्टि करें",
-  "conversationShare.trigger": "शेयर करें",
-  "conversationShare.artifact.notIncluded": "यह आर्टिफ़ैक्ट शामिल नहीं किया गया",
-  "conversationShare.artifact.sourceUnavailable": "स्रोत उपलब्ध नहीं है",
-  "conversationShare.artifact.unsupported": "इस शेयर में यह प्रकार समर्थित नहीं है",
-  "conversationShare.artifact.limitExceeded": "शेयर का आकार सीमा से अधिक है",
-  "conversationShare.artifact.dashboardUnavailable": "डैशबोर्ड उपलब्ध नहीं है",
-  "conversationShare.artifact.dashboardInvalid": "डैशबोर्ड दिखाया नहीं जा सका",
-  "conversationShare.artifact.openDownload": "खोलें / डाउनलोड करें",
-  "conversationShare.artifact.openFile": "फ़ाइल खोलें",
-  "conversationShare.artifact.resourceUnavailable": "संसाधन उपलब्ध नहीं है",
-  "conversationShare.artifact.previewFailed": "प्रीव्यू नहीं खुला। फ़ाइल खोलकर देखें।",
-  "conversationShare.artifact.loading": "लोड हो रहा है…",
-  "conversationShare.workflowUnavailable": "वर्कफ़्लो का स्नैपशॉट उपलब्ध नहीं है",
-  "conversationShare.workflowPartial": "इस स्नैपशॉट में वर्कफ़्लो का कुछ डेटा उपलब्ध नहीं है",
-  "conversationShare.capturedSnapshot": "शेयर करते समय का स्नैपशॉट",
-  "conversationShare.readonly.computerUse": "Computer Use",
-  "conversationShare.readonly.explore": "खोजें",
-  "conversationShare.readonly.execute": "रन",
-  "conversationShare.readonly.changes": "बदलाव",
-  "conversationShare.readonly.artifactPreview": "फ़ाइल डाउनलोड करें",
   "conversation.row.unreadable": "यह संदेश देखने के लिए ZCode का नया वर्शन चाहिए",
-  "conversationShare.readonly.unsupportedRows": "कुछ सामग्री देखने के लिए ZCode का नया वर्शन चाहिए",
-  "conversationShare.workflowSnapshot": "टूल चलने के समय का स्नैपशॉट है। यह लाइव अपडेट नहीं होता।",
-  "conversationShare.shareTitle": "शेयर का शीर्षक",
-  "conversationShare.permissionLabel": "ऐक्सेस",
-  "conversationShare.permission.private": "सिर्फ़ मैं",
-  "conversationShare.permission.linkViewer": "लिंक से सिर्फ़ देखें",
-  "conversationShare.permission.linkViewerSummary": "लिंक से सिर्फ़ देखें",
-  "conversationShare.permission.linkEditor": "लिंक से इंपोर्ट करें और जारी रखें",
-  "conversationShare.permission.linkEditorSummary": "लिंक से इंपोर्ट करें और जारी रखें",
-  "conversationShare.permission.privateSummary": "सिर्फ़ मैं",
-  "conversationShare.ttlLabel": "वैधता अवधि",
-  "conversationShare.ttl.hour": "1 घंटा",
-  "conversationShare.ttl.hours": "{count} घंटे",
-  "conversationShare.ttl.day": "1 दिन",
-  "conversationShare.ttl.days": "{count} दिन",
-  "conversationShare.error.shareRevoked": "यह शेयर रद्द कर दिया गया है। नया लिंक बनाएँ।",
-  "conversationShare.openLink": "शेयर पेज खोलें",
-  "conversationShare.result.title": "शेयर बन गया",
-  "conversationShare.result.openInBrowser": "ब्राउज़र में देखें",
-  "conversationShare.result.dismiss": "शेयर का परिणाम बंद करें",
-  "conversationShare.generatingLink": "शेयर लिंक बन रहा है",
-  "conversationShare.copyLink": "लिंक कॉपी करें",
-  "conversationShare.copySucceeded": "शेयर लिंक कॉपी हो गया",
-  "conversationShare.publishSucceeded": "शेयर लिंक बन गया",
-  "conversationShare.publishSucceededWithSkips": "शेयर लिंक बन गया; कुछ सामग्री पूरी तरह शामिल नहीं है",
-  "conversationShare.copyFailed": "शेयर लिंक कॉपी नहीं हो सका",
-  "conversationShare.error.serviceUnavailable": "शेयर सेवा फ़िलहाल उपलब्ध नहीं है। बाद में फिर कोशिश करें।",
-  "conversationShare.error.safetyCheckRejected":
-    "सामग्री सुरक्षा जाँच में पास नहीं हुई। चुनी गई बातचीत या फ़ाइलों का चयन बदलें।",
-  "conversationShare.error.safetyCheckUnavailable":
-    "सुरक्षा जाँच सेवा उपलब्ध नहीं है। बाद में फिर कोशिश करें।",
-  "conversationShare.error.preparationNotFound":
-    "शेयर की तैयारी का रिकॉर्ड अब उपलब्ध नहीं है। नया लिंक बनाएँ।",
-  "conversationShare.error.preparationExpired":
-    "शेयर की तैयारी की समय सीमा समाप्त हो गई। नया लिंक बनाएँ।",
-  "conversationShare.import.notAllowed":
-    "यह शेयर सिर्फ़ देखने के लिए है। शेयर करने वाले से इंपोर्ट की अनुमति देने को कहें।",
-  "conversationShare.import.unsupportedVersion": "यह शेयर फ़ॉर्मैट समर्थित नहीं है। ZCode अपडेट करें।",
-  "conversationShare.issue.ruleLabel": "सत्यापन नियम",
-  "conversationShare.issue.pathLabel": "फ़ील्ड का पाथ",
-  "conversationShare.issue.fieldLabel": "फ़ील्ड",
-  "conversationShare.issue.rowLabel": "सामग्री की पंक्ति (गिनती 1 से शुरू)",
-  "conversationShare.issue.rowKindLabel": "सामग्री का प्रकार",
-  "conversationShare.publishFailed": "शेयर लिंक नहीं बन सका। फिर कोशिश करें।",
-  "conversationShare.error.authenticationRequired":
-    "शेयर करने से पहले ZCode में लॉगिन करें। अगर पहले से लॉगिन हैं, तो दोबारा लॉगिन करके फिर कोशिश करें।",
-  "conversationShare.error.featureDisabled":
-    "फ़िलहाल शेयर करने की सुविधा उपलब्ध नहीं है। बाद में फिर कोशिश करें।",
-  "conversationShare.error.artifactNotAllowed":
-    "प्रीव्यू में दिखाई गई एक फ़ाइल का प्रकार शेयर करने के लिए समर्थित नहीं है। उस बातचीत का चयन हटाकर फिर कोशिश करें।",
-  "conversationShare.error.limitExceeded":
-    "चुनी गई बातचीत या उसकी फ़ाइलें शेयर की सीमा से अधिक हैं। कम बातचीत चुनें।",
-  "conversationShare.error.rateLimited": "शेयर करने की बहुत ज़्यादा कोशिशें हुई हैं। थोड़ा रुककर फिर कोशिश करें।",
-  "conversationShare.error.rateLimitedWait":
-    "शेयर करने की बहुत ज़्यादा कोशिशें हुई हैं। {seconds} सेकंड बाद फिर कोशिश करें।",
-  "conversationShare.error.invalidContractHttp":
-    "शेयर सेवा ने HTTP {status} लौटाया। फिर कोशिश करें। समस्या बनी रहे तो त्रुटि का विवरण दें।",
-  "conversationShare.error.invalidContract":
-    "ZCode शेयर सेवा का जवाब नहीं पढ़ सका, इसलिए शेयर पूरा नहीं हुआ। बाद में फिर कोशिश करें। अगर फिर भी शेयर न हो, तो ‘त्रुटि का विवरण’ से अनुरोध ID कॉपी करें और सहायता टीम से संपर्क करें।",
-  "conversationShare.issue.clientRequestIdLabel": "क्लाइंट अनुरोध ID",
-  "conversationShare.issue.codeLabel": "त्रुटि कोड",
-  "conversationShare.error.network":
-    "शेयर करने के दौरान कनेक्शन टूट गया या उसका समय समाप्त हो गया। अपना नेटवर्क जाँचें और फिर कोशिश करें।",
-  "conversationShare.error.safetyCheckTimeout":
-    "शेयर की सुरक्षा जाँच में बहुत समय लग गया। बाद में फिर कोशिश करें।",
-  "conversationShare.error.invalidSelection":
-    "चुनी गई बातचीत बदल गई है। शेयर पैनल फिर से खोलें और बातचीत दोबारा चुनें।",
-  "conversationShare.error.invalidConversation":
-    "चुनी गई बातचीत प्रकाशित नहीं हो सकती। सबसे हाल के टर्न का चयन हटाकर फिर कोशिश करें। अगर फिर भी प्रकाशित न हो, तो त्रुटि के विवरण से अनुरोध ID कॉपी करें और उसके साथ समस्या की रिपोर्ट करें।",
-  "conversationShare.error.runningTurn":
-    "चुना गया एक टर्न अभी चल रहा है। उसका चयन हटाएँ और शेयर करने से पहले उसके पूरा होने का इंतज़ार करें।",
-  "conversationShare.error.streamingRow":
-    "चुना गया एक जवाब अभी स्ट्रीम हो रहा है। शेयर करने से पहले टर्न पूरा होने का इंतज़ार करें।",
-  "conversationShare.error.activeToolCall":
-    "चुनी गई एक टूल कॉल अभी चल रही है। शेयर करने से पहले उसके पूरा होने का इंतज़ार करें।",
-  "conversationShare.error.activeSubagent":
-    "चुना गया एक सबटास्क अभी चल रहा है। शेयर करने से पहले उसके पूरा होने का इंतज़ार करें।",
-  "conversationShare.error.inputAttachment":
-    "उपयोगकर्ता का जोड़ा हुआ अटैचमेंट शेयर नहीं हो सका। जाँचें कि वह अब भी मौजूद है और फिर कोशिश करें।",
-  "conversationShare.error.inlineToolImage":
-    "चुने गए एक टर्न में टूल की ऐसी इनलाइन इमेज है जो समर्थित नहीं है। उस टर्न का चयन हटाकर फिर कोशिश करें।",
-  "conversationShare.error.unsupportedTimeline":
-    "चुने गए एक टर्न में ऐसी ब्रांच या ऐसा रिस्टोर रिकॉर्ड है जो समर्थित नहीं है। उस टर्न का चयन हटाकर फिर कोशिश करें।",
-  "conversationShare.error.unsafeUrl":
-    "चुनी गई सामग्री में लोकल या इनलाइन फ़ाइल URL है। शेयर करने से पहले उसे हटाएँ।",
-  "conversationShare.error.missingProductTurn":
-    "चुनी गई बातचीत अधूरी है। शेयर पैनल फिर से खोलें और टर्न दोबारा चुनें।",
-  "conversationShare.error.artifactTypeNotAllowed":
-    "प्रीव्यू में दिखाई गई एक फ़ाइल का प्रकार शेयर करने की अनुमति नहीं है। उससे जुड़े टर्न का चयन हटाकर फिर कोशिश करें।",
-  "conversationShare.error.artifactExtensionMissing":
-    "प्रीव्यू में दिखाई गई एक फ़ाइल का कोई मान्य एक्सटेंशन नहीं है। फ़ाइल जाँचें और फिर कोशिश करें।",
-  "conversationShare.error.artifactOutsideWorkspace":
-    "प्रीव्यू में दिखाई गई एक फ़ाइल मौजूदा वर्कस्पेस से बाहर है। उसे फिर से बनाएँ या वर्कस्पेस में ले जाएँ और फिर कोशिश करें।",
-  "conversationShare.error.artifactChanged":
-    "प्रीव्यू में दिखाई गई एक फ़ाइल शेयर करने से पहले बदल गई। प्रीव्यू फ़ाइल फिर से बनाएँ और फिर कोशिश करें।",
-  "conversationShare.error.artifactReadFailed":
-    "प्रीव्यू में दिखाई गई एक फ़ाइल पढ़ी नहीं जा सकी। जाँचें कि वह अब भी मौजूद है और उसे ऐक्सेस किया जा सकता है, फिर कोशिश करें।",
-  "conversationShare.error.artifactSizeLimit":
-    "एक फ़ाइल का आकार प्रति फ़ाइल सीमा से अधिक है। उस टर्न का चयन हटाएँ या छोटी फ़ाइल इस्तेमाल करें और फिर कोशिश करें।",
-  "conversationShare.error.artifactManifest":
-    "प्रीव्यू फ़ाइल का मैनिफ़ेस्ट अधूरा है। फ़ाइल फिर से बनाएँ और शेयर पैनल रीफ़्रेश करें।",
-  "conversationShare.error.payloadLimit":
-    "चुनी गई बातचीत या फ़ाइलें शेयर की सीमा से अधिक हैं। कम सामग्री चुनकर फिर कोशिश करें।",
-  "conversationShare.error.disclosureRequired":
-    "लिंक बनाने से पहले शेयर की जाने वाली सामग्री की समीक्षा और पुष्टि करें।",
-  "conversationShare.error.uploadFailed": "अपलोड अधूरा है या शेयर की स्थिति बदल गई है। फिर कोशिश करें।",
-  "conversationShare.error.connectionUnavailable":
-    "डेस्कटॉप कनेक्शन अभी तैयार नहीं है। शेयर पैनल फिर से खोलें और फिर कोशिश करें।",
-  "conversationShare.error.noShareableContent":
-    "मौजूदा चयन में शेयर करने योग्य सामग्री नहीं है। दूसरे टर्न चुनें।",
-  "conversationShare.error.summary":
-    "शेयर नहीं हो सका। समस्याओं की संख्या: {count}। विवरण के लिए शेयर पैनल देखें।",
-  "conversationShare.issue.artifactTypeNotAllowed":
-    "टर्न {turnOrdinal}: {artifactDisplayName} ({artifactType}) शेयर नहीं किया जा सकता और इसे छोड़ दिया जाएगा। समर्थित प्रकार: {allowedFormats}।",
-  "conversationShare.issue.artifactExtensionMissing":
-    "टर्न {turnOrdinal}: प्रीव्यू फ़ाइल का कोई मान्य एक्सटेंशन नहीं है। फ़ाइल का नाम जाँचें और फिर कोशिश करें।",
-  "conversationShare.issue.artifactOutsideWorkspace":
-    "टर्न {turnOrdinal}: प्रीव्यू फ़ाइल मौजूदा वर्कस्पेस से बाहर है। उसे वर्कस्पेस में ले जाएँ या फिर से बनाएँ और फिर कोशिश करें।",
-  "conversationShare.issue.artifactChanged":
-    "टर्न {turnOrdinal}: पढ़ने के दौरान {artifactDisplayName} में बदलाव हुआ। फ़ाइल फिर से बनाएँ और फिर कोशिश करें।",
-  "conversationShare.issue.contentUnavailable":
-    "वर्कफ़्लो की कुछ सामग्री सारांश के रूप में शेयर की गई है। उपलब्धता के बारे में शेयर पेज पर दी गई जानकारी देखें।",
-  "conversationShare.issue.artifactReadFailed":
-    "टर्न {turnOrdinal}: {artifactDisplayName} को पढ़ा नहीं जा सका। जाँचें कि यह अब भी मौजूद है और इसे ऐक्सेस किया जा सकता है।",
-  "conversationShare.issue.inputAttachment":
-    "टर्न {turnOrdinal} में उपयोगकर्ता का जोड़ा हुआ अटैचमेंट है, जो इस वर्शन में समर्थित नहीं है। इस टर्न का चयन हटाएँ।",
-  "conversationShare.issue.inputAttachmentUnavailable":
-    "टर्न {turnOrdinal} में उपयोगकर्ता का जोड़ा हुआ अटैचमेंट अब मौजूद नहीं है या उसे पढ़ा नहीं जा सकता।",
-  "conversationShare.issue.inlineToolImage":
-    "टर्न {turnOrdinal} में टूल की एक इनलाइन इमेज है, जिसे सार्वजनिक शेयर में शामिल नहीं किया जा सकता।",
-  "conversationShare.issue.runningTurn":
-    "टर्न {turnOrdinal} अभी चल रहा है। इसके पूरा होने का इंतज़ार करें या इसका चयन हटाएँ।",
-  "conversationShare.issue.streamingRow":
-    "टर्न {turnOrdinal} में जवाब अभी जनरेट हो रहा है। इसके पूरा होने का इंतज़ार करें या इस टर्न का चयन हटाएँ।",
-  "conversationShare.issue.activeToolCall":
-    "टर्न {turnOrdinal} में एक टूल कॉल अभी पूरी नहीं हुई है। इस टर्न का चयन हटाएँ।",
-  "conversationShare.issue.activeSubagent":
-    "टर्न {turnOrdinal} में एक सबटास्क चल रहा है। उसके पूरा होने का इंतज़ार करें या इस टर्न का चयन हटाएँ।",
-  "conversationShare.issue.unsupportedTimeline":
-    "टर्न {turnOrdinal} में एक टाइमलाइन रिकॉर्ड है, जिसे सार्वजनिक शेयर में शामिल नहीं किया जा सकता।",
-  "conversationShare.issue.noShareableContent":
-    "मौजूदा चयन में शेयर करने योग्य सामग्री नहीं है। दूसरे टर्न चुनें।",
-  "conversationShare.issue.unsafeUrl":
-    "टर्न {turnOrdinal} में लोकल या इनलाइन फ़ाइल का पता है, जो समर्थित नहीं है। उसे हटाकर फिर कोशिश करें।",
-  "conversationShare.issue.missingProductTurn":
-    "चयन में टर्न की पहचान संबंधी जानकारी अधूरी है। बातचीत दोबारा चुनें।",
-  "conversationShare.issue.invalidSelection": "चुने गए टर्न बदल गए हैं। चयन पर लौटें और उन्हें दोबारा चुनें।",
-  "conversationShare.issue.invalidConversation":
-    "चुनी गई बातचीत अधूरी है। प्रभावित टर्न का चयन हटाकर फिर कोशिश करें।",
-  "conversationShare.issue.staleConversation":
-    "शेयर की तैयारी के दौरान बातचीत बदल गई। चयन पर लौटें और फिर कोशिश करें।",
-  "conversationShare.issue.rowsLimit":
-    "बातचीत में पंक्तियों की संख्या {actual} है, जो {limit} की सीमा से अधिक है। कम टर्न चुनें।",
-  "conversationShare.issue.artifactCountLimit":
-    "बातचीत में आर्टिफ़ैक्ट की संख्या {actual} है, जो {limit} की सीमा से अधिक है। कम टर्न चुनें।",
-  "conversationShare.issue.artifactSizeLimit":
-    "{artifactDisplayName} का आकार {actual} है, जो प्रति फ़ाइल सीमा {limit} से अधिक है। टर्न का चयन हटाएँ या नए सिरे से छोटी फ़ाइल बनाएँ।",
-  "conversationShare.issue.artifactTotalSizeLimit":
-    "आर्टिफ़ैक्ट का कुल आकार {actual} है, जो {limit} की सीमा से अधिक है। आर्टिफ़ैक्ट कम करें या संबंधित टर्न का चयन हटाएँ।",
-  "conversationShare.issue.payloadSizeLimit":
-    "शेयर अनुरोध का आकार {actual} है, जो {limit} की सीमा से अधिक है। कम टर्न या आर्टिफ़ैक्ट चुनें।",
-  "conversationShare.issue.artifactManifest":
-    "प्रीव्यू आर्टिफ़ैक्ट की सूची में दोहराव है या सूची अधूरी है। फ़ाइलें फिर से बनाएँ और शेयर पैनल रीफ़्रेश करें।",
-  "conversationShare.issue.uploadIncomplete":
-    "{artifactDisplayName} के अपलोड की पुष्टि फ़ाइल से मेल नहीं खाती। जाँचें कि फ़ाइल बदली नहीं है, फिर दोबारा कोशिश करें।",
-  "conversationShare.issue.invalidServiceResponse":
-    "शेयर सेवा से मिले जवाब को पढ़ा नहीं जा सका। बाद में दोबारा कोशिश करें।",
-  "conversationShare.issue.unknown":
-    "शेयर नहीं हो सका। कारण का पता नहीं चला। दोबारा कोशिश करें। समस्या बनी रहे तो त्रुटि का विवरण दें।",
-  "conversationShare.issue.unsupportedContent":
-    "टर्न {turnOrdinal} की कुछ सामग्री ऐसे फ़ॉर्मैट में है जिसे शेयर सेवा सपोर्ट नहीं करती। ZCode अपडेट करें या इस टर्न का चयन हटाकर फिर से शेयर करें।",
-  "conversationShare.issue.artifactTypeRejected":
-    "टर्न {turnOrdinal} में {artifactDisplayName} ({artifactType}) को शेयर नहीं किया जा सकता। इस टर्न का चयन हटाकर दोबारा कोशिश करें।",
-  "conversationShare.issue.artifactFormatMismatch":
-    "टर्न {turnOrdinal} में {artifactDisplayName} का एक्सटेंशन उसके वास्तविक फ़ॉर्मैट से मेल नहीं खाता। एक्सटेंशन ठीक करें, फ़ाइल फिर से एक्सपोर्ट करें या इस टर्न का चयन हटाएँ।",
-  "conversationShare.issue.artifactDimensionsExceeded":
-    "टर्न {turnOrdinal} में {artifactDisplayName} का आकार बहुत बड़ा है (हर तरफ़ अधिकतम 8192 पिक्सेल)। आकार घटाकर दोबारा कोशिश करें या इस टर्न का चयन हटाएँ।",
-  "conversationShare.issue.artifactCorrupted":
-    "टर्न {turnOrdinal} में {artifactDisplayName} क्षतिग्रस्त या अधूरी है। इसे फिर से एक्सपोर्ट करके दोबारा कोशिश करें या इस टर्न का चयन हटाएँ।",
-  "conversationShare.issue.artifactEncodingInvalid":
-    "टर्न {turnOrdinal} में {artifactDisplayName} की एन्कोडिंग UTF-8 नहीं है। इसे UTF-8 में बदलकर दोबारा कोशिश करें या इस टर्न का चयन हटाएँ।",
-  "conversationShare.issue.artifactUploadRejected":
-    "टर्न {turnOrdinal} में {artifactDisplayName} को अपलोड नहीं किया जा सकता। इस टर्न का चयन हटाकर दोबारा कोशिश करें। फिर भी अपलोड न हो तो त्रुटि के विवरण से अनुरोध ID कॉपी करें और उसे रिपोर्ट करें।",
-  "conversationShare.issue.artifactUploadMissing":
-    "{artifactDisplayName} का अपलोड पूरा नहीं हुआ। दोबारा कोशिश करें।",
-  "conversationShare.issue.artifactUploadMissingAny":
-    "कुछ फ़ाइलों का अपलोड पूरा नहीं हुआ। दोबारा कोशिश करें।",
-  "conversationShare.issue.contentBlocksLimit":
-    "चयन में {actual} सामग्री ब्लॉक हैं, जो {limit} की सीमा से अधिक हैं। कम टर्न चुनें।",
-  "conversationShare.issue.preparationStale": "शेयर करने का यह प्रयास अब मान्य नहीं है। लिंक फिर से बनाएँ।",
-  "conversationShare.issue.conversationSafetyRejected":
-    "बातचीत का टेक्स्ट सुरक्षा जाँच में पास नहीं हुआ। कम टर्न चुनें या चयन बदलें, फिर दोबारा कोशिश करें।",
-  "conversationShare.issue.artifactSafetyRejected":
-    "टर्न {turnOrdinal} में {artifactDisplayName} सुरक्षा जाँच में पास नहीं हुई। इस टर्न का चयन हटाएँ या फ़ाइल हटाएँ, फिर दोबारा कोशिश करें।",
-  "conversationShare.issue.details": "त्रुटि का विवरण",
-  "conversationShare.issue.requestIdLabel": "सर्वर अनुरोध ID",
-  "conversationShare.issue.requestId": "सर्वर अनुरोध ID: {requestId}",
-  "conversationShare.issue.requestIdMissing": "सर्वर से अनुरोध ID नहीं मिली।",
-  "conversationShare.issue.copyRequestId": "अनुरोध ID कॉपी करें",
-  "conversationShare.issue.deselectTurn": "इस टर्न का चयन हटाएँ",
-  "conversationShare.issue.retryPreflight": "फिर से जाँचें",
-  "conversationShare.issue.more": "{count} और समस्याएँ नहीं दिखाई गई हैं।",
-  "conversationShare.warning.banner": "कुछ सामग्री शेयर में पूरी तरह शामिल नहीं है",
-  "conversationShare.warning.details": "विवरण देखें",
-  "conversationShare.warning.popoverTitle": "पूरी तरह शामिल न की गई सामग्री",
-  "conversationShare.warning.groupFiles": "अपलोड न की गई फ़ाइलें",
-  "conversationShare.warning.groupDegraded": "सरल रूप में दिखाया गया",
-  "conversationShare.warning.artifactSkipped":
-    "टर्न {turnOrdinal}: {artifactDisplayName} को पढ़ा नहीं जा सका, इसलिए इसे छोड़ दिया गया। अगर इस फ़ाइल को शेयर करना था, तो इसे फिर से बनाएँ और दोबारा शेयर करें।",
-  "conversationShare.warning.inputAttachmentSkipped":
-    "टर्न {turnOrdinal}: इनपुट अटैचमेंट शेयर नहीं किया गया। इस टर्न का टेक्स्ट शेयर किया गया है।",
-  "conversationShare.warning.inputAttachmentUnavailable":
-    "टर्न {turnOrdinal}: {artifactDisplayName} अब मौजूद नहीं है या इसे पढ़ा नहीं जा सकता, इसलिए इसे छोड़ दिया गया।",
-  "conversationShare.warning.artifactTypeSkipped":
-    "टर्न {turnOrdinal}: {artifactDisplayName} ({artifactType}) सपोर्ट नहीं किया जाता, इसलिए इसे छोड़ दिया गया। समर्थित प्रकार: {allowedFormats}।",
-  "conversationShare.warning.artifactChangedSkipped":
-    "टर्न {turnOrdinal}: शेयर करने से पहले {artifactDisplayName} बदल गई थी, इसलिए इसे छोड़ दिया गया।",
-  "conversationShare.warning.toolPresentationUnavailable":
-    "टर्न {turnOrdinal}: फ़ाइल diff या टर्मिनल आउटपुट जैसे {actual} टूल परिणाम शेयर पेज पर केवल टेक्स्ट के रूप में दिखते हैं।",
-  "conversationShare.warning.toolPresentationLimit":
-    "{actual} टूल परिणाम दिखाने की सीमा ({limit} कंटेंट ब्लॉक) से अधिक हैं, इसलिए शेयर पेज पर केवल टेक्स्ट के रूप में दिखते हैं।",
-  "conversationShare.partial.panelLabel": "शेयर करने के लिए बातचीत चुनें",
-  "conversationShare.partial.empty": "शेयर करने के लिए कोई पूरी हो चुकी बातचीत नहीं है",
-  "conversationShare.preflight.reviewIssues": "शेयर करने में आई समस्याएँ देखें",
-  "conversationShare.preflight.reviewSkipped": "कुछ सामग्री अधूरी रहेगी · विवरण",
-  "conversationShare.preflight.reviewDeferred": "कुछ फ़ाइलों की जाँच बाकी है · विवरण",
-  "conversationShare.partial.preflightChecking": "शेयर की जाने वाली सामग्री की जाँच हो रही है...",
-  "conversationShare.partial.preflightUnavailable":
-    "शेयर की जाने वाली सामग्री की जाँच नहीं हो सकी। नीचे दिए गए निर्देशों का पालन करें।",
-  "conversationShare.partial.preflightBlocked":
-    "कुछ सामग्री शेयर नहीं की जा सकती। पहले नीचे दी गई समस्याएँ ठीक करें।",
-  "conversationShare.partial.preflightDeferred":
-    "कुछ फ़ाइलों की अभी जाँच नहीं की जा सकती। प्रकाशित करते समय इनकी फिर से जाँच होगी।",
-  "conversationShare.publish.failedTitle": "शेयर प्रकाशित नहीं हो सका",
-  "conversationShare.publish.failedDescription": "नीचे विफलता का कारण और त्रुटि का विवरण देखें।",
-  "conversationShare.publish.retry": "लिंक फिर से बनाने की कोशिश करें",
-  "conversationShare.publish.footerMeta": "बातचीत के {selected} टर्न शेयर करें, {access}",
-  "conversationShare.publish.failedFooter": "आपका चयन सुरक्षित है। त्रुटि देखें और दोबारा कोशिश करें।",
-  "conversationShare.publish.failedFooterNeedsChange":
-    "लिंक फिर से बनाने के लिए समस्या वाले टर्न का चयन हटाएँ या चयन बदलें।",
-  "conversationShare.partial.selectAll": "सभी चुनें",
-  "conversationShare.partial.selectionCount": "{selected}/{total}",
-  "conversationShare.partial.cancel": "रद्द करें",
-  "conversationShare.partial.confirm": "शेयर लिंक बनाएँ",
-  "conversationShare.partial.publishing": "लिंक बन रहा है...",
-  "conversationShare.progress.collecting": "बातचीत और आर्टिफ़ैक्ट इकट्ठे किए जा रहे हैं...",
-  "conversationShare.progress.uploading": "आर्टिफ़ैक्ट अपलोड हो रहे हैं...",
-  "conversationShare.progress.checking": "प्रकाशन की पुष्टि हो रही है...",
-  "conversationShare.progress.collectingFailed": "बातचीत और आर्टिफ़ैक्ट इकट्ठे नहीं किए जा सके",
-  "conversationShare.progress.uploadingFailed": "आर्टिफ़ैक्ट अपलोड नहीं हो सके",
-  "conversationShare.progress.checkingFailed": "प्रकाशन की पुष्टि नहीं हो सकी",
-  "conversationShare.phase.collecting": "सामग्री तैयार करें",
-  "conversationShare.phase.uploading": "आर्टिफ़ैक्ट अपलोड करें",
-  "conversationShare.phase.checking": "प्रकाशन की पुष्टि करें",
-  "conversationShare.phase.collectingComplete": "बातचीत और आर्टिफ़ैक्ट तैयार हैं",
-  "conversationShare.phase.uploadingComplete": "आर्टिफ़ैक्ट अपलोड हो गए",
-  "conversationShare.phase.uploadingActive": "अपलोड हो रहे हैं: {completed} / {total}",
-  "conversationShare.phase.collectingPending": "शुरू होने का इंतज़ार है",
-  "conversationShare.phase.uploadingPending": "तैयारी पूरी होने का इंतज़ार है",
-  "conversationShare.phase.checkingPending": "अपलोड पूरा होने का इंतज़ार है",
-  "conversationShare.phase.failed": "विफल",
-  "conversationShare.disclosure.description": "अपने आप कोई जाँच नहीं होती।",
-  "conversationShare.disclosure.checkbox": "मैंने जाँच लिया है कि कोई संवेदनशील जानकारी नहीं है।",
-  "conversationShare.disclosure.scope.trigger": "क्या जाँचें",
-  "conversationShare.disclosure.scope.title": "जाँच का दायरा",
-  "conversationShare.disclosure.scope.reviewLabel": "इन हिस्सों की जाँच करें",
-  "conversationShare.disclosure.scope.conversation":
-    "बातचीत की सामग्री: उपयोगकर्ता के संदेश, असिस्टेंट के जवाब और टास्क के शीर्षक",
-  "conversationShare.disclosure.scope.tools": "टूल के इनपुट और आउटपुट: कमांड, पैरामीटर और परिणाम",
-  "conversationShare.disclosure.scope.generated": "बनाई गई सामग्री: कोड, फ़ाइलें और प्रीव्यू की सामग्री",
-  "conversationShare.disclosure.scope.sensitiveLabel": "ध्यान से जाँचें",
-  "conversationShare.disclosure.scope.sensitive":
-    "क्रेडेंशियल, टोकन, पासवर्ड, प्राइवेट की, आंतरिक पते और व्यक्तिगत जानकारी",
-  "conversationShare.disclosure.scope.note":
-    "सिस्टम इस सामग्री को अपने आप स्कैन नहीं करता और न ही संवेदनशील जानकारी छिपाता है। शेयर करने से पहले हर आइटम जाँचें।",
-  "conversationShare.import.source": "शेयर से इम्पोर्ट किया गया: {title}",
-  "conversationShare.import.dividerLabel": "शेयर से इम्पोर्ट किया गया",
-  "conversationShare.import.fallbackRemoteWorkspace":
-    "शेयर से इम्पोर्ट किया गया: {title}। मौजूदा वर्कस्पेस रिमोट है। रिमोट वर्कस्पेस में इम्पोर्ट अभी समर्थित नहीं है, इसलिए सेशन लोकल वर्कस्पेस {workspacePath} में बनाया गया।",
-  "conversationShare.import.fallbackDefaultWorkspace":
-    "शेयर से इम्पोर्ट किया गया: {title}। कोई टारगेट वर्कस्पेस उपलब्ध नहीं था, इसलिए सेशन डिफ़ॉल्ट वर्कस्पेस {workspacePath} में बनाया गया।",
-  "conversationShare.import.downloading": "शेयर की गई फ़ाइलें डाउनलोड हो रही हैं: {completed}/{total}",
-  "conversationShare.import.installing": "शेयर की गई फ़ाइलें इंस्टॉल हो रही हैं",
-  "conversationShare.import.committing": "शेयर की गई बातचीत बनाई जा रही है",
-  "conversationShare.import.complete": "शेयर का इम्पोर्ट पूरा हुआ",
-  "conversationShare.import.loginRequired":
-    "लॉगिन किए बिना इस शेयर को इम्पोर्ट नहीं किया जा सकता। ZCode में लॉगिन करके दोबारा कोशिश करें",
-  "conversationShare.import.notFound":
-    "शेयर नहीं मिला या आपको इसे खोलने की अनुमति नहीं है। लिंक और अपना अकाउंट जाँचें।",
-  "conversationShare.import.expired":
-    "इस शेयर की अवधि समाप्त हो गई है। शेयर करने वाले से नया शेयर बनाने को कहें",
-  "conversationShare.import.revoked":
-    "यह शेयर वापस ले लिया गया है। शेयर करने वाले से इसे फिर से शेयर करने को कहें",
-  "conversationShare.import.integrityFailed":
-    "शेयर का सत्यापन विफल रहा। शेयर करने वाले से नया लिंक बनाने को कहें।",
-  "conversationShare.import.failed":
-    "शेयर इम्पोर्ट नहीं हो सका। बाद में दोबारा कोशिश करें। समस्या बनी रहे तो सहायता टीम से संपर्क करें।",
-  "conversationShare.import.integrityFailedWithArtifact":
-    "शेयर की गई फ़ाइल {artifactDisplayName} का सत्यापन विफल रहा। इम्पोर्ट रोक दिया गया। शेयर करने वाले से नया लिंक बनाने को कहें।",
-  "conversationShare.import.failedWithArtifact":
-    "शेयर की गई फ़ाइल {artifactDisplayName} डाउनलोड नहीं हो सकी। अपना नेटवर्क जाँचें और दोबारा कोशिश करें।",
-  "conversationShare.import.retry": "दोबारा कोशिश करें",
   "settings.resourceGroup.item.one": "{count} आइटम",
   "settings.resourceGroup.item.other": "{count} आइटम",
   "pluginCreator.add": "जोड़ें",
@@ -1924,8 +1475,6 @@ const hiIN: Record<string, string> = {
   "login.singleLogin.switchToGlobal": "ग्लोबल पर स्विच करें",
   "login.singleLogin.switchToDomestic": "切换到中国",
   "login.singleLogin.waiting": "ब्राउज़र में प्रमाणीकरण का इंतज़ार है...",
-  "login.oauth.activeProviderHint":
-    "अभी सक्रिय प्रोवाइडर: {provider}। दोबारा लॉगिन करने पर मौजूदा पहचान बदल जाएगी।",
   "login.credentialStore.title": "क्रेडेंशियल स्टोर को रिकवर करना ज़रूरी है",
   "login.credentialStore.description":
     "क्रेडेंशियल फ़ाइल क्षतिग्रस्त है। आप इसका बैकअप लेकर खाली क्रेडेंशियल स्टोर बना सकते हैं।",
@@ -1942,8 +1491,6 @@ const hiIN: Record<string, string> = {
   "login.oauth.loadingProviders": "खाता प्रोवाइडर लोड हो रहे हैं...",
   "login.oauth.noProviders": "अभी कोई खाता प्रोवाइडर उपलब्ध नहीं है। बाद में फिर कोशिश करें।",
   "login.oauth.button": "{provider} के साथ जारी रखें",
-  "login.oauth.button.zai": "Z.ai से कनेक्ट करें",
-  "login.oauth.button.bigmodel": "BigModel से कनेक्ट करें",
   "login.oauth.regionTag.zai": "ग्लोबल",
   "login.oauth.regionTag.bigmodel": "CN",
   "login.oauth.waiting": "{provider} से प्रमाणीकरण का इंतज़ार है...",
@@ -3981,7 +3528,6 @@ const hiIN: Record<string, string> = {
   "settings.memory.workspaceMemory": "वर्कस्पेस मेमोरी",
   "settings.memoryDescription":
     "वर्कस्पेस में लंबे समय का कॉन्टेक्स्ट सहेजें और उसका दोबारा इस्तेमाल करें। यह नए सेशन पर लागू होता है। इससे मॉडल अनुरोधों की संख्या और टोकन की लागत बढ़ सकती है।",
-  "settings.memory.viewer.disabled": "सहेजी गई मेमोरी प्रविष्टियाँ देखने के लिए वर्कस्पेस मेमोरी चालू करें।",
   "settings.memory.viewer.remoteUnavailable": "रिमोट डिवाइस की मेमोरी का विवरण अभी उपलब्ध नहीं है।",
   "settings.memory.viewer.localOnly":
     "मेमोरी का विवरण केवल लोकल डेस्कटॉप ऐप में उपलब्ध है। इसे देखने के लिए वहाँ मेमोरी सेटिंग्स खोलें।",
@@ -5983,7 +5529,6 @@ const hiIN: Record<string, string> = {
   "settings.plugins.marketplacePlugins.install": "इंस्टॉल करें",
   "settings.plugins.marketplacePlugins.installed": "इंस्टॉल किया गया",
   "settings.plugins.marketplace.searchPlaceholder": "प्लगइन, स्किल और MCP खोजें...",
-  "settings.plugins.marketplace.recommendTitle": "सुझाव",
   "settings.plugins.marketplace.claudeCodePlugins": "Claude Code प्लगइन",
   "settings.plugins.marketplace.catalogLoading": "प्लगइन लोड हो रहे हैं...",
   "settings.plugins.marketplace.sourceInfo.label": "डिस्कवर के स्रोतों की जानकारी",
@@ -8901,26 +8446,6 @@ const hiIN: Record<string, string> = {
     "Highspeed कार्ड की वैधता समाप्त हो गई है। इस टर्न का बाकी हिस्सा मूल मॉडल के साथ जारी रहेगा।",
   "chat.highspeed.requestFailedFallback":
     "Highspeed फ़िलहाल उपलब्ध नहीं है। इस टर्न का बाकी हिस्सा मूल मॉडल के साथ जारी रहेगा।",
-  "globalNotice.highspeed.title": "Highspeed रन पूरा हुआ",
-  "globalNotice.highspeed.summary": "{tokens} आउटपुट टोकन · {duration} सेकंड",
-  "globalNotice.highspeed.tagline": "अपना Highspeed पल शेयर करें",
-  "globalNotice.highspeed.sidebarTagline": "शेयर करें कि आपकी स्पीड कितनी बढ़ी",
-  "globalNotice.highspeed.share": "शेयर करें",
-  "globalNotice.highspeed.view": "देखें",
-  "globalNotice.highspeed.imageCopied": "स्पीड बढ़ने के आँकड़े कॉपी हो गए",
-  "globalNotice.highspeed.imageCopyFailed": "इमेज कॉपी नहीं हो सकी। फिर कोशिश करें।",
-  "globalNotice.highspeed.textCopied": "शेयर करने का टेक्स्ट कॉपी हो गया",
-  "globalNotice.highspeed.textCopyFailed": "शेयर करने का टेक्स्ट कॉपी नहीं हो सका। फिर कोशिश करें।",
-  "globalNotice.highspeed.copyImage": "इमेज कॉपी करें",
-  "globalNotice.highspeed.badge": "ZCode और Coding Plan के विशेष लाभ",
-  "globalNotice.highspeed.standardTaskSpeed": "जनरेशन की मानक गति",
-  "globalNotice.highspeed.relativeTaskDuration": "जनरेशन का सापेक्ष समय",
-  "globalNotice.highspeed.speedSummary": "HighSpeed · {duration}",
-  "globalNotice.highspeed.lessWaiting": "{percent}% कम प्रतीक्षा",
-  "globalNotice.highspeed.copySummary":
-    "मैंने ZCode Highspeed कार्ड इस्तेमाल करके {duration} सेकंड बचाए। आप भी आज़माएँ। ZCode डाउनलोड करें: https://zcode.z.ai",
-  "globalNotice.highspeed.imageSummary": "{tokens} टोकन · {duration} सेकंड की बचत",
-  "globalNotice.highspeed.close": "Highspeed शेयर कार्ड बंद करें",
   "remoteSync.title": "डेटा सिंक",
   "remoteSync.description": "लोकल कॉन्फ़िगरेशन को रिमोट डिवाइस पर सिंक करें।",
   "remoteSync.rules.title": "सिंक के नियम",
@@ -9092,6 +8617,6 @@ const hiIN: Record<string, string> = {
   "voiceInput.error.audio_limit_exceeded":
     "रिकॉर्डिंग अपनी अधिकतम अवधि तक पहुँच गई। अब तक पहचाना गया टेक्स्ट सुरक्षित है।",
   "voiceInput.error.failed": "स्पीच रिकग्निशन विफल रहा। फिर कोशिश करें।",
-};
 
+};
 export default hiIN;

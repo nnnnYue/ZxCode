@@ -66,7 +66,6 @@ import {
   usePluginUiPaneTarget,
   PluginUiLauncherItems,
   PluginUiSidePane,
-  useMarketPluginUi,
   useOpenPluginUi,
 } from "@/plugin-ui/index.js";
 import {
@@ -431,7 +430,7 @@ export function AnimatedSidePanePanel({
   onCloseCodeViewer: () => void;
   onCloseGit: () => void;
   onActivateTab: (tabId: string) => void;
-  onOpenNewTab: () => void;
+  onOpenNewTab?: () => void;
   /** "插件"分组打开面板 tab；缺省不渲染分组（web / 无宿主）。 */
   onReorderTab: (activeTabId: string, overTabId: string) => void;
   onCloseTab: (tabId: string) => void;
@@ -442,9 +441,9 @@ export function AnimatedSidePanePanel({
   onOpenBrowserPermissionSettings?: (origin: string) => void;
   onOpenWhiteboard: () => void;
   onOpenDeveloperTools: () => void;
-  onOpenFileManager: (target?: FileManagerTarget) => void;
+  onOpenFileManager?: (target?: FileManagerTarget) => void;
   onNavigateFileManager: (tabId: string, source: CodeViewerSource) => void;
-  onCodeViewerFocusRequestApplied: (tabId: string, requestId: string) => void;
+  onCodeViewerFocusRequestApplied?: (tabId: string, requestId: string) => void;
   onOpenPluginMarket?: () => void;
   onCreateTask?: (request?: CreateTaskRequest) => void;
   onOpenTerminalTab: () => void;
@@ -569,16 +568,12 @@ export function AnimatedSidePanePanel({
     mobileOverlay,
   });
   // Sites 面板是会话级 UI 插件，和辅助对话同样需要正式会话；远端工作区不支持插件面板。
+  // fork：market plugin-ui 域（useMarketPluginUi）未随本包启用，Sites 入口暂为占位。
   const canOpenSites =
     canOpenSelectionSideConversation &&
     !workspaceRemoteSessionId &&
     !isRemoteWorkspaceIdentity(workspaceIdentity ?? "");
-  const sitesPluginUi = useMarketPluginUi({
-    workspacePath: workspaceAbsPath,
-    workspaceIdentity,
-    remoteSessionId: workspaceRemoteSessionId ?? null,
-    sessionId: activeTaskId,
-  });
+  const openSitesLauncher = () => {};
   const tabDragSensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
@@ -756,7 +751,7 @@ export function AnimatedSidePanePanel({
       aria-label={intl.formatMessage({ id: "sidePane.addTab" })}
       onClick={() => {
         fullView?.onSelectSurface("side-pane");
-        onOpenNewTab();
+        onOpenNewTab?.();
       }}
     >
       <PlusIcon className="size-4" />
@@ -768,7 +763,7 @@ export function AnimatedSidePanePanel({
       label: intl.formatMessage({ id: "sidePane.sites" }),
       description: intl.formatMessage({ id: "sidePane.launcher.sites" }),
       icon: EarthIcon,
-      onOpen: () => void sitesPluginUi.open(SITES_PLUGIN_ID),
+      onOpen: () => openSitesLauncher(),
     },
     "selection-side-conversation": {
       id: "selection-side-conversation",
@@ -782,7 +777,7 @@ export function AnimatedSidePanePanel({
       label: intl.formatMessage({ id: "fileManager.title" }),
       description: intl.formatMessage({ id: "fileManager.empty" }),
       icon: FolderOpenIcon,
-      onOpen: () => onOpenFileManager(),
+      onOpen: () => onOpenFileManager?.(),
     },
     review: {
       id: "review",
@@ -907,7 +902,6 @@ export function AnimatedSidePanePanel({
                       workspaceIdentity={pluginUiTarget.workspaceIdentity}
                       remoteSessionId={pluginUiTarget.remoteSessionId ?? undefined}
                       sessionId={pluginUiTarget.sessionId}
-                      paneId={pluginUiTarget.paneId}
                       onOpenPluginUi={onOpenPluginUi}
                     />
                   ) : null}
@@ -1258,7 +1252,6 @@ export function AnimatedSidePanePanel({
                         ) : tab.type === "plugin-ui" ? (
                           <PluginUiSidePane
                             tab={tab}
-                            visible={isVisible && tab.id === contentActiveTabId}
                             onOpenBrowserUrl={onOpenBrowserUrl}
                             onCloseTab={onCloseTab}
                           />
@@ -1370,7 +1363,7 @@ export function AnimatedSidePanePanel({
                               ? {
                                   appliedFocusRequestId: tab.appliedFocusRequestId,
                                   onFocusRequestApplied: (requestId: string) =>
-                                    onCodeViewerFocusRequestApplied(tab.id, requestId),
+                                    onCodeViewerFocusRequestApplied?.(tab.id, requestId),
                                 }
                               : {})}
                             onClose={() => onCloseTab(tab.id)}
@@ -1488,7 +1481,7 @@ export function AnimatedSidePanePanel({
                                         if (visibleTabs.some((item) => item.id === targetId)) {
                                           onActivateTab(targetId);
                                         } else {
-                                          onOpenNewTab();
+                                          onOpenNewTab?.();
                                         }
                                       }
                                     : undefined

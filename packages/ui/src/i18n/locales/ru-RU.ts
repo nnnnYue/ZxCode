@@ -35,7 +35,6 @@ const ruRU: Record<string, string> = {
   "chat.capsule.goal.verifying": "Проверка",
   "chat.capsule.goal.paused": "Приостановлено",
   "chat.capsule.goal.notSatisfied": "Не достигнуто",
-
   "plugin.discovery.installAndEnable": "Установить и включить в этой рабочей области",
   "plugin.discovery.enableInWorkspace": "Включить в этой рабочей области",
   "plugin.discovery.workspaceInstall":
@@ -524,16 +523,6 @@ const ruRU: Record<string, string> = {
   "remote.phase.channel.ssh": "Подключение к хосту SSH",
   "remote.phase.channel.wsl": "Запуск дистрибутива и подключение",
   "remote.phase.channel.docker": "Подключение к контейнеру",
-  "startPlan.recommendation.subagentDescription":
-    "В вашем Start Plan есть квота для {model}. Переключить модель этого субагента на Start Plan?",
-  "startPlan.recommendation.preferenceSaveFailed":
-    "Не удалось сохранить «Больше не спрашивать». Для этой операции будет использован ваш выбор.",
-  "startPlan.recommendation.title": "Доступна квота Start Plan",
-  "startPlan.recommendation.description":
-    "В вашем Start Plan ещё есть квота для {model}. Использовать её?",
-  "startPlan.recommendation.switch": "Сменить план",
-  "startPlan.recommendation.decline": "Не сейчас",
-  "startPlan.recommendation.dismiss": "Больше не показывать",
   "occupationOnboarding.stepMode": "Режим интерфейса",
   "occupationOnboarding.modeTitle": "Выберите режим интерфейса",
   "occupationOnboarding.modeDescription": "Как ZCode показывать свою работу?",
@@ -643,7 +632,6 @@ const ruRU: Record<string, string> = {
     "Процесс подготовки завершился или отключился. Закройте и снова откройте ZCode, чтобы заново проверить записи миграций.",
   "startup.global.error.unsupported_runtime":
     "Настроенный агент не поддерживает подготовку хранилища. Восстановите встроенный агент и снова откройте ZCode.",
-
   "startup.database.checking": "Проверка истории",
   "startup.database.waiting_for_lock": "Ожидание подготовки данных другим окном",
   "startup.database.migrating": "Обновление истории",
@@ -671,7 +659,6 @@ const ruRU: Record<string, string> = {
   "bashOutput.error.unsupported": "Эта среда выполнения не поддерживает фоновый вывод",
   "bashOutput.error.read_failed": "Не удалось прочитать файл вывода",
   "bashOutput.error.query_failed": "Не удалось подключиться к среде выполнения задачи",
-
   "purchase.entry.loading": "Загрузка планов…",
   "purchase.entry.retry": "Не удалось загрузить планы. Повторить",
   "bots.runtime.deliveryFailed": "Не удалось доставить ответ бота",
@@ -756,68 +743,7 @@ const ruRU: Record<string, string> = {
   "bots.group.confirmReceived": "Проверено: получено",
   "bots.group.confirmNotReceived": "Проверено: не получено",
   "bots.group.resend": "Отправить результат повторно",
-
   "bots.group.provider.feishu": "Feishu",
-  "manualClaimPlan.banner.aria": "Пробный план, доступный для получения",
-  "manualClaimPlan.banner.tag": "Ограниченное предложение",
-  "manualClaimPlan.banner.unit.tokens": "ТОКЕНОВ",
-  "manualClaimPlan.banner.subtitle.daily": "Ежедневный бонус {model}",
-  "manualClaimPlan.banner.subtitle.oneTime": "Разовый бонус {model}",
-  "manualClaimPlan.claim.ticket.benefit": "{model} {amount} {unit}",
-  "manualClaimPlan.claim.ticket.benefit.daily": "{model} ежедневно {amount} {unit}",
-  "manualClaimPlan.banner.period.daily": "Ежедневно",
-  "manualClaimPlan.banner.period.oneTime": "Разово",
-  "manualClaimPlan.banner.bonus": "бонус",
-  "manualClaimPlan.banner.close": "Закрыть предложение",
-  "manualClaimPlan.banner.claim": "Получить",
-  "manualClaimPlan.banner.dismissConfirm.title": "Вы упустите возможность получить бонус",
-  "manualClaimPlan.banner.dismissConfirm.description":
-    "Возможностей получить это предложение немного. Если закрыть его, можно упустить шанс. Получить сейчас?",
-  "manualClaimPlan.banner.dismissConfirm.claim": "Получить сейчас",
-  "manualClaimPlan.banner.dismissConfirm.close": "Всё равно закрыть",
-  "manualClaimPlan.claim.success.title": "Теперь вам доступен {plan}",
-  "manualClaimPlan.claim.success.description": "Start Plan готов к использованию.",
-  "manualClaimPlan.claim.success.description.prefix": "",
-  "manualClaimPlan.claim.success.description.suffix": " готов к использованию.",
-  "manualClaimPlan.claim.success.pending.description.prefix": "",
-  "manualClaimPlan.claim.success.pending.description.beforeTime": " станет доступен ",
-  "manualClaimPlan.claim.success.pending.description.afterTime": ".",
-  "manualClaimPlan.claim.failure.title": "Не удалось получить",
-  "manualClaimPlan.claim.failure.notFound": "Такого плана не существует.",
-  "manualClaimPlan.claim.failure.unavailable": "Предложение завершено или недоступно.",
-  "manualClaimPlan.claim.failure.alreadyClaimed": "Вы уже получили этот план.",
-  "manualClaimPlan.claim.failure.ineligible":
-    "Ваш аккаунт или версия приложения не подходят для этого предложения.",
-  "manualClaimPlan.claim.failure.quotaExhausted": "Квота на сегодня исчерпана.",
-  "manualClaimPlan.claim.failure.quotaExhausted.nextTime":
-    "Квота на сегодня исчерпана. Загляните в следующий раз.",
-  "manualClaimPlan.claim.failure.quotaExhausted.tomorrow":
-    "Квота на сегодня исчерпана. Попробуйте завтра.",
-  "manualClaimPlan.claim.failure.invalidRequest":
-    "Недопустимый запрос. Обновите страницу и повторите попытку.",
-  "manualClaimPlan.claim.failure.loginRequired": "Войдите, чтобы получить этот план.",
-  "manualClaimPlan.claim.failure.generic": "Не удалось получить. Повторите позже.",
-  "manualClaimPlan.claim.startUsingUnavailable":
-    "Start Plan ещё не готов. Настройки модели не изменены; обновите и повторите позже.",
-  "manualClaimPlan.claim.dialog.confirm": "Начать использовать",
-  "manualClaimPlan.claim.dialog.modelSettings": "Посмотреть план",
-  "manualClaimPlan.claim.dialog.acknowledge": "Понятно",
-  "manualClaimPlan.claim.dialog.startsAt": "Начало",
-  "manualClaimPlan.claim.dialog.endsAt": "Действует до",
-  "manualClaimPlan.claim.dialog.replay": "Повторить анимацию билета",
-  "manualClaimPlan.claim.share.label": "Копировать и поделиться",
-  "manualClaimPlan.claim.share.close": "Закрыть",
-  "manualClaimPlan.claim.share.getImage": "Получить изображение",
-  "manualClaimPlan.claim.share.saveImage": "Сохранить изображение",
-  "manualClaimPlan.claim.share.copyImage": "Копировать изображение",
-  "manualClaimPlan.claim.share.copyText": "Копировать текст",
-  "manualClaimPlan.claim.share.copyTextSucceeded": "Текст скопирован",
-  "manualClaimPlan.claim.share.copyImageSucceeded": "Изображение скопировано",
-  "manualClaimPlan.claim.share.actionFailed": "Не удалось поделиться. Повторите попытку.",
-  "manualClaimPlan.claim.share.twitterText":
-    "Я получил {subtitle} в ZCode. Скачайте и установите ZCode, чтобы получить свой. https://zcode.z.ai",
-  "manualClaimPlan.claim.share.twitterTextLabel": "Текст поста для Twitter/X",
-  // Common
   "common.loading": "Загрузка...",
   "common.listSeparator": ", ",
   "common.generating": "Генерация...",
@@ -835,305 +761,7 @@ const ruRU: Record<string, string> = {
   "common.saveChanges": "Сохранить изменения",
   "common.saving": "Сохранение...",
   "common.delete": "Удалить",
-  "conversationShare.popover.title": "Поделиться диалогом",
-  "conversationShare.range.label": "Что публикуется",
-  "conversationShare.range.all": "Все завершённые ходы · {count}",
-  "conversationShare.range.selected": "Выбрано: {count}",
-  "conversationShare.range.exceeded": "Сверх лимита строк: {count}",
-  "conversationShare.range.locate": "Найти в диалоге",
-  "conversationShare.range.adjust": "Изменить",
-  "conversationShare.range.confirm": "Подтвердить",
-  "conversationShare.trigger": "Поделиться",
-  "conversationShare.artifact.notIncluded": "Этот артефакт не включён",
-  "conversationShare.artifact.sourceUnavailable": "Источник недоступен",
-  "conversationShare.artifact.unsupported": "Не поддерживается в этой публикации",
-  "conversationShare.artifact.limitExceeded": "Превышен лимит размера публикации",
-  "conversationShare.artifact.dashboardUnavailable": "Дашборд недоступен",
-  "conversationShare.artifact.dashboardInvalid": "Не удалось показать дашборд",
-  "conversationShare.artifact.openDownload": "Открыть / скачать",
-  "conversationShare.artifact.openFile": "Открыть файл",
-  "conversationShare.artifact.resourceUnavailable": "Ресурс недоступен",
-  "conversationShare.artifact.previewFailed": "Ошибка предпросмотра; попробуйте открыть файл",
-  "conversationShare.artifact.loading": "Загрузка…",
-  "conversationShare.workflowUnavailable": "Снимок рабочего процесса недоступен",
-  "conversationShare.workflowPartial": "Часть данных рабочего процесса в этом снимке недоступна",
-  "conversationShare.capturedSnapshot": "Снимок на момент публикации",
-  "conversationShare.readonly.computerUse": "Computer use",
-  "conversationShare.readonly.explore": "Исследование",
-  "conversationShare.readonly.execute": "Выполнение",
-  "conversationShare.readonly.changes": "Изменения",
-  "conversationShare.readonly.artifactPreview": "Скачать файл",
   "conversation.row.unreadable": "Для просмотра этого сообщения нужна более новая версия ZCode",
-  "conversationShare.readonly.unsupportedRows":
-    "Часть содержимого требует более новой версии ZCode",
-  "conversationShare.workflowSnapshot": "Снимок на момент выполнения инструмента; не обновляется",
-  "conversationShare.shareTitle": "Заголовок публикации",
-  "conversationShare.permissionLabel": "Доступ",
-  "conversationShare.permission.private": "Только я",
-  "conversationShare.permission.linkViewer": "По ссылке: только просмотр",
-  "conversationShare.permission.linkViewerSummary": "По ссылке: только просмотр",
-  "conversationShare.permission.linkEditor": "По ссылке: импорт и продолжение",
-  "conversationShare.permission.linkEditorSummary": "По ссылке: импорт и продолжение",
-  "conversationShare.permission.privateSummary": "Только я",
-  "conversationShare.openLink": "Открыть страницу публикации",
-  "conversationShare.result.title": "Публикация создана",
-  "conversationShare.result.openInBrowser": "Открыть в браузере",
-  "conversationShare.result.dismiss": "Закрыть результат публикации",
-  "conversationShare.generatingLink": "Создание ссылки",
-  "conversationShare.copyLink": "Копировать ссылку",
-  "conversationShare.copySucceeded": "Ссылка скопирована",
-  "conversationShare.publishSucceeded": "Ссылка создана",
-  "conversationShare.publishSucceededWithSkips":
-    "Ссылка создана; часть содержимого включена не полностью",
-  "conversationShare.copyFailed": "Не удалось скопировать ссылку",
-  "conversationShare.error.serviceUnavailable":
-    "Сервис публикации временно недоступен. Повторите позже.",
-  "conversationShare.error.safetyCheckRejected":
-    "Содержимое не прошло проверку безопасности. Измените выбранный диалог или файлы.",
-  "conversationShare.error.safetyCheckUnavailable":
-    "Сервис проверки безопасности недоступен. Повторите позже.",
-  "conversationShare.error.preparationNotFound":
-    "Подготовка публикации больше недоступна. Создайте новую ссылку.",
-  "conversationShare.error.preparationExpired":
-    "Срок подготовки публикации истёк. Создайте новую ссылку.",
-  "conversationShare.import.notAllowed":
-    "Эта публикация только для просмотра. Попросите автора разрешить импорт.",
-  "conversationShare.import.unsupportedVersion":
-    "Формат публикации не поддерживается. Обновите ZCode.",
-  "conversationShare.issue.ruleLabel": "Правило проверки",
-  "conversationShare.issue.pathLabel": "Путь поля",
-  "conversationShare.issue.fieldLabel": "Поле",
-  "conversationShare.issue.rowLabel": "Строка содержимого (с 1)",
-  "conversationShare.issue.rowKindLabel": "Тип содержимого",
-  "conversationShare.publishFailed": "Не удалось создать ссылку. Повторите попытку.",
-  "conversationShare.error.authenticationRequired":
-    "Войдите в ZCode, чтобы поделиться. Если вы уже вошли, войдите снова и повторите попытку.",
-  "conversationShare.error.featureDisabled": "Публикация сейчас недоступна. Повторите позже.",
-  "conversationShare.error.artifactNotAllowed":
-    "Тип просматриваемого файла не поддерживается для публикации. Снимите выбор с этого диалога и повторите.",
-  "conversationShare.error.limitExceeded":
-    "Выбранный диалог или его файлы превышают лимит публикации. Выберите меньше диалогов.",
-  "conversationShare.error.rateLimited": "Слишком много попыток. Подождите немного и повторите.",
-  "conversationShare.error.invalidContractHttp":
-    "Сервис публикации вернул HTTP {status}. Повторите попытку; если проблема сохранится, передайте подробности ошибки.",
-  "conversationShare.error.invalidContract":
-    "ZCode не смог прочитать ответ сервиса публикации, поэтому публикация не завершена. Повторите позже. Если ошибка сохранится, скопируйте ID запроса из подробностей ошибки и обратитесь в поддержку.",
-  "conversationShare.issue.clientRequestIdLabel": "ID клиентского запроса",
-  "conversationShare.issue.codeLabel": "Код ошибки",
-  "conversationShare.error.network":
-    "Соединение прервано или истекло время ожидания. Проверьте сеть и повторите попытку.",
-  "conversationShare.error.safetyCheckTimeout":
-    "Проверка безопасности заняла слишком много времени. Повторите позже.",
-  "conversationShare.error.invalidSelection":
-    "Выбранный диалог изменился. Откройте панель публикации заново и выберите его снова.",
-  "conversationShare.error.invalidConversation":
-    "Выбранный диалог нельзя опубликовать. Снимите выбор с последних ходов и повторите попытку. Если ошибка повторится, скопируйте ID запроса из сведений об ошибке и сообщите о ней.",
-  "conversationShare.error.runningTurn":
-    "Выбранный ход ещё выполняется. Снимите выбор или дождитесь завершения, прежде чем делиться.",
-  "conversationShare.error.streamingRow":
-    "Выбранный ответ ещё генерируется. Дождитесь завершения хода, прежде чем делиться.",
-  "conversationShare.error.activeToolCall":
-    "Выбранный вызов инструмента ещё активен. Дождитесь его завершения, прежде чем делиться.",
-  "conversationShare.error.activeSubagent":
-    "Выбранная подзадача ещё выполняется. Дождитесь её завершения, прежде чем делиться.",
-  "conversationShare.error.inputAttachment":
-    "Не удалось опубликовать вложение пользователя. Проверьте, что оно существует, и повторите попытку.",
-  "conversationShare.error.inlineToolImage":
-    "Выбранный ход содержит неподдерживаемое встроенное изображение инструмента. Снимите выбор с хода и повторите.",
-  "conversationShare.error.unsupportedTimeline":
-    "Выбранный ход содержит неподдерживаемую ветку или запись восстановления. Снимите выбор с хода и повторите.",
-  "conversationShare.error.unsafeUrl":
-    "Выбранное содержимое содержит локальный или встроенный URL файла. Удалите его перед публикацией.",
-  "conversationShare.error.missingProductTurn":
-    "Выбранный диалог неполный. Откройте панель публикации заново и выберите ход снова.",
-  "conversationShare.error.artifactTypeNotAllowed":
-    "Тип просматриваемого файла не разрешён для публикации. Снимите выбор с его хода и повторите.",
-  "conversationShare.error.artifactExtensionMissing":
-    "У просматриваемого файла нет допустимого расширения. Проверьте файл и повторите.",
-  "conversationShare.error.artifactOutsideWorkspace":
-    "Просматриваемый файл находится вне текущего рабочего пространства. Создайте его заново или переместите и повторите.",
-  "conversationShare.error.artifactChanged":
-    "Просматриваемый файл изменился до публикации. Создайте файл предпросмотра заново и повторите.",
-  "conversationShare.error.artifactReadFailed":
-    "Не удалось прочитать просматриваемый файл. Проверьте, что он существует и доступен, и повторите.",
-  "conversationShare.error.artifactSizeLimit":
-    "Файл превышает лимит размера. Снимите выбор с хода или используйте файл поменьше и повторите.",
-  "conversationShare.error.artifactManifest":
-    "Манифест файлов предпросмотра неполный. Создайте файл заново и обновите панель публикации.",
-  "conversationShare.error.payloadLimit":
-    "Выбранный диалог или файлы превышают лимит публикации. Выберите меньше и повторите.",
-  "conversationShare.error.disclosureRequired":
-    "Проверьте и подтвердите публикуемое содержимое перед созданием ссылки.",
-  "conversationShare.error.uploadFailed":
-    "Загрузка не завершена или состояние публикации изменилось. Повторите попытку.",
-  "conversationShare.error.connectionUnavailable":
-    "Подключение к приложению не готово. Откройте панель публикации заново и повторите.",
-  "conversationShare.error.noShareableContent":
-    "В текущем выборе нет содержимого для публикации. Выберите другие ходы.",
-  "conversationShare.error.summary":
-    "Не удалось опубликовать: найдено проблем: {count}. Подробности — на панели публикации.",
-  "conversationShare.issue.artifactTypeNotAllowed":
-    "Ход {turnOrdinal}: {artifactDisplayName} ({artifactType}) нельзя опубликовать, он будет пропущен. Поддерживаемые типы: {allowedFormats}.",
-  "conversationShare.issue.artifactExtensionMissing":
-    "Ход {turnOrdinal}: у файла предпросмотра нет допустимого расширения. Проверьте имя файла и повторите.",
-  "conversationShare.issue.artifactOutsideWorkspace":
-    "Ход {turnOrdinal}: файл предпросмотра вне текущего рабочего пространства. Переместите или создайте его заново и повторите.",
-  "conversationShare.issue.artifactChanged":
-    "Ход {turnOrdinal}: {artifactDisplayName} изменился во время чтения. Создайте файл заново и повторите.",
-  "conversationShare.issue.contentUnavailable":
-    "Часть содержимого рабочих процессов публикуется в виде сводки. См. примечания о доступности в публикации.",
-  "conversationShare.issue.artifactReadFailed":
-    "Ход {turnOrdinal}: не удалось прочитать {artifactDisplayName}. Проверьте, что файл существует и доступен.",
-  "conversationShare.issue.inputAttachment":
-    "Ход {turnOrdinal} содержит вложение пользователя, которое не поддерживается в этой версии. Снимите выбор с этого хода.",
-  "conversationShare.issue.inputAttachmentUnavailable":
-    "Ход {turnOrdinal} содержит вложение пользователя, которое больше не существует или не читается.",
-  "conversationShare.issue.inlineToolImage":
-    "Ход {turnOrdinal} содержит встроенное изображение инструмента, которое нельзя включить в публичную публикацию.",
-  "conversationShare.issue.runningTurn":
-    "Ход {turnOrdinal} ещё выполняется. Дождитесь завершения или снимите выбор.",
-  "conversationShare.issue.streamingRow":
-    "Ход {turnOrdinal} ещё генерируется. Дождитесь завершения или снимите выбор.",
-  "conversationShare.issue.activeToolCall":
-    "В ходе {turnOrdinal} есть незавершённый вызов инструмента. Снимите выбор с этого хода.",
-  "conversationShare.issue.activeSubagent":
-    "В ходе {turnOrdinal} выполняется подзадача. Дождитесь завершения или снимите выбор.",
-  "conversationShare.issue.unsupportedTimeline":
-    "Ход {turnOrdinal} содержит запись хронологии, которую нельзя включить в публичную публикацию.",
-  "conversationShare.issue.noShareableContent":
-    "В текущем выборе нет содержимого для публикации. Выберите другие ходы.",
-  "conversationShare.issue.unsafeUrl":
-    "Ход {turnOrdinal} содержит локальный или встроенный адрес файла, это не поддерживается. Удалите его и повторите.",
-  "conversationShare.issue.missingProductTurn":
-    "В выборе нет полного идентификатора хода. Выберите диалог заново.",
-  "conversationShare.issue.invalidSelection":
-    "Выбранные ходы изменились. Вернитесь к выбору и выберите их снова.",
-  "conversationShare.issue.invalidConversation":
-    "Выбранный диалог неполный. Снимите выбор с затронутых ходов и повторите.",
-  "conversationShare.issue.staleConversation":
-    "Диалог изменился во время подготовки публикации. Вернитесь к выбору и повторите.",
-  "conversationShare.issue.rowsLimit":
-    "В диалоге строк: {actual}, лимит: {limit}. Уменьшите число выбранных ходов.",
-  "conversationShare.issue.artifactCountLimit":
-    "В диалоге артефактов: {actual}, лимит: {limit}. Уменьшите число выбранных ходов.",
-  "conversationShare.issue.artifactSizeLimit":
-    "Размер {artifactDisplayName}: {actual}, лимит на файл: {limit}. Снимите выбор с хода или создайте файл меньшего размера.",
-  "conversationShare.issue.artifactTotalSizeLimit":
-    "Общий размер артефактов: {actual}, лимит: {limit}. Уменьшите число артефактов или снимите выбор с затронутых ходов.",
-  "conversationShare.issue.payloadSizeLimit":
-    "Размер запроса публикации: {actual}, лимит: {limit}. Уменьшите число выбранных ходов или артефактов.",
-  "conversationShare.issue.artifactManifest":
-    "Манифест артефактов предпросмотра дублируется или неполный. Создайте файлы заново и обновите панель публикации.",
-  "conversationShare.issue.uploadIncomplete":
-    "Подтверждение загрузки для {artifactDisplayName} не соответствует файлу. Убедитесь, что он не изменился, и повторите.",
-  "conversationShare.issue.invalidServiceResponse":
-    "Сервис публикации вернул нечитаемый ответ. Повторите позже.",
-  "conversationShare.issue.unknown":
-    "Не удалось опубликовать, причина не определена. Повторите попытку; если проблема сохранится, передайте подробности ошибки.",
-  "conversationShare.issue.details": "Подробности ошибки",
-  "conversationShare.issue.requestIdLabel": "ID запроса на сервере",
-  "conversationShare.issue.requestId": "ID запроса на сервере: {requestId}",
-  "conversationShare.issue.requestIdMissing": "ID запроса на сервере не получен.",
-  "conversationShare.issue.copyRequestId": "Копировать ID запроса",
-  "conversationShare.issue.deselectTurn": "Снять выбор с хода",
-  "conversationShare.issue.retryPreflight": "Проверить снова",
-  "conversationShare.issue.more": "Ещё не показано проблем: {count}.",
-  "conversationShare.warning.banner": "Часть содержимого не полностью включена в публикацию",
-  "conversationShare.warning.details": "Подробнее",
-  "conversationShare.warning.popoverTitle": "Не полностью включённое содержимое",
-  "conversationShare.warning.groupFiles": "Не загруженные файлы",
-  "conversationShare.warning.groupDegraded": "Показано в упрощённом виде",
-  "conversationShare.warning.artifactSkipped":
-    "Ход {turnOrdinal}: не удалось прочитать {artifactDisplayName}, файл пропущен. Если он нужен в публикации, создайте его заново и поделитесь снова.",
-  "conversationShare.warning.inputAttachmentSkipped":
-    "Ход {turnOrdinal}: входное вложение не включено в публикацию; текст хода опубликован.",
-  "conversationShare.warning.inputAttachmentUnavailable":
-    "Ход {turnOrdinal}: {artifactDisplayName} больше не существует или не читается и пропущен.",
-  "conversationShare.warning.artifactTypeSkipped":
-    "Ход {turnOrdinal}: {artifactDisplayName} ({artifactType}) не поддерживается и пропущен. Поддерживаемые типы: {allowedFormats}.",
-  "conversationShare.warning.artifactChangedSkipped":
-    "Ход {turnOrdinal}: {artifactDisplayName} изменился до публикации и пропущен.",
-  "conversationShare.warning.toolPresentationUnavailable":
-    "Ход {turnOrdinal}: результаты инструментов ({actual}), например diff файлов или вывод терминала, на странице публикации показаны только текстом.",
-  "conversationShare.warning.toolPresentationLimit":
-    "Результаты инструментов ({actual}) превышают лимит отображения ({limit} блоков) и на странице публикации показаны только текстом.",
-  "conversationShare.partial.panelLabel": "Выберите диалоги для публикации",
-  "conversationShare.partial.empty": "Нет завершённых диалогов для публикации",
-  "conversationShare.preflight.reviewIssues": "Проблемы публикации",
-  "conversationShare.preflight.reviewSkipped": "Часть содержимого будет неполной · Подробнее",
-  "conversationShare.preflight.reviewDeferred": "Часть файлов нужно проверить · Подробнее",
-  "conversationShare.partial.preflightChecking": "Проверка содержимого публикации…",
-  "conversationShare.partial.preflightUnavailable":
-    "Не удалось проверить публикацию. Следуйте инструкциям ниже.",
-  "conversationShare.partial.preflightBlocked":
-    "Часть содержимого нельзя опубликовать. Сначала устраните проблемы ниже.",
-  "conversationShare.partial.preflightDeferred":
-    "Часть файлов пока нельзя проверить. Они будут проверены снова при публикации.",
-  "conversationShare.publish.failedTitle": "Не удалось опубликовать",
-  "conversationShare.publish.failedDescription": "Причина и подробности ошибки ниже.",
-  "conversationShare.publish.retry": "Повторить",
-  "conversationShare.publish.footerMeta": "Ходов диалога: {selected}, {access}",
-  "conversationShare.publish.failedFooter": "Ваш выбор сохранён. Просмотрите ошибку и повторите.",
-  "conversationShare.partial.selectAll": "Выбрать все",
-  "conversationShare.partial.selectionCount": "{selected}/{total}",
-  "conversationShare.partial.cancel": "Отмена",
-  "conversationShare.partial.confirm": "Создать ссылку",
-  "conversationShare.partial.publishing": "Создание…",
-  "conversationShare.progress.collecting": "Сбор диалога и артефактов…",
-  "conversationShare.progress.uploading": "Загрузка артефактов…",
-  "conversationShare.progress.checking": "Подтверждение публикации…",
-  "conversationShare.progress.collectingFailed": "Не удалось собрать диалог и артефакты",
-  "conversationShare.progress.uploadingFailed": "Не удалось загрузить артефакты",
-  "conversationShare.progress.checkingFailed": "Не удалось подтвердить публикацию",
-  "conversationShare.phase.collecting": "Подготовка содержимого",
-  "conversationShare.phase.uploading": "Загрузка артефактов",
-  "conversationShare.phase.checking": "Подтверждение публикации",
-  "conversationShare.phase.collectingComplete": "Диалог и артефакты готовы",
-  "conversationShare.phase.uploadingComplete": "Артефакты загружены",
-  "conversationShare.phase.uploadingActive": "Загрузка {completed} / {total}",
-  "conversationShare.phase.collectingPending": "Ожидание начала",
-  "conversationShare.phase.uploadingPending": "Ожидание подготовки",
-  "conversationShare.phase.checkingPending": "Ожидание загрузки",
-  "conversationShare.phase.failed": "Ошибка",
-  "conversationShare.disclosure.description": "Автоматических проверок нет.",
-  "conversationShare.disclosure.checkbox": "Я проверил: конфиденциальных данных нет.",
-  "conversationShare.disclosure.scope.trigger": "Что проверить",
-  "conversationShare.disclosure.scope.title": "Область проверки",
-  "conversationShare.disclosure.scope.reviewLabel": "Проверьте эти области",
-  "conversationShare.disclosure.scope.conversation":
-    "Содержимое диалога: сообщения пользователя, ответы ассистента и заголовки задач",
-  "conversationShare.disclosure.scope.tools":
-    "Входы и выходы инструментов: команды, параметры и результаты",
-  "conversationShare.disclosure.scope.generated": "Созданное содержимое: код, файлы и предпросмотр",
-  "conversationShare.disclosure.scope.sensitiveLabel": "Проверьте особенно внимательно",
-  "conversationShare.disclosure.scope.sensitive":
-    "Учётные данные, токены, пароли, закрытые ключи, внутренние адреса и персональные данные",
-  "conversationShare.disclosure.scope.note":
-    "Система не сканирует и не скрывает это содержимое автоматически. Проверьте каждый пункт перед публикацией.",
-  "conversationShare.import.source": "Импортировано из публикации: {title}",
-  "conversationShare.import.dividerLabel": "Импортировано из публикации",
-  "conversationShare.import.fallbackRemoteWorkspace":
-    "Импортировано из публикации: {title}. Текущее рабочее пространство удалённое, импорт в него пока не поддерживается, поэтому сеанс создан в локальном рабочем пространстве {workspacePath}.",
-  "conversationShare.import.fallbackDefaultWorkspace":
-    "Импортировано из публикации: {title}. Целевое рабочее пространство недоступно, поэтому сеанс создан в рабочем пространстве по умолчанию {workspacePath}.",
-  "conversationShare.import.downloading": "Загрузка общих файлов: {completed}/{total}",
-  "conversationShare.import.installing": "Установка общих файлов",
-  "conversationShare.import.committing": "Создание общего диалога",
-  "conversationShare.import.complete": "Импорт публикации завершён",
-  "conversationShare.import.loginRequired":
-    "Эту публикацию нельзя импортировать анонимно. Войдите в ZCode и повторите попытку",
-  "conversationShare.import.notFound":
-    "Публикация не найдена или доступ запрещён. Проверьте ссылку и аккаунт.",
-  "conversationShare.import.expired": "Срок публикации истёк. Попросите автора создать новую",
-  "conversationShare.import.integrityFailed":
-    "Проверка публикации не пройдена. Попросите автора создать новую ссылку.",
-  "conversationShare.import.failed":
-    "Не удалось импортировать публикацию. Повторите позже; если проблема сохранится, обратитесь в поддержку.",
-  "conversationShare.import.integrityFailedWithArtifact":
-    "Проверка общего файла {artifactDisplayName} не пройдена; импорт остановлен. Попросите автора создать новую ссылку.",
-  "conversationShare.import.failedWithArtifact":
-    "Не удалось скачать общий файл {artifactDisplayName}. Проверьте сеть и повторите попытку.",
-  "conversationShare.import.retry": "Повторить",
   "settings.resourceGroup.item.one": "Элементов: {count}",
   "settings.resourceGroup.item.other": "Элементов: {count}",
   "pluginCreator.add": "Добавить",
@@ -1558,8 +1186,6 @@ const ruRU: Record<string, string> = {
   "bots.unbindSuccess": "Бот отвязан",
   "bots.unbindFailed": "Не удалось отвязать бота: {error}",
   "bots.deleteFailed": "Не удалось удалить бота: {error}",
-
-  // Welcome / Login
   "welcome.title": "Добро пожаловать в ZCode",
   "welcome.username": "Имя пользователя",
   "welcome.password": "Пароль",
@@ -1568,13 +1194,9 @@ const ruRU: Record<string, string> = {
   "welcome.loginFailed": "Не удалось войти",
   "login.title": "Добро пожаловать в ZCode",
   "login.description": "Подключите аккаунт, чтобы начать работу с ZCode",
-  "login.oauth.activeProviderHint":
-    "Текущий провайдер: {provider}. Повторный вход заменит текущую учётную запись.",
   "login.oauth.loadingProviders": "Загрузка провайдеров аккаунтов...",
   "login.oauth.noProviders": "Сейчас нет доступных провайдеров аккаунтов. Повторите попытку позже.",
   "login.oauth.button": "Продолжить с {provider}",
-  "login.oauth.button.zai": "Подключиться к Z.ai",
-  "login.oauth.button.bigmodel": "Подключиться к BigModel",
   "login.oauth.regionTag.zai": "Global",
   "login.oauth.regionTag.bigmodel": "CN",
   "login.oauth.waiting": "Ожидание аутентификации {provider}...",
@@ -1608,8 +1230,6 @@ const ruRU: Record<string, string> = {
   "settings.onboardingDescription":
     "Заново выбрать роль, режим интерфейса и предпочтения. Для импорта данных используйте настройки миграции.",
   "settings.onboardingOpen": "Открыть мастер",
-
-  // App header
   "app.currentTheme": "Текущая: {theme}",
   "app.login": "Подключиться",
   "app.logout": "Отключиться",
@@ -2501,8 +2121,6 @@ const ruRU: Record<string, string> = {
   "titleBar.menu.help.resourceManager": "Диспетчер ресурсов",
   "titleBar.menu.help.toggleZCodeStdioTap": "Перехват stdio агента",
   "titleBar.menu.help.clearAllData": "Очистить все данные",
-
-  // Directory browser
   "directoryBrowser.errorUnavailable":
     "Не удаётся открыть папку. Проверьте, что она существует и у вас есть доступ, или выберите другую.",
   "remote.directory.willOpen": "Будет открыто: {path}",
@@ -2516,8 +2134,6 @@ const ruRU: Record<string, string> = {
   "directoryBrowser.opening": "Открытие…",
   "directoryBrowser.errorSystem": "Не удалось получить сведения о системе",
   "directoryBrowser.errorReadDir": "Не удалось прочитать папку: {error}",
-
-  // Update ready button
   "updateReady.shortTitle": "Обновить",
   "updateReady.title": "Обновить до v{version}",
   "updateReady.releaseNotesTitle": "Что нового в v{version}",
@@ -2573,7 +2189,6 @@ const ruRU: Record<string, string> = {
   "desktopMenu.help.restartToUpdate": "Перезапустить для обновления ({version})",
   "postUpdateReleaseNotes.title": "Что нового",
   "postUpdateReleaseNotes.acknowledge": "Понятно",
-
   "projectSelector.heroTitle": "Быстрый старт. Полная концентрация.",
   "projectSelector.heroDescription":
     "Выберите рабочее пространство и продолжайте работу без лишнего.",
@@ -2593,8 +2208,6 @@ const ruRU: Record<string, string> = {
     "Ошибка ограничена этим разделом, остальное приложение продолжает работать. Сначала попробуйте открыть раздел снова, а если проблема повторяется, перезагрузите приложение.",
   "appError.sectionRetry": "Повторить для раздела",
   "appError.sectionHint": "Диагностические сведения записаны для расследования.",
-
-  // Workspace
   "workspace.openWorkspace": "Открыть рабочее пространство",
   "workspace.openFolder": "Открыть папку",
   "workspace.openPluginsSettings": "Маркетплейс плагинов",
@@ -2713,8 +2326,6 @@ const ruRU: Record<string, string> = {
   "workspaceFileTree.openFailed": "Не удалось открыть этот элемент",
   "workspaceFileTree.addToChat": "Добавить в чат",
   "workspaceFileTree.gitStatus.ignored": "Игнорируется",
-
-  // SSH dialog
   "ssh.trigger": "Подключение SSH",
   "ssh.title": "Удалённое подключение SSH",
   "ssh.host": "Хост",
@@ -3301,15 +2912,9 @@ const ruRU: Record<string, string> = {
   "docker.unavailable": "Docker недоступен",
   "docker.noContainers": "Нет запущенных контейнеров",
   "docker.validation.required": "Имя или ID контейнера обязательно",
-
-  // Locale switch
   "locale.switchLanguage": "Сменить язык",
-
-  // File tree
   "fileTree.loading": "Загрузка...",
   "fileTree.error": "Не удалось загрузить",
-
-  // Terminal
   "terminal.exited": "[Процесс завершён]",
   "terminal.title": "Терминал",
   "terminal.show": "Показать/скрыть терминал",
@@ -3331,7 +2936,6 @@ const ruRU: Record<string, string> = {
   "chat.runtimeExit.generic":
     "Фоновая среда выполнения неожиданно завершилась. Выполнявшиеся задачи и субагенты прерваны.",
   "chat.runtimeExit.dismiss": "Закрыть",
-  // 软门禁（D4）：工作区 Hook 待审核时 composer 图标与浮层
   "chat.workspaceHookPending.label": "Хуки рабочего пространства ожидают проверки",
   "chat.workspaceHookPending.message":
     "Хуков рабочего пространства на проверке: {count}; в этом сеансе они отключены",
@@ -3342,8 +2946,6 @@ const ruRU: Record<string, string> = {
     "MCP-серверов рабочего пространства ожидают доверия: {count}. Изменения доверия применяются к новым или перезапущенным чатам; можно продолжать общение.",
   "chat.workspaceMcpPending.review": "Проверить",
   "chat.workspaceMcpPending.dismiss": "Скрыть",
-
-  // Task list
   "taskList.title": "Список задач",
   "taskList.newThread": "Новая задача",
   "taskList.forkedUntitled": "Новая задача",
@@ -3372,7 +2974,6 @@ const ruRU: Record<string, string> = {
   "taskList.restart": "Перезапустить задачу",
   "taskList.restarting": "Перезапуск задачи…",
   "taskList.restartFailed": "Не удалось перезапустить. Проверьте статус задачи и повторите.",
-  // 命令说明沿用 CLI 英文目录；任务菜单名称仍按界面语言展示。
   "chat.slash.app.reload.description":
     "Reload the task runtime, preserving history and stopping current execution.",
   "taskList.markAsUnread": "Отметить как непрочитанную",
@@ -3501,8 +3102,6 @@ const ruRU: Record<string, string> = {
   "sidebar.exportLogs.pending": "Экспорт логов...",
   "sidebar.exportLogs.error": "Не удалось экспортировать логи: {error}",
   "sidebar.newTask": "Новая задача",
-
-  // Settings
   "settings.title": "Настройки",
   "settings.breadcrumbLabel": "Путь настроек",
   "settings.subtitle": "Выбирайте разделы слева и изменяйте параметры на панели справа.",
@@ -3667,8 +3266,6 @@ const ruRU: Record<string, string> = {
   "settings.memory.workspaceMemory": "Память рабочего пространства",
   "settings.memoryDescription":
     "Сохранять и повторно использовать долгосрочный контекст в рабочих пространствах. Применяется к новым сеансам и может увеличить число запросов к модели и расход токенов.",
-  "settings.memory.viewer.disabled":
-    "Включите память рабочего пространства, чтобы просматривать сохранённое.",
   "settings.memory.viewer.remoteUnavailable":
     "Просмотр содержимого памяти на удалённых устройствах пока недоступен.",
   "settings.memory.viewer.localOnly":
@@ -3773,15 +3370,6 @@ const ruRU: Record<string, string> = {
   "settings.messageStreamShowTodos": "Показывать задачи Todo",
   "settings.messageStreamShowTodosDescription":
     "Показывать карточки инструмента Todo в ленте сообщений. ",
-  "settings.toolGroupingExplore": "Группировать инструменты исследования",
-  "settings.toolGroupingExploreDescription":
-    "Объединять последовательные чтения и поиски в раздел «Исследование».",
-  "settings.toolGroupingTerminal": "Группировать команды терминала",
-  "settings.toolGroupingTerminalDescription":
-    "Объединять последовательные shell-команды, изменяющие состояние, в раздел «Терминал».",
-  "settings.toolGroupingChanges": "Группировать изменения файлов",
-  "settings.toolGroupingChangesDescription":
-    "Объединять последовательные вызовы Write, Edit и ApplyPatch в раздел «Изменения».",
   "settings.zcodeInteractionBehavior": "Поведение взаимодействия",
   "settings.zcodeInteractionBehaviorDescription":
     "Пока ZCode работает, добавлять последующие действия в очередь или направлять их на выполнение после следующего вызова инструмента.",
@@ -5731,7 +5319,6 @@ const ruRU: Record<string, string> = {
   "settings.plugins.marketplacePlugins.install": "Установить",
   "settings.plugins.marketplacePlugins.installed": "Установлен",
   "settings.plugins.marketplace.searchPlaceholder": "Поиск плагинов, навыков, MCP...",
-  "settings.plugins.marketplace.recommendTitle": "Рекомендуем",
   "settings.plugins.marketplace.claudeCodePlugins": "Плагины Claude Code",
   "settings.plugins.marketplace.catalogLoading": "Загрузка плагинов…",
   "settings.plugins.marketplace.sourceInfo.label": "Сведения об источнике обзора",
@@ -6184,7 +5771,6 @@ const ruRU: Record<string, string> = {
   "onboarding.finish.summary.agentsFile": "AGENTS.md",
   "onboarding.finish.summary.settings.detail":
     "Импортировано: {imported}, пропущено: {skipped}, ошибок: {failed}.",
-  // Chat
   "chat.empty.title": "Начните диалог",
   "chat.empty.description": "Новая задача в {workspace}",
   "chat.empty.description.beforeWorkspace": "Новая задача в",
@@ -6536,7 +6122,6 @@ const ruRU: Record<string, string> = {
   "chat.modelSwitch.contextWindowGuard.stillTooLarge":
     "После сжатия контекст этого диалога всё ещё больше доступного контекста целевой модели с учётом резерва на максимальный вывод. Переключение модели отменено.",
   "chat.toolbar.mode.label": "Сменить режим",
-  // CUA composer entry button
   "chat.toolbar.computerUse.label": "Computer Use",
   "chat.toolbar.computerUse.tooltip.idle":
     "Computer Use неактивен — запустится автоматически при первом использовании",
@@ -6591,10 +6176,6 @@ const ruRU: Record<string, string> = {
   "chat.toolCall.mcp.parameters": "Параметры",
   "chat.toolCall.toolCall": "Вызов инструмента",
   "chat.toolCall.kind.read": "Чтение",
-  "chat.toolCall.explore.bucket.fetch.one": "{count} загрузка",
-  "chat.toolCall.explore.bucket.fetch.other": "{count} загрузки",
-  "chat.toolCall.explore.bucket.fetch.few": "{count} загрузки",
-  "chat.toolCall.explore.bucket.fetch.many": "{count} загрузок",
   "chat.toolCall.kind.webFetch": "Загрузка",
   "chat.toolCall.webFetch.fetching": "Загрузка",
   "chat.toolCall.kind.search": "Поиск",
@@ -6628,20 +6209,10 @@ const ruRU: Record<string, string> = {
   "chat.toolCall.execute.running": "Выполняется",
   "chat.toolCall.execute.ran": "Выполнено",
   "chat.toolCall.execute.execute": "Выполнить",
-  "chat.toolCall.executeGroup.label": "Терминал",
-  "chat.toolCall.changesGroup.label": "Изменения",
-  "chat.toolCall.changesGroup.file.one": "Файлов: {count}",
-  "chat.toolCall.changesGroup.file.other": "Файлов: {count}",
-  "chat.toolCall.changesGroup.tool.one": "Инструментов: {count}",
-  "chat.toolCall.changesGroup.tool.other": "Инструментов: {count}",
   "chat.toolCall.execute.terminal": "Терминал",
   "chat.toolCall.execute.expandCommand": "Показать команду полностью",
   "chat.toolCall.execute.collapseCommand": "Свернуть",
   "chat.toolCall.execute.noOutput": "Нет вывода.",
-  "chat.toolCall.executeGroup.command.one": "Команд: {count}",
-  "chat.toolCall.executeGroup.command.other": "Команд: {count}",
-  "chat.toolCall.executeGroup.failed": "Ошибок: {count}",
-  "chat.toolCall.executeGroup.stopped": "Остановлено: {count}",
   "chat.toolCall.nodeRepl.processing": "Работаю",
   "chat.toolCall.nodeRepl.completed": "Завершено",
   "chat.toolCall.nodeRepl.finished": "Операция завершена",
@@ -6766,7 +6337,6 @@ const ruRU: Record<string, string> = {
     "Ещё субагентов: {count} · показать всех на панели запуска",
   "chat.toolCall.workflow.timeline.roster.door.list": "Ещё субагентов: {count} · показать здесь",
   "chat.toolCall.workflow.timeline.roster.door.fold": "Ещё субагентов: {count} · свернуть",
-  // 门后名单末尾的那一行：被淘汰的子代理没有行，差额在这里说明（本仓的轻量 intl 无 ICU 复数）。
   "chat.toolCall.workflow.timeline.roster.unlisted.one": "Ещё 1 агент не показан",
   "chat.toolCall.workflow.timeline.roster.unlisted.many": "Ещё агентов не показано: {count}",
   "chat.toolCall.workflow.timeline.ledge.earlier": "Более ранних этапов вне видимости: {count}",
@@ -6793,7 +6363,6 @@ const ruRU: Record<string, string> = {
   "chat.toolCall.workflow.card.artifacts": "Артефактов: {count}",
   "chat.toolCall.workflow.digest.question": "Вопросов: {count}",
   "chat.toolCall.workflow.digest.questions": "Вопросов: {count}",
-  // ── Holes (docs/dynamic-workflow/presentation.md "Holes on the timeline", transcript-and-notifications.md "The hole row's live state") ──
   "chat.toolCall.workflow.digest.hole": "Пустых заполнителей: {count}",
   "chat.toolCall.workflow.digest.holes": "Пустых заполнителей: {count}",
   "chat.toolCall.workflow.card.hole": "Заполнителей: {count}",
@@ -6802,7 +6371,6 @@ const ruRU: Record<string, string> = {
   "chat.toolCall.workflow.hole.head.title": "Заполнитель «{name}» · код написал агент · {time}",
   "chat.toolCall.workflow.hole.head.title.untimed": "Заполнитель «{name}» · код написал агент",
   "chat.toolCall.workflow.hole.open": "Открыть код заполнителя «{name}»",
-  // Kind words of the FillWorkflowHole row (same table as CreateWorkflow / AmendWorkflow).
   "chat.toolCall.workflow.hole.writing": "Написание кода для заполнителя",
   "chat.toolCall.workflow.hole.revising": "Доработка кода для заполнителя",
   "chat.toolCall.workflow.hole.draft": "Черновик кода для заполнителя",
@@ -6810,7 +6378,6 @@ const ruRU: Record<string, string> = {
   "chat.toolCall.workflow.hole.ran": "Код для заполнителя",
   "chat.toolCall.workflow.hole.filled": "Код для заполнителя готов",
   "chat.toolCall.workflow.hole.phasesAdded": "Этапов: {count}",
-  // The notification row's expanded body.
   "chat.toolCall.workflow.hole.stands.between":
     "Заполнитель находится после «{before}» и перед «{after}»;",
   "chat.toolCall.workflow.hole.stands.after": "Заполнитель находится после «{before}»;",
@@ -6820,15 +6387,12 @@ const ruRU: Record<string, string> = {
   "chat.backgroundResult.workflow.hole.waiting": "Рабочий процесс ожидает код",
   "chat.backgroundResult.workflow.hole.filled": "Код для заполнителя готов",
   "chat.backgroundResult.workflow.hole.left": "Рабочий процесс оставил заполнитель",
-  // The run pane.
   "chat.toolCall.workflow.run.hole.waitingFor": "Ожидание заполнения агентом",
   "chat.toolCall.workflow.run.hole.filledAt": "Заполнено · {time}",
-  // The confirmation window.
   "chat.permission.workflow.hole.title": "Вставить код в этот заполнитель?",
   "chat.permission.workflow.holes.label": "Заполнители",
   "chat.permission.workflow.holes.note":
     "Запуск приостанавливается на заполнителе, пока агент не напишет для него код.",
-  // The sidebar run line.
   "taskList.workflowRun.holeWaiting": "{name} · ожидание",
   "chat.toolCall.workflow.digest.showAgents": "Показать субагентов",
   "chat.toolCall.workflow.digest.hideAgents": "Скрыть субагентов",
@@ -6849,9 +6413,6 @@ const ruRU: Record<string, string> = {
   "chat.workflowLaunch.settings.sessionModel": "модель сеанса",
   "chat.workflowLaunch.settings.defaultLimit": "по умолчанию",
   "chat.workflowLaunch.settings.defaultLimitValue": "по умолчанию {n}",
-  // ── 可复用工作流（docs/dynamic-workflow/launch.md）：SaveWorkflow / ListSavedWorkflows
-  // 的聊天卡。overwrite 这个词由保存确认窗共用——同一次保存在两个面上必须同名，
-  // 照 run 卡复用 chat.toolCall.workflow.run.status.* 词汇表的同一条先例。
   "chat.toolCall.workflow.save.saving": "Сохранение рабочего процесса",
   "chat.toolCall.workflow.save.saved": "Рабочий процесс сохранён",
   "chat.toolCall.workflow.save.overwrite": "перезапись",
@@ -7002,7 +6563,6 @@ const ruRU: Record<string, string> = {
   "workflows.hub.reason.read_error": "Не удалось прочитать файл",
   "workflows.hub.time.duration.seconds": "{seconds} с",
   "workflows.hub.time.duration.minutes": "{minutes} мин {seconds} с",
-  // ── Observation tool cards  ──
   "chat.toolCall.workflow.getRun.fetching": "Проверка статуса рабочего процесса",
   "chat.toolCall.workflow.getRun.runningNodes": "Выполняется узлов: {count}",
   "chat.toolCall.workflow.getRun.fetched": "Статус рабочего процесса",
@@ -7089,21 +6649,17 @@ const ruRU: Record<string, string> = {
   "chat.backgroundResult.workflow.completed": "Рабочий процесс завершён",
   "chat.backgroundResult.workflow.errored": "Ошибка рабочего процесса",
   "chat.backgroundResult.workflow.stopped": "Рабочий процесс остановлен",
-  // run 级停滞通知：run 还在跑，只是没有进展。
   "chat.backgroundResult.workflow.stall": "Рабочий процесс ожидает модель",
   "chat.backgroundResult.workflow.stall.body":
     "Ни один запрос к модели в этом запуске не был успешным уже {minutes} мин. Запуск продолжается и повторяет попытки с паузами; остановите его на карточке запуска, если он больше не нужен.",
   "chat.backgroundResult.workflow.stall.reason": "Причина повтора",
   "chat.backgroundResult.workflow.stall.cap": "Макс. параллельность",
-  // 主代理闲着、run 还欠着决定时的提醒：计数词复用 digest.question(s) / card.hole(s)。
   "chat.backgroundResult.workflow.blocked": "Рабочий процесс ожидает агента",
   "chat.backgroundResult.workflow.blocked.openFor": "открыт {minutes} мин",
   "chat.backgroundResult.workflow.waiting": "Субагент ждёт ответа",
   "chat.backgroundResult.workflow.answered": "Вопрос субагента отвечен",
   "chat.backgroundResult.workflow.asked": "Субагент задал вопрос",
   "chat.backgroundResult.workflow.artifacts.more": "+{count}",
-  // ── Escalation tool cards ──
-  // escalate：子代理把阻塞问题升级给主代理，停驻等答案。asking 相可能持续很久，措辞要平静。
   "chat.toolCall.workflow.escalate.asking": "Вопрос основному агенту",
   "chat.toolCall.workflow.escalate.asked": "Вопрос задан основному агенту",
   "chat.toolCall.workflow.escalate.question": "Вопрос",
@@ -7122,7 +6678,6 @@ const ruRU: Record<string, string> = {
   "chat.toolCall.workflow.run.status.completed": "Завершён",
   "chat.toolCall.workflow.run.status.errored": "Ошибка",
   "chat.toolCall.workflow.run.status.stopped": "Остановлен",
-  // stopped 的原因词，跟在状态词后。
   "chat.toolCall.workflow.run.stopReason.user": "вами",
   "chat.toolCall.workflow.run.stopReason.model": "агентом",
   "chat.toolCall.workflow.run.stopReason.provider": "ошибка модели",
@@ -7137,8 +6692,6 @@ const ruRU: Record<string, string> = {
   "chat.toolCall.workflow.run.usage.label": "Использование",
   "chat.toolCall.workflow.run.usage.tokens": "Токенов: {tokens}",
   "chat.toolCall.workflow.run.usage.value": "Токенов: {tokens} · шагов: {steps}",
-  // 实例表撞界后卡与详情页各有的那一句：停的是每一步的**详情**，不是 run，
-  // 它上面那些计数已经把表外的实例算进来了（docs/dynamic-workflow/presentation.md）。
   "chat.toolCall.workflow.run.truncated": "Показаны подробности шагов: {shown} из {total}",
   "chat.toolCall.workflow.run.cancel": "Остановить запуск",
   "chat.toolCall.workflow.run.cancelling": "Остановка…",
@@ -7173,10 +6726,6 @@ const ruRU: Record<string, string> = {
   "chat.toolCall.workflow.run.resume": "Возобновить запуск",
   "chat.toolCall.workflow.run.resumeHint":
     "Продолжить с места остановки: завершённые шаги переиспользуются, прерванные выполняются заново.",
-  // 「配置」弹层（docs/dynamic-workflow/presentation.md「The settings popover」）：改子代理模型与最大并发数，
-  // 应用即一次 GUI 修订（新 run 接着跑，旧 run 停下，已完成的步骤作缓存带过去）。
-  // 完成卡与 run 侧板上的「保存 / 再次运行」（docs/dynamic-workflow/transcript-and-notifications.md
-  // 「Saving the run, and running it again」）。两条路：交给 ZCode 提炼，或按原样直接写下去。
   "chat.toolCall.workflow.saveRun.action": "Сохранить",
   "chat.toolCall.workflow.saveRun.runAgain": "Запустить снова",
   "chat.toolCall.workflow.saveRun.starting": "Запуск…",
@@ -7240,7 +6789,6 @@ const ruRU: Record<string, string> = {
     "Продолжается как новый запуск с этими настройками; завершённые шаги сохраняются.",
   "chat.toolCall.workflow.run.settings.consequence.errored":
     "Повторяется как новый запуск с этими настройками; завершённые шаги сохраняются.",
-  // 只改并发上限、而且运行正在跑：就地生效（docs/dynamic-workflow/concurrency.md）。
   "chat.toolCall.workflow.run.settings.consequence.concurrencyLive":
     "Применяется к этому запуску сразу; новый запуск не начинается.",
   "chat.toolCall.workflow.run.settings.apply": "Применить",
@@ -7290,8 +6838,6 @@ const ruRU: Record<string, string> = {
   "chat.toolCall.workflow.run.artifacts.previousVersion": "Предыдущая версия",
   "chat.toolCall.workflow.run.artifacts.nextVersion": "Следующая версия",
   "chat.toolCall.workflow.run.artifacts.open": "Открыть артефакт",
-  // 动作。「下载」（存到用户挑的位置）仍缺席；「作为文件打开」
-  // 落的是宿主 ~/.zcode/tmp 下的副本，不是用户挑的位置。
   "chat.toolCall.workflow.run.artifacts.reveal": "Показать в рабочем пространстве",
   "chat.toolCall.workflow.run.artifacts.copy": "Копировать",
   "chat.toolCall.workflow.run.artifacts.copied": "Скопировано",
@@ -7315,8 +6861,6 @@ const ruRU: Record<string, string> = {
   "chat.toolCall.workflow.run.artifacts.preset.otherColumn": "Прочее",
   "chat.toolCall.workflow.run.artifacts.preset.empty": "Данных пока нет",
   "chat.toolCall.workflow.run.artifacts.preset.items": "Элементов: {count}",
-  // 待答问题区（升级问答）：actor 停驻在自己那次 ask 里等
-  // 主代理回话。只读——应答者是主代理，不是用户，所以文案不能读起来像在请用户作答。
   "chat.toolCall.workflow.run.questions.title": "Ожидание ответа",
   "chat.toolCall.workflow.run.graph.unavailable":
     "Граф рабочего процесса отсутствует в видимой истории этого диалога.",
@@ -7371,7 +6915,6 @@ const ruRU: Record<string, string> = {
   "chat.toolCall.workflow.run.event.nodeSettledCached": "Завершено · {outcome} (из кэша)",
   "chat.toolCall.workflow.run.event.usageUpdated": "Использование обновлено",
   "chat.toolCall.workflow.run.event.log": "Лог",
-  // amend-resume: the first workspace write closed the predecessor cache; later steps run live.
   "chat.toolCall.workflow.run.event.importCacheClosed":
     "Кэш закрыт из-за записи в рабочее пространство",
   "chat.toolCall.workflow.run.event.report": "Отчёт отправлен",
@@ -7385,13 +6928,11 @@ const ruRU: Record<string, string> = {
     "Ожидание провайдера ({reason}) · повтор через {seconds} с",
   "chat.toolCall.workflow.run.event.nodeExecuting": "Запрос отправлен",
   "chat.toolCall.workflow.run.event.concurrencyChanged": "Параллельность {previous} → {next}",
-  // 上一条是治理器在压共享桶；这一条是用户改了这次 run 自己的上限（就地生效，不另起一次运行）。
   "chat.toolCall.workflow.run.event.runCapsChanged": "Лимит параллельности {previous} → {next}",
   "chat.toolCall.workflow.run.throttle.reason.rateLimited": "превышен лимит запросов",
   "chat.toolCall.workflow.run.throttle.reason.overloaded": "перегрузка",
   "chat.toolCall.workflow.run.throttle.reason.offpeak": "очередь вне пиковых часов",
   "chat.toolCall.workflow.run.throttle.reason.transient": "временная ошибка",
-  // 芯片上的数是一条界（min(共享 cap, 本 run 的 limit)），不是此刻在跑的个数。
   "chat.toolCall.workflow.run.concurrency.label": "Макс. параллельность {cap}",
   "chat.toolCall.workflow.run.concurrency.cooldown": "пауза до {time}",
   "chat.toolCall.workflow.run.subagentModel.label": "Субагенты: {model}",
@@ -7417,19 +6958,6 @@ const ruRU: Record<string, string> = {
   "chat.toolCall.sessionContext.result": "Результат",
   "chat.toolCall.sessionContext.noResult": "Контекст не возвращён.",
   "chat.toolCall.explore.label": "Исследование",
-  "chat.toolCall.explore.bucket.search.one": "{count} поиск",
-  "chat.toolCall.explore.bucket.search.other": "{count} поиска",
-  "chat.toolCall.explore.bucket.search.few": "{count} поиска",
-  "chat.toolCall.explore.bucket.search.many": "{count} поисков",
-  "chat.toolCall.explore.bucket.list.one": "{count} список",
-  "chat.toolCall.explore.bucket.list.other": "{count} списка",
-  "chat.toolCall.explore.bucket.list.few": "{count} списка",
-  "chat.toolCall.explore.bucket.list.many": "{count} списков",
-  "chat.toolCall.explore.bucket.file.one": "{count} файл",
-  "chat.toolCall.explore.bucket.file.other": "{count} файла",
-  "chat.toolCall.explore.bucket.file.few": "{count} файла",
-  "chat.toolCall.explore.bucket.file.many": "{count} файлов",
-  "chat.toolCall.explore.bucket.items": "элементов",
   "chat.toolCall.explore.emptySummary": "0 файлов",
   "chat.toolCall.source.subAgent": "Субагент",
   "chat.toolCall.agent.label": "Субагент",
@@ -7585,7 +7113,6 @@ const ruRU: Record<string, string> = {
   "chat.slash.subagents.empty": "Нет подходящих агентов",
   "chat.slash.emptyUnavailable": "Текущий сеанс ZCode Agent не передал слеш-команд",
   "chat.slash.emptyResults": "Нет подходящих слеш-команд",
-  // Errors
   "chat.error.connectionLost": "Соединение с агентом потеряно",
   "chat.error.runtimeRecycledReconnectFailed":
     "Среда выполнения агента ZCode была освобождена, переподключиться не удалось",
@@ -7612,7 +7139,6 @@ const ruRU: Record<string, string> = {
   "chat.error.sendFailed": "Не удалось отправить. Повторите попытку позже.",
   "chat.error.modelSettings": "Настройки моделей",
   "chat.error.setModels": "Настроить",
-  // Start Plan per-bucket quota reminders
   "chat.quota.startPlan.bucketDailyLow":
     "У {model} осталось {percent} дневной квоты ({remaining} токенов).",
   "chat.quota.startPlan.bucketActivityLow":
@@ -7640,7 +7166,6 @@ const ruRU: Record<string, string> = {
   "chat.quota.action.switchModel": "Сменить модель",
   "chat.quota.action.switchProvider": "Сменить провайдера",
   "chat.quota.action.refresh": "Обновить квоту",
-  // Permissions
   "chat.permission.title": "Требуется разрешение",
   "chat.permission.awaitingApproval": "Ожидает одобрения",
   "chat.permission.approve": "Разрешить",
@@ -7683,11 +7208,7 @@ const ruRU: Record<string, string> = {
   "chat.permission.workflow.amends.scriptUnchanged": "скрипт не изменён",
   "chat.permission.workflow.maxConcurrency": "Субагентов одновременно: не более {count}",
   "chat.permission.workflow.subagentModel": "Субагенты работают на {model}",
-  // 脚本给某些子代理点名了模型时（docs/dynamic-workflow/launch.md「Models the script names」）：那些
-  // 名字不列（作者模型的选择），这一句只改口「默认」——它不再替每一个子代理说话。
   "chat.permission.workflow.subagentModelDefault": "По умолчанию субагенты работают на {model}",
-  // 确认窗里可调的两句（docs/dynamic-workflow/presentation.md「The confirmation window」）：句中的值
-  // 就是控件，所以句子被拆成控件前后的两截；改过的那一行句尾多一截「· 原为 X ↺」。
   "chat.permission.workflow.settings.model.lead": "Субагенты работают на",
   "chat.permission.workflow.settings.model.noCatalog": "Субагенты остаются на модели сеанса",
   "chat.permission.workflow.settings.model.noCatalogReason": "у этого агента нет каталога моделей",
@@ -7699,14 +7220,9 @@ const ruRU: Record<string, string> = {
   "chat.permission.workflow.settings.limit.none": "без собственного лимита",
   "chat.permission.workflow.settings.was": "было {value}",
   "chat.permission.workflow.settings.reset": "Вернуть предложенное значение",
-  // 改过设置后前两个选项换描述（docs/dynamic-workflow/launch.md「The options」）：会话免确认只管
-  // 「以后不再问」，调整只随这一次应答走。
   "chat.permission.workflow.allowOnce.adjusted": "Запустить один раз с изменёнными настройками",
   "chat.permission.workflow.allowForSession.adjusted":
     "Этот запуск — с изменёнными настройками; последующие запуски не запрашиваются и используют свои",
-  // ── 可复用工作流（docs/dynamic-workflow/launch.md）──
-  // saved 来源徽标（运行确认窗）：只说明脚本来自哪个文件、带了什么实参。
-  // 它不表达任何信任——保存不产生信任，已保存的工作流照样过完整的运行确认。
   "chat.permission.workflow.saved.badge": "Сохранённый рабочий процесс",
   "chat.permission.workflow.saved.scope.project": "проект",
   "chat.permission.workflow.saved.args": "Аргументы",
@@ -7737,7 +7253,6 @@ const ruRU: Record<string, string> = {
   "chat.cuaPermission.openScreenRecording": "Открыть «Запись экрана»",
   "chat.cuaPermission.opening": "Открытие...",
   "chat.cuaPermission.openFailed": "Не удалось открыть разрешения CUA: {error}",
-  // Elicitation
   "chat.elicitation.title": "Требуется ввод",
   "chat.elicitation.keyboardHint": "Tab / стрелки — выбор, Enter или пробел — отметить",
   "chat.elicitation.customAnswer": "Свой ответ",
@@ -7778,7 +7293,6 @@ const ruRU: Record<string, string> = {
   "chat.permission.fileChange.addMany": "Будет создано файлов: {count}",
   "chat.permission.fileChange.updateMany": "Будет изменено файлов: {count}",
   "chat.permission.fileChange.mixedMany": "Изменить файлов: {count}",
-  // Modes
   "mode.default": "По умолчанию",
   "mode.plan": "Планирование",
   "mode.acceptEdits": "Принимать правки",
@@ -7831,7 +7345,6 @@ const ruRU: Record<string, string> = {
   "planTool.panel.syncing": "Синхронизация плана…",
   "planTool.guidance.enterMode": "Включён режим планирования",
   "chat.permission.switchMode.placeholder": "План реализации",
-  // ZCode Agent
   "zcode.unavailable": "ИИ-агент недоступен",
   "zcode.initFailed": "Не удалось запустить ИИ-агента",
   "zcode.error.TASK_OWNED_BY_OTHER_HOST": "Эта задача уже выполняется в другом подключённом окне.",
@@ -7878,13 +7391,11 @@ const ruRU: Record<string, string> = {
     "Вышестоящий сервис временно недоступен. Повторите попытку позже.",
   "zcode.error.providerBusiness.429":
     "Вы отправляете запросы слишком часто. Повторите попытку позже.",
-  // Debug info bar
   "debugInfo.taskId": "ID задачи",
   "debugInfo.traceId": "Trace ID",
   "debugInfo.sessionId": "ID сеанса",
   "debugInfo.provider": "Провайдер",
   "debugInfo.copied": "Скопировано",
-  // Resource manager
   "resourceManager.title": "Диспетчер ресурсов",
   "resourceManager.loading": "Чтение использования ресурсов...",
   "resourceManager.unavailable": "Мост диспетчера ресурсов недоступен",
@@ -7916,7 +7427,6 @@ const ruRU: Record<string, string> = {
   "resourceManager.sampling": "Сбор метрик",
   "resourceManager.column.process": "Процесс",
   "resourceManager.column.pid": "PID",
-  // Feedback
   "feedback.center.title": "Обратная связь",
   "feedback.center.description": "Опишите проблему и отслеживайте прогресс после отправки.",
   "feedback.center.submitTitle": "Отправить отзыв",
@@ -8246,7 +7756,6 @@ const ruRU: Record<string, string> = {
   "feedback.submission.logUploadPausedLabel": "Загрузка логов приостановлена",
   "feedback.submission.logUploadPausedDetail": "Логи нужны для расследования. Продолжите загрузку.",
   "feedback.submission.preparingUploadDetail": "Подготовка загрузки",
-  // Forms
   "forms.labels.name": "Имя",
   "forms.labels.description": "Описание",
   "forms.labels.color": "Цвет",
@@ -8264,7 +7773,6 @@ const ruRU: Record<string, string> = {
   "forms.validation.agentDescriptionHint": "Кратко опишите назначение субагента",
   "forms.validation.agentSystemPromptHint": "Определите поведение и возможности субагента",
   "forms.validation.fileExists": "Файл {fileName} уже существует",
-  // ---- Scheduled tasks / Automations ----
   "taskList.cronTaskLabel": "Запланированная задача",
   "taskList.offPeakTaskLabel": "Задача на время простоя",
   "taskList.workflowRun.ariaLabel": "Запуск рабочего процесса {name}: {status}",
@@ -8569,18 +8077,12 @@ const ruRU: Record<string, string> = {
   "automations.runs.delete": "Удалить запуск",
   "automations.runs.prevPage": "Назад",
   "automations.runs.nextPage": "Далее",
-  // CUA (Computer Use)
   "chat.cuaReadiness.toolsNotLoaded":
     "ZCode Computer Use ещё готовится — его инструменты пока не загружены (загружено: {count}). Выдайте разрешения ниже; инструменты появятся, когда помощник будет готов.",
   "chat.cuaReadiness.toolsPreparing":
     "ZCode Computer Use ещё готовится — его инструменты пока не загружены. Выдайте разрешения ниже; инструменты появятся, когда помощник будет готов.",
   "chat.toolCall.cua.requestAccess": "Проверить доступ Computer Use",
   "chat.toolCall.cua.appName": "Computer Use",
-  "chat.toolCall.cua.group.completedLabel": "Computer Use",
-  "chat.toolCall.cua.group.event.one": "Событий: {count}",
-  "chat.toolCall.cua.group.event.other": "Событий: {count}",
-  "chat.toolCall.cua.group.message.one": "Сообщений: {count}",
-  "chat.toolCall.cua.group.message.other": "Сообщений: {count}",
   "chat.toolCall.cua.listApps": "Список запущенных приложений",
   "chat.toolCall.cua.getAppState": "Чтение интерфейса приложения",
   "chat.toolCall.cua.listWindows": "Список окон приложения",
@@ -8768,28 +8270,6 @@ const ruRU: Record<string, string> = {
     "Срок действия карты Highspeed истёк. Оставшаяся часть хода продолжится на исходной модели.",
   "chat.highspeed.requestFailedFallback":
     "Highspeed временно недоступен. Оставшаяся часть хода продолжится на исходной модели.",
-  "globalNotice.highspeed.title": "Запуск Highspeed завершён",
-  "globalNotice.highspeed.summary": "Токенов вывода: {tokens} · {duration} с",
-  "globalNotice.highspeed.tagline": "Поделитесь моментом Highspeed",
-  "globalNotice.highspeed.sidebarTagline": "Поделитесь ускорением",
-  "globalNotice.highspeed.share": "Поделиться",
-  "globalNotice.highspeed.view": "Открыть",
-  "globalNotice.highspeed.imageCopied": "Статистика ускорения скопирована",
-  "globalNotice.highspeed.imageCopyFailed":
-    "Не удалось скопировать изображение. Повторите попытку.",
-  "globalNotice.highspeed.textCopied": "Текст для публикации скопирован",
-  "globalNotice.highspeed.textCopyFailed":
-    "Не удалось скопировать текст для публикации. Повторите попытку.",
-  "globalNotice.highspeed.copyImage": "Копировать изображение",
-  "globalNotice.highspeed.badge": "Эксклюзивные преимущества ZCode & Coding Plan",
-  "globalNotice.highspeed.standardTaskSpeed": "Стандартная скорость генерации",
-  "globalNotice.highspeed.relativeTaskDuration": "Относительное время генерации",
-  "globalNotice.highspeed.speedSummary": "HighSpeed · {duration}",
-  "globalNotice.highspeed.lessWaiting": "На {percent}% меньше ожидания",
-  "globalNotice.highspeed.copySummary":
-    "Я воспользовался картой ZCode Highspeed и сэкономил {duration} с. Попробуйте и вы. Скачать ZCode: https://zcode.z.ai",
-  "globalNotice.highspeed.imageSummary": "Токенов: {tokens} · сэкономлено {duration} с",
-  "globalNotice.highspeed.close": "Закрыть карточку Highspeed",
   "remoteSync.title": "Синхронизация данных",
   "remoteSync.description": "Синхронизация локальной конфигурации с удалёнными устройствами.",
   "remoteSync.rules.title": "Правила синхронизации",
@@ -8927,6 +8407,323 @@ const ruRU: Record<string, string> = {
   "remoteSync.providers.error.hostExecutionFailed":
     "Синхронизацию не удалось выполнить на этом устройстве",
   "remoteSync.providers.error.unknown": "Неизвестная ошибка",
-};
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+};
 export default ruRU;

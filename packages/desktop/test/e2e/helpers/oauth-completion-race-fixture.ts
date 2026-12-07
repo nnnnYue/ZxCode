@@ -9,13 +9,11 @@ export async function prepareOAuthCompletionRaceFixture(
   const credentialRecovery = specs.some((spec) =>
     spec.endsWith("credential-store-recovery.test.ts"),
   );
-  // 退出登录门禁、登录结局埋点用例复用同一合成 OAuth 控制面完成真实 UI 登录。
+  // 退出登录门禁用例复用同一合成 OAuth 控制面完成真实 UI 登录。
   const usesFixture = specs.some(
     (spec) =>
       spec.endsWith("oauth-completion-race.test.ts") ||
-      spec.endsWith("logout-relaunch-login-gate.test.ts") ||
-      spec.endsWith("login-result-telemetry.test.ts") ||
-      spec.endsWith("login-result-telemetry-deep-link.test.ts"),
+      spec.endsWith("logout-relaunch-login-gate.test.ts"),
   );
   if (!credentialRecovery && !usesFixture) return null;
   let tokenResponse: ServerResponse | undefined;

@@ -6828,27 +6828,12 @@ HG06 workspace pathspec 字面匹配与 Windows 稳定性（2026-12-03）：同�
 
 HG07 截断时“删除后重建”文件的总数（2026-12-03）：扩展用例「分支差异超过输出上限时显示部分文件、真实总数和原因说明」。基点里有 `zz-truncated-restored.txt`（2 行），未推送提交删除它，再在工作区以 1 行重新创建为未跟踪文件；文件名排在 6000 个噪音文件之后，落在截断点后面。顶部待同步行的删除数应为 1（基点 2 行 → 现在 1 行）。撤回修复时 `rmx7697ox1mq` 红灯：`Expected: 1, Received: 2`，即 shortstat 的删除记录与未跟踪统计被分别计入；修复后 `rmx76a0kg1mr` mac 11/11、Windows 10 通过 1 跳过（关闭重试）。服务层对照：非截断与截断两种情况下，重建文件都为 `deleted +0 -1`，截断总数 `files 7002 / +7002 / −1`；修复前截断时重建文件被列为新增，总数为 `7003 / +7003 / −2`。第一次红灯 `rmx762jm01ml` 没有失败，是夹具问题：`git commit -- <paths>` 按工作区内容提交，只用 `rm --cached` 被抵消，已改为 `git rm`。手机 Web 未验证。
 
-### 中断来源与登录结局埋点（2026-12-04，pending）
+### 中断来源埋点（2026-12-04，pending）
 
 TIS-01 `conversation-session-telemetry-interrupt-source`（`telemetry/manual-review/pending/`）：同一会话依次跑 5 轮慢流
 （`E2E_INTR_SRC_SLOW`，45 秒才收尾），分别用停止按钮、Esc、队列项「立即」、运行中 Ctrl+Enter 立即发送、运行中编辑第一条
 用户消息重发来打断。断言 5 条 `status=user_interrupt` 的 `message_completion` 依次带
 `interrupt_source` = `stop_button` / `stop_escape` / `queue_send_now` / `send_now` / `edit_resend`，
 各只报一次；成功轮的 `interrupt_source` 为空串。捕获 helper 不出网。口径见
-[business-monitoring.md](monitoring/business-monitoring.md) 的 `message_completion` 节。
-
-TLR-01 `login-result-telemetry`（`auth-config/login/manual-review/pending/`）：复用合成 OAuth 控制面
-（`oauth-completion-race-fixture`），真实 UI 依次走 polling 路径的每个可达结局，共 9 条、每次尝试只报一次：
-等待授权时取消 → `cancelled`；本地期限先清除 flow → `failed / expired / polling`；重新登录后再取消 → `cancelled`；
-初始化响应按服务端时钟已过期 → `failed / start_failed`（`flow` 空串）；夹具 `/__e2e/poll-outcome` 让查询依次返回
-`status=failed`、缺 token 的 `ready`、`code≠0` 的业务错误信封 → `denied` / `invalid_response` / `other`（均 `flow=polling`）；
-重新登录后取消 → `cancelled`；中国区 polling 完成 → `success / polling`、`login_provider` 非空；之后投递迟到的 deep link
-不补报。上报里不含错误原文（含业务信封的服务端原文）和授权地址。
-
-TLR-02 `login-result-telemetry-deep-link`（同目录）：查询保持 pending，投递 `zcode://oauth/callback` 后放行挂起的授权码
-兑换 → `success / deep_link`；同一 state 的迟到重复回调既不重复兑换，也不补报。成功后已登录，所以和 TLR-01 分成两份
-（各自一个应用实例）。
-
-两份用例自带的放行型 `net.fetch` 记录器（`helpers/login-result-telemetry.ts`）只接住 `/event/report`（204），其它请求交给
-原始实现，不影响 OAuth 流程。`callback_failed`、`setup_failed` 当前不可达，没有用例，原因见监控文档。
-口径见 [business-monitoring.md](monitoring/business-monitoring.md)「登录结局」。
+[conversation-telemetry-v4.md](monitoring/conversation-telemetry-v4.md#中断来源interrupt_source2026-12-04) 的
+`interrupt_source` 节。

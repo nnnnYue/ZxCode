@@ -288,9 +288,11 @@ export { IProjectService, LEGACY_SINGLE_ROOT_PROJECT_PREFIX } from "#src/project
 export {
   IManagedWorktreeInventoryService,
   IManagedWorktreeService,
+  type ManagedWorktreeGroup,
   type ManagedWorktreeWorkspace,
   type StartManagedWorktreeCreationResult,
 } from "#src/managed-worktree-tasks/contract.js";
+export type { ManagedWorktreeEntry, ManagedWorktreeTaskRef } from "@zcode/shared";
 export type {
   ProjectTree,
   ProjectTask,

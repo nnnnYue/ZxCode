@@ -12,8 +12,13 @@ import {
   type ManagedWorktreeCreation,
   type ManagedWorktreeCreationSettlement,
   type ManagedWorktreeError,
+  type RemoveManagedWorktreeResult,
 } from "@zcode/shared";
-import { mapProjectRootsIntoWorktree, isSamePath } from "@zcode/shared/managed-worktree";
+import {
+  isPathInside,
+  mapProjectRootsIntoWorktree,
+  isSamePath,
+} from "@zcode/shared/managed-worktree";
 import {
   COMMAND_QUERY_UNAVAILABLE_REASON,
   type CommandAck,
@@ -22,11 +27,16 @@ import {
 } from "@zcode/shared/zcode-protocol-v4";
 import { createWorktreeInventory } from "#src/managed-worktree-tasks/inventory.js";
 import type { ManagedWorktreeServicePorts } from "#src/managed-worktree-tasks/ports.js";
-import { errorOf } from "#src/managed-worktree-tasks/removal.js";
+import {
+  checkWorktreeRemoval,
+  errorOf,
+  type WorktreeRemovalTarget,
+} from "#src/managed-worktree-tasks/removal.js";
 import { createServiceLogger } from "#src/logger/serviceLogger.js";
 import type {
   IManagedWorktreeInventoryService,
   IManagedWorktreeService,
+  ManagedWorktreeGroup,
   ManagedWorktreeWorkspace,
   StartManagedWorktreeCreationResult,
 } from "./contract.js";
@@ -110,12 +120,14 @@ export function createManagedWorktreeServices(ports: ManagedWorktreeServicePorts
   const creations = new Map<string, CreationState>();
   const changeEmitter = new Emitter<ManagedWorktreeCreation[]>();
   const settleEmitter = new Emitter<ManagedWorktreeCreationSettlement>();
+  /** 创建记录占用的 worktree 根目录；创建中的条目不允许删除（§3.11）。 */
+  const creatingPaths = () =>
+    [...creations.values()]
+      .map((state) => state.record.worktreePath)
+      .filter((path): path is string => Boolean(path));
   const inventory = createWorktreeInventory({
     ports,
-    creatingPaths: () =>
-      [...creations.values()]
-        .map((state) => state.record.worktreePath)
-        .filter((path): path is string => Boolean(path)),
+    creatingPaths,
     onRemovingChanged: () => reportActivity(),
   });
   /** 上一次上报的操作清单；内容不变时不再上报。 */
@@ -715,6 +727,92 @@ export function createManagedWorktreeServices(ports: ManagedWorktreeServicePorts
 
     onDidChangeCreations: changeEmitter.event,
     onDidSettleCreation: settleEmitter.event,
+
+    async listWorktrees(params) {
+      const project = await requireProject(params.projectId);
+      const repository = await ports.repository();
+      const listed = await ports.git.scan({
+        sourcePaths: project.roots.map((root) => root.rootPath),
+      });
+      const groups = new Map<string, ManagedWorktreeGroup>();
+      const creating = creatingPaths();
+      // fork 基线：分组只收源仓库已知的条目（ok / missing）；source-missing 与 removal-leftover
+      // 只能按目录删除，由设备级 inventory（设置页）处理。项目可有多个 root 属于同一仓库，
+      // scan 已按条目去重，这里再按源仓库归组，每个仓库只出现一组。
+      for (const info of listed) {
+        if (!info.sourceRoot) continue;
+        const group = groups.get(info.sourceRoot) ?? { sourceRoot: info.sourceRoot, worktrees: [] };
+        groups.set(info.sourceRoot, group);
+        group.worktrees.push({
+          ...info,
+          sourceRoot: info.sourceRoot,
+          creating: creating.some((path) => isSamePath(path, info.path)),
+          tasks: repository
+            .listTasksByWorktree({ worktreeRoot: info.path })
+            .map(({ taskId, workspacePath, workspaceIdentity, title, archived }) => ({
+              taskId,
+              workspacePath,
+              ...(workspaceIdentity ? { workspaceIdentity } : {}),
+              title,
+              archived,
+            })),
+        });
+      }
+      return { groups: [...groups.values()] };
+    },
+
+    async removeWorktree(params) {
+      const project = await requireProject(params.projectId);
+      const managed = await ports.git.resolveManagedWorktree(params.path);
+      // 只允许删除源仓库属于本项目 root 的受管 worktree，不能借项目入口删除其他仓库的目录。
+      if (
+        !managed ||
+        !project.roots.some((root) => isPathInside(managed.sourceRoot, root.rootPath))
+      )
+        return { ok: false, error: errorOf("not-managed") };
+      // 创建中的 worktree 由创建记录的"放弃"处理，不允许从管理弹窗删除（§3.11）。
+      if (creatingPaths().some((path) => isSamePath(path, managed.worktreeRoot)))
+        return { ok: false, error: errorOf("worktree-in-use", "creating") };
+      // 先同步取得租约（与上面的创建检查之间没有 await），再做所有检查（§8.3）：
+      // 曾先读运行状态、再阻断会话命令，中间的 await 让新命令进入，删除与新 turn 并发。
+      if (!ports.removalGate.acquire(managed.worktreeRoot))
+        return { ok: false, error: errorOf("worktree-in-use", "removing") };
+      const target: WorktreeRemovalTarget = {
+        worktreeRoot: managed.worktreeRoot,
+        queueKey: managed.sourceRoot,
+        sourceMissing: false,
+        leftover: false,
+      };
+      let result: RemoveManagedWorktreeResult;
+      try {
+        // fork 基线语义：弹窗删除同步完成并返回最终结果（与设备级 inventory 的后台删除不同）。
+        const check = await checkWorktreeRemoval(ports, target, params.force === true);
+        if (!check.ok) {
+          result = { ok: false, error: check.error };
+        } else {
+          result = await ports.git.remove({
+            path: managed.worktreeRoot,
+            ...(params.force ? { force: true } : {}),
+          });
+          if (result.ok) {
+            log.info(undefined, "worktree 已删除", { worktreeRoot: managed.worktreeRoot });
+            inventory.notifyChanged();
+            await ports.afterChange?.();
+          }
+        }
+      } finally {
+        ports.removalGate.release(managed.worktreeRoot);
+      }
+      return result;
+    },
+
+    async pruneWorktrees(params) {
+      const project = await requireProject(params.projectId);
+      if (!project.roots.some((root) => isPathInside(params.sourceRoot, root.rootPath)))
+        throw new Error("worktree.not-managed");
+      await ports.git.prune({ sourcePath: params.sourceRoot });
+      inventory.notifyChanged();
+    },
 
     async listStartRefs(params) {
       const project = await requireProject(params.projectId);

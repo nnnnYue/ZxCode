@@ -33,7 +33,7 @@ staple、重命名和发布验收。工程回归通过执行实际 Bash 脚本�
 ### GitLab CI 公证票据传输
 
 macOS GitLab runner 访问 CloudKit 公证票据查询时，QUIC 握手可能失败，而同一地址的 TCP 查询可以返回。
-桌面和 Computer Use Helper 的 macOS 打包任务在公证步骤设置 `ZCODE_MACOS_STAPLER_DISABLE_QUIC=1`。
+桌面和 Computer Use Helper 的 macOS 打包任务在公证步骤设置 `ZXCODE_MACOS_STAPLER_DISABLE_QUIC=1`。
 独立 Helper、DMG 和正式包内的 Helper 共用 `scripts/run-macos-stapler.sh`。该脚本在启用时只禁止
 当前 `stapler` 进程发起 UDP/443 请求，让 macOS 为 `staple` 和 `validate` 协商 TCP 上的 HTTP。
 本地默认继续走 `xcrun stapler`。`notarytool`、签名、Gatekeeper 和系统代理不受此限制。

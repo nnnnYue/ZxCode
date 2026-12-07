@@ -69,6 +69,7 @@ export function WorktreesSettingsSection({
   onOpenTask,
 }: WorktreesSettingsSectionProps) {
   // 本机项目的落点按本机路径解析默认设备；远端项目直接选中该设备的「用户」。
+  const { intl } = useZCodeIntl();
   const scope = useSettingsScope({
     workspacePath: initialTarget ? initialTarget.workspacePath : workspacePath,
     workspaceIdentity: initialTarget ? null : workspaceIdentity,
@@ -96,12 +97,23 @@ export function WorktreesSettingsSection({
     initialTarget && scope.selectedScopeKey === targetScopeKey
       ? { id: initialTarget.projectId, name: initialTarget.projectName }
       : undefined;
+  // fork 适配：scope 选项映射到本地 PluginScopeMenu 的扁平 workspaceOptions 形状
+  // （上游按 device 分组的菜单随 settings-scope 域演进，本地菜单仍消费扁平列表）。
   const deviceMenu = (
     <PluginScopeMenu
-      groups={groups}
+      includeUser={false}
       selectedScopeKey={scope.selectedScopeKey}
-      selectedDevice={scope.device}
       triggerTestId="settings-worktrees-device-trigger"
+      workspaceOptions={groups.flatMap((group) =>
+        group.options.map((option) => ({
+          key: option.key,
+          label:
+            option.kind === "user"
+              ? (group.device.kind === "remote" ? (group.device.name ?? intl.formatMessage({ id: "settings.scope.localDevice" })) : intl.formatMessage({ id: "settings.scope.localDevice" }))
+              : (option.target?.label ?? option.key),
+          remote: group.device.kind === "remote",
+        })),
+      )}
       onScopeKeyChange={scope.setSelectedScopeKey}
     />
   );

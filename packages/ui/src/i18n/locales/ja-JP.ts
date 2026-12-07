@@ -35,7 +35,6 @@ const jaJP: Record<string, string> = {
   "chat.capsule.goal.verifying": "検証中",
   "chat.capsule.goal.paused": "一時停止中",
   "chat.capsule.goal.notSatisfied": "未達成",
-
   "plugin.discovery.installAndEnable": "インストールしてこのワークスペースで有効にする",
   "plugin.discovery.enableInWorkspace": "このワークスペースで有効にする",
   "plugin.discovery.workspaceInstall":
@@ -531,16 +530,6 @@ const jaJP: Record<string, string> = {
   "remote.phase.channel.ssh": "SSH ホストに接続中",
   "remote.phase.channel.wsl": "ディストリビューションを起動して接続中",
   "remote.phase.channel.docker": "コンテナーに接続中",
-  "startPlan.recommendation.subagentDescription":
-    "Start Plan に {model}のクォータがあります。このサブエージェントのモデルを Start Plan に切り替えますか？",
-  "startPlan.recommendation.preferenceSaveFailed":
-    "「今後表示しない」を保存できませんでした。今回の操作は選択内容で続行します。",
-  "startPlan.recommendation.title": "Start Plan のクォータがあります",
-  "startPlan.recommendation.description":
-    "Start Plan に {model}のクォータがまだあります。使用しますか？",
-  "startPlan.recommendation.switch": "プランを切り替え",
-  "startPlan.recommendation.decline": "今はしない",
-  "startPlan.recommendation.dismiss": "今後表示しない",
   "occupationOnboarding.stepMode": "UI モード",
   "occupationOnboarding.modeTitle": "UI モードを選択",
   "occupationOnboarding.modeDescription": "ZCode の作業内容をどのように表示しますか？",
@@ -650,7 +639,6 @@ const jaJP: Record<string, string> = {
     "準備プロセスが終了したか、接続が切れました。ZCode を終了して再度開き、移行記録をもう一度確認してください。",
   "startup.global.error.unsupported_runtime":
     "構成されているエージェントはストレージの準備に対応していません。同梱のエージェントに戻してから、ZCode を再度開いてください。",
-
   "startup.database.checking": "履歴を確認中",
   "startup.database.waiting_for_lock": "別のウィンドウでのデータ準備を待っています",
   "startup.database.migrating": "履歴をアップグレード中",
@@ -678,7 +666,6 @@ const jaJP: Record<string, string> = {
   "bashOutput.error.unsupported": "このランタイムはバックグラウンド出力に対応していません",
   "bashOutput.error.read_failed": "出力ファイルを読み込めませんでした",
   "bashOutput.error.query_failed": "タスクのランタイムに接続できませんでした",
-
   "purchase.entry.loading": "プランを読み込み中…",
   "purchase.entry.retry": "プランを読み込めませんでした。再試行",
   "bots.runtime.deliveryFailed": "ボットの返信を配信できませんでした",
@@ -766,69 +753,7 @@ const jaJP: Record<string, string> = {
   "bots.group.confirmReceived": "確認済み: 受信あり",
   "bots.group.confirmNotReceived": "確認済み: 受信なし",
   "bots.group.resend": "結果を再送",
-
   "bots.group.provider.feishu": "Feishu",
-  "manualClaimPlan.banner.aria": "受け取り可能なトライアルプラン",
-  "manualClaimPlan.banner.tag": "期間限定",
-  "manualClaimPlan.banner.unit.tokens": "TOKENS",
-  "manualClaimPlan.banner.subtitle.daily": "{model} 毎日のボーナス",
-  "manualClaimPlan.banner.subtitle.oneTime": "{model} 1 回限りのボーナス",
-  "manualClaimPlan.claim.ticket.benefit": "{model} {amount} {unit}",
-  "manualClaimPlan.claim.ticket.benefit.daily": "{model} 毎日 {amount} {unit}",
-  "manualClaimPlan.banner.period.daily": "毎日",
-  "manualClaimPlan.banner.period.oneTime": "1 回限り",
-  "manualClaimPlan.banner.bonus": "ボーナス",
-  "manualClaimPlan.banner.close": "オファーを閉じる",
-  "manualClaimPlan.banner.claim": "受け取る",
-  "manualClaimPlan.banner.dismissConfirm.title": "受け取りのチャンスを逃してしまいます",
-  "manualClaimPlan.banner.dismissConfirm.description":
-    "このオファーの受け取り枠には限りがあります。閉じると、今回のチャンスを逃す可能性があります。今すぐ受け取りますか？",
-  "manualClaimPlan.banner.dismissConfirm.claim": "今すぐ受け取る",
-  "manualClaimPlan.banner.dismissConfirm.close": "それでも閉じる",
-  "manualClaimPlan.claim.success.title": "{plan}を利用できるようになりました",
-  "manualClaimPlan.claim.success.description": "Start Plan を利用できます。",
-  "manualClaimPlan.claim.success.description.prefix": "",
-  "manualClaimPlan.claim.success.description.suffix": " を利用できます。",
-  "manualClaimPlan.claim.success.pending.description.prefix": "",
-  "manualClaimPlan.claim.success.pending.description.beforeTime": " は ",
-  "manualClaimPlan.claim.success.pending.description.afterTime": " から利用できます。",
-  "manualClaimPlan.claim.failure.title": "受け取りに失敗しました",
-  "manualClaimPlan.claim.failure.notFound": "このプランは存在しません。",
-  "manualClaimPlan.claim.failure.unavailable": "このオファーは終了したか、利用できません。",
-  "manualClaimPlan.claim.failure.alreadyClaimed": "このプランは既に受け取り済みです。",
-  "manualClaimPlan.claim.failure.ineligible":
-    "お使いのアカウントまたはアプリのバージョンは、このオファーの対象外です。",
-  "manualClaimPlan.claim.failure.quotaExhausted": "本日の受け取り枠は終了しました。",
-  "manualClaimPlan.claim.failure.quotaExhausted.nextTime":
-    "本日の受け取り枠は終了しました。次回またお試しください。",
-  "manualClaimPlan.claim.failure.quotaExhausted.tomorrow":
-    "本日の受け取り枠は終了しました。明日もう一度お試しください。",
-  "manualClaimPlan.claim.failure.invalidRequest":
-    "受け取りリクエストが無効です。更新してもう一度お試しください。",
-  "manualClaimPlan.claim.failure.loginRequired": "このプランを受け取るにはサインインしてください。",
-  "manualClaimPlan.claim.failure.generic":
-    "受け取りに失敗しました。しばらくしてからもう一度お試しください。",
-  "manualClaimPlan.claim.startUsingUnavailable":
-    "Start Plan はまだ準備できていません。モデル設定は変更されていません。後で更新してもう一度お試しください。",
-  "manualClaimPlan.claim.dialog.confirm": "使い始める",
-  "manualClaimPlan.claim.dialog.modelSettings": "プランを表示",
-  "manualClaimPlan.claim.dialog.acknowledge": "了解",
-  "manualClaimPlan.claim.dialog.startsAt": "開始",
-  "manualClaimPlan.claim.dialog.endsAt": "有効期限",
-  "manualClaimPlan.claim.dialog.replay": "チケットのアニメーションを再生",
-  "manualClaimPlan.claim.share.label": "コピーして共有",
-  "manualClaimPlan.claim.share.close": "共有を閉じる",
-  "manualClaimPlan.claim.share.getImage": "画像を取得",
-  "manualClaimPlan.claim.share.saveImage": "画像を保存",
-  "manualClaimPlan.claim.share.copyImage": "画像をコピー",
-  "manualClaimPlan.claim.share.copyText": "テキストをコピー",
-  "manualClaimPlan.claim.share.copyTextSucceeded": "テキストをコピーしました",
-  "manualClaimPlan.claim.share.copyImageSucceeded": "画像をコピーしました",
-  "manualClaimPlan.claim.share.actionFailed": "共有操作に失敗しました。もう一度お試しください。",
-  "manualClaimPlan.claim.share.twitterText":
-    "ZCode で {subtitle}を受け取りました。ZCode をダウンロード・インストールして、あなたも受け取りましょう。https://zcode.z.ai",
-  "manualClaimPlan.claim.share.twitterTextLabel": "Twitter/X 投稿テキスト",
-  // Common
   "common.loading": "読み込み中...",
   "common.listSeparator": "、",
   "common.generating": "生成中...",
@@ -846,311 +771,7 @@ const jaJP: Record<string, string> = {
   "common.saveChanges": "変更を保存",
   "common.saving": "保存中...",
   "common.delete": "削除",
-  "conversationShare.popover.title": "会話を共有",
-  "conversationShare.range.label": "共有する内容",
-  "conversationShare.range.all": "完了したすべてのターン · {count}",
-  "conversationShare.range.selected": "{count} 件選択中",
-  "conversationShare.range.exceeded": "上限を {count} 行超えています",
-  "conversationShare.range.locate": "会話を表示",
-  "conversationShare.range.adjust": "調整",
-  "conversationShare.range.confirm": "確定",
-  "conversationShare.trigger": "共有",
-  "conversationShare.artifact.notIncluded": "この成果物は含まれていません",
-  "conversationShare.artifact.sourceUnavailable": "ソースを利用できません",
-  "conversationShare.artifact.unsupported": "この共有では対応していません",
-  "conversationShare.artifact.limitExceeded": "共有サイズの上限を超えています",
-  "conversationShare.artifact.dashboardUnavailable": "ダッシュボードを利用できません",
-  "conversationShare.artifact.dashboardInvalid": "ダッシュボードを表示できません",
-  "conversationShare.artifact.openDownload": "開く / ダウンロード",
-  "conversationShare.artifact.openFile": "ファイルを開く",
-  "conversationShare.artifact.resourceUnavailable": "リソースを利用できません",
-  "conversationShare.artifact.previewFailed":
-    "プレビューに失敗しました。ファイルを開いてみてください",
-  "conversationShare.artifact.loading": "読み込み中…",
-  "conversationShare.workflowUnavailable": "ワークフローのスナップショットを利用できません",
-  "conversationShare.workflowPartial":
-    "このスナップショットでは一部のワークフローデータを利用できません",
-  "conversationShare.capturedSnapshot": "共有時点のスナップショット",
-  "conversationShare.readonly.computerUse": "Computer Use",
-  "conversationShare.readonly.explore": "探索",
-  "conversationShare.readonly.execute": "実行",
-  "conversationShare.readonly.changes": "変更",
-  "conversationShare.readonly.artifactPreview": "ファイルをダウンロード",
   "conversation.row.unreadable": "この内容の表示には新しいバージョンの ZCode が必要です",
-  "conversationShare.readonly.unsupportedRows": "一部の内容は新しいバージョンの ZCode が必要です",
-  "conversationShare.workflowSnapshot":
-    "ツール実行時点のスナップショット。リアルタイムには更新されません",
-  "conversationShare.shareTitle": "共有タイトル",
-  "conversationShare.permissionLabel": "アクセス権",
-  "conversationShare.permission.private": "自分のみ",
-  "conversationShare.permission.linkViewer": "リンク: 閲覧のみ",
-  "conversationShare.permission.linkViewerSummary": "リンク: 閲覧のみ",
-  "conversationShare.permission.linkEditor": "リンク: インポートして続行",
-  "conversationShare.permission.linkEditorSummary": "リンク: インポートして続行",
-  "conversationShare.permission.privateSummary": "自分のみ",
-  "conversationShare.openLink": "共有ページを開く",
-  "conversationShare.result.title": "共有を作成しました",
-  "conversationShare.result.openInBrowser": "ブラウザで表示",
-  "conversationShare.result.dismiss": "共有結果を閉じる",
-  "conversationShare.generatingLink": "共有リンクを生成中",
-  "conversationShare.copyLink": "リンクをコピー",
-  "conversationShare.copySucceeded": "共有リンクをコピーしました",
-  "conversationShare.publishSucceeded": "共有リンクを作成しました",
-  "conversationShare.publishSucceededWithSkips":
-    "共有リンクを作成しました。一部の内容は完全には含まれていません",
-  "conversationShare.copyFailed": "共有リンクをコピーできませんでした",
-  "conversationShare.error.serviceUnavailable":
-    "共有サービスは一時的に利用できません。しばらくしてからもう一度お試しください。",
-  "conversationShare.error.safetyCheckRejected":
-    "内容が安全性チェックを通過しませんでした。選択した会話やファイルを調整してください。",
-  "conversationShare.error.safetyCheckUnavailable":
-    "安全性チェックサービスを利用できません。しばらくしてからもう一度お試しください。",
-  "conversationShare.error.preparationNotFound":
-    "共有の準備データは利用できなくなりました。新しいリンクを生成してください。",
-  "conversationShare.error.preparationExpired":
-    "共有の準備データの有効期限が切れました。新しいリンクを生成してください。",
-  "conversationShare.import.notAllowed":
-    "この共有は閲覧専用です。インポートを有効にするよう作成者に依頼してください。",
-  "conversationShare.import.unsupportedVersion":
-    "この共有形式には対応していません。ZCode をアップデートしてください。",
-  "conversationShare.issue.ruleLabel": "検証ルール",
-  "conversationShare.issue.pathLabel": "フィールドパス",
-  "conversationShare.issue.fieldLabel": "フィールド",
-  "conversationShare.issue.rowLabel": "内容の行（1 から）",
-  "conversationShare.issue.rowKindLabel": "内容の種類",
-  "conversationShare.publishFailed": "共有リンクを生成できませんでした。もう一度お試しください。",
-  "conversationShare.error.authenticationRequired":
-    "共有する前に ZCode にサインインしてください。既にサインインしている場合は、再度サインインしてから再試行してください。",
-  "conversationShare.error.featureDisabled":
-    "共有は現在利用できません。しばらくしてからもう一度お試しください。",
-  "conversationShare.error.artifactNotAllowed":
-    "プレビュー中のファイル形式は共有に対応していません。その会話の選択を外して再試行してください。",
-  "conversationShare.error.limitExceeded":
-    "選択した会話またはそのファイルが共有の上限を超えています。選択する会話を減らしてください。",
-  "conversationShare.error.rateLimited":
-    "共有の試行回数が多すぎます。少し待ってからもう一度お試しください。",
-  "conversationShare.error.invalidContractHttp":
-    "共有サービスが HTTP {status}を返しました。再試行し、問題が続く場合はエラーの詳細を提供してください。",
-  "conversationShare.error.invalidContract":
-    "ZCode が共有サービスの応答を読み取れなかったため、共有を完了できませんでした。しばらくしてからもう一度お試しください。それでも失敗する場合は、エラーの詳細からリクエスト ID をコピーしてサポートにお問い合わせください。",
-  "conversationShare.issue.clientRequestIdLabel": "クライアントリクエスト ID",
-  "conversationShare.issue.codeLabel": "エラーコード",
-  "conversationShare.error.network":
-    "共有の接続が中断されたか、タイムアウトしました。ネットワークを確認して再試行してください。",
-  "conversationShare.error.safetyCheckTimeout":
-    "共有の安全性チェックに時間がかかりすぎました。しばらくしてからもう一度お試しください。",
-  "conversationShare.error.invalidSelection":
-    "選択した会話が変更されました。共有パネルを開き直して、もう一度選択してください。",
-  "conversationShare.error.invalidConversation":
-    "選択した会話は公開できません。最近選択したターンの選択を解除して再試行してください。解決しない場合は、エラー詳細のリクエスト ID をコピーして報告してください。",
-  "conversationShare.error.runningTurn":
-    "選択したターンがまだ実行中です。選択を外すか、完了するまで待ってから共有してください。",
-  "conversationShare.error.streamingRow":
-    "選択した応答はまだストリーミング中です。ターンが完了するまで待ってから共有してください。",
-  "conversationShare.error.activeToolCall":
-    "選択したツール呼び出しがまだ実行中です。完了するまで待ってから共有してください。",
-  "conversationShare.error.activeSubagent":
-    "選択したサブタスクがまだ実行中です。完了するまで待ってから共有してください。",
-  "conversationShare.error.inputAttachment":
-    "ユーザー入力の添付ファイルを共有できませんでした。まだ存在するか確認して、もう一度お試しください。",
-  "conversationShare.error.inlineToolImage":
-    "選択したターンに、対応していないインラインのツール画像が含まれています。そのターンの選択を外して再試行してください。",
-  "conversationShare.error.unsupportedTimeline":
-    "選択したターンに、対応していない分岐または復元の記録が含まれています。そのターンの選択を外して再試行してください。",
-  "conversationShare.error.unsafeUrl":
-    "選択した内容にローカルまたはインラインのファイル URL が含まれています。共有する前に削除してください。",
-  "conversationShare.error.missingProductTurn":
-    "選択した会話が不完全です。共有パネルを開き直して、ターンをもう一度選択してください。",
-  "conversationShare.error.artifactTypeNotAllowed":
-    "プレビュー中のファイル形式は共有が許可されていません。そのターンの選択を外して再試行してください。",
-  "conversationShare.error.artifactExtensionMissing":
-    "プレビュー中のファイルに有効な拡張子がありません。ファイルを確認して再試行してください。",
-  "conversationShare.error.artifactOutsideWorkspace":
-    "プレビュー中のファイルが現在のワークスペースの外にあります。再生成するか移動してから再試行してください。",
-  "conversationShare.error.artifactChanged":
-    "プレビュー中のファイルが共有前に変更されました。プレビューファイルを再生成して再試行してください。",
-  "conversationShare.error.artifactReadFailed":
-    "プレビュー中のファイルを読み込めませんでした。ファイルが存在しアクセス可能であることを確認して再試行してください。",
-  "conversationShare.error.artifactSizeLimit":
-    "ファイルが 1 ファイルあたりのサイズ上限を超えています。そのターンの選択を外すか、より小さいファイルを使用して再試行してください。",
-  "conversationShare.error.artifactManifest":
-    "プレビューファイルのマニフェストが不完全です。ファイルを再生成し、共有パネルを更新してください。",
-  "conversationShare.error.payloadLimit":
-    "選択した会話またはファイルが共有の上限を超えています。選択を減らして再試行してください。",
-  "conversationShare.error.disclosureRequired":
-    "リンクを作成する前に、共有する内容を確認して承認してください。",
-  "conversationShare.error.uploadFailed":
-    "アップロードが完了していないか、共有の状態が変わりました。もう一度お試しください。",
-  "conversationShare.error.connectionUnavailable":
-    "デスクトップとの接続の準備ができていません。共有パネルを開き直してもう一度お試しください。",
-  "conversationShare.error.noShareableContent":
-    "現在の選択には共有できる内容がありません。別のターンを選択してください。",
-  "conversationShare.error.summary":
-    "共有に失敗しました: {count} 件の問題が見つかりました。詳細は共有パネルを確認してください。",
-  "conversationShare.issue.artifactTypeNotAllowed":
-    "ターン {turnOrdinal}: {artifactDisplayName}（{artifactType}）は共有できないためスキップされます。対応形式: {allowedFormats}。",
-  "conversationShare.issue.artifactExtensionMissing":
-    "ターン {turnOrdinal}: プレビューファイルに有効な拡張子がありません。ファイル名を確認してもう一度お試しください。",
-  "conversationShare.issue.artifactOutsideWorkspace":
-    "ターン {turnOrdinal}: プレビューファイルが現在のワークスペースの外にあります。移動または再生成してからもう一度お試しください。",
-  "conversationShare.issue.artifactChanged":
-    "ターン {turnOrdinal}: 読み込み中に {artifactDisplayName}が変更されました。ファイルを再生成してもう一度お試しください。",
-  "conversationShare.issue.contentUnavailable":
-    "一部のワークフローの内容は要約として共有されます。共有内の利用可否に関する注記を確認してください。",
-  "conversationShare.issue.artifactReadFailed":
-    "ターン {turnOrdinal}: {artifactDisplayName}を読み込めませんでした。ファイルが存在しアクセス可能であることを確認してください。",
-  "conversationShare.issue.inputAttachment":
-    "ターン {turnOrdinal}にはユーザー入力の添付ファイルが含まれていますが、このバージョンでは対応していません。このターンの選択を外してください。",
-  "conversationShare.issue.inputAttachmentUnavailable":
-    "ターン {turnOrdinal}に含まれるユーザー入力の添付ファイルは、存在しないか読み込めません。",
-  "conversationShare.issue.inlineToolImage":
-    "ターン {turnOrdinal}には、公開共有に含めることができないインラインのツール画像が含まれています。",
-  "conversationShare.issue.runningTurn":
-    "ターン {turnOrdinal}はまだ実行中です。完了するまで待つか、選択を外してください。",
-  "conversationShare.issue.streamingRow":
-    "ターン {turnOrdinal}はまだ生成中です。完了するまで待つか、選択を外してください。",
-  "conversationShare.issue.activeToolCall":
-    "ターン {turnOrdinal}には未完了のツール呼び出しがあります。このターンの選択を外してください。",
-  "conversationShare.issue.activeSubagent":
-    "ターン {turnOrdinal}には実行中のサブタスクがあります。完了するまで待つか、選択を外してください。",
-  "conversationShare.issue.unsupportedTimeline":
-    "ターン {turnOrdinal}には、公開共有に含めることができないタイムラインの記録が含まれています。",
-  "conversationShare.issue.noShareableContent":
-    "現在の選択には共有できる内容がありません。別のターンを選択してください。",
-  "conversationShare.issue.unsafeUrl":
-    "ターン {turnOrdinal}には対応していないローカルまたはインラインのファイルアドレスが含まれています。削除してからもう一度お試しください。",
-  "conversationShare.issue.missingProductTurn":
-    "選択内容に完全なターン ID がありません。会話を選択し直してください。",
-  "conversationShare.issue.invalidSelection":
-    "選択したターンが変更されました。選択画面に戻ってもう一度選んでください。",
-  "conversationShare.issue.invalidConversation":
-    "選択した会話が不完全です。該当するターンの選択を外してもう一度お試しください。",
-  "conversationShare.issue.staleConversation":
-    "共有の準備中に会話が変更されました。選択画面に戻ってもう一度お試しください。",
-  "conversationShare.issue.rowsLimit":
-    "会話は {actual} 行あり、上限の {limit} 行を超えています。選択するターンを減らしてください。",
-  "conversationShare.issue.artifactCountLimit":
-    "会話には {actual} 個の成果物があり、上限の {limit} 個を超えています。選択するターンを減らしてください。",
-  "conversationShare.issue.artifactSizeLimit":
-    "{artifactDisplayName}は {actual}で、1 ファイルあたりの上限 {limit}を超えています。ターンの選択を外すか、より小さいファイルを再生成してください。",
-  "conversationShare.issue.artifactTotalSizeLimit":
-    "成果物の合計は {actual}で、上限の {limit}を超えています。成果物を減らすか、該当するターンの選択を外してください。",
-  "conversationShare.issue.payloadSizeLimit":
-    "共有リクエストは {actual}で、上限の {limit}を超えています。選択するターンまたは成果物を減らしてください。",
-  "conversationShare.issue.artifactManifest":
-    "プレビュー成果物のマニフェストが重複しているか不完全です。ファイルを再生成し、共有パネルを更新してください。",
-  "conversationShare.issue.uploadIncomplete":
-    "{artifactDisplayName}のアップロード確認がファイルと一致しません。ファイルが変更されていないことを確認してもう一度お試しください。",
-  "conversationShare.issue.invalidServiceResponse":
-    "共有サービスが読み取れない応答を返しました。しばらくしてからもう一度お試しください。",
-  "conversationShare.issue.unknown":
-    "共有に失敗しました。原因を特定できませんでした。再試行し、問題が続く場合はエラーの詳細を提供してください。",
-  "conversationShare.issue.details": "エラーの詳細",
-  "conversationShare.issue.requestIdLabel": "サーバーリクエスト ID",
-  "conversationShare.issue.requestId": "サーバーリクエスト ID: {requestId}",
-  "conversationShare.issue.requestIdMissing": "サーバーリクエスト ID を受信できませんでした。",
-  "conversationShare.issue.copyRequestId": "リクエスト ID をコピー",
-  "conversationShare.issue.deselectTurn": "このターンの選択を外す",
-  "conversationShare.issue.retryPreflight": "再チェック",
-  "conversationShare.issue.more": "ほかに {count} 件の問題があります（非表示）。",
-  "conversationShare.warning.banner": "一部の内容は共有に完全には含まれていません",
-  "conversationShare.warning.details": "詳細を表示",
-  "conversationShare.warning.popoverTitle": "完全には含まれていない内容",
-  "conversationShare.warning.groupFiles": "アップロードされなかったファイル",
-  "conversationShare.warning.groupDegraded": "簡略表示",
-  "conversationShare.warning.artifactSkipped":
-    "ターン {turnOrdinal}: {artifactDisplayName}を読み込めなかったためスキップしました。共有が必要な場合は、ファイルを再生成してもう一度共有してください。",
-  "conversationShare.warning.inputAttachmentSkipped":
-    "ターン {turnOrdinal}: 入力の添付ファイルは共有に含まれません。ターンのテキストは共有されます。",
-  "conversationShare.warning.inputAttachmentUnavailable":
-    "ターン {turnOrdinal}: {artifactDisplayName}は存在しないか読み込めないため、スキップしました。",
-  "conversationShare.warning.artifactTypeSkipped":
-    "ターン {turnOrdinal}: {artifactDisplayName}（{artifactType}）は対応していないため、スキップしました。対応形式: {allowedFormats}。",
-  "conversationShare.warning.artifactChangedSkipped":
-    "ターン {turnOrdinal}: {artifactDisplayName}は共有前に変更されたため、スキップしました。",
-  "conversationShare.warning.toolPresentationUnavailable":
-    "ターン {turnOrdinal}: {actual} 件のツール結果（ファイル差分、ターミナル出力など）は共有ページでテキストのみ表示されます。",
-  "conversationShare.warning.toolPresentationLimit":
-    "{actual} 件のツール結果が共有の表示上限（コンテンツブロック {limit} 個）を超えたため、共有ページではテキストのみ表示されます。",
-  "conversationShare.partial.panelLabel": "共有する会話を選択",
-  "conversationShare.partial.empty": "共有できる完了済みの会話はありません",
-  "conversationShare.preflight.reviewIssues": "共有の問題を確認",
-  "conversationShare.preflight.reviewSkipped": "一部の内容が不完全になります · 詳細",
-  "conversationShare.preflight.reviewDeferred": "確認が必要なファイルあり · 詳細",
-  "conversationShare.partial.preflightChecking": "共有する内容をチェック中…",
-  "conversationShare.partial.preflightUnavailable":
-    "この共有をチェックできません。以下の指示に従ってください。",
-  "conversationShare.partial.preflightBlocked":
-    "一部の内容は共有できません。先に以下の問題を解決してください。",
-  "conversationShare.partial.preflightDeferred":
-    "一部のファイルはまだチェックできません。公開時に再度確認されます。",
-  "conversationShare.publish.failedTitle": "共有の公開に失敗しました",
-  "conversationShare.publish.failedDescription": "以下の失敗理由とエラーの詳細を確認してください。",
-  "conversationShare.publish.retry": "再生成",
-  "conversationShare.publish.footerMeta": "{selected} 件の会話ターンを共有、{access}",
-  "conversationShare.publish.failedFooter":
-    "選択内容は保持されています。エラーを確認して再試行してください。",
-  "conversationShare.partial.selectAll": "すべて選択",
-  "conversationShare.partial.selectionCount": "{selected}/{total}",
-  "conversationShare.partial.cancel": "キャンセル",
-  "conversationShare.partial.confirm": "共有リンクを作成",
-  "conversationShare.partial.publishing": "生成中…",
-  "conversationShare.progress.collecting": "会話と成果物を収集中…",
-  "conversationShare.progress.uploading": "成果物をアップロード中…",
-  "conversationShare.progress.checking": "公開を確認中…",
-  "conversationShare.progress.collectingFailed": "会話と成果物の収集に失敗しました",
-  "conversationShare.progress.uploadingFailed": "成果物のアップロードに失敗しました",
-  "conversationShare.progress.checkingFailed": "公開の確認に失敗しました",
-  "conversationShare.phase.collecting": "内容を準備",
-  "conversationShare.phase.uploading": "成果物をアップロード",
-  "conversationShare.phase.checking": "公開を確認",
-  "conversationShare.phase.collectingComplete": "会話と成果物の準備完了",
-  "conversationShare.phase.uploadingComplete": "成果物のアップロード完了",
-  "conversationShare.phase.uploadingActive": "アップロード中 {completed} / {total}",
-  "conversationShare.phase.collectingPending": "開始待ち",
-  "conversationShare.phase.uploadingPending": "準備待ち",
-  "conversationShare.phase.checkingPending": "アップロード待ち",
-  "conversationShare.phase.failed": "失敗",
-  "conversationShare.disclosure.description": "自動チェックは行われません。",
-  "conversationShare.disclosure.checkbox": "機密情報が含まれていないことを確認しました。",
-  "conversationShare.disclosure.scope.trigger": "確認すべき項目",
-  "conversationShare.disclosure.scope.title": "確認範囲",
-  "conversationShare.disclosure.scope.reviewLabel": "以下を確認してください",
-  "conversationShare.disclosure.scope.conversation":
-    "会話の内容: ユーザーメッセージ、アシスタントの返信、タスクのタイトル",
-  "conversationShare.disclosure.scope.tools": "ツールの入出力: コマンド、パラメーター、結果",
-  "conversationShare.disclosure.scope.generated":
-    "生成された内容: コード、ファイル、プレビュー内容",
-  "conversationShare.disclosure.scope.sensitiveLabel": "特に注意して確認",
-  "conversationShare.disclosure.scope.sensitive":
-    "認証情報、トークン、パスワード、秘密鍵、内部アドレス、個人情報",
-  "conversationShare.disclosure.scope.note":
-    "システムはこれらの内容を自動でスキャンしたり伏せ字にしたりしません。共有前に各項目を確認してください。",
-  "conversationShare.import.source": "共有からインポート: {title}",
-  "conversationShare.import.dividerLabel": "共有からインポート",
-  "conversationShare.import.fallbackRemoteWorkspace":
-    "共有からインポート: {title}。現在のワークスペースはリモートで、インポートはまだ対応していないため、ローカルワークスペース {workspacePath}にセッションを作成しました。",
-  "conversationShare.import.fallbackDefaultWorkspace":
-    "共有からインポート: {title}。インポート先のワークスペースがなかったため、デフォルトのワークスペース {workspacePath}にセッションを作成しました。",
-  "conversationShare.import.downloading": "共有ファイルをダウンロード中: {completed}/{total}",
-  "conversationShare.import.installing": "共有ファイルをインストール中",
-  "conversationShare.import.committing": "共有された会話を作成中",
-  "conversationShare.import.complete": "共有のインポートが完了しました",
-  "conversationShare.import.loginRequired":
-    "この共有は匿名ではインポートできません。ZCode にサインインしてもう一度お試しください",
-  "conversationShare.import.notFound":
-    "共有が見つからないか、アクセスが拒否されました。リンクとアカウントを確認してください。",
-  "conversationShare.import.expired":
-    "共有の有効期限が切れました。新しい共有を作成するよう作成者に依頼してください",
-  "conversationShare.import.integrityFailed":
-    "共有の検証に失敗しました。新しいリンクを作成するよう作成者に依頼してください。",
-  "conversationShare.import.failed":
-    "共有のインポートに失敗しました。しばらくしてからもう一度お試しください。問題が続く場合はサポートにお問い合わせください。",
-  "conversationShare.import.integrityFailedWithArtifact":
-    "共有ファイル {artifactDisplayName}の検証に失敗したため、インポートを中止しました。新しいリンクを作成するよう作成者に依頼してください。",
-  "conversationShare.import.failedWithArtifact":
-    "共有ファイル {artifactDisplayName}をダウンロードできませんでした。ネットワークを確認して再試行してください。",
-  "conversationShare.import.retry": "再試行",
   "settings.resourceGroup.item.one": "{count} 件",
   "settings.resourceGroup.item.other": "{count} 件",
   "pluginCreator.add": "追加",
@@ -1578,8 +1199,6 @@ const jaJP: Record<string, string> = {
   "bots.unbindSuccess": "ボットのバインドを解除しました",
   "bots.unbindFailed": "ボットのバインドを解除できませんでした: {error}",
   "bots.deleteFailed": "ボットを削除できませんでした: {error}",
-
-  // Welcome / Login
   "welcome.title": "ZCode へようこそ",
   "welcome.username": "ユーザー名",
   "welcome.password": "パスワード",
@@ -1588,14 +1207,10 @@ const jaJP: Record<string, string> = {
   "welcome.loginFailed": "サインインに失敗しました",
   "login.title": "ZCode へようこそ",
   "login.description": "アカウントを接続して ZCode を使い始めましょう",
-  "login.oauth.activeProviderHint":
-    "現在のプロバイダー: {provider}。再度サインインすると現在の ID が置き換えられます。",
   "login.oauth.loadingProviders": "アカウントプロバイダーを読み込み中...",
   "login.oauth.noProviders":
     "現在利用できるアカウントプロバイダーはありません。しばらくしてからもう一度お試しください。",
   "login.oauth.button": "{provider}で続行",
-  "login.oauth.button.zai": "Z.ai に接続",
-  "login.oauth.button.bigmodel": "BigModel に接続",
   "login.oauth.regionTag.zai": "Global",
   "login.oauth.regionTag.bigmodel": "CN",
   "login.oauth.waiting": "{provider}の認証を待っています...",
@@ -1630,8 +1245,6 @@ const jaJP: Record<string, string> = {
   "settings.onboardingDescription":
     "役割、インターフェースモード、各種設定を選び直します。データのインポートには移行設定を使用してください。",
   "settings.onboardingOpen": "オンボーディングを開く",
-
-  // App header
   "app.currentTheme": "現在: {theme}",
   "app.login": "接続",
   "app.logout": "接続を解除",
@@ -2531,8 +2144,6 @@ const jaJP: Record<string, string> = {
   "titleBar.menu.help.resourceManager": "リソースマネージャー",
   "titleBar.menu.help.toggleZCodeStdioTap": "エージェントの stdio 通信をキャプチャ",
   "titleBar.menu.help.clearAllData": "すべてのデータを消去",
-
-  // Directory browser
   "directoryBrowser.errorUnavailable":
     "このフォルダを開けません。フォルダが存在しアクセス権があることを確認するか、別のフォルダを選択してください。",
   "remote.directory.willOpen": "{path}を開きます",
@@ -2546,8 +2157,6 @@ const jaJP: Record<string, string> = {
   "directoryBrowser.opening": "開いています…",
   "directoryBrowser.errorSystem": "システム情報を取得できませんでした",
   "directoryBrowser.errorReadDir": "ディレクトリを読み込めませんでした: {error}",
-
-  // Update ready button
   "updateReady.shortTitle": "アップデート",
   "updateReady.title": "v{version}にアップデート",
   "updateReady.releaseNotesTitle": "v{version} リリースノート",
@@ -2603,7 +2212,6 @@ const jaJP: Record<string, string> = {
   "desktopMenu.help.restartToUpdate": "再起動してアップデート ({version})",
   "postUpdateReleaseNotes.title": "リリースノート",
   "postUpdateReleaseNotes.acknowledge": "了解",
-
   "projectSelector.heroTitle": "すばやく開いて、集中を保つ。",
   "projectSelector.heroDescription": "ワークスペースを選んで作業に戻り、画面はすっきりと。",
   "appError.title": "アプリで問題が発生しました",
@@ -2622,8 +2230,6 @@ const jaJP: Record<string, string> = {
     "エラーはこのセクション内に限定されているため、アプリの他の部分は引き続き動作します。まずこのセクションを再試行し、問題が続く場合はアプリを再読み込みしてください。",
   "appError.sectionRetry": "このセクションを再試行",
   "appError.sectionHint": "調査のため診断情報を記録しました。",
-
-  // Workspace
   "workspace.openWorkspace": "ワークスペースを開く",
   "workspace.openFolder": "フォルダを開く",
   "workspace.openPluginsSettings": "プラグインマーケットプレイス",
@@ -2741,8 +2347,6 @@ const jaJP: Record<string, string> = {
   "workspaceFileTree.openFailed": "この項目を開けませんでした",
   "workspaceFileTree.addToChat": "チャットに追加",
   "workspaceFileTree.gitStatus.ignored": "無視",
-
-  // SSH dialog
   "ssh.trigger": "SSH 接続",
   "ssh.title": "SSH リモート接続",
   "ssh.host": "ホスト",
@@ -3327,15 +2931,9 @@ const jaJP: Record<string, string> = {
   "docker.unavailable": "Docker を利用できません",
   "docker.noContainers": "実行中のコンテナーはありません",
   "docker.validation.required": "コンテナー名または ID は必須です",
-
-  // Locale switch
   "locale.switchLanguage": "言語を切り替え",
-
-  // File tree
   "fileTree.loading": "読み込み中...",
   "fileTree.error": "読み込めませんでした",
-
-  // Terminal
   "terminal.exited": "[プロセスが終了しました]",
   "terminal.title": "ターミナル",
   "terminal.show": "ターミナルの表示切り替え",
@@ -3357,7 +2955,6 @@ const jaJP: Record<string, string> = {
   "chat.runtimeExit.generic":
     "バックグラウンドランタイムが予期せず終了しました。実行中のタスクとサブエージェントは中断されました。",
   "chat.runtimeExit.dismiss": "閉じる",
-  // 软门禁（D4）：工作区 Hook 待审核时 composer 图标与浮层
   "chat.workspaceHookPending.label": "レビュー待ちのワークスペースフック",
   "chat.workspaceHookPending.message":
     "{count} 個のワークスペースフック がレビュー待ちです。このセッションでは無効になっています",
@@ -3368,8 +2965,6 @@ const jaJP: Record<string, string> = {
     "{count} 個のワークスペース MCP サーバーが信頼待ちです。信頼の変更は新規または再起動したチャットに反映されます。チャットはこのまま続けられます。",
   "chat.workspaceMcpPending.review": "レビュー",
   "chat.workspaceMcpPending.dismiss": "閉じる",
-
-  // Task list
   "taskList.title": "タスク一覧",
   "taskList.newThread": "新しいタスク",
   "taskList.forkedUntitled": "新しいタスク",
@@ -3399,7 +2994,6 @@ const jaJP: Record<string, string> = {
   "taskList.restart": "タスクを再起動",
   "taskList.restarting": "タスクを再起動中…",
   "taskList.restartFailed": "再起動に失敗しました。タスクの状態を確認してもう一度お試しください。",
-  // 命令说明沿用 CLI 英文目录；任务菜单名称仍按界面语言展示。
   "chat.slash.app.reload.description":
     "Reload the task runtime, preserving history and stopping current execution.",
   "taskList.markAsUnread": "未読にする",
@@ -3528,8 +3122,6 @@ const jaJP: Record<string, string> = {
   "sidebar.exportLogs.pending": "ログをエクスポート中...",
   "sidebar.exportLogs.error": "ログをエクスポートできませんでした: {error}",
   "sidebar.newTask": "新しいタスク",
-
-  // Settings
   "settings.title": "設定",
   "settings.breadcrumbLabel": "設定のパス",
   "settings.subtitle": "左側で大項目を切り替え、右側のパネルで詳細を編集します。",
@@ -3693,8 +3285,6 @@ const jaJP: Record<string, string> = {
   "settings.memory.workspaceMemory": "ワークスペースメモリ",
   "settings.memoryDescription":
     "ワークスペースで長期的なコンテキストを保存して再利用します。新しいセッションに適用され、モデルへのリクエストとトークンのコストが増える場合があります。",
-  "settings.memory.viewer.disabled":
-    "保存済みのメモリを表示するには、ワークスペースメモリを有効にしてください。",
   "settings.memory.viewer.remoteUnavailable": "リモートデバイスのメモリ詳細はまだ表示できません。",
   "settings.memory.viewer.localOnly":
     "メモリの詳細はローカルのデスクトップアプリでのみ表示できます。そちらでメモリ設定を開いて確認してください。",
@@ -3799,15 +3389,6 @@ const jaJP: Record<string, string> = {
   "settings.messageStreamShowTodos": "ToDo を表示",
   "settings.messageStreamShowTodosDescription":
     "メッセージストリームに ToDo ツールのカードを表示します。",
-  "settings.toolGroupingExplore": "探索ツールをグループ化",
-  "settings.toolGroupingExploreDescription":
-    "連続する読み取りと検索を「探索」セクションにまとめます。",
-  "settings.toolGroupingTerminal": "ターミナルコマンドをグループ化",
-  "settings.toolGroupingTerminalDescription":
-    "連続する読み取り専用ではないシェルコマンドを「ターミナル」セクションにまとめます。",
-  "settings.toolGroupingChanges": "ファイル変更をグループ化",
-  "settings.toolGroupingChangesDescription":
-    "連続する Write、Edit、ApplyPatch の呼び出しを「変更」セクションにまとめます。",
   "settings.zcodeInteractionBehavior": "操作の動作",
   "settings.zcodeInteractionBehaviorDescription":
     "ZCode の実行中に追加した操作を、キューに入れるか、軌道修正として次のツール呼び出しの後に反映します。",
@@ -5749,7 +5330,6 @@ const jaJP: Record<string, string> = {
   "settings.plugins.marketplacePlugins.install": "インストール",
   "settings.plugins.marketplacePlugins.installed": "インストール済み",
   "settings.plugins.marketplace.searchPlaceholder": "プラグイン、スキル、MCP を検索...",
-  "settings.plugins.marketplace.recommendTitle": "おすすめ",
   "settings.plugins.marketplace.claudeCodePlugins": "Claude Code Plugins",
   "settings.plugins.marketplace.catalogLoading": "プラグインを読み込み中…",
   "settings.plugins.marketplace.sourceInfo.label": "「見つける」のソース情報",
@@ -5973,7 +5553,6 @@ const jaJP: Record<string, string> = {
   "settings.commands.import.resultList": "コマンドの結果",
   "settings.commands.import.resultEmpty": "コマンドの結果が返されませんでした。",
   "settings.commands.import.finish": "完了",
-
   "settings.hooks.review.trust": "信頼する",
   "settings.hooks.review.notice":
     "フックはサンドボックスの外で実行される可能性があるため、最近インストールまたは変更されたフックを確認してください",
@@ -6203,8 +5782,6 @@ const jaJP: Record<string, string> = {
   "onboarding.finish.summary.agentsFile": "AGENTS.md",
   "onboarding.finish.summary.settings.detail":
     "{imported} 件をインポート、{skipped} 件をスキップ、{failed} 件が失敗しました。",
-
-  // Chat
   "chat.empty.title": "会話を始める",
   "chat.empty.description": "{workspace}で新しいタスクを開始",
   "chat.empty.description.beforeWorkspace": "次の場所で新しいタスクを開始:",
@@ -6555,7 +6132,6 @@ const jaJP: Record<string, string> = {
   "chat.modelSwitch.contextWindowGuard.stillTooLarge":
     "圧縮後も、この会話で使用しているコンテキストは、最大出力を確保した後の切り替え先モデルの利用可能なコンテキストより大きいままです。モデルの切り替えはキャンセルされました。",
   "chat.toolbar.mode.label": "モードを切り替え",
-  // CUA composer entry button
   "chat.toolbar.computerUse.label": "Computer Use",
   "chat.toolbar.computerUse.tooltip.idle":
     "Computer Use は待機中です。初回使用時に自動的に起動します",
@@ -6610,10 +6186,6 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.mcp.parameters": "パラメーター",
   "chat.toolCall.toolCall": "ツール呼び出し",
   "chat.toolCall.kind.read": "読み取り",
-  "chat.toolCall.explore.bucket.fetch.one": "{count} 回の取得",
-  "chat.toolCall.explore.bucket.fetch.other": "{count} 回の取得",
-  "chat.toolCall.explore.bucket.fetch.few": "{count} 回の取得",
-  "chat.toolCall.explore.bucket.fetch.many": "{count} 回の取得",
   "chat.toolCall.kind.webFetch": "取得",
   "chat.toolCall.webFetch.fetching": "取得中",
   "chat.toolCall.kind.search": "検索",
@@ -6647,20 +6219,10 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.execute.running": "実行中",
   "chat.toolCall.execute.ran": "実行完了",
   "chat.toolCall.execute.execute": "実行",
-  "chat.toolCall.executeGroup.label": "ターミナル",
-  "chat.toolCall.changesGroup.label": "変更",
-  "chat.toolCall.changesGroup.file.one": "{count} 個のファイル",
-  "chat.toolCall.changesGroup.file.other": "{count} 個のファイル",
-  "chat.toolCall.changesGroup.tool.one": "{count} 個のツール",
-  "chat.toolCall.changesGroup.tool.other": "{count} 個のツール",
   "chat.toolCall.execute.terminal": "ターミナル",
   "chat.toolCall.execute.expandCommand": "コマンド全体を表示",
   "chat.toolCall.execute.collapseCommand": "折りたたむ",
   "chat.toolCall.execute.noOutput": "出力はありません。",
-  "chat.toolCall.executeGroup.command.one": "{count} 件のコマンド",
-  "chat.toolCall.executeGroup.command.other": "{count} 件のコマンド",
-  "chat.toolCall.executeGroup.failed": "{count} 件が失敗",
-  "chat.toolCall.executeGroup.stopped": "{count} 件が停止",
   "chat.toolCall.nodeRepl.processing": "作業中",
   "chat.toolCall.nodeRepl.completed": "完了",
   "chat.toolCall.nodeRepl.finished": "操作が完了しました",
@@ -6788,7 +6350,6 @@ const jaJP: Record<string, string> = {
     "ほか {count} 個のサブエージェント · ここに一覧表示",
   "chat.toolCall.workflow.timeline.roster.door.fold":
     "ほか {count} 個のサブエージェント · 折りたたむ",
-  // 门后名单末尾的那一行：被淘汰的子代理没有行，差额在这里说明（本仓的轻量 intl 无 ICU 复数）。
   "chat.toolCall.workflow.timeline.roster.unlisted.one":
     "一覧にないエージェントがほかに 1 個あります",
   "chat.toolCall.workflow.timeline.roster.unlisted.many":
@@ -6817,7 +6378,6 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.workflow.card.artifacts": "{count} 個の成果物",
   "chat.toolCall.workflow.digest.question": "{count} 件の質問",
   "chat.toolCall.workflow.digest.questions": "{count} 件の質問",
-  // ── Holes (docs/dynamic-workflow/presentation.md "Holes on the timeline", transcript-and-notifications.md "The hole row's live state") ──
   "chat.toolCall.workflow.digest.hole": "埋める空欄 {count} 個",
   "chat.toolCall.workflow.digest.holes": "埋める空欄 {count} 個",
   "chat.toolCall.workflow.card.hole": "空欄 {count} 個",
@@ -6826,7 +6386,6 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.workflow.hole.head.title": "空欄「{name}」· エージェントが埋めました · {time}",
   "chat.toolCall.workflow.hole.head.title.untimed": "空欄「{name}」· エージェントが埋めました",
   "chat.toolCall.workflow.hole.open": "「{name}」の穴埋めを開く",
-  // Kind words of the FillWorkflowHole row (same table as CreateWorkflow / AmendWorkflow).
   "chat.toolCall.workflow.hole.writing": "空欄を埋めています",
   "chat.toolCall.workflow.hole.revising": "空欄の記入を修正中",
   "chat.toolCall.workflow.hole.draft": "空欄の下書き",
@@ -6834,7 +6393,6 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.workflow.hole.ran": "空欄の記入",
   "chat.toolCall.workflow.hole.filled": "空欄を埋めました",
   "chat.toolCall.workflow.hole.phasesAdded": "{count} フェーズ",
-  // The notification row's expanded body.
   "chat.toolCall.workflow.hole.stands.between":
     "空欄は「{before}」の後、「{after}」の前にあります。",
   "chat.toolCall.workflow.hole.stands.after": "空欄は「{before}」の後にあります。",
@@ -6844,15 +6402,12 @@ const jaJP: Record<string, string> = {
   "chat.backgroundResult.workflow.hole.waiting": "ワークフローがコードを待っています",
   "chat.backgroundResult.workflow.hole.filled": "空欄を埋めました",
   "chat.backgroundResult.workflow.hole.left": "ワークフローに空欄が残っています",
-  // The run pane.
   "chat.toolCall.workflow.run.hole.waitingFor": "エージェントが埋めるのを待っています",
   "chat.toolCall.workflow.run.hole.filledAt": "埋めました · {time}",
-  // The confirmation window.
   "chat.permission.workflow.hole.title": "この空欄を埋めますか？",
   "chat.permission.workflow.holes.label": "空欄",
   "chat.permission.workflow.holes.note":
     "実行は、エージェントが空欄を埋めるまでその箇所で一時停止します。",
-  // The sidebar run line.
   "taskList.workflowRun.holeWaiting": "{name} · 待機中",
   "chat.toolCall.workflow.digest.showAgents": "サブエージェントを表示",
   "chat.toolCall.workflow.digest.hideAgents": "サブエージェントを非表示",
@@ -6873,9 +6428,6 @@ const jaJP: Record<string, string> = {
   "chat.workflowLaunch.settings.sessionModel": "セッションのモデル",
   "chat.workflowLaunch.settings.defaultLimit": "デフォルト",
   "chat.workflowLaunch.settings.defaultLimitValue": "デフォルト {n}",
-  // ── 可复用工作流（docs/dynamic-workflow/launch.md）：SaveWorkflow / ListSavedWorkflows
-  // 的聊天卡。overwrite 这个词由保存确认窗共用——同一次保存在两个面上必须同名，
-  // 照 run 卡复用 chat.toolCall.workflow.run.status.* 词汇表的同一条先例。
   "chat.toolCall.workflow.save.saving": "ワークフローを保存中",
   "chat.toolCall.workflow.save.saved": "ワークフローを保存しました",
   "chat.toolCall.workflow.save.overwrite": "上書き",
@@ -6905,7 +6457,6 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.workflow.models.levelsNoDefault": "思考レベル: {levels}",
   "chat.toolCall.workflow.models.noLevels": "思考レベルなし",
   "chat.toolCall.workflow.models.truncated": "一部のモデルは表示されていません",
-
   "automations.pageTab.ariaLabel": "オートメーションページ",
   "automations.pageTab.automation": "オートメーション",
   "automations.pageTab.workflow": "ワークフロー",
@@ -7028,7 +6579,6 @@ const jaJP: Record<string, string> = {
   "workflows.hub.reason.read_error": "ファイルを読み取れませんでした",
   "workflows.hub.time.duration.seconds": "{seconds}秒",
   "workflows.hub.time.duration.minutes": "{minutes}分 {seconds}秒",
-  // ── Observation tool cards  ──
   "chat.toolCall.workflow.getRun.fetching": "ワークフローの状態を確認中",
   "chat.toolCall.workflow.getRun.runningNodes": "実行中のノード {count} 個",
   "chat.toolCall.workflow.getRun.fetched": "ワークフローの状態",
@@ -7115,21 +6665,17 @@ const jaJP: Record<string, string> = {
   "chat.backgroundResult.workflow.completed": "ワークフローが完了しました",
   "chat.backgroundResult.workflow.errored": "ワークフローでエラーが発生しました",
   "chat.backgroundResult.workflow.stopped": "ワークフローが停止しました",
-  // run 级停滞通知：run 还在跑，只是没有进展。
   "chat.backgroundResult.workflow.stall": "ワークフローがモデルを待っています",
   "chat.backgroundResult.workflow.stall.body":
     "この実行では {minutes} 分間、モデルリクエストが 1 件も成功していません。実行は継続中で、バックオフしながら再試行しています。不要であれば実行カードから停止してください。",
   "chat.backgroundResult.workflow.stall.reason": "再試行の理由",
   "chat.backgroundResult.workflow.stall.cap": "最大同時実行数",
-  // 主代理闲着、run 还欠着决定时的提醒：计数词复用 digest.question(s) / card.hole(s)。
   "chat.backgroundResult.workflow.blocked": "ワークフローがエージェントを待っています",
   "chat.backgroundResult.workflow.blocked.openFor": "{minutes} 分間未対応",
   "chat.backgroundResult.workflow.waiting": "サブエージェントが回答を待っています",
   "chat.backgroundResult.workflow.answered": "サブエージェントの質問に回答しました",
   "chat.backgroundResult.workflow.asked": "サブエージェントが質問しました",
   "chat.backgroundResult.workflow.artifacts.more": "+{count}",
-  // ── Escalation tool cards ──
-  // escalate：子代理把阻塞问题升级给主代理，停驻等答案。asking 相可能持续很久，措辞要平静。
   "chat.toolCall.workflow.escalate.asking": "メインエージェントに質問中",
   "chat.toolCall.workflow.escalate.asked": "メインエージェントに質問しました",
   "chat.toolCall.workflow.escalate.question": "質問",
@@ -7148,7 +6694,6 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.workflow.run.status.completed": "完了",
   "chat.toolCall.workflow.run.status.errored": "エラー",
   "chat.toolCall.workflow.run.status.stopped": "停止",
-  // stopped 的原因词，跟在状态词后。
   "chat.toolCall.workflow.run.stopReason.user": "あなたによる",
   "chat.toolCall.workflow.run.stopReason.model": "エージェントによる",
   "chat.toolCall.workflow.run.stopReason.provider": "モデルエラー",
@@ -7163,8 +6708,6 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.workflow.run.usage.label": "使用量",
   "chat.toolCall.workflow.run.usage.tokens": "{tokens} トークン",
   "chat.toolCall.workflow.run.usage.value": "{tokens} トークン · {steps} ステップ",
-  // 实例表撞界后卡与详情页各有的那一句：停的是每一步的**详情**，不是 run，
-  // 它上面那些计数已经把表外的实例算进来了（docs/dynamic-workflow/presentation.md）。
   "chat.toolCall.workflow.run.truncated": "{total} ステップ中 {shown} ステップの詳細を表示",
   "chat.toolCall.workflow.run.cancel": "実行を停止",
   "chat.toolCall.workflow.run.cancelling": "停止中…",
@@ -7198,10 +6741,6 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.workflow.run.resume": "実行を再開",
   "chat.toolCall.workflow.run.resumeHint":
     "停止した箇所から続行します。完了したステップは再利用され、中断されたステップは再実行されます。",
-  // 「配置」弹层（docs/dynamic-workflow/presentation.md「The settings popover」）：改子代理模型与最大并发数，
-  // 应用即一次 GUI 修订（新 run 接着跑，旧 run 停下，已完成的步骤作缓存带过去）。
-  // 完成卡与 run 侧板上的「保存 / 再次运行」（docs/dynamic-workflow/transcript-and-notifications.md
-  // 「Saving the run, and running it again」）。两条路：交给 ZCode 提炼，或按原样直接写下去。
   "chat.toolCall.workflow.saveRun.action": "保存",
   "chat.toolCall.workflow.saveRun.runAgain": "再実行",
   "chat.toolCall.workflow.saveRun.starting": "開始中…",
@@ -7266,7 +6805,6 @@ const jaJP: Record<string, string> = {
     "この設定で新しい実行として続行します。完了したステップは保持されます。",
   "chat.toolCall.workflow.run.settings.consequence.errored":
     "この設定で新しい実行として再試行します。完了したステップは保持されます。",
-  // 只改并发上限、而且运行正在跑：就地生效（docs/dynamic-workflow/concurrency.md）。
   "chat.toolCall.workflow.run.settings.consequence.concurrencyLive":
     "この実行にすぐ適用されます。新しい実行は開始されません。",
   "chat.toolCall.workflow.run.settings.apply": "適用",
@@ -7316,8 +6854,6 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.workflow.run.artifacts.previousVersion": "前のバージョン",
   "chat.toolCall.workflow.run.artifacts.nextVersion": "次のバージョン",
   "chat.toolCall.workflow.run.artifacts.open": "成果物を開く",
-  // 动作。「下载」（存到用户挑的位置）仍缺席；「作为文件打开」
-  // 落的是宿主 ~/.zcode/tmp 下的副本，不是用户挑的位置。
   "chat.toolCall.workflow.run.artifacts.reveal": "ワークスペースで表示",
   "chat.toolCall.workflow.run.artifacts.copy": "コピー",
   "chat.toolCall.workflow.run.artifacts.copied": "コピーしました",
@@ -7340,8 +6876,6 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.workflow.run.artifacts.preset.otherColumn": "その他",
   "chat.toolCall.workflow.run.artifacts.preset.empty": "データはまだありません",
   "chat.toolCall.workflow.run.artifacts.preset.items": "{count} 項目",
-  // 待答问题区（升级问答）：actor 停驻在自己那次 ask 里等
-  // 主代理回话。只读——应答者是主代理，不是用户，所以文案不能读起来像在请用户作答。
   "chat.toolCall.workflow.run.questions.title": "回答を待っています",
   "chat.toolCall.workflow.run.graph.unavailable":
     "ワークフローのグラフは、この会話の表示可能な履歴にありません。",
@@ -7395,7 +6929,6 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.workflow.run.event.nodeSettledCached": "確定 · {outcome}（キャッシュ）",
   "chat.toolCall.workflow.run.event.usageUpdated": "使用量を更新",
   "chat.toolCall.workflow.run.event.log": "ログ",
-  // amend-resume: the first workspace write closed the predecessor cache; later steps run live.
   "chat.toolCall.workflow.run.event.importCacheClosed":
     "ワークスペースへの書き込みによりキャッシュがクローズされました",
   "chat.toolCall.workflow.run.event.report": "報告",
@@ -7409,13 +6942,11 @@ const jaJP: Record<string, string> = {
     "プロバイダーを待機中（{reason}）· {seconds}秒後に再試行",
   "chat.toolCall.workflow.run.event.nodeExecuting": "リクエストを送信しました",
   "chat.toolCall.workflow.run.event.concurrencyChanged": "同時実行数 {previous} → {next}",
-  // 上一条是治理器在压共享桶；这一条是用户改了这次 run 自己的上限（就地生效，不另起一次运行）。
   "chat.toolCall.workflow.run.event.runCapsChanged": "同時実行数の上限 {previous} → {next}",
   "chat.toolCall.workflow.run.throttle.reason.rateLimited": "レート制限",
   "chat.toolCall.workflow.run.throttle.reason.overloaded": "過負荷",
   "chat.toolCall.workflow.run.throttle.reason.offpeak": "オフピークキュー",
   "chat.toolCall.workflow.run.throttle.reason.transient": "一時的なエラー",
-  // 芯片上的数是一条界（min(共享 cap, 本 run 的 limit)），不是此刻在跑的个数。
   "chat.toolCall.workflow.run.concurrency.label": "最大同時実行数 {cap}",
   "chat.toolCall.workflow.run.concurrency.cooldown": "{time}までクールダウン中",
   "chat.toolCall.workflow.run.subagentModel.label": "サブエージェント {model}",
@@ -7441,19 +6972,6 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.sessionContext.result": "結果",
   "chat.toolCall.sessionContext.noResult": "コンテキストは返されませんでした。",
   "chat.toolCall.explore.label": "探索",
-  "chat.toolCall.explore.bucket.search.one": "{count} 回の検索",
-  "chat.toolCall.explore.bucket.search.other": "{count} 回の検索",
-  "chat.toolCall.explore.bucket.search.few": "{count} 回の検索",
-  "chat.toolCall.explore.bucket.search.many": "{count} 回の検索",
-  "chat.toolCall.explore.bucket.list.one": "{count} 件の一覧",
-  "chat.toolCall.explore.bucket.list.other": "{count} 件の一覧",
-  "chat.toolCall.explore.bucket.list.few": "{count} 件の一覧",
-  "chat.toolCall.explore.bucket.list.many": "{count} 件の一覧",
-  "chat.toolCall.explore.bucket.file.one": "{count} 個のファイル",
-  "chat.toolCall.explore.bucket.file.other": "{count} 個のファイル",
-  "chat.toolCall.explore.bucket.file.few": "{count} 個のファイル",
-  "chat.toolCall.explore.bucket.file.many": "{count} 個のファイル",
-  "chat.toolCall.explore.bucket.items": "項目",
   "chat.toolCall.explore.emptySummary": "0 個のファイル",
   "chat.toolCall.source.subAgent": "サブエージェント",
   "chat.toolCall.agent.label": "サブエージェント",
@@ -7613,7 +7131,6 @@ const jaJP: Record<string, string> = {
   "chat.slash.emptyUnavailable":
     "現在の ZCode Agent セッションではスラッシュコマンドが配信されていません",
   "chat.slash.emptyResults": "一致するスラッシュコマンドはありません",
-  // Errors
   "chat.error.connectionLost": "エージェントとの接続が切断されました",
   "chat.error.runtimeRecycledReconnectFailed":
     "ZCode エージェントのランタイムが回収され、再接続に失敗しました",
@@ -7640,8 +7157,6 @@ const jaJP: Record<string, string> = {
   "chat.error.sendFailed": "送信に失敗しました。しばらくしてからもう一度お試しください。",
   "chat.error.modelSettings": "モデル設定",
   "chat.error.setModels": "設定",
-
-  // Start Plan per-bucket quota reminders
   "chat.quota.startPlan.bucketDailyLow":
     "{model}の 1 日のクォータの残りは {percent}です（{remaining} トークン）。",
   "chat.quota.startPlan.bucketActivityLow":
@@ -7669,8 +7184,6 @@ const jaJP: Record<string, string> = {
   "chat.quota.action.switchModel": "モデルを切り替え",
   "chat.quota.action.switchProvider": "プロバイダーを切り替え",
   "chat.quota.action.refresh": "クォータを更新",
-
-  // Permissions
   "chat.permission.title": "権限が必要です",
   "chat.permission.awaitingApproval": "承認待ち",
   "chat.permission.approve": "許可",
@@ -7713,12 +7226,8 @@ const jaJP: Record<string, string> = {
   "chat.permission.workflow.amends.scriptUnchanged": "スクリプトは変更なし",
   "chat.permission.workflow.maxConcurrency": "同時に最大 {count} 個のサブエージェント",
   "chat.permission.workflow.subagentModel": "サブエージェントは {model}で実行",
-  // 脚本给某些子代理点名了模型时（docs/dynamic-workflow/launch.md「Models the script names」）：那些
-  // 名字不列（作者模型的选择），这一句只改口「默认」——它不再替每一个子代理说话。
   "chat.permission.workflow.subagentModelDefault":
     "デフォルトでは、サブエージェントは {model}で実行",
-  // 确认窗里可调的两句（docs/dynamic-workflow/presentation.md「The confirmation window」）：句中的值
-  // 就是控件，所以句子被拆成控件前后的两截；改过的那一行句尾多一截「· 原为 X ↺」。
   "chat.permission.workflow.settings.model.lead": "サブエージェントの実行モデル:",
   "chat.permission.workflow.settings.model.noCatalog": "サブエージェントはセッションのモデルのまま",
   "chat.permission.workflow.settings.model.noCatalogReason":
@@ -7732,14 +7241,9 @@ const jaJP: Record<string, string> = {
   "chat.permission.workflow.settings.limit.none": "独自の上限なし",
   "chat.permission.workflow.settings.was": "変更前: {value}",
   "chat.permission.workflow.settings.reset": "提案された値に戻す",
-  // 改过设置后前两个选项换描述（docs/dynamic-workflow/launch.md「The options」）：会话免确认只管
-  // 「以后不再问」，调整只随这一次应答走。
   "chat.permission.workflow.allowOnce.adjusted": "調整した設定で 1 回実行",
   "chat.permission.workflow.allowForSession.adjusted":
     "調整した設定で今回実行し、以降の実行は確認せずそれぞれの設定を使用します",
-  // ── 可复用工作流（docs/dynamic-workflow/launch.md）──
-  // saved 来源徽标（运行确认窗）：只说明脚本来自哪个文件、带了什么实参。
-  // 它不表达任何信任——保存不产生信任，已保存的工作流照样过完整的运行确认。
   "chat.permission.workflow.saved.badge": "保存済みのワークフロー",
   "chat.permission.workflow.saved.scope.project": "プロジェクト",
   "chat.permission.workflow.saved.args": "引数",
@@ -7770,8 +7274,6 @@ const jaJP: Record<string, string> = {
   "chat.cuaPermission.openScreenRecording": "画面収録を開く",
   "chat.cuaPermission.opening": "開いています...",
   "chat.cuaPermission.openFailed": "CUA の権限設定を開けませんでした: {error}",
-
-  // Elicitation
   "chat.elicitation.title": "入力が必要です",
   "chat.elicitation.keyboardHint": "Tab / 矢印キーで選択し、Enter または Space で決定します",
   "chat.elicitation.customAnswer": "カスタム回答",
@@ -7809,8 +7311,6 @@ const jaJP: Record<string, string> = {
   "chat.permission.fileChange.addMany": "{count} 個のファイルを作成",
   "chat.permission.fileChange.updateMany": "{count} 個のファイルを更新",
   "chat.permission.fileChange.mixedMany": "{count} 個のファイルを更新",
-
-  // Modes
   "mode.default": "デフォルト",
   "mode.plan": "プラン",
   "mode.acceptEdits": "編集を承認",
@@ -7862,8 +7362,6 @@ const jaJP: Record<string, string> = {
   "planTool.panel.syncing": "プランを同期中…",
   "planTool.guidance.enterMode": "プランモードに入りました",
   "chat.permission.switchMode.placeholder": "実装計画",
-
-  // ZCode Agent
   "zcode.unavailable": "AI エージェントを利用できません",
   "zcode.initFailed": "AI エージェントの起動に失敗しました",
   "zcode.error.TASK_OWNED_BY_OTHER_HOST":
@@ -7911,15 +7409,11 @@ const jaJP: Record<string, string> = {
     "上流サービスが一時的に利用できません。しばらくしてからもう一度お試しください。",
   "zcode.error.providerBusiness.429":
     "リクエストの送信が速すぎます。しばらくしてからもう一度お試しください。",
-
-  // Debug info bar
   "debugInfo.taskId": "タスク ID",
   "debugInfo.traceId": "Trace ID",
   "debugInfo.sessionId": "セッション ID",
   "debugInfo.provider": "プロバイダー",
   "debugInfo.copied": "コピーしました",
-
-  // Resource manager
   "resourceManager.title": "リソースマネージャー",
   "resourceManager.loading": "リソース使用状況を読み取り中...",
   "resourceManager.unavailable": "リソースマネージャーのブリッジを利用できません",
@@ -7951,8 +7445,6 @@ const jaJP: Record<string, string> = {
   "resourceManager.sampling": "メトリクスをサンプリング中",
   "resourceManager.column.process": "プロセス",
   "resourceManager.column.pid": "PID",
-
-  // Feedback
   "feedback.center.title": "フィードバック",
   "feedback.center.description": "問題を記述し、送信後に進捗を確認できます。",
   "feedback.center.submitTitle": "フィードバックを送信",
@@ -8289,7 +7781,6 @@ const jaJP: Record<string, string> = {
   "feedback.submission.logUploadPausedDetail":
     "調査にはログが必要です。アップロードを続行してください。",
   "feedback.submission.preparingUploadDetail": "アップロードを準備中",
-  // Forms
   "forms.labels.name": "名前",
   "forms.labels.description": "説明",
   "forms.labels.color": "色",
@@ -8307,7 +7798,6 @@ const jaJP: Record<string, string> = {
   "forms.validation.agentDescriptionHint": "サブエージェントの目的を簡潔に記述してください",
   "forms.validation.agentSystemPromptHint": "サブエージェントの動作と機能を定義してください",
   "forms.validation.fileExists": "ファイル {fileName}はすでに存在します",
-  // ---- Scheduled tasks / Automations ----
   "taskList.cronTaskLabel": "スケジュールタスク",
   "taskList.offPeakTaskLabel": "アイドル時間タスク",
   "taskList.workflowRun.ariaLabel": "ワークフローの実行 {name}: {status}",
@@ -8613,18 +8103,12 @@ const jaJP: Record<string, string> = {
   "automations.runs.delete": "実行を削除",
   "automations.runs.prevPage": "前へ",
   "automations.runs.nextPage": "次へ",
-  // CUA (Computer Use)
   "chat.cuaReadiness.toolsNotLoaded":
     "ZCode Computer Use はまだ準備中です。ツールはまだ読み込まれていません（{count} 個読み込み済み）。以下の権限を許可してください。ヘルパーの準備ができるとツールが表示されます。",
   "chat.cuaReadiness.toolsPreparing":
     "ZCode Computer Use はまだ準備中です。ツールはまだ読み込まれていません。以下の権限を許可してください。ヘルパーの準備ができるとツールが表示されます。",
   "chat.toolCall.cua.requestAccess": "Computer Use のアクセス権を確認",
   "chat.toolCall.cua.appName": "Computer Use",
-  "chat.toolCall.cua.group.completedLabel": "Computer Use",
-  "chat.toolCall.cua.group.event.one": "{count} 件のイベント",
-  "chat.toolCall.cua.group.event.other": "{count} 件のイベント",
-  "chat.toolCall.cua.group.message.one": "{count} 件のメッセージ",
-  "chat.toolCall.cua.group.message.other": "{count} 件のメッセージ",
   "chat.toolCall.cua.listApps": "実行中のアプリを一覧表示",
   "chat.toolCall.cua.getAppState": "アプリの画面を読み取る",
   "chat.toolCall.cua.listWindows": "アプリのウィンドウを一覧表示",
@@ -8813,28 +8297,6 @@ const jaJP: Record<string, string> = {
     "Highspeed カードの有効期限が切れました。このターンの残りは元のモデルで続行します。",
   "chat.highspeed.requestFailedFallback":
     "Highspeed は一時的に利用できません。このターンの残りは元のモデルで続行します。",
-  "globalNotice.highspeed.title": "Highspeed の実行が完了しました",
-  "globalNotice.highspeed.summary": "出力 {tokens} トークン · {duration}秒",
-  "globalNotice.highspeed.tagline": "Highspeed の瞬間を共有",
-  "globalNotice.highspeed.sidebarTagline": "高速化の成果を共有",
-  "globalNotice.highspeed.share": "共有",
-  "globalNotice.highspeed.view": "表示",
-  "globalNotice.highspeed.imageCopied": "高速化の統計をコピーしました",
-  "globalNotice.highspeed.imageCopyFailed":
-    "画像をコピーできませんでした。もう一度お試しください。",
-  "globalNotice.highspeed.textCopied": "共有テキストをコピーしました",
-  "globalNotice.highspeed.textCopyFailed":
-    "共有テキストをコピーできませんでした。もう一度お試しください。",
-  "globalNotice.highspeed.copyImage": "画像をコピー",
-  "globalNotice.highspeed.badge": "ZCode & Coding Plan 限定特典",
-  "globalNotice.highspeed.standardTaskSpeed": "標準の生成速度",
-  "globalNotice.highspeed.relativeTaskDuration": "相対的な生成時間",
-  "globalNotice.highspeed.speedSummary": "HighSpeed · {duration}",
-  "globalNotice.highspeed.lessWaiting": "待ち時間を {percent}% 短縮",
-  "globalNotice.highspeed.copySummary":
-    "ZCode の Highspeed カードを使って {duration} 秒短縮しました。ぜひ試してみてください。ZCode のダウンロード: https://zcode.z.ai",
-  "globalNotice.highspeed.imageSummary": "{tokens} トークン · {duration}秒 短縮",
-  "globalNotice.highspeed.close": "Highspeed の共有カードを閉じる",
   "remoteSync.title": "データ同期",
   "remoteSync.description": "ローカルの構成をリモートデバイスに同期します。",
   "remoteSync.rules.title": "同期ルール",
@@ -8963,6 +8425,323 @@ const jaJP: Record<string, string> = {
   "remoteSync.providers.error.sessionUnavailable": "リモート接続は利用できなくなりました",
   "remoteSync.providers.error.hostExecutionFailed": "このデバイスで同期を実行できませんでした",
   "remoteSync.providers.error.unknown": "不明なエラー",
-};
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+};
 export default jaJP;

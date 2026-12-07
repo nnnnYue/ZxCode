@@ -134,8 +134,6 @@ import { splitUserInputEpilogue } from "@/v4/ConversationUserInputEpilogue.js";
 import { ConversationHookDetailsAction } from "@/v4/ConversationHookDetailsAction.js";
 import { formatMessageTimeLabel } from "@/v4/messageTimeLabel.js";
 import { parseConversationShareContext } from "@/lib/conversationShareContext.js";
-import { resolveAttachmentPreviewKind } from "@/lib/chatAttachmentMetadata.js";
-import { isAbsoluteFilePath } from "@/lib/path.js";
 import {
   ForkDestinationMenu,
   WorktreeCreatedMarker,
@@ -403,7 +401,6 @@ const UserInputAttachmentList = memo(function UserInputAttachmentList({
   sessionId,
   readAttachment,
   readAttachmentRange,
-  onOpenAttachmentPreview,
 }: {
   attachments: readonly AttachmentRef[] | undefined;
   /** 编辑态删除附件后仍保留其在持久 FilePart 列表中的原序号。 */
@@ -416,7 +413,6 @@ const UserInputAttachmentList = memo(function UserInputAttachmentList({
   sessionId?: string;
   readAttachment?: NonNullable<ConversationRowRenderContext["readAttachment"]>;
   readAttachmentRange?: NonNullable<ConversationRowRenderContext["readAttachmentRange"]>;
-  onOpenAttachmentPreview?: ConversationRowRenderContext["onOpenAttachmentPreview"];
 }) {
   const { intl } = useZCodeIntl();
   const [previewIndex, setPreviewIndex] = useState(0);
@@ -797,8 +793,7 @@ const UserInputAttachmentList = memo(function UserInputAttachmentList({
   if (visibleAttachments.length === 0) return null;
   const previewEntries = (attachments ?? []).flatMap((attachment, index) => {
     const isImage = attachment.mime.startsWith("image/");
-    // 有右侧面板时视频在 tab 里打开，gallery 只留图片；手机移动壳保持图片 + 视频 gallery。
-    const isVideo = !onOpenAttachmentPreview && attachment.mime.startsWith("video/");
+    const isVideo = attachment.mime.startsWith("video/");
     if (!isImage && !isVideo) return [];
     const ref = attachment.previewRef ?? attachment.ref;
     const src = thumbnailUrls.get(ref);
@@ -853,19 +848,9 @@ const UserInputAttachmentList = memo(function UserInputAttachmentList({
     const isUnavailable = failedRefs.has(ref);
     const thumbnailUrl = thumbnailUrls.get(ref) ?? "";
     const previewItemIndex = previewEntries.findIndex((entry) => entry.index === index);
-    // Bug 原因：普通文本文件（md/json/py 等）过去没有任何打开入口，点击无反应。
-    // 文本类、PDF、视频在有右侧面板时统一开附件预览 tab；话题历史与长粘贴文本是合成材料，
-    // 继续走文本弹窗（docs/ui/chat-file-attachments.md「附件预览落点」）。
-    const previewKind = isTextMaterial
-      ? null
-      : resolveAttachmentPreviewKind({ filename: attachment.fileName, mimeType: attachment.mime });
-    const opensInSidePane = Boolean(onOpenAttachmentPreview && sessionId && previewKind);
-    const isTextFile = previewKind === "text";
-    const persistedAttachmentIndex = attachmentIndices?.[index] ?? index;
-    // 没有右侧面板时：图片与视频共用当前消息的媒体 gallery；video 首次成为 active item 时再读取。
+    // 图片与视频共用当前消息的媒体 gallery；video 首次成为 active item 时再读取。
     const canOpen =
-      opensInSidePane ||
-      ((isTextMaterial || isTextFile) && Boolean(sessionId && readAttachment)) ||
+      (isTextMaterial && Boolean(sessionId && readAttachment)) ||
       (isImage && !isUnavailable && previewItemIndex >= 0) ||
       (isVideo && Boolean(sessionId && readAttachment)) ||
       (isPdf && Boolean(sessionId && (readAttachment || readAttachmentRange)));
@@ -900,43 +885,22 @@ const UserInputAttachmentList = memo(function UserInputAttachmentList({
         onOpen={
           canOpen
             ? () =>
-                opensInSidePane && sessionId
-                  ? onOpenAttachmentPreview?.({
-                      filename: attachment.fileName,
-                      mediaType: attachment.mime,
-                      // 本机零拷贝发送的附件 ref 就是本机路径，预览顶部显示它；上传的附件只显示文件名。
-                      ...(isAbsoluteFilePath(attachment.ref) ? { localPath: attachment.ref } : {}),
-                      source: {
-                        kind: "sent",
-                        sessionId,
-                        ref,
-                        // 有 entityId 时按稳定 row target 精确读取；否则退回按 ref 匹配。
-                        ...(entityId
-                          ? {
-                              target: { rowId, entityId },
-                              attachmentIndex: persistedAttachmentIndex,
-                            }
-                          : {}),
-                      },
-                    })
-                  : isTextMaterial || isTextFile
-                    ? void openTextPreview(attachment, persistedAttachmentIndex)
-                    : isPdf
-                      ? void openPdfPreview(attachment, persistedAttachmentIndex)
-                      : selectPreviewItem(previewItemIndex)
+                isTextMaterial
+                  ? void openTextPreview(attachment, attachmentIndices?.[index] ?? index)
+                  : isPdf
+                    ? void openPdfPreview(attachment, attachmentIndices?.[index] ?? index)
+                    : selectPreviewItem(previewItemIndex)
             : undefined
         }
         openLabel={
           canOpen
-            ? isTextMaterial || isTextFile
+            ? isTextMaterial
               ? intl.formatMessage({ id: "chat.attachments.preview.openText" })
-              : previewKind === "office"
-                ? intl.formatMessage({ id: "chat.attachments.preview.openFile" })
-                : isVideo
-                  ? previewVideoOpenLabel
-                  : isPdf
-                    ? previewPdfOpenLabel
-                    : previewOpenLabel
+              : isVideo
+                ? previewVideoOpenLabel
+                : isPdf
+                  ? previewPdfOpenLabel
+                  : previewOpenLabel
             : undefined
         }
         title={isUnavailable ? previewUnavailableLabel : undefined}
@@ -1102,9 +1066,8 @@ const SingleUserInputRowView = memo(function SingleUserInputRowView({
   });
   useEffect(() => {
     if (!editingInComposer || !editSessionKey || !editWorkspaceRewindAvailability) return;
-    // 文件回退资格来自本行；资格消失时清空选择，避免之后恢复可用时被意外勾选。
+    // 「对话 + 文件重置」的可用性只有本行知道；编辑期间同步给 composer 状态条。
     useComposerEditStore.getState().update(editSessionKey, {
-      ...(!editWorkspaceRewindAvailability.enabled && { rewindSelected: false }),
       workspaceRewind: {
         enabled: editWorkspaceRewindAvailability.enabled,
         reason: editWorkspaceRewindAvailability.reason,
@@ -1211,7 +1174,6 @@ const SingleUserInputRowView = memo(function SingleUserInputRowView({
                 sessionId={context.sessionId ?? undefined}
                 readAttachment={context.readAttachment}
                 readAttachmentRange={context.readAttachmentRange}
-                onOpenAttachmentPreview={context.onOpenAttachmentPreview}
               />
             </div>
           ) : null}
@@ -1232,7 +1194,6 @@ const SingleUserInputRowView = memo(function SingleUserInputRowView({
                   sessionId={context.sessionId ?? undefined}
                   readAttachment={context.readAttachment}
                   readAttachmentRange={context.readAttachmentRange}
-                  onOpenAttachmentPreview={context.onOpenAttachmentPreview}
                 />
               ) : null}
               <CodeCommentAttachmentChip comments={codeCommentContexts} contentAlign="end" />

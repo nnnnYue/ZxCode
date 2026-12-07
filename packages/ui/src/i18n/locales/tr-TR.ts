@@ -111,59 +111,6 @@ const trTR: Record<string, string> = {
   "preview.image.copyFailed":
     "Görüntü kopyalanamadı. Pano erişim iznini kontrol edip tekrar deneyin.",
   "archives.nav": "Arşiv yönetimi",
-  "conversationShare.manage.nav": "Paylaşımlar",
-  "conversationShare.manage.loginTitle": "Paylaşımlarınızı yönetmek için oturum açın",
-  "conversationShare.manage.loginDescription":
-    "Paylaşımları oluştururken kullandığınız hesapla oturum açın.",
-  "conversationShare.manage.login": "Oturum aç",
-  "conversationShare.manage.loading": "Yükleniyor...",
-  "conversationShare.manage.loadFailed": "Paylaşımlarınız yüklenemedi.",
-  "conversationShare.manage.retry": "Tekrar dene",
-  "conversationShare.manage.emptyTitle": "Etkin paylaşım yok",
-  "conversationShare.manage.emptyDescription":
-    "Paylaştığınız sohbetler burada görünür. Süresi dolan paylaşımlar gösterilmez.",
-  "conversationShare.manage.statusActive": "Etkin",
-  "conversationShare.manage.statusRevoked": "Durduruldu",
-  "conversationShare.manage.visibilityPrivate": "Yalnızca ben",
-  "conversationShare.manage.visibilityLink": "Bağlantıya sahip herkes",
-  "conversationShare.manage.importReadonly": "Yalnızca görüntüleme",
-  "conversationShare.manage.importImportable": "İçe aktarılabilir",
-  "conversationShare.manage.remainingDay": "1 gün kaldı",
-  "conversationShare.manage.remainingDays": "{count} gün kaldı",
-  "conversationShare.manage.remainingHour": "1 saat kaldı",
-  "conversationShare.manage.remainingHours": "{count} saat kaldı",
-  "conversationShare.manage.remainingLessThanHour": "1 saatten az kaldı",
-  "conversationShare.manage.createdAt": "Oluşturulma zamanı: {time}",
-  "conversationShare.manage.expiresAt": "Bitiş zamanı: {time}",
-  "conversationShare.manage.openConversation": "Sohbete git",
-  "conversationShare.manage.copyLink": "Bağlantıyı kopyala",
-  "conversationShare.manage.copied": "Kopyalandı",
-  "conversationShare.manage.open": "Paylaşım sayfasını aç",
-  "conversationShare.manage.more": "Diğer işlemler",
-  "conversationShare.manage.revoke": "Paylaşımı durdur",
-  "conversationShare.manage.restore": "Paylaşımı sürdür",
-  "conversationShare.manage.remove": "Sil",
-  "conversationShare.manage.loadMore": "Daha fazla yükle",
-  "conversationShare.manage.loadingMore": "Yükleniyor...",
-  "conversationShare.manage.loadMoreFailed": "Daha fazla paylaşım yüklenemedi. Tekrar deneyin.",
-  "conversationShare.manage.cancel": "İptal",
-  "conversationShare.manage.revokeTitle": "Bu paylaşım durdurulsun mu?",
-  "conversationShare.manage.revokeDescription":
-    "Bağlantı hemen devre dışı kalır. Paylaşımı daha sonra sürdürebilirsiniz. Zaten açık olan sayfalardaki indirme bağlantılarının süresi kısa süre içinde dolar. İçe aktarılan kopyalar etkilenmez.",
-  "conversationShare.manage.revokeDescriptionNoArtifactAccess":
-    "Bağlantı hemen devre dışı kalır. Paylaşımı daha sonra sürdürebilirsiniz. İçe aktarılan kopyalar etkilenmez.",
-  "conversationShare.manage.revokeDescriptionWithArtifactTtl":
-    "Bağlantı hemen devre dışı kalır. Paylaşımı daha sonra sürdürebilirsiniz. Bu paylaşımı daha önce açmış olanlar ekleri en fazla {minutes} dakika boyunca indirebilir. İçe aktarılan kopyalar etkilenmez.",
-  "conversationShare.manage.removeTitle": "Bu paylaşım silinsin mi?",
-  "conversationShare.manage.removeDescription":
-    "Bağlantı kalıcı olarak devre dışı kalır ve paylaşılan içerik kaldırılır. Bu işlemi geri alamazsınız.",
-  "conversationShare.manage.removeDescriptionWithArtifactTtl":
-    "Bağlantı kalıcı olarak devre dışı kalır ve paylaşılan içerik kaldırılır. Bu işlemi geri alamazsınız. Bu paylaşımı daha önce açmış olanlar ekleri en fazla {minutes} dakika boyunca indirebilir.",
-  "conversationShare.manage.rowFailed": "İşlem başarısız oldu. Tekrar deneyin.",
-  "conversationShare.manage.rowRateLimited":
-    "Çok fazla istek gönderildi. Daha sonra tekrar deneyin.",
-  "conversationShare.manage.rowRemovedNotice":
-    "Artık erişilemeyen bir paylaşım listeden kaldırıldı.",
   "archives.checking": "Kontrol ediliyor...",
   "archives.checkingProgress": "Oturumlar kontrol ediliyor: {completed}/{total}...",
   "archives.checkingDescription":
@@ -792,16 +739,6 @@ const trTR: Record<string, string> = {
   "remote.phase.channel.ssh": "SSH sunucusuna bağlanılıyor",
   "remote.phase.channel.wsl": "Dağıtım başlatılıyor ve bağlantı kuruluyor",
   "remote.phase.channel.docker": "Konteynere bağlanılıyor",
-  "startPlan.recommendation.subagentDescription":
-    "Başlangıç Planı'nızda {model} için kullanılabilir kota var. Bu alt ajanın modeli Başlangıç Planı'na geçirilsin mi?",
-  "startPlan.recommendation.preferenceSaveFailed":
-    "“Bir daha sorma” tercihi kaydedilemedi. Bu işlem seçiminize göre devam ediyor.",
-  "startPlan.recommendation.title": "Başlangıç Planı'nda kullanılabilir kota var",
-  "startPlan.recommendation.description":
-    "Başlangıç Planı'nızda {model} için hâlâ kota var. Kullanmak ister misiniz?",
-  "startPlan.recommendation.switch": "Planı değiştir",
-  "startPlan.recommendation.decline": "Şimdi değil",
-  "startPlan.recommendation.dismiss": "Bir daha gösterme",
   "occupationOnboarding.stepMode": "Arayüz modu",
   "occupationOnboarding.modeTitle": "Arayüz modunuzu seçin",
   "occupationOnboarding.modeDescription": "ZCode yaptığı işleri nasıl göstersin?",
@@ -1036,65 +973,6 @@ const trTR: Record<string, string> = {
   "bots.group.confirmNotReceived": "Kontrol edildi: alınmadı",
   "bots.group.resend": "Sonucu yeniden gönder",
   "bots.group.provider.feishu": "Feishu",
-  "manualClaimPlan.banner.aria": "Alabileceğiniz deneme planı",
-  "manualClaimPlan.banner.tag": "Sınırlı süreli teklif",
-  "manualClaimPlan.banner.unit.tokens": "TOKEN",
-  "manualClaimPlan.banner.subtitle.daily": "{model} günlük bonusu",
-  "manualClaimPlan.banner.subtitle.oneTime": "{model} için tek seferlik bonus",
-  "manualClaimPlan.claim.ticket.benefit": "{model} {amount} {unit}",
-  "manualClaimPlan.claim.ticket.benefit.daily": "{model} için günlük {amount} {unit}",
-  "manualClaimPlan.banner.period.daily": "Günlük",
-  "manualClaimPlan.banner.period.oneTime": "Tek seferlik",
-  "manualClaimPlan.banner.bonus": "bonus",
-  "manualClaimPlan.banner.close": "Teklifi kapat",
-  "manualClaimPlan.banner.claim": "Al",
-  "manualClaimPlan.banner.dismissConfirm.title": "Tekliften yararlanma fırsatını kaçıracaksınız",
-  "manualClaimPlan.banner.dismissConfirm.description":
-    "Bu tekliften yararlanma fırsatları sınırlı. Teklifi kapatırsanız bu fırsatı kaçırabilirsiniz. Şimdi almak ister misiniz?",
-  "manualClaimPlan.banner.dismissConfirm.claim": "Şimdi al",
-  "manualClaimPlan.banner.dismissConfirm.close": "Yine de kapat",
-  "manualClaimPlan.claim.success.title": "Artık {plan} planına erişebilirsiniz",
-  "manualClaimPlan.claim.success.description": "Başlangıç Planı kullanıma hazır.",
-  "manualClaimPlan.claim.success.description.prefix": "",
-  "manualClaimPlan.claim.success.description.suffix": " kullanıma hazır.",
-  "manualClaimPlan.claim.success.pending.description.prefix": "",
-  "manualClaimPlan.claim.success.pending.description.beforeTime": ", ",
-  "manualClaimPlan.claim.success.pending.description.afterTime": " tarihinde kullanıma açılacak.",
-  "manualClaimPlan.claim.failure.title": "Plan alınamadı",
-  "manualClaimPlan.claim.failure.notFound": "Böyle bir plan yok.",
-  "manualClaimPlan.claim.failure.unavailable": "Bu teklif sona erdi veya şu anda kullanılamıyor.",
-  "manualClaimPlan.claim.failure.alreadyClaimed": "Bu planı zaten aldınız.",
-  "manualClaimPlan.claim.failure.ineligible":
-    "Hesabınız veya uygulama sürümünüz bu teklifin koşullarını karşılamıyor.",
-  "manualClaimPlan.claim.failure.quotaExhausted": "Bugünkü kontenjan doldu.",
-  "manualClaimPlan.claim.failure.quotaExhausted.nextTime":
-    "Bugünkü kontenjan doldu. Bir sonraki fırsatta tekrar kontrol edin.",
-  "manualClaimPlan.claim.failure.quotaExhausted.tomorrow":
-    "Bugünkü kontenjan doldu. Yarın yeniden deneyin.",
-  "manualClaimPlan.claim.failure.invalidRequest":
-    "Planı alma isteği geçersiz. Yenileyip yeniden deneyin.",
-  "manualClaimPlan.claim.failure.loginRequired": "Bu planı almak için önce oturum açın.",
-  "manualClaimPlan.claim.failure.generic": "Plan alınamadı. Daha sonra yeniden deneyin.",
-  "manualClaimPlan.claim.startUsingUnavailable":
-    "Başlangıç Planı henüz hazır değil. Model ayarlarınız değişmedi. Daha sonra yenileyip yeniden deneyin.",
-  "manualClaimPlan.claim.dialog.confirm": "Kullanmaya başla",
-  "manualClaimPlan.claim.dialog.modelSettings": "Planı görüntüle",
-  "manualClaimPlan.claim.dialog.acknowledge": "Anladım",
-  "manualClaimPlan.claim.dialog.startsAt": "Başlangıç",
-  "manualClaimPlan.claim.dialog.endsAt": "Geçerlilik sonu",
-  "manualClaimPlan.claim.dialog.replay": "Bilet animasyonunu yeniden oynat",
-  "manualClaimPlan.claim.share.label": "Kopyala ve paylaş",
-  "manualClaimPlan.claim.share.close": "Paylaşımı kapat",
-  "manualClaimPlan.claim.share.getImage": "Görseli al",
-  "manualClaimPlan.claim.share.saveImage": "Görseli kaydet",
-  "manualClaimPlan.claim.share.copyImage": "Görseli kopyala",
-  "manualClaimPlan.claim.share.copyText": "Metni kopyala",
-  "manualClaimPlan.claim.share.copyTextSucceeded": "Metin kopyalandı",
-  "manualClaimPlan.claim.share.copyImageSucceeded": "Görsel kopyalandı",
-  "manualClaimPlan.claim.share.actionFailed": "Paylaşım başarısız oldu. Lütfen tekrar deneyin.",
-  "manualClaimPlan.claim.share.twitterText":
-    "ZCode'da {subtitle} aldım. Siz de almak için ZCode'u indirip kurun. https://zcode.z.ai",
-  "manualClaimPlan.claim.share.twitterTextLabel": "Twitter/X gönderi metni",
   "common.loading": "Yükleniyor...",
   "common.listSeparator": ", ",
   "common.generating": "Oluşturuluyor...",
@@ -1112,349 +990,7 @@ const trTR: Record<string, string> = {
   "common.saveChanges": "Değişiklikleri kaydet",
   "common.saving": "Kaydediliyor...",
   "common.delete": "Sil",
-  "conversationShare.popover.title": "Sohbeti paylaş",
-  "conversationShare.range.label": "Paylaşılan içerik",
-  "conversationShare.range.all": "Tamamlanan tüm turlar · {count}",
-  "conversationShare.range.selected": "{count} tur seçildi",
-  "conversationShare.range.exceeded": "Sınır {count} satır aşıldı",
-  "conversationShare.range.locate": "Sohbette göster",
-  "conversationShare.range.adjust": "Seçimi düzenle",
-  "conversationShare.range.confirm": "Onayla",
-  "conversationShare.trigger": "Paylaş",
-  "conversationShare.artifact.notIncluded": "Bu çıktı paylaşıma dahil edilmedi",
-  "conversationShare.artifact.sourceUnavailable": "Kaynağa erişilemiyor",
-  "conversationShare.artifact.unsupported": "Bu paylaşımda bu tür desteklenmiyor",
-  "conversationShare.artifact.limitExceeded": "Paylaşım boyutu sınırı aşıldı",
-  "conversationShare.artifact.dashboardUnavailable": "Panoya erişilemiyor",
-  "conversationShare.artifact.dashboardInvalid": "Pano görüntülenemiyor",
-  "conversationShare.artifact.openDownload": "Aç / indir",
-  "conversationShare.artifact.openFile": "Dosyayı aç",
-  "conversationShare.artifact.resourceUnavailable": "Kaynağa erişilemiyor",
-  "conversationShare.artifact.previewFailed": "Önizleme yüklenemedi. Dosyayı açmayı deneyin.",
-  "conversationShare.artifact.loading": "Yükleniyor…",
-  "conversationShare.workflowUnavailable": "İş akışının anlık görüntüsüne erişilemiyor",
-  "conversationShare.workflowPartial": "Bu anlık görüntüde bazı iş akışı verilerine erişilemiyor",
-  "conversationShare.capturedSnapshot": "Paylaşım anındaki görüntü",
-  "conversationShare.readonly.computerUse": "Computer Use",
-  "conversationShare.readonly.explore": "Keşif",
-  "conversationShare.readonly.execute": "Çalıştırma",
-  "conversationShare.readonly.changes": "Değişiklikler",
-  "conversationShare.readonly.artifactPreview": "Dosyayı indir",
   "conversation.row.unreadable": "Bu mesajı görüntülemek için daha yeni bir ZCode sürümü gerekiyor",
-  "conversationShare.readonly.unsupportedRows":
-    "Bazı içerikleri görüntülemek için daha yeni bir ZCode sürümü gerekiyor",
-  "conversationShare.workflowSnapshot":
-    "Bu anlık görüntü araç çalıştırıldığında alındı. Gerçek zamanlı olarak güncellenmez.",
-  "conversationShare.shareTitle": "Paylaşım başlığı",
-  "conversationShare.permissionLabel": "Erişim",
-  "conversationShare.permission.private": "Yalnızca ben",
-  "conversationShare.permission.linkViewer": "Bağlantıyla yalnızca görüntüleme",
-  "conversationShare.permission.linkViewerSummary": "Bağlantıyla yalnızca görüntüleme",
-  "conversationShare.permission.linkEditor": "Bağlantıyla içe aktarma ve devam etme",
-  "conversationShare.permission.linkEditorSummary": "Bağlantıyla içe aktarma ve devam etme",
-  "conversationShare.permission.privateSummary": "Yalnızca ben",
-  "conversationShare.ttlLabel": "Geçerlilik süresi",
-  "conversationShare.ttl.hour": "1 saat",
-  "conversationShare.ttl.hours": "{count} saat",
-  "conversationShare.ttl.day": "1 gün",
-  "conversationShare.ttl.days": "{count} gün",
-  "conversationShare.error.shareRevoked": "Bu paylaşım iptal edildi. Yeni bir bağlantı oluşturun.",
-  "conversationShare.openLink": "Paylaşım sayfasını aç",
-  "conversationShare.result.title": "Paylaşım oluşturuldu",
-  "conversationShare.result.openInBrowser": "Tarayıcıda görüntüle",
-  "conversationShare.result.dismiss": "Paylaşım sonucunu kapat",
-  "conversationShare.generatingLink": "Paylaşım bağlantısı oluşturuluyor",
-  "conversationShare.copyLink": "Bağlantıyı kopyala",
-  "conversationShare.copySucceeded": "Paylaşım bağlantısı kopyalandı",
-  "conversationShare.publishSucceeded": "Paylaşım bağlantısı oluşturuldu",
-  "conversationShare.publishSucceededWithSkips":
-    "Paylaşım bağlantısı oluşturuldu; bazı içerikler tam olarak dahil edilmedi",
-  "conversationShare.copyFailed": "Paylaşım bağlantısı kopyalanamadı",
-  "conversationShare.error.serviceUnavailable":
-    "Paylaşım hizmeti geçici olarak kullanılamıyor. Daha sonra tekrar deneyin.",
-  "conversationShare.error.safetyCheckRejected":
-    "İçerik güvenlik denetiminden geçemedi. Seçtiğiniz sohbeti veya dosyaları değiştirin.",
-  "conversationShare.error.safetyCheckUnavailable":
-    "Güvenlik denetimi hizmeti kullanılamıyor. Daha sonra tekrar deneyin.",
-  "conversationShare.error.preparationNotFound":
-    "Paylaşım için hazırlanan kayda artık erişilemiyor. Yeni bir bağlantı oluşturun.",
-  "conversationShare.error.preparationExpired":
-    "Paylaşım hazırlığının süresi doldu. Yeni bir bağlantı oluşturun.",
-  "conversationShare.import.notAllowed":
-    "Bu paylaşım yalnızca görüntülenebilir. Paylaşan kişiden içe aktarmaya izin vermesini isteyin.",
-  "conversationShare.import.unsupportedVersion":
-    "Bu paylaşım biçimi desteklenmiyor. ZCode'u güncelleyin.",
-  "conversationShare.issue.ruleLabel": "Doğrulama kuralı",
-  "conversationShare.issue.pathLabel": "Alan yolu",
-  "conversationShare.issue.fieldLabel": "Alan",
-  "conversationShare.issue.rowLabel": "İçerik satırı (1'den başlar)",
-  "conversationShare.issue.rowKindLabel": "İçerik türü",
-  "conversationShare.publishFailed": "Paylaşım bağlantısı oluşturulamadı. Tekrar deneyin.",
-  "conversationShare.error.authenticationRequired":
-    "Paylaşmadan önce ZCode'da oturum açın. Oturumunuz zaten açıksa yeniden oturum açıp tekrar deneyin.",
-  "conversationShare.error.featureDisabled":
-    "Paylaşım şu anda kullanılamıyor. Daha sonra tekrar deneyin.",
-  "conversationShare.error.artifactNotAllowed":
-    "Önizlenen dosyalardan birinin türü paylaşım için desteklenmiyor. İlgili sohbeti seçimden çıkarıp tekrar deneyin.",
-  "conversationShare.error.limitExceeded":
-    "Seçili sohbet veya dosyaları paylaşım sınırını aşıyor. Daha az sohbet seçin.",
-  "conversationShare.error.rateLimited":
-    "Çok fazla paylaşım denemesi yapıldı. Biraz bekleyip tekrar deneyin.",
-  "conversationShare.error.rateLimitedWait":
-    "Çok fazla paylaşım denemesi yapıldı. {seconds} saniye sonra tekrar deneyin.",
-  "conversationShare.error.invalidContractHttp":
-    "Paylaşım hizmeti HTTP {status} yanıtını verdi. Tekrar deneyin. Sorun devam ederse hata ayrıntılarını iletin.",
-  "conversationShare.error.invalidContract":
-    "ZCode, paylaşım hizmetinin yanıtını okuyamadığı için paylaşım tamamlanamadı. Daha sonra tekrar deneyin. Sorun devam ederse Hata ayrıntıları bölümünden istek kimliğini kopyalayıp destek ekibiyle iletişime geçin.",
-  "conversationShare.issue.clientRequestIdLabel": "İstemci istek kimliği",
-  "conversationShare.issue.codeLabel": "Hata kodu",
-  "conversationShare.error.network":
-    "Paylaşım bağlantısı kesildi veya zaman aşımına uğradı. Ağ bağlantınızı kontrol edip tekrar deneyin.",
-  "conversationShare.error.safetyCheckTimeout":
-    "Paylaşımın güvenlik denetimi zaman aşımına uğradı. Daha sonra tekrar deneyin.",
-  "conversationShare.error.invalidSelection":
-    "Seçili sohbet değişti. Paylaşım panelini yeniden açıp sohbeti tekrar seçin.",
-  "conversationShare.error.invalidConversation":
-    "Seçili sohbet yayımlanamıyor. Son turları seçimden çıkarıp tekrar deneyin. Sorun devam ederse hata ayrıntılarından istek kimliğini kopyalayıp sorunu bu kimlikle bildirin.",
-  "conversationShare.error.runningTurn":
-    "Seçili turlardan biri hâlâ sürüyor. Bu turu seçimden çıkarın ve paylaşmadan önce tamamlanmasını bekleyin.",
-  "conversationShare.error.streamingRow":
-    "Seçili yanıtlardan biri hâlâ aktarılıyor. Paylaşmadan önce turun tamamlanmasını bekleyin.",
-  "conversationShare.error.activeToolCall":
-    "Seçili araç çağrılarından biri hâlâ etkin. Paylaşmadan önce tamamlanmasını bekleyin.",
-  "conversationShare.error.activeSubagent":
-    "Seçili alt görevlerden biri hâlâ çalışıyor. Paylaşmadan önce tamamlanmasını bekleyin.",
-  "conversationShare.error.inputAttachment":
-    "Kullanıcı mesajındaki bir ek paylaşılamadı. Ekin hâlâ mevcut olduğunu kontrol edip tekrar deneyin.",
-  "conversationShare.error.inlineToolImage":
-    "Seçili turlardan birinde, aracın yanıtına gömülü bir görsel desteklenmiyor. Bu turu seçimden çıkarıp tekrar deneyin.",
-  "conversationShare.error.unsupportedTimeline":
-    "Seçili turlardan biri desteklenmeyen bir dallanma veya geri yükleme kaydı içeriyor. Bu turu seçimden çıkarıp tekrar deneyin.",
-  "conversationShare.error.unsafeUrl":
-    "Seçili içerikte yerel veya gömülü bir dosya URL'si var. Paylaşmadan önce bu URL'yi kaldırın.",
-  "conversationShare.error.missingProductTurn":
-    "Seçili sohbet eksik. Paylaşım panelini yeniden açıp turu tekrar seçin.",
-  "conversationShare.error.artifactTypeNotAllowed":
-    "Önizlenen dosyalardan birinin türü paylaşıma uygun değil. İlgili turu seçimden çıkarıp tekrar deneyin.",
-  "conversationShare.error.artifactExtensionMissing":
-    "Önizlenen dosyalardan birinin geçerli bir uzantısı yok. Dosyayı kontrol edip tekrar deneyin.",
-  "conversationShare.error.artifactOutsideWorkspace":
-    "Önizlenen dosyalardan biri geçerli çalışma alanının dışında. Dosyayı yeniden oluşturun veya çalışma alanına taşıyıp tekrar deneyin.",
-  "conversationShare.error.artifactChanged":
-    "Önizlenen dosyalardan biri paylaşımdan önce değişti. Önizleme dosyasını yeniden oluşturup tekrar deneyin.",
-  "conversationShare.error.artifactReadFailed":
-    "Önizlenen dosyalardan biri okunamadı. Dosyanın hâlâ mevcut ve erişilebilir olduğunu kontrol edip tekrar deneyin.",
-  "conversationShare.error.artifactSizeLimit":
-    "Bir dosya, dosya başına boyut sınırını aşıyor. İlgili turu seçimden çıkarın veya daha küçük bir dosya kullanın, ardından tekrar deneyin.",
-  "conversationShare.error.artifactManifest":
-    "Önizleme dosyası listesi eksik. Dosyayı yeniden oluşturup paylaşım panelini yenileyin.",
-  "conversationShare.error.payloadLimit":
-    "Seçili sohbet veya dosyalar paylaşım sınırını aşıyor. Daha az içerik seçip tekrar deneyin.",
-  "conversationShare.error.disclosureRequired":
-    "Bağlantıyı oluşturmadan önce paylaşılacak içeriği gözden geçirip onaylayın.",
-  "conversationShare.error.uploadFailed":
-    "Yükleme tamamlanmadı veya paylaşımın durumu değişti. Tekrar deneyin.",
-  "conversationShare.error.connectionUnavailable":
-    "Masaüstü bağlantısı henüz hazır değil. Paylaşım panelini yeniden açıp tekrar deneyin.",
-  "conversationShare.error.noShareableContent":
-    "Seçiminizde paylaşılabilir içerik yok. Başka turlar seçin.",
-  "conversationShare.error.summary":
-    "Paylaşım başarısız oldu. {count} sorun bulundu. Ayrıntılar için paylaşım paneline bakın.",
-  "conversationShare.issue.artifactTypeNotAllowed":
-    "{turnOrdinal}. tur: {artifactDisplayName} ({artifactType}) paylaşılamıyor ve atlanacak. Desteklenen türler: {allowedFormats}.",
-  "conversationShare.issue.artifactExtensionMissing":
-    "{turnOrdinal}. tur: Önizleme dosyasının geçerli bir uzantısı yok. Dosya adını kontrol edip tekrar deneyin.",
-  "conversationShare.issue.artifactOutsideWorkspace":
-    "{turnOrdinal}. tur: Önizleme dosyası geçerli çalışma alanının dışında. Dosyayı çalışma alanına taşıyın veya yeniden oluşturun, ardından tekrar deneyin.",
-  "conversationShare.issue.artifactChanged":
-    "{turnOrdinal}. tur: {artifactDisplayName} okunurken değişti. Dosyayı yeniden oluşturup tekrar deneyin.",
-  "conversationShare.issue.contentUnavailable":
-    "İş akışındaki bazı içerikler özet olarak paylaşılıyor. Hangi içeriklere erişilebildiğini görmek için paylaşımdaki notlara bakın.",
-  "conversationShare.issue.artifactReadFailed":
-    "{turnOrdinal}. tur: {artifactDisplayName} okunamadı. Dosyanın hâlâ mevcut ve erişilebilir olduğunu kontrol edin.",
-  "conversationShare.issue.inputAttachment":
-    "{turnOrdinal}. turda kullanıcı mesajına eklenmiş bir dosya var. Bu sürüm bu tür ekleri desteklemiyor. Bu turu seçimden çıkarın.",
-  "conversationShare.issue.inputAttachmentUnavailable":
-    "{turnOrdinal}. turda kullanıcı mesajına eklenmiş bir dosya var. Dosya artık mevcut değil veya okunamıyor.",
-  "conversationShare.issue.inlineToolImage":
-    "{turnOrdinal}. turda aracın yanıtına gömülü bir görsel var. Bu görsel herkese açık bir paylaşıma dahil edilemiyor.",
-  "conversationShare.issue.runningTurn":
-    "{turnOrdinal}. tur hâlâ sürüyor. Tamamlanmasını bekleyin veya turu seçimden çıkarın.",
-  "conversationShare.issue.streamingRow":
-    "{turnOrdinal}. turda yanıt hâlâ oluşturuluyor. Tamamlanmasını bekleyin veya turu seçimden çıkarın.",
-  "conversationShare.issue.activeToolCall":
-    "{turnOrdinal}. turda tamamlanmamış bir araç çağrısı var. Bu turu seçimden çıkarın.",
-  "conversationShare.issue.activeSubagent":
-    "{turnOrdinal}. turda bir alt görev hâlâ çalışıyor. Tamamlanmasını bekleyin veya turu seçimden çıkarın.",
-  "conversationShare.issue.unsupportedTimeline":
-    "{turnOrdinal}. turda herkese açık bir paylaşıma dahil edilemeyen bir zaman çizelgesi kaydı var.",
-  "conversationShare.issue.noShareableContent":
-    "Seçiminizde paylaşılabilir içerik yok. Başka turlar seçin.",
-  "conversationShare.issue.unsafeUrl":
-    "{turnOrdinal}. turda yerel veya gömülü bir dosya adresi var. Bu tür adresler desteklenmiyor. Adresi kaldırıp tekrar deneyin.",
-  "conversationShare.issue.missingProductTurn": "Seçimde tur kimliği eksik. Sohbeti yeniden seçin.",
-  "conversationShare.issue.invalidSelection":
-    "Seçili turlar değişti. Seçim ekranına dönüp turları tekrar seçin.",
-  "conversationShare.issue.invalidConversation":
-    "Seçili sohbet eksik. Etkilenen turları seçimden çıkarıp tekrar deneyin.",
-  "conversationShare.issue.staleConversation":
-    "Paylaşım hazırlanırken sohbet değişti. Seçim ekranına dönüp tekrar deneyin.",
-  "conversationShare.issue.rowsLimit":
-    "Sohbette {actual} satır var. En fazla {limit} satır paylaşılabilir. Daha az tur seçin.",
-  "conversationShare.issue.artifactCountLimit":
-    "Sohbette {actual} çıktı var. En fazla {limit} çıktı paylaşılabilir. Daha az tur seçin.",
-  "conversationShare.issue.artifactSizeLimit":
-    "{artifactDisplayName} dosyasının boyutu {actual}. Bu boyut, dosya başına {limit} sınırını aşıyor. Turu seçimden çıkarın veya dosyayı daha küçük boyutta yeniden oluşturun.",
-  "conversationShare.issue.artifactTotalSizeLimit":
-    "Çıktıların toplam boyutu ({actual}) izin verilen sınırı ({limit}) aşıyor. Çıktıları azaltın veya ilgili turları seçimden çıkarın.",
-  "conversationShare.issue.payloadSizeLimit":
-    "Paylaşım isteğinin boyutu ({actual}) izin verilen sınırı ({limit}) aşıyor. Daha az tur veya çıktı seçin.",
-  "conversationShare.issue.artifactManifest":
-    "Önizleme dosyaları listesinde yinelenen veya eksik kayıtlar var. Dosyaları yeniden oluşturup paylaşım panelini yenileyin.",
-  "conversationShare.issue.uploadIncomplete":
-    "{artifactDisplayName} için alınan yükleme onayı dosyayla eşleşmiyor. Dosyanın değişmediğinden emin olup yeniden deneyin.",
-  "conversationShare.issue.invalidServiceResponse":
-    "Paylaşım hizmetinden okunamayan bir yanıt geldi. Daha sonra yeniden deneyin.",
-  "conversationShare.issue.unknown":
-    "Paylaşım başarısız oldu. Nedeni belirlenemedi. Yeniden deneyin. Sorun sürerse hata ayrıntılarını iletin.",
-  "conversationShare.issue.unsupportedContent":
-    "{turnOrdinal}. turdaki bazı içeriklerin biçimini paylaşım hizmeti desteklemiyor. ZCode'u güncelleyin veya turu seçimden çıkarıp yeniden paylaşın.",
-  "conversationShare.issue.artifactTypeRejected":
-    "{turnOrdinal}. turdaki {artifactDisplayName} ({artifactType}) paylaşılamıyor. Turu seçimden çıkarıp yeniden deneyin.",
-  "conversationShare.issue.artifactFormatMismatch":
-    "{turnOrdinal}. turdaki {artifactDisplayName} dosyasının uzantısı gerçek biçimiyle eşleşmiyor. Uzantıyı düzeltin, dosyayı yeniden dışa aktarın veya turu seçimden çıkarın.",
-  "conversationShare.issue.artifactDimensionsExceeded":
-    "{turnOrdinal}. turdaki {artifactDisplayName} çok büyük (her kenar en fazla 8192 piksel olabilir). Boyutlarını küçültüp yeniden deneyin veya turu seçimden çıkarın.",
-  "conversationShare.issue.artifactCorrupted":
-    "{turnOrdinal}. turdaki {artifactDisplayName} hasarlı veya eksik. Dosyayı yeniden dışa aktarıp tekrar deneyin veya turu seçimden çıkarın.",
-  "conversationShare.issue.artifactEncodingInvalid":
-    "{turnOrdinal}. turdaki {artifactDisplayName} UTF-8 ile kodlanmamış. Dosyayı UTF-8'e dönüştürüp yeniden deneyin veya turu seçimden çıkarın.",
-  "conversationShare.issue.artifactUploadRejected":
-    "{turnOrdinal}. turdaki {artifactDisplayName} yüklenemiyor. Turu seçimden çıkarıp yeniden deneyin. Sorun sürerse hata ayrıntılarındaki istek kimliğini kopyalayıp bildirin.",
-  "conversationShare.issue.artifactUploadMissing":
-    "{artifactDisplayName} dosyasının yüklenmesi tamamlanmadı. Yeniden deneyin.",
-  "conversationShare.issue.artifactUploadMissingAny":
-    "Bazı dosyaların yüklenmesi tamamlanmadı. Yeniden deneyin.",
-  "conversationShare.issue.contentBlocksLimit":
-    "Seçimdeki içerik bloğu sayısı ({actual}) izin verilen sınırı ({limit}) aşıyor. Daha az tur seçin.",
-  "conversationShare.issue.preparationStale":
-    "Bu paylaşım denemesi artık geçerli değil. Bağlantıyı yeniden oluşturun.",
-  "conversationShare.issue.conversationSafetyRejected":
-    "Sohbet metni güvenlik denetiminden geçemedi. Daha az tur seçin veya seçiminizi değiştirin, ardından yeniden deneyin.",
-  "conversationShare.issue.artifactSafetyRejected":
-    "{turnOrdinal}. turdaki {artifactDisplayName} güvenlik denetiminden geçemedi. Turu seçimden çıkarın veya dosyayı kaldırın, ardından yeniden deneyin.",
-  "conversationShare.issue.details": "Hata ayrıntıları",
-  "conversationShare.issue.requestIdLabel": "Sunucu istek kimliği",
-  "conversationShare.issue.requestId": "Sunucu istek kimliği: {requestId}",
-  "conversationShare.issue.requestIdMissing": "Sunucudan istek kimliği alınmadı.",
-  "conversationShare.issue.copyRequestId": "İstek kimliğini kopyala",
-  "conversationShare.issue.deselectTurn": "Bu turu seçimden çıkar",
-  "conversationShare.issue.retryPreflight": "Yeniden denetle",
-  "conversationShare.issue.more": "Gösterilmeyen {count} sorun daha var.",
-  "conversationShare.warning.banner": "Bazı içerikler paylaşıma tam olarak dahil edilmedi",
-  "conversationShare.warning.details": "Ayrıntıları göster",
-  "conversationShare.warning.popoverTitle": "Tam olarak dahil edilmeyen içerik",
-  "conversationShare.warning.groupFiles": "Yüklenmeyen dosyalar",
-  "conversationShare.warning.groupDegraded": "Basitleştirilmiş olarak gösterilir",
-  "conversationShare.warning.artifactSkipped":
-    "{turnOrdinal}. tur: {artifactDisplayName} okunamadığı için atlandı. Bu dosyayı paylaşmak istiyorsanız dosyayı yeniden oluşturup tekrar paylaşın.",
-  "conversationShare.warning.inputAttachmentSkipped":
-    "{turnOrdinal}. tur: Kullanıcı mesajındaki ek paylaşıma dahil edilmedi. Turun metni paylaşıldı.",
-  "conversationShare.warning.inputAttachmentUnavailable":
-    "{turnOrdinal}. tur: {artifactDisplayName} artık mevcut olmadığı veya okunamadığı için atlandı.",
-  "conversationShare.warning.artifactTypeSkipped":
-    "{turnOrdinal}. tur: {artifactDisplayName} ({artifactType}) desteklenmediği için atlandı. Desteklenen türler: {allowedFormats}.",
-  "conversationShare.warning.artifactChangedSkipped":
-    "{turnOrdinal}. tur: {artifactDisplayName} paylaşımdan önce değiştiği için atlandı.",
-  "conversationShare.warning.toolPresentationUnavailable":
-    "{turnOrdinal}. tur: dosya farkları veya terminal çıktısı gibi {actual} araç sonucu, paylaşım sayfasında yalnızca metin olarak gösterilir.",
-  "conversationShare.warning.toolPresentationLimit":
-    "{actual} araç sonucu görüntüleme sınırını ({limit} içerik bloğu) aştığı için paylaşım sayfasında yalnızca metin olarak gösterilir.",
-  "conversationShare.partial.panelLabel": "Paylaşılacak sohbetleri seçin",
-  "conversationShare.partial.empty": "Paylaşılabilecek tamamlanmış sohbet yok",
-  "conversationShare.preflight.reviewIssues": "Paylaşım sorunlarını incele",
-  "conversationShare.preflight.reviewSkipped": "Bazı içerikler eksik olacak · Ayrıntılar",
-  "conversationShare.preflight.reviewDeferred":
-    "Bazı dosyaların denetlenmesi gerekiyor · Ayrıntılar",
-  "conversationShare.partial.preflightChecking": "Paylaşılacak içerik denetleniyor...",
-  "conversationShare.partial.preflightUnavailable":
-    "Bu paylaşım denetlenemiyor. Aşağıdaki talimatları izleyin.",
-  "conversationShare.partial.preflightBlocked":
-    "Bazı içerikler paylaşılamıyor. Önce aşağıdaki sorunları giderin.",
-  "conversationShare.partial.preflightDeferred":
-    "Bazı dosyalar henüz denetlenemiyor. Yayımlama sırasında yeniden doğrulanacak.",
-  "conversationShare.publish.failedTitle": "Paylaşım yayımlanamadı",
-  "conversationShare.publish.failedDescription":
-    "Aşağıdaki hata nedenini ve ayrıntılarını inceleyin.",
-  "conversationShare.publish.retry": "Bağlantıyı oluşturmayı yeniden dene",
-  "conversationShare.publish.footerMeta": "{selected} sohbet turunu paylaş, {access}",
-  "conversationShare.publish.failedFooter": "Seçiminiz korundu. Hatayı inceleyip yeniden deneyin.",
-  "conversationShare.publish.failedFooterNeedsChange":
-    "Bağlantıyı yeniden oluşturmak için sorunlu turları seçimden çıkarın veya seçiminizi değiştirin.",
-  "conversationShare.partial.selectAll": "Tümünü seç",
-  "conversationShare.partial.selectionCount": "{selected}/{total}",
-  "conversationShare.partial.cancel": "İptal",
-  "conversationShare.partial.confirm": "Paylaşım bağlantısı oluştur",
-  "conversationShare.partial.publishing": "Oluşturuluyor...",
-  "conversationShare.progress.collecting": "Sohbet ve çıktılar toplanıyor...",
-  "conversationShare.progress.uploading": "Çıktılar yükleniyor...",
-  "conversationShare.progress.checking": "Yayımlama sonucu doğrulanıyor...",
-  "conversationShare.progress.collectingFailed": "Sohbet ve çıktılar toplanamadı",
-  "conversationShare.progress.uploadingFailed": "Çıktılar yüklenemedi",
-  "conversationShare.progress.checkingFailed": "Yayımlama sonucu doğrulanamadı",
-  "conversationShare.phase.collecting": "İçeriği hazırla",
-  "conversationShare.phase.uploading": "Çıktıları yükle",
-  "conversationShare.phase.checking": "Yayımlama sonucunu doğrula",
-  "conversationShare.phase.collectingComplete": "Sohbet ve çıktılar hazır",
-  "conversationShare.phase.uploadingComplete": "Çıktılar yüklendi",
-  "conversationShare.phase.uploadingActive": "Yükleniyor: {completed} / {total}",
-  "conversationShare.phase.collectingPending": "Başlaması bekleniyor",
-  "conversationShare.phase.uploadingPending": "Hazırlığın tamamlanması bekleniyor",
-  "conversationShare.phase.checkingPending": "Yüklemenin tamamlanması bekleniyor",
-  "conversationShare.phase.failed": "Başarısız",
-  "conversationShare.disclosure.description": "Otomatik denetim yapılmaz.",
-  "conversationShare.disclosure.checkbox": "Kontrol ettim, hassas bilgi yok.",
-  "conversationShare.disclosure.scope.trigger": "Neleri kontrol etmeliyim?",
-  "conversationShare.disclosure.scope.title": "İnceleme kapsamı",
-  "conversationShare.disclosure.scope.reviewLabel": "Şu alanları inceleyin",
-  "conversationShare.disclosure.scope.conversation":
-    "Sohbet içeriği: kullanıcı mesajları, asistan yanıtları ve görev başlıkları",
-  "conversationShare.disclosure.scope.tools":
-    "Araç girdileri ve çıktıları: komutlar, parametreler ve sonuçlar",
-  "conversationShare.disclosure.scope.generated":
-    "Oluşturulan içerik: kod, dosyalar ve önizleme içeriği",
-  "conversationShare.disclosure.scope.sensitiveLabel": "Dikkatlice kontrol edin",
-  "conversationShare.disclosure.scope.sensitive":
-    "Kimlik bilgileri, token'lar, parolalar, özel anahtarlar, dahili adresler ve kişisel bilgiler",
-  "conversationShare.disclosure.scope.note":
-    "Sistem bu içeriği otomatik olarak taramaz veya hassas bilgileri maskelemez. Paylaşmadan önce her öğeyi inceleyin.",
-  "conversationShare.import.source": "Paylaşımdan içe aktarıldı: {title}",
-  "conversationShare.import.dividerLabel": "Paylaşımdan içe aktarıldı",
-  "conversationShare.import.fallbackRemoteWorkspace":
-    "Paylaşımdan içe aktarıldı: {title}. Geçerli çalışma alanı uzak bir çalışma alanı. Uzak çalışma alanlarına içe aktarma henüz desteklenmediği için oturum yerel çalışma alanında oluşturuldu: {workspacePath}.",
-  "conversationShare.import.fallbackDefaultWorkspace":
-    "Paylaşımdan içe aktarıldı: {title}. Kullanılabilir bir hedef çalışma alanı bulunamadığı için oturum varsayılan çalışma alanında oluşturuldu: {workspacePath}.",
-  "conversationShare.import.downloading": "Paylaşılan dosyalar indiriliyor: {completed}/{total}",
-  "conversationShare.import.installing": "Paylaşılan dosyalar kuruluyor",
-  "conversationShare.import.committing": "Paylaşılan sohbet oluşturuluyor",
-  "conversationShare.import.complete": "Paylaşım içe aktarıldı",
-  "conversationShare.import.loginRequired":
-    "Bu paylaşımı içe aktarmak için oturum açmanız gerekiyor. ZCode'da oturum açıp yeniden deneyin.",
-  "conversationShare.import.notFound":
-    "Paylaşım bulunamadı veya erişim reddedildi. Bağlantıyı ve hesabınızı kontrol edin.",
-  "conversationShare.import.expired":
-    "Paylaşımın süresi doldu. Paylaşan kişiden yeni bir paylaşım oluşturmasını isteyin.",
-  "conversationShare.import.revoked":
-    "Bu paylaşım geri çekildi. Paylaşan kişiden yeniden paylaşmasını isteyin.",
-  "conversationShare.import.integrityFailed":
-    "Paylaşım doğrulanamadı. Paylaşan kişiden yeni bir bağlantı oluşturmasını isteyin.",
-  "conversationShare.import.failed":
-    "Paylaşım içe aktarılamadı. Daha sonra yeniden deneyin. Sorun sürerse destek ekibiyle iletişime geçin.",
-  "conversationShare.import.integrityFailedWithArtifact":
-    "Paylaşılan {artifactDisplayName} dosyası doğrulanamadığı için içe aktarma durduruldu. Paylaşan kişiden yeni bir bağlantı oluşturmasını isteyin.",
-  "conversationShare.import.failedWithArtifact":
-    "Paylaşılan {artifactDisplayName} dosyası indirilemedi. Ağ bağlantınızı kontrol edip yeniden deneyin.",
-  "conversationShare.import.retry": "Yeniden dene",
   "settings.resourceGroup.item.one": "{count} öğe",
   "settings.resourceGroup.item.other": "{count} öğe",
   "pluginCreator.add": "Ekle",
@@ -2016,8 +1552,6 @@ const trTR: Record<string, string> = {
   "login.singleLogin.switchToGlobal": "Küresel bölgeye geç",
   "login.singleLogin.switchToDomestic": "切换到中国",
   "login.singleLogin.waiting": "Tarayıcıda kimlik doğrulaması bekleniyor...",
-  "login.oauth.activeProviderHint":
-    "Etkin sağlayıcı: {provider}. Yeniden oturum açarsanız mevcut oturum kimliğiniz değiştirilir.",
   "login.credentialStore.title": "Kimlik bilgileri deposunun kurtarılması gerekiyor",
   "login.credentialStore.description":
     "Kimlik bilgileri dosyası bozulmuş. Dosyayı yedekleyip boş bir kimlik bilgileri deposu oluşturabilirsiniz.",
@@ -2035,8 +1569,6 @@ const trTR: Record<string, string> = {
   "login.oauth.noProviders":
     "Şu anda kullanılabilir hesap sağlayıcısı yok. Daha sonra yeniden deneyin.",
   "login.oauth.button": "{provider} ile devam et",
-  "login.oauth.button.zai": "Z.ai'ye bağlan",
-  "login.oauth.button.bigmodel": "BigModel’e bağlan",
   "login.oauth.regionTag.zai": "Küresel",
   "login.oauth.regionTag.bigmodel": "CN",
   "login.oauth.waiting": "{provider} ile kimlik doğrulaması bekleniyor...",
@@ -4116,8 +3648,6 @@ const trTR: Record<string, string> = {
   "settings.memory.workspaceMemory": "Çalışma alanı belleği",
   "settings.memoryDescription":
     "Uzun süreli bağlamı çalışma alanlarında kaydedip yeniden kullanın. Yeni oturumlarda geçerli olur. Modele gönderilen istek sayısını ve token maliyetlerini artırabilir.",
-  "settings.memory.viewer.disabled":
-    "Kaydedilen bellek kayıtlarını görmek için çalışma alanı belleğini etkinleştirin.",
   "settings.memory.viewer.remoteUnavailable":
     "Uzak cihazların bellek ayrıntıları henüz görüntülenemiyor.",
   "settings.memory.viewer.localOnly":
@@ -6198,7 +5728,6 @@ const trTR: Record<string, string> = {
   "settings.plugins.marketplacePlugins.installed": "Yüklü",
   "settings.plugins.marketplace.searchPlaceholder":
     "Eklentilerde, becerilerde ve MCP sunucularında ara...",
-  "settings.plugins.marketplace.recommendTitle": "Önerilenler",
   "settings.plugins.marketplace.claudeCodePlugins": "Claude Code eklentileri",
   "settings.plugins.marketplace.catalogLoading": "Eklentiler yükleniyor...",
   "settings.plugins.marketplace.sourceInfo.label": "Keşfet sayfasının kaynakları hakkında",
@@ -9251,26 +8780,6 @@ const trTR: Record<string, string> = {
     "Highspeed kartının süresi doldu. Bu turun geri kalanı önceki modelle devam edecek.",
   "chat.highspeed.requestFailedFallback":
     "Highspeed geçici olarak kullanılamıyor. Bu turun geri kalanı önceki modelle devam edecek.",
-  "globalNotice.highspeed.title": "Highspeed çalıştırması tamamlandı",
-  "globalNotice.highspeed.summary": "{tokens} çıktı tokenı · {duration} sn",
-  "globalNotice.highspeed.tagline": "Bir Highspeed anını paylaş",
-  "globalNotice.highspeed.sidebarTagline": "Ne kadar hız kazandığını paylaş",
-  "globalNotice.highspeed.share": "Paylaş",
-  "globalNotice.highspeed.view": "Görüntüle",
-  "globalNotice.highspeed.imageCopied": "Hızlandırma istatistikleri kopyalandı",
-  "globalNotice.highspeed.imageCopyFailed": "Görsel kopyalanamadı. Tekrar deneyin.",
-  "globalNotice.highspeed.textCopied": "Paylaşım metni kopyalandı",
-  "globalNotice.highspeed.textCopyFailed": "Paylaşım metni kopyalanamadı. Tekrar deneyin.",
-  "globalNotice.highspeed.copyImage": "Görseli kopyala",
-  "globalNotice.highspeed.badge": "ZCode ve Coding Plan’a özel avantajlar",
-  "globalNotice.highspeed.standardTaskSpeed": "Standart üretim hızı",
-  "globalNotice.highspeed.relativeTaskDuration": "Göreli üretim süresi",
-  "globalNotice.highspeed.speedSummary": "HighSpeed · {duration}",
-  "globalNotice.highspeed.lessWaiting": "%{percent} daha az bekleme",
-  "globalNotice.highspeed.copySummary":
-    "ZCode Highspeed kartını kullandım ve {duration} saniye kazandım. Sen de dene. ZCode’u indir: https://zcode.z.ai",
-  "globalNotice.highspeed.imageSummary": "{tokens} token · {duration} sn kazanıldı",
-  "globalNotice.highspeed.close": "Highspeed paylaşım kartını kapat",
   "remoteSync.title": "Veri eşitleme",
   "remoteSync.description": "Yerel yapılandırmayı uzak cihazlara eşitleyin.",
   "remoteSync.rules.title": "Eşitleme kuralları",
@@ -9450,6 +8959,6 @@ const trTR: Record<string, string> = {
   "voiceInput.error.audio_limit_exceeded":
     "Kayıt süresi üst sınırına ulaşıldı. Tanınan metin korundu.",
   "voiceInput.error.failed": "Konuşma tanıma başarısız oldu. Tekrar deneyin.",
-};
 
+};
 export default trTR;

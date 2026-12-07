@@ -82,6 +82,15 @@ export interface TaskRevealRequest {
 /** 定位只需要路由身份和显示归属，不订阅会话活动或标题。 */
 export type TaskRevealTarget = import("@zcode/services").ProjectTaskRef &
   Pick<import("@zcode/services").ProjectTask, "hostId" | "projectId" | "pinned">;
+
+// fork：受管 worktree 服务类型经侧栏契约再导出（ManagedWorktreesDialog/useManagedWorktrees 消费）。
+export type {
+  IManagedWorktreeService,
+  ManagedWorktreeEntry,
+  ManagedWorktreeTaskRef as ManagedWorktreeTask,
+  ManagedWorktreeGroup,
+} from "@zcode/services";
+
 export interface SidebarFileTreeTarget {
   workspacePath: string;
   workspaceName: string;

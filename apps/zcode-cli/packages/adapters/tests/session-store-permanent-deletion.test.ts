@@ -18,6 +18,11 @@ afterEach(async () => {
 describe("永久删除迁移兼容", () => {
   const migrationId = "0025_session_permanent_deletion";
   const released = SQLITE_MIGRATIONS.filter((migration) => migration.id <= migrationId);
+  // fork：0026 为 zxcode-artifact:// 引用屏障触发器补建；未记账重放场景必须与 0025 一并覆盖，
+  // 否则 it.each 丢对象后只重放 0025，zxcode 触发器不会恢复，schema 对不上。
+  const forkMigrationId = "0026_session_purge_reference_zxcode_scheme";
+  const forkReleased = SQLITE_MIGRATIONS.filter((migration) => migration.id <= forkMigrationId);
+  const pendingMigrationIds = [migrationId, forkMigrationId];
   // 固定已发布 SQL 的摘要，防止测试夹具随实现一起变化而漏掉旧库 checksum 不兼容。
   const publishedChecksum = "608f3ea3aad458679a4b377968413575749f2231c88133765a088564fc20691e";
 
@@ -41,7 +46,11 @@ describe("永久删除迁移兼容", () => {
     );
   }
 
-  async function legacyFixture() {
+  // fork：默认夹具记账到 0026 屏障迁移（fork 已升级数据库的世界线，不含上游 0027 追加列）；
+  // 上游新增用例需要 0025 时代账本时显式传 released，在用例内完成 0026/0027 升级。
+  async function legacyFixture({
+    migrations = forkReleased,
+  }: { migrations?: typeof SQLITE_MIGRATIONS } = {}) {
     const root = await mkdtemp(join(tmpdir(), "permanent-delete-migration-"));
     roots.push(root);
     const db = new DatabaseSync(join(root, "db.sqlite"));
@@ -54,7 +63,7 @@ describe("永久删除迁移兼容", () => {
       // 旧版 025 直接执行 SQL；夹具必须绕过新增 apply，真实模拟已升级的数据库。
       await sqliteMigrations.migrate(
         db,
-        released.map((migration) =>
+        migrations.map((migration) =>
           migration.id === migrationId ? { ...migration, apply: undefined } : migration,
         ),
         options,
@@ -78,12 +87,12 @@ describe("永久删除迁移兼容", () => {
     }
   }
 
-  it("已按旧 SQL 记账的数据库跳过 025，保留账本和全部数据", async () => {
+  it("已按旧 SQL 记账的数据库跳过 025/026，保留账本和全部数据", async () => {
     const { db, options } = await legacyFixture();
     try {
       const before = contentHashes(db);
       const journal = db.prepare("select * from schema_migration order by id").all();
-      expect((await sqliteMigrations.migrate(db, released, options)).applied).toEqual([]);
+      expect((await sqliteMigrations.migrate(db, forkReleased, options)).applied).toEqual([]);
       expect(contentHashes(db)).toEqual(before);
       expect(db.prepare("select * from schema_migration order by id").all()).toEqual(journal);
     } finally {
@@ -122,16 +131,17 @@ describe("永久删除迁移兼容", () => {
           if (!keep.includes(name)) db.exec(`drop ${type} "${name}"`);
         }
       }
-      db.prepare("delete from schema_migration where id=?").run(migrationId);
+      for (const id of pendingMigrationIds)
+        db.prepare("delete from schema_migration where id=?").run(id);
       const emptyHash = createHash("sha256").update("[]").digest("hex");
       const expectedContents = {
         session_purge: emptyHash,
         session_runtime_presence: emptyHash,
         ...contentHashes(db),
       };
-      expect((await sqliteMigrations.migrate(db, released, options)).applied).toEqual([
-        migrationId,
-      ]);
+      expect((await sqliteMigrations.migrate(db, forkReleased, options)).applied).toEqual(
+        pendingMigrationIds,
+      );
       expect(schema()).toEqual(expectedSchema);
       expect(contentHashes(db)).toEqual(expectedContents);
       expect(
@@ -156,7 +166,8 @@ describe("永久删除迁移兼容", () => {
     }
   });
   it("升级旧删除凭据不猜测所有者或改写历史，再次启动不重复迁移", async () => {
-    const { db, options } = await legacyFixture();
+    // fork：需要 0025 时代账本，0026 屏障触发器与 0027 记账由本用例内升级补齐。
+    const { db, options } = await legacyFixture({ migrations: released });
     try {
       await sqliteMigrations.migrate(db, SQLITE_MIGRATIONS, options);
       expect(
@@ -235,14 +246,14 @@ describe("永久删除存储", () => {
   });
 });
 
-/** 只统计引用扫描 SQL（含 zcode-artifact:// 的 13 条），其余 prepare 原样透传。 */
+/** 只统计引用扫描 SQL（含 zxcode-artifact:// 的 13 条），其余 prepare 原样透传。 */
 function countingReferenceScans(db: DatabaseSync) {
   const counter = { scans: 0 };
   const proxy = new Proxy(db, {
     get(target, property) {
       if (property === "prepare")
         return (sql: string) => {
-          if (sql.includes("zcode-artifact://")) counter.scans++;
+          if (sql.includes("zxcode-artifact://")) counter.scans++;
           return target.prepare(sql);
         };
       const value = Reflect.get(target, property, target) as unknown;
@@ -303,15 +314,15 @@ describe("批量删除预检", () => {
       await session("d");
       await session("kept");
       // a 的产物被同批 b 引用：以 a 的视角 b 在树外，必须算外部引用。
-      part("b", "zcode-artifact://a/shared");
+      part("b", "zxcode-artifact://a/shared");
       // 同一树内的引用随根删除，不算外部引用。
-      part("a-child", "zcode-artifact://a/private");
+      part("a-child", "zxcode-artifact://a/private");
       // b 的产物被 a 的附属会话引用；fork 也引用 a。
-      part("a-child", "zcode-artifact://b/report");
-      part("a-fork", "zcode-artifact://a/shared");
+      part("a-child", "zxcode-artifact://b/report");
+      part("a-fork", "zxcode-artifact://a/shared");
       // c 的产物只出现在保留会话的工作流 journal 里。
       db.exec(`INSERT INTO dwf_run(id,parent_session_id,caps_max_concurrency,status,time_created,time_updated) VALUES('run','kept',1,'completed',1,1);
-        INSERT INTO dwf_event(run_id,sequence,type,payload_json,time_created) VALUES('run',1,'artifact','{"uri":"zcode-artifact://c/chart"}',1);`);
+        INSERT INTO dwf_event(run_id,sequence,type,payload_json,time_created) VALUES('run',1,'artifact','{"uri":"zxcode-artifact://c/chart"}',1);`);
       // d 已进入删除中：回执里保留的附件即使没有引用方也要出现在 references。
       const fresh = await store.inspectSessionDeletion("d" as SessionId);
       await store.beginSessionDeletion("d" as SessionId, fresh.revision, "op", [
@@ -370,7 +381,7 @@ describe("批量删除预检", () => {
     try {
       await session("a");
       await session("b");
-      part("b", "zcode-artifact://a/lost");
+      part("b", "zxcode-artifact://a/lost");
       const counted = countingReferenceScans(db);
       const skipped = inspectSessionDeletions(
         counted.db,
@@ -410,7 +421,7 @@ describe("批量删除预检", () => {
       }
       // 每个会话引用下一个会话的产物，形成跨根引用链。
       for (let index = 0; index < 300; index++)
-        part(ids[index]!, `zcode-artifact://${ids[(index + 1) % 300]}/file-${index}`);
+        part(ids[index]!, `zxcode-artifact://${ids[(index + 1) % 300]}/file-${index}`);
       const counted = countingReferenceScans(db);
       let started = performance.now();
       const single = ids.map(

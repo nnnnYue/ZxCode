@@ -710,7 +710,7 @@ describe("model request media capability projection", () => {
       } as unknown as ToolArtifactStorePort;
 
       const result = await projectRequest(
-        pdfMessages({ pageCount: 23, uri: "zcode-artifact://session/pdf-1" }),
+        pdfMessages({ pageCount: 23, uri: "zxcode-artifact://session/pdf-1" }),
         pdfInputFormat,
         artifactStore,
       );
@@ -748,7 +748,7 @@ describe("model request media capability projection", () => {
               source: {
                 id: "pdf-long",
                 kind: "inline",
-                uri: "zcode-artifact://s/pdf-long",
+                uri: "zxcode-artifact://s/pdf-long",
                 pageCount: 23,
               },
             },

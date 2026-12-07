@@ -220,3 +220,33 @@ schema/协议声明了 11 个 AppSettings 字段，但全仓无生产读写方�
 - **休眠契约保留拍板**（沿用 §十二/§十三）：core `RuntimeTelemetryFacade`/`NOOP_AGENT_EXECUTION_TELEMETRY` 与 contracts `AgentExecutionTelemetryPort` 注入缝、runtimeEnv 的 `OTEL_*` 子进程剔除名单（防泄漏 + 用户 Bash/tool 子进程仍经 passthrough 保留）、v4 本地 TTFT/会话指标 stdio 链路、deviceMid 仅本地生成，全部保留不动。
 - **文档**：删除 docs/monitoring 28 个描述已移除远端链路的 A 类文档、dashboards 目录、3 个 local-ttft 证据 json、docs/trace/chat-error-banner-attribution.md、docs/desktop/build-time-optional-capabilities.md；瘦身保留 conversation-telemetry-v4.md、ttft-stage-telemetry.md、cli-agent-telemetry.md、trace/reference 三件、desktop-renderer-user-action-trace.md（删远端导出/验收/灰度面，保留休眠契约与本地链路面，头部加状态注）；monitoring/README 改写为存留文档索引；issues/ttft-stage-telemetry 01/02 加历史注；同步约 20 处入链（ConversationRowView/pluginManagementService 源码注释、feature-boundary-planner 技能 feature-graph 与 cross-products、docs/testing 断链、case-catalog/coverage-matrix 的 create-telemetry 条目、dynamic-workflow execution-engine 等）；docs/trace/archive 归档件与 superpowers 历史计划不动。
 - **third-party 台账**：`node scripts/licenses.mjs notices` 按当前 lock 重新生成 THIRD-PARTY-NOTICES.md 与 third-party/inventory.json：`@arms/*` 三条与 16 条陈旧 `@opentelemetry` 导出器/sdk 条目随已删依赖消失，@sentry 链传递引入的 `@opentelemetry/api@1.9.0` 按实保留。
+
+## 十六、v4.2.0 同步剔除与拍板（2026-12-08，合并 82a618d4）
+
+合并上游 `82a618d4`（chore: sync ZCode source v4.2.0）后的剔除与回写台账。保留的新功能：Chrome 扩展桥（`chromeExtension` 模块 + MV3 扩展资源，品牌回写后采纳）、New Tab Launcher、Managed Worktrees 任务体系与设备级 inventory（fork 侧栏 ManagedWorktreesDialog 所需的 per-project 盘点方法在 services 契约中与上游新 inventory API 并存）、附件预览侧栏与「用 ZxCode 打开」文件关联、GitPane、feedback-privacy 脱敏纯函数（日志导出/诊断链路消费，非工单上传）、GLM-5.4 / MiniMax M4 / Gemini-4 / TokenHub 内置 provider（经 `update-builtin-provider-config` 清洗）、模型重复循环守卫、tasks-index sqlite 恢复与 WAL 完整性校验、数据目录迁移、chokidar awf 崩溃 patch、5 个新 locale。
+
+**拒入（modify/delete 维持删除 100 项 + 3 项跟随上游删除）**：
+- 账号/OAuth：`coding-plan-api-key.ts`、`standalone-account-provider-runtime.ts`、`auth-login.ts`、`accountProviderRequestAuthService.ts`、`desktopOAuthDeepLink` 并入 desktopDeepLink 的 OAuth 路由、`useOAuth`/`useRootOAuthEffects`/`webAuthService`/`browserOAuthCredentialRepo`、`WelcomeScreen`、login e2e 全套。
+- zai 业务 token 链：`zai-business-token-cache.ts` 及测试随上游删除（fork 零引用，跟随删除）。
+- 遥测：`shared/telemetry.ts`、`conversationShare`/`usage-stats`/`bigmodelUsageQuotaProvider`、`UpdateStatusDialog*`、`appTelemetry`、`UpdateStatusDialogController`、`/event/report` 断言面（conversation-session-telemetry failure-attribution / interrupt-source 两 e2e 与 `conversation-telemetry-parity-capture.ts` helper——上游 ARMS 事件上报验证面，非 fork 本地 TTFT 域）。
+- 会话分享：`conversation-share` 服务三件、`conversation-share.ts`/`conversation-share-tool-presentation.ts`、`ConversationShareWarningGroups.tsx`、`web/share-manage/manageCopy.ts`、SessionPane/SettingsPage/settingsPageConfig 分享接线。
+- 营销/权益：`globalNotice.highspeed.*` 分享引流文案 190 键（10 locale，含 `zcode.z.ai` 下载语，guard 脚本拦截）、Start Plan 推荐接线（`useStartPlanRecommendation`/SubagentsSection 注入/ChatErrorBanner team-plan 分支）、海外加油包原型三文档、`guide-coding-plan` skill。
+- 自动更新：`autoUpdater.ts`、`update-signature.cpp` + 测试 + CMake 目标 + `--with-update-signature` 打包 flag、auto-update smoke 脚本、desktop package.json 复活的 `@arms/rum-electron`/`@opentelemetry/*`/`electron-updater` 依赖、`shared/update.ts`、PostUpdate/SkipUpdate/QuitAndInstall 通道。
+- off-peak 激活面：host 装配（`OffPeakTaskRepo`/`getOffPeakRequestAuthBuilder`）、main 调度回调（forwardOffPeakRunResult/wakeOffPeakScheduler）、ConversationTurnGroup OffPeak 卡、TID_OFFPEAK_* 12 个 test-id、services `offPeakTaskService` 装配。休眠契约（offpeak-port stub、core off-peak 目录类型）沿用 §不变量。
+- 其他：Coding Plan 购买 webview 通道（`CodingPlanWebviewChannels`）、feedback/tickets 通道、麦克风云 ASR 通道、data-sync `DataSyncDialog`、Coding Plan quota banner 拒入延续（§十三）。
+
+**品牌回写（合并带入的漂移，逐项回写 fork 拼写）**：
+- `wdio.conf.ts` E2E 入口 `dist/zcode.cjs`→`dist/zxcode.cjs`（第 6 处同型漂移）；`installer.nsh` 卸载清理取上游两遍校验实现后全量回写 `ZXCODE_*` 常量与「ZxCode」文案；doctor 脚本 env/路径、`run-macos-stapler.sh` env 键、browser-use 规格文档同型回写。
+- channels.ts IPC 键（zxcode: 前缀 + 新通道回写）、`desktopDeepLinkUrl` scheme `zxcode`、`shared/paths.ts`/`settingService.ts` 的 `.zxcode`/`ZXCODE_*`、`shared/model-selection.ts` 分隔符、`project-sidebar` 契约（ManagedWorktree 类型恢复）、`zcode-server-cli` cli/core 的 `ZXCODE_VERSION` 等 4 键、desktop `desktopHostProcess`/observer 的 `ZXCODE_*`、host/index 与 main/index 以基线重建后嫁接上游合法新增（chrome-extension、managed-worktree inventory router、UpdateDataBaseDir、附件打开全链、浏览器预览源地址、GetSystemLanguageTag）。
+- `packages/client/src/globals.d.ts` 以基线重建 + 嫁接 `updateDataBaseDir`/`onOpenAttachmentPaths`/扩展通知声明（基线即缺的 window 声明补齐）。
+
+**接入缝修复（悬空导入级）**：`packages/services/src/accessor.ts`（上游组装根带回 13 项剔除域服务字段，61 个 tsc 错）按基线重建 + 仅嫁接 `managedWorktreeInventoryService?`；`zcodeAgentService.ts`/`platform.ts`/`test-ids.ts` 同型重建（fork test-id 16 个恢复）；`architecture-policy.yaml` 与文件树重新对齐（上游登记的 fork 已删模块清账）。
+
+**provider 配置**：`zcode-builtin.json`（上游改名前文件）经 rename-detection 冲突按「取上游 + 本地清洗」处理：GLM-5.4/MiniMax M4/Gemini-4/TokenHub/opencode-zen-google 等模板采纳，`account:zai-*`×5/`account:bigmodel-*`×5/zcode.z.ai 网关/zhipu-account access 全部由 `scripts/update-builtin-provider-config.mjs --local` 清洗（revision 48→53，decode 校验通过，违规字面量归零）；`zcode-builtin.test.json` 为清洗管线测试输入，按上游镜像整体取用。
+
+**拍板延续与新增**：
+- quota banner 三件套保 fork 版（§十三延续）；highspeed 加速执行域保留、营销分享面剔除（§八延续）；conversation-session-telemetry 两 e2e 判定为上游 `/event/report` 验证面，删除（修正本轮初审「fork 自有域」误判）。
+- `subagent-selection.ts` GLM-5.3-Flash 默认规则保留：仅作用于用户自配 plan provider 的子代理默认模型选择，无购买/账号接线。
+- desktop host 新增 `ZXCODE_REMOTE_MEDIA_RANGE_PREVIEW_ENABLED`/`ZCODE_PROCESS_LABEL` 统一为 `ZXCODE_*` 拼写（生产方与消费方同侧）。
+- Sites 入口（new-tab-launcher 的 `useMarketPluginUi` 链）以 no-op 占位：Sites 部署域维持剔除（§二）；`settings.plugins.marketplace.recommendTitle`/`settings.memory.viewer.disabled` 两个 en 死键删除。
+- feedback-privacy 脱敏模块保留并登记（消费方为 exportLogs/RemoteConnection/CLI 日志序列化，属隐私脱敏基础设施，非 §四遥测上传）。

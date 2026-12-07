@@ -199,6 +199,24 @@ export interface ManagedWorktreeInventoryEntry extends ManagedWorktreeInfo {
   tasks: ManagedWorktreeInventoryTask[];
 }
 
+/** 管理弹窗中一行 worktree：git 事实 + 使用它的任务（docs/git/worktree.md §3.10）。 */
+export interface ManagedWorktreeEntry extends ManagedWorktreeInfo {
+  /** 弹窗按源仓库分组展示；分组条目的源仓库必定可解析。 */
+  sourceRoot: string;
+  /** 正在被一条创建记录占用；此时不显示删除按钮。 */
+  creating: boolean;
+  tasks: ManagedWorktreeTaskRef[];
+}
+
+export interface ManagedWorktreeTaskRef {
+  taskId: string;
+  /** 任务所属 workspace（项目主目录），打开任务时使用。 */
+  workspacePath: string;
+  workspaceIdentity?: string;
+  title: string;
+  archived: boolean;
+}
+
 /** 一个 worktree 的占用空间（估算值，按 lstat 大小求和，不跟随符号链接）。 */
 export interface ManagedWorktreeUsage {
   bytes: number;

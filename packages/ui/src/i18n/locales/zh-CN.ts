@@ -1,4 +1,3 @@
-import { requestSecurityMessagesZhCN } from "@/request-security-edition/messages.js";
 /** 中文翻译 */
 const zhCN: Record<string, string> = {
   "codingPlan.credits.title": "加油包",
@@ -18,7 +17,6 @@ const zhCN: Record<string, string> = {
   "codingPlan.credits.purchaseIneligible": "当前套餐没有购买加油包的资格。",
   "codingPlan.credits.purchaseNoProducts": "当前没有可购买的加油包。",
   "codingPlan.credits.purchaseUnsupportedVersion": "当前套餐版本不支持购买加油包。",
-
   "newTab.unavailable": "当前环境暂不支持",
   "newTab.open": "打开",
   "newTab.recent": "最近打开",
@@ -109,7 +107,6 @@ const zhCN: Record<string, string> = {
   "chat.capsule.goal.verifying": "验证中",
   "chat.capsule.goal.paused": "已暂停",
   "chat.capsule.goal.notSatisfied": "未达成",
-
   "plugin.discovery.installAndEnable": "安装并在当前工作区启用",
   "plugin.discovery.enableInWorkspace": "在当前工作区启用",
   "plugin.discovery.workspaceInstall":
@@ -133,54 +130,6 @@ const zhCN: Record<string, string> = {
   "preview.image.copied": "图片已复制",
   "preview.image.copyFailed": "复制图片失败，请检查剪贴板权限后重试。",
   "archives.nav": "归档管理",
-  "conversationShare.manage.nav": "分享管理",
-  "conversationShare.manage.loginTitle": "登录后管理分享",
-  "conversationShare.manage.loginDescription": "请使用创建分享时的账号登录，查看和管理你的分享。",
-  "conversationShare.manage.login": "登录",
-  "conversationShare.manage.loading": "正在加载…",
-  "conversationShare.manage.loadFailed": "分享列表加载失败。",
-  "conversationShare.manage.retry": "重试",
-  "conversationShare.manage.emptyTitle": "还没有生效中的分享",
-  "conversationShare.manage.emptyDescription": "在会话中分享后会显示在这里。已过期的分享不会显示。",
-  "conversationShare.manage.statusActive": "生效中",
-  "conversationShare.manage.statusRevoked": "已停止",
-  "conversationShare.manage.visibilityPrivate": "仅自己",
-  "conversationShare.manage.visibilityLink": "凭链接查看",
-  "conversationShare.manage.importReadonly": "仅查看",
-  "conversationShare.manage.importImportable": "可导入并继续",
-  "conversationShare.manage.remainingDay": "剩余 1 天",
-  "conversationShare.manage.remainingDays": "剩余 {count} 天",
-  "conversationShare.manage.remainingHour": "剩余 1 小时",
-  "conversationShare.manage.remainingHours": "剩余 {count} 小时",
-  "conversationShare.manage.remainingLessThanHour": "不足 1 小时",
-  "conversationShare.manage.createdAt": "创建于 {time}",
-  "conversationShare.manage.expiresAt": "到期 {time}",
-  "conversationShare.manage.openConversation": "跳转对话",
-  "conversationShare.manage.copyLink": "复制链接",
-  "conversationShare.manage.copied": "已复制",
-  "conversationShare.manage.open": "打开分享页",
-  "conversationShare.manage.more": "更多操作",
-  "conversationShare.manage.revoke": "停止分享",
-  "conversationShare.manage.restore": "恢复分享",
-  "conversationShare.manage.remove": "删除",
-  "conversationShare.manage.loadMore": "加载更多",
-  "conversationShare.manage.loadingMore": "正在加载…",
-  "conversationShare.manage.loadMoreFailed": "加载失败，请重试。",
-  "conversationShare.manage.cancel": "取消",
-  "conversationShare.manage.revokeTitle": "停止这个分享？",
-  "conversationShare.manage.revokeDescription":
-    "链接会立即失效，之后可以恢复。已打开页面中的下载链接会在短时间内自然失效，已导入的副本不受影响。",
-  "conversationShare.manage.removeTitle": "删除这个分享？",
-  "conversationShare.manage.revokeDescriptionNoArtifactAccess":
-    "链接会立即失效，之后可以恢复。已导入的副本不受影响。",
-  "conversationShare.manage.revokeDescriptionWithArtifactTtl":
-    "链接会立即失效，之后可以恢复。已打开过这个分享的访问者最长仍可在 {minutes} 分钟内下载其中的附件，已导入的副本不受影响。",
-  "conversationShare.manage.removeDescription": "删除后链接永久失效，分享内容会被清除，无法恢复。",
-  "conversationShare.manage.removeDescriptionWithArtifactTtl":
-    "删除后链接永久失效，分享内容会被清除，无法恢复。已打开过这个分享的访问者最长仍可在 {minutes} 分钟内下载其中的附件。",
-  "conversationShare.manage.rowFailed": "操作失败，请重试。",
-  "conversationShare.manage.rowRateLimited": "操作过于频繁，请稍后重试。",
-  "conversationShare.manage.rowRemovedNotice": "有分享已失效，已从列表中移除。",
   "archives.checking": "正在检查…",
   "archives.checkingProgress": "正在检查 {completed}/{total} 个会话…",
   "archives.checkingDescription": "检查期间不会删除任何内容。可随时取消，停止后续检查。",
@@ -740,14 +689,6 @@ const zhCN: Record<string, string> = {
   "remote.phase.channel.ssh": "正在连接 SSH 主机",
   "remote.phase.channel.wsl": "正在启动并连接发行版",
   "remote.phase.channel.docker": "正在连接容器",
-  "startPlan.recommendation.subagentDescription":
-    "你的体验套餐中，{model} 仍有可用额度，是否将此子智能体的模型切换到体验套餐？",
-  "startPlan.recommendation.preferenceSaveFailed": "未能保存“不再提示”，本次仍按你的选择继续。",
-  "startPlan.recommendation.title": "体验套餐有可用额度",
-  "startPlan.recommendation.description": "你的体验套餐中，{model} 仍有可用额度，是否切换使用？",
-  "startPlan.recommendation.switch": "切换套餐",
-  "startPlan.recommendation.decline": "不了",
-  "startPlan.recommendation.dismiss": "不再提示",
   "occupationOnboarding.stepMode": "UI 模式",
   "occupationOnboarding.modeTitle": "选择适合你的 UI 模式",
   "occupationOnboarding.modeDescription": "你希望 ZCode 如何呈现工作过程？",
@@ -780,7 +721,6 @@ const zhCN: Record<string, string> = {
   "occupationOnboarding.accounting": "财务/审计/税务",
   "occupationOnboarding.legal": "法律/行政/人力资源",
   "occupationOnboarding.skip": "跳过",
-  // 引导组件直接引用这些 key；缺失时会显示原始 key，并影响复用该文案的界面。
   "occupationOnboarding.start": "开始使用",
   "occupationOnboarding.continue": "下一步",
   "occupationOnboarding.saving": "正在保存…",
@@ -813,7 +753,6 @@ const zhCN: Record<string, string> = {
   "plugin.discovery.skip": "跳过",
   "plugin.discovery.install": "安装",
   "plugin.discovery.enable": "启用",
-
   "startup.global.silent": "正在启动 ZCode",
   "startup.global.upgrading": "正在升级本地数据",
   "startup.global.initializing": "正在初始化本地数据",
@@ -861,7 +800,6 @@ const zhCN: Record<string, string> = {
     "数据准备进程意外退出或连接中断。请退出并重新打开 ZCode，应用会重新检查迁移记录。",
   "startup.global.error.unsupported_runtime":
     "当前配置的 Agent 不支持独立存储准备。请恢复配套的 Agent 后重新打开 ZCode。",
-
   "startup.database.checking": "正在检查历史数据",
   "startup.database.waiting_for_lock": "数据库正被其他进程使用，正在等待",
   "startup.database.migrating": "正在升级历史数据",
@@ -886,7 +824,6 @@ const zhCN: Record<string, string> = {
   "bashOutput.error.unsupported": "当前运行时不支持查看后台输出",
   "bashOutput.error.read_failed": "无法读取输出文件",
   "bashOutput.error.query_failed": "无法连接到任务运行时",
-
   "purchase.entry.loading": "正在查询套餐…",
   "purchase.entry.retry": "套餐查询失败，重试",
   "bots.runtime.deliveryFailed": "机器人回复发送失败",
@@ -965,61 +902,7 @@ const zhCN: Record<string, string> = {
   "bots.group.confirmReceived": "已核对：已收到",
   "bots.group.confirmNotReceived": "已核对：未收到",
   "bots.group.resend": "重发结果",
-
   "bots.group.provider.feishu": "飞书",
-  "manualClaimPlan.banner.aria": "可领取的体验套餐",
-  "manualClaimPlan.banner.tag": "限时可领取",
-  "manualClaimPlan.banner.unit.tokens": "Tokens",
-  "manualClaimPlan.banner.subtitle.daily": "{model} 每日额度",
-  "manualClaimPlan.banner.subtitle.oneTime": "{model} 一次性额度",
-  "manualClaimPlan.claim.ticket.benefit": "{model} {amount} {unit}",
-  "manualClaimPlan.claim.ticket.benefit.daily": "{model} 每日 {amount} {unit}",
-  "manualClaimPlan.banner.close": "关闭活动",
-  "manualClaimPlan.banner.claim": "领取",
-  "manualClaimPlan.banner.dismissConfirm.title": "您将错过一次领取机会",
-  "manualClaimPlan.banner.dismissConfirm.description":
-    "本次活动的领取机会有限。关闭后，您可能会错过本次机会，是否现在领取？",
-  "manualClaimPlan.banner.dismissConfirm.claim": "立即领取",
-  "manualClaimPlan.banner.dismissConfirm.close": "仍然关闭",
-  "manualClaimPlan.claim.success.title": "{plan} 领取成功",
-  "manualClaimPlan.claim.success.description": "Start Plan 已可使用。",
-  "manualClaimPlan.claim.success.description.prefix": "",
-  "manualClaimPlan.claim.success.description.suffix": " 已可使用。",
-  "manualClaimPlan.claim.success.pending.description.prefix": "",
-  "manualClaimPlan.claim.success.pending.description.beforeTime": " 将于 ",
-  "manualClaimPlan.claim.success.pending.description.afterTime": " 生效。",
-  "manualClaimPlan.claim.failure.title": "领取失败",
-  "manualClaimPlan.claim.failure.notFound": "套餐不存在。",
-  "manualClaimPlan.claim.failure.unavailable": "活动已结束或套餐暂不可领取。",
-  "manualClaimPlan.claim.failure.alreadyClaimed": "该套餐已经领取过。",
-  "manualClaimPlan.claim.failure.ineligible": "当前账号或客户端版本不满足领取条件。",
-  "manualClaimPlan.claim.failure.quotaExhausted": "今日领取名额已用完。",
-  "manualClaimPlan.claim.failure.quotaExhausted.nextTime": "今日领取名额已用完，欢迎下次再来。",
-  "manualClaimPlan.claim.failure.quotaExhausted.tomorrow": "今日领取名额已用完，请明天再来。",
-  "manualClaimPlan.claim.failure.invalidRequest": "领取参数错误，请刷新后重试。",
-  "manualClaimPlan.claim.failure.loginRequired": "请先登录后再领取。",
-  "manualClaimPlan.claim.failure.generic": "领取失败，请稍后重试。",
-  "manualClaimPlan.claim.startUsingUnavailable":
-    "Start Plan 当前还不可用，模型设置未改变，请稍后刷新重试。",
-  "manualClaimPlan.claim.dialog.confirm": "开始体验",
-  "manualClaimPlan.claim.dialog.modelSettings": "查看套餐",
-  "manualClaimPlan.claim.dialog.acknowledge": "知道了",
-  "manualClaimPlan.claim.dialog.startsAt": "开始时间",
-  "manualClaimPlan.claim.dialog.endsAt": "有效期至",
-  "manualClaimPlan.claim.dialog.replay": "重新播放票券动画",
-  "manualClaimPlan.claim.share.label": "复制分享",
-  "manualClaimPlan.claim.share.close": "关闭分享",
-  "manualClaimPlan.claim.share.getImage": "获取图片",
-  "manualClaimPlan.claim.share.saveImage": "保存图片",
-  "manualClaimPlan.claim.share.copyImage": "复制图片",
-  "manualClaimPlan.claim.share.copyText": "复制内容",
-  "manualClaimPlan.claim.share.copyTextSucceeded": "内容已复制",
-  "manualClaimPlan.claim.share.copyImageSucceeded": "图片已复制",
-  "manualClaimPlan.claim.share.actionFailed": "操作失败，请重试",
-  "manualClaimPlan.claim.share.twitterText":
-    "我在 ZCode 领取了 {subtitle}。邀请你也来下载安装即可领取。\nhttps://zcode.z.ai",
-  "manualClaimPlan.claim.share.twitterTextLabel": "Twitter/X 分享文案",
-  // 通用
   "common.loading": "加载中...",
   "common.listSeparator": "、",
   "common.generating": "生成中...",
@@ -1037,297 +920,7 @@ const zhCN: Record<string, string> = {
   "common.saveChanges": "保存更改",
   "common.saving": "保存中...",
   "common.delete": "删除",
-  "conversationShare.popover.title": "分享对话",
-  "conversationShare.range.label": "分享内容",
-  "conversationShare.range.all": "全部已完成内容 · {count} 轮",
-  "conversationShare.range.selected": "已选 {count} 轮",
-  "conversationShare.range.exceeded": "超出上限 {count} 行",
-  "conversationShare.range.locate": "定位到对话",
-  "conversationShare.range.adjust": "调整",
-  "conversationShare.range.confirm": "确认",
-  "conversationShare.trigger": "分享",
-  "conversationShare.artifact.notIncluded": "此产物未包含在分享中",
-  "conversationShare.artifact.sourceUnavailable": "原始内容不可用",
-  "conversationShare.artifact.unsupported": "当前分享不支持此类型",
-  "conversationShare.artifact.limitExceeded": "超出分享大小限制",
-  "conversationShare.artifact.dashboardUnavailable": "看板数据不可用",
-  "conversationShare.artifact.dashboardInvalid": "无法显示此看板",
-  "conversationShare.artifact.openDownload": "打开 / 下载",
-  "conversationShare.artifact.openFile": "打开文件",
-  "conversationShare.artifact.resourceUnavailable": "资源不可用",
-  "conversationShare.artifact.previewFailed": "预览加载失败，可尝试打开文件",
-  "conversationShare.artifact.loading": "加载中…",
-  "conversationShare.workflowUnavailable": "工作流快照不可用",
-  "conversationShare.workflowPartial": "部分工作流数据未包含在此快照中",
-  "conversationShare.capturedSnapshot": "分享时快照",
-  "conversationShare.readonly.computerUse": "电脑操作",
-  "conversationShare.readonly.explore": "探索",
-  "conversationShare.readonly.execute": "执行",
-  "conversationShare.readonly.changes": "修改",
-  "conversationShare.readonly.artifactPreview": "下载文件",
   "conversation.row.unreadable": "这条内容需要更新 ZCode 查看",
-  "conversationShare.readonly.unsupportedRows": "部分内容需要更新 ZCode 查看",
-  "conversationShare.workflowSnapshot": "工具调用时的快照，不会实时更新",
-  "conversationShare.shareTitle": "分享标题",
-  "conversationShare.permissionLabel": "访问权限",
-  "conversationShare.permission.private": "仅自己",
-  "conversationShare.permission.linkViewer": "凭链接查看",
-  "conversationShare.permission.linkViewerSummary": "凭链接查看",
-  "conversationShare.permission.linkEditor": "凭链接导入并继续",
-  "conversationShare.permission.linkEditorSummary": "凭链接导入并继续",
-  "conversationShare.permission.privateSummary": "仅自己",
-  "conversationShare.ttlLabel": "有效期",
-  "conversationShare.ttl.hour": "1 小时",
-  "conversationShare.ttl.hours": "{count} 小时",
-  "conversationShare.ttl.day": "1 天",
-  "conversationShare.ttl.days": "{count} 天",
-  "conversationShare.error.shareRevoked": "分享已被撤销，请重新生成链接。",
-  "conversationShare.openLink": "打开分享页",
-  "conversationShare.result.title": "分享已创建",
-  "conversationShare.result.openInBrowser": "浏览器查看",
-  "conversationShare.result.dismiss": "关闭分享结果",
-  "conversationShare.generatingLink": "正在生成分享链接",
-  "conversationShare.copyLink": "复制链接",
-  "conversationShare.copySucceeded": "分享链接已复制",
-  "conversationShare.publishSucceeded": "分享链接已生成",
-  "conversationShare.publishSucceededWithSkips": "分享链接已生成，部分内容未完整包含在分享中",
-  "conversationShare.copyFailed": "复制分享链接失败",
-  "conversationShare.error.serviceUnavailable": "分享服务暂时异常，请稍后重试。",
-  "conversationShare.error.safetyCheckRejected":
-    "内容未通过安全检查，请调整所选对话或文件后再分享。",
-  "conversationShare.error.safetyCheckUnavailable": "安全检查服务暂不可用，请稍后重试。",
-  "conversationShare.error.preparationNotFound": "分享准备记录已失效，请重新生成链接。",
-  "conversationShare.error.preparationExpired": "分享准备已过期，请重新生成链接。",
-  "conversationShare.import.notAllowed": "此分享仅支持查看，无法导入。请让分享者开放导入权限。",
-  "conversationShare.import.unsupportedVersion": "当前版本不支持此分享格式，请更新 ZCode。",
-  "conversationShare.issue.ruleLabel": "校验规则",
-  "conversationShare.issue.pathLabel": "字段位置",
-  "conversationShare.issue.fieldLabel": "字段",
-  "conversationShare.issue.rowLabel": "内容行（从 1 开始）",
-  "conversationShare.issue.rowKindLabel": "内容类型",
-  "conversationShare.publishFailed": "生成分享链接失败，请重试",
-  "conversationShare.error.authenticationRequired":
-    "请先登录 ZCode 后再分享。若已登录，请重新登录后重试。",
-  "conversationShare.error.featureDisabled": "分享功能当前不可用，请稍后再试。",
-  "conversationShare.error.artifactNotAllowed":
-    "某个预览文件的类型暂不支持分享，请取消选择对应对话后重试。",
-  "conversationShare.error.limitExceeded": "所选对话或文件超过分享限制，请减少选择的对话数量。",
-  "conversationShare.error.rateLimited": "分享操作过于频繁，请稍后再试。",
-  "conversationShare.error.rateLimitedWait": "分享操作过于频繁，请 {seconds} 秒后重试。",
-  "conversationShare.error.invalidContractHttp":
-    "分享服务接口异常（HTTP {status}），暂时无法完成发布。请重试；若仍失败，请提供错误详情。",
-  "conversationShare.error.invalidContract":
-    "ZCode 无法读取分享服务返回的结果，未能完成分享。请稍后重试；若仍失败，请在“错误详情”中复制请求 ID，并联系支持人员。",
-  "conversationShare.issue.clientRequestIdLabel": "客户端请求 ID",
-  "conversationShare.issue.codeLabel": "错误码",
-  "conversationShare.error.network": "分享请求连接中断或超时，请检查网络后重试。",
-  "conversationShare.error.safetyCheckTimeout": "分享安全检查超时，请稍后重试。",
-  "conversationShare.error.invalidSelection": "所选对话已发生变化，请重新打开分享面板并选择。",
-  "conversationShare.error.invalidConversation":
-    "所选对话内容暂时无法发布，请取消最近选择的轮次后重试；仍然失败请在错误详情中复制 request-id 反馈。",
-  "conversationShare.error.runningTurn":
-    "所选对话仍在运行，请取消选择运行中的轮次，等待完成后再分享。",
-  "conversationShare.error.streamingRow": "所选对话仍在生成中，请等待本轮输出完成后再分享。",
-  "conversationShare.error.activeToolCall": "所选对话仍有工具调用未完成，请等待工具结束后再分享。",
-  "conversationShare.error.activeSubagent":
-    "所选对话包含仍在运行的子任务，请等待子任务结束后再分享。",
-  "conversationShare.error.inputAttachment":
-    "用户输入附件当前无法完成分享，请确认附件仍存在后重试。",
-  "conversationShare.error.inlineToolImage":
-    "所选对话包含暂不支持的内嵌工具图片，请取消对应轮次后重试。",
-  "conversationShare.error.unsupportedTimeline":
-    "所选对话包含暂不支持的分支或恢复记录，请取消对应轮次后重试。",
-  "conversationShare.error.unsafeUrl": "所选内容包含本地或内联文件地址，请移除后再分享。",
-  "conversationShare.error.missingProductTurn":
-    "所选对话结构不完整，请重新打开分享面板并重新选择轮次。",
-  "conversationShare.error.artifactTypeNotAllowed":
-    "某个预览文件类型暂不支持分享，请取消对应轮次后重试。",
-  "conversationShare.error.artifactExtensionMissing":
-    "某个预览文件缺少有效扩展名，请检查文件后重试。",
-  "conversationShare.error.artifactOutsideWorkspace":
-    "某个预览文件不在当前工作区内，请重新生成或移动文件后重试。",
-  "conversationShare.error.artifactChanged":
-    "某个预览文件在分享前发生变化，请重新生成预览文件后重试。",
-  "conversationShare.error.artifactReadFailed":
-    "某个预览文件读取失败，请确认文件仍存在且可访问后重试。",
-  "conversationShare.error.artifactSizeLimit":
-    "某个文件超过单文件大小上限，请取消该轮或改用更小的文件后重试。",
-  "conversationShare.error.artifactManifest":
-    "预览文件清单不完整，请重新生成文件并刷新分享面板后重试。",
-  "conversationShare.error.payloadLimit": "所选对话或文件超过分享限制，请减少选择后重试。",
-  "conversationShare.error.disclosureRequired": "请先检查并确认分享内容，再生成链接。",
-  "conversationShare.error.uploadFailed": "文件上传未完成或分享状态已变化，请重试。",
-  "conversationShare.error.connectionUnavailable": "桌面连接尚未就绪，请重新打开分享面板后重试。",
-  "conversationShare.error.noShareableContent":
-    "当前选择没有可分享内容，请重新选择需要分享的轮次。",
-  "conversationShare.error.summary": "分享失败：发现 {count} 个问题，详情见分享面板。",
-  "conversationShare.issue.artifactTypeNotAllowed":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName}（{artifactType}）暂不支持分享，将被跳过。当前支持：{allowedFormats}。",
-  "conversationShare.issue.artifactExtensionMissing":
-    "第 {turnOrdinal} 轮的预览文件缺少有效扩展名，请检查文件名后重试。",
-  "conversationShare.issue.artifactOutsideWorkspace":
-    "第 {turnOrdinal} 轮的预览文件不在当前工作区内，请重新生成或移动文件后重试。",
-  "conversationShare.issue.artifactChanged":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName} 在读取期间发生变化，请重新生成文件后重试。",
-  "conversationShare.issue.contentUnavailable":
-    "部分工作流内容只能分享摘要，请查看分享页中的不可用说明。",
-  "conversationShare.issue.artifactReadFailed":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName} 无法读取，请确认文件仍存在且可访问。",
-  "conversationShare.issue.inputAttachment":
-    "第 {turnOrdinal} 轮包含用户输入附件，当前版本不支持，请取消该轮。",
-  "conversationShare.issue.inputAttachmentUnavailable":
-    "第 {turnOrdinal} 轮的用户输入附件已不存在或无法读取。",
-  "conversationShare.issue.inlineToolImage": "第 {turnOrdinal} 轮包含无法公开承载的内嵌工具图片。",
-  "conversationShare.issue.runningTurn": "第 {turnOrdinal} 轮仍在运行，请等待完成或取消该轮。",
-  "conversationShare.issue.streamingRow": "第 {turnOrdinal} 轮仍在生成，请等待完成或取消该轮。",
-  "conversationShare.issue.activeToolCall": "第 {turnOrdinal} 轮仍有工具调用未完成，请取消该轮。",
-  "conversationShare.issue.activeSubagent":
-    "第 {turnOrdinal} 轮仍有子任务运行，请等待完成或取消该轮。",
-  "conversationShare.issue.unsupportedTimeline":
-    "第 {turnOrdinal} 轮包含当前无法公开承载的时间线记录。",
-  "conversationShare.issue.noShareableContent":
-    "当前选择没有可分享内容，请重新选择需要分享的轮次。",
-  "conversationShare.issue.unsafeUrl":
-    "第 {turnOrdinal} 轮包含本地或内联文件地址，当前版本不支持，请移除后重试。",
-  "conversationShare.issue.missingProductTurn": "所选内容缺少完整轮次身份，请重新选择对话。",
-  "conversationShare.issue.invalidSelection": "所选轮次已发生变化，请返回选择并重新勾选。",
-  "conversationShare.issue.invalidConversation": "所选对话结构不完整，请取消问题轮次后重试。",
-  "conversationShare.issue.staleConversation": "会话在准备分享期间发生变化，请返回选择后重试。",
-  "conversationShare.issue.rowsLimit": "对话行数为 {actual}，超过上限 {limit}，请减少选择的轮次。",
-  "conversationShare.issue.artifactCountLimit":
-    "产物数量为 {actual}，超过上限 {limit}，请减少选择的轮次。",
-  "conversationShare.issue.artifactSizeLimit":
-    "{artifactDisplayName} 大小为 {actual}，超过单文件上限 {limit}，请取消该轮或重新生成较小文件。",
-  "conversationShare.issue.artifactTotalSizeLimit":
-    "产物总大小为 {actual}，超过上限 {limit}，请减少产物或取消对应轮次。",
-  "conversationShare.issue.payloadSizeLimit":
-    "分享请求大小为 {actual}，超过上限 {limit}，请减少选择的轮次或产物。",
-  "conversationShare.issue.artifactManifest":
-    "预览文件清单存在重复或缺失，请重新生成文件并刷新分享面板。",
-  "conversationShare.issue.uploadIncomplete":
-    "{artifactDisplayName} 上传回执与文件不一致，请确认文件未变化后重试。",
-  "conversationShare.issue.invalidServiceResponse": "分享服务返回了无法识别的响应，请稍后重试。",
-  "conversationShare.issue.unknown":
-    "分享未能完成，暂时无法确定原因。请重试；若仍失败，请提供错误详情。",
-  "conversationShare.issue.unsupportedContent":
-    "第 {turnOrdinal} 轮的部分内容格式与分享服务不兼容，请更新 ZCode，或取消该轮后分享。",
-  "conversationShare.issue.artifactTypeRejected":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName}（{artifactType}）暂不支持分享，请取消该轮后重试。",
-  "conversationShare.issue.artifactFormatMismatch":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName} 扩展名与实际格式不符，请改成正确的扩展名或重新导出，或取消该轮。",
-  "conversationShare.issue.artifactDimensionsExceeded":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName} 尺寸过大（单边不超过 8192 像素），请缩小后重试，或取消该轮。",
-  "conversationShare.issue.artifactCorrupted":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName} 已损坏或格式不完整，请重新导出后重试，或取消该轮。",
-  "conversationShare.issue.artifactEncodingInvalid":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName} 不是 UTF-8 编码，请转换编码后重试，或取消该轮。",
-  "conversationShare.issue.artifactUploadRejected":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName} 无法上传，请取消该轮后重试；仍然失败请在错误详情中复制 request-id 反馈。",
-  "conversationShare.issue.artifactUploadMissing": "{artifactDisplayName} 未上传完成，请重试。",
-  "conversationShare.issue.artifactUploadMissingAny": "部分文件未上传完成，请重试。",
-  "conversationShare.issue.contentBlocksLimit":
-    "所选内容包含 {actual} 个内容块，超过上限 {limit}，请减少所选轮次。",
-  "conversationShare.issue.preparationStale": "本次分享的状态已变化，请重新生成链接。",
-  "conversationShare.issue.conversationSafetyRejected":
-    "所选对话的文字内容未通过安全检查，请减少或调整所选轮次后重试。",
-  "conversationShare.issue.artifactSafetyRejected":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName} 未通过安全检查，请取消该轮或移除该文件后重试。",
-  "conversationShare.issue.details": "错误详情",
-  "conversationShare.issue.requestIdLabel": "服务端请求 ID",
-  "conversationShare.issue.requestId": "服务端请求 ID：{requestId}",
-  "conversationShare.issue.requestIdMissing": "未收到服务端 request-id。",
-  "conversationShare.issue.copyRequestId": "复制 request-id",
-  "conversationShare.issue.deselectTurn": "取消选择此轮",
-  "conversationShare.issue.retryPreflight": "重新检查",
-  "conversationShare.issue.more": "另有 {count} 个问题未列出。",
-  "conversationShare.warning.banner": "部分内容未完整包含在分享中",
-  "conversationShare.warning.details": "查看详情",
-  "conversationShare.warning.popoverTitle": "未完整包含的内容",
-  "conversationShare.warning.groupFiles": "未上传的文件",
-  "conversationShare.warning.groupDegraded": "以简化形式显示",
-  "conversationShare.warning.artifactSkipped":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName} 无法读取，已跳过。如果确实需要分享该文件，请重新生成后再分享。",
-  "conversationShare.warning.inputAttachmentSkipped":
-    "第 {turnOrdinal} 轮的用户输入附件未包含在分享中，该轮文字内容照常分享。",
-  "conversationShare.warning.inputAttachmentUnavailable":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName} 已不存在或无法读取，已跳过。",
-  "conversationShare.warning.artifactTypeSkipped":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName}（{artifactType}）暂不支持分享，已跳过。当前支持：{allowedFormats}。",
-  "conversationShare.warning.artifactChangedSkipped":
-    "第 {turnOrdinal} 轮的 {artifactDisplayName} 在分享前发生变化，已跳过。",
-  "conversationShare.warning.toolPresentationUnavailable":
-    "第 {turnOrdinal} 轮有 {actual} 个工具结果（如文件 diff、终端输出）在分享页中只显示文字。",
-  "conversationShare.warning.toolPresentationLimit":
-    "有 {actual} 个工具结果超过分享展示上限（{limit} 个内容块），在分享页中只显示文字。",
-  "conversationShare.partial.panelLabel": "选择要分享的对话",
-  "conversationShare.partial.empty": "当前没有已完成、可分享的对话",
-  "conversationShare.preflight.reviewIssues": "有内容无法分享，查看问题",
-  "conversationShare.preflight.reviewSkipped": "部分内容将不完整，查看详情",
-  "conversationShare.preflight.reviewDeferred": "部分文件待确认，查看详情",
-  "conversationShare.partial.preflightChecking": "正在检查分享内容…",
-  "conversationShare.partial.preflightUnavailable": "暂时无法检查分享，请按下方提示处理。",
-  "conversationShare.partial.preflightBlocked": "发现无法分享的内容，请先处理下方问题。",
-  "conversationShare.partial.preflightDeferred": "部分文件暂时无法检查，发布时会再次确认。",
-  "conversationShare.publish.failedTitle": "分享发布失败",
-  "conversationShare.publish.failedDescription": "请查看下方失败原因和错误详情。",
-  "conversationShare.publish.retry": "重试生成链接",
-  "conversationShare.publish.footerMeta": "分享 {selected} 个对话轮次，{access}",
-  "conversationShare.publish.failedFooter": "选择已保留，可根据失败原因重试",
-  "conversationShare.publish.failedFooterNeedsChange":
-    "取消有问题的轮次或调整选择后，可重新生成链接",
-  "conversationShare.partial.selectAll": "全选",
-  "conversationShare.partial.selectionCount": "{selected}/{total}",
-  "conversationShare.partial.cancel": "取消",
-  "conversationShare.partial.confirm": "生成分享链接",
-  "conversationShare.partial.publishing": "生成中…",
-  "conversationShare.progress.collecting": "正在整理会话和产物…",
-  "conversationShare.progress.uploading": "正在上传产物…",
-  "conversationShare.progress.checking": "正在确认发布结果…",
-  "conversationShare.progress.collectingFailed": "整理会话和产物失败",
-  "conversationShare.progress.uploadingFailed": "上传产物失败",
-  "conversationShare.progress.checkingFailed": "发布确认失败",
-  "conversationShare.phase.collecting": "整理内容",
-  "conversationShare.phase.uploading": "上传产物",
-  "conversationShare.phase.checking": "发布确认",
-  "conversationShare.phase.collectingComplete": "会话和产物已准备",
-  "conversationShare.phase.uploadingComplete": "产物上传完成",
-  "conversationShare.phase.uploadingActive": "正在上传 {completed} / {total}",
-  "conversationShare.phase.collectingPending": "等待开始",
-  "conversationShare.phase.uploadingPending": "等待整理完成",
-  "conversationShare.phase.checkingPending": "等待上传完成",
-  "conversationShare.phase.failed": "失败",
-  "conversationShare.disclosure.description": "系统不自动检查",
-  "conversationShare.disclosure.checkbox": "已检查，确认无敏感信息",
-  "conversationShare.disclosure.scope.trigger": "检查范围",
-  "conversationShare.disclosure.scope.title": "检查范围",
-  "conversationShare.disclosure.scope.reviewLabel": "需要查看",
-  "conversationShare.disclosure.scope.conversation": "会话内容：用户消息、助手回复、任务标题",
-  "conversationShare.disclosure.scope.tools": "工具输入与输出：命令、参数、返回结果",
-  "conversationShare.disclosure.scope.generated": "生成内容：代码、文件、预览内容",
-  "conversationShare.disclosure.scope.sensitiveLabel": "重点排查",
-  "conversationShare.disclosure.scope.sensitive": "凭证、Token、密码、私钥、内部地址、个人信息",
-  "conversationShare.disclosure.scope.note": "系统不会自动扫描或脱敏，请逐项确认。",
-  "conversationShare.import.source": "已从分享导入：{title}",
-  "conversationShare.import.dividerLabel": "已从分享导入",
-  "conversationShare.import.fallbackRemoteWorkspace":
-    "已从分享导入：{title}。当前工作区是远程的，暂不支持导入，会话已创建在本地工作区 {workspacePath}。",
-  "conversationShare.import.fallbackDefaultWorkspace":
-    "已从分享导入：{title}。没有可用的目标工作区，会话已创建在默认工作区 {workspacePath}。",
-  "conversationShare.import.downloading": "正在下载分享文件：{completed}/{total}",
-  "conversationShare.import.installing": "正在安装分享文件",
-  "conversationShare.import.committing": "正在创建分享会话",
-  "conversationShare.import.complete": "分享导入完成",
-  "conversationShare.import.loginRequired": "该分享暂不支持匿名导入，请登录 ZCode 后重试",
-  "conversationShare.import.notFound": "分享不存在或当前账号无权访问，请检查链接和登录账号。",
-  "conversationShare.import.expired": "分享已过期，请让分享者重新生成",
-  "conversationShare.import.revoked": "分享已被撤销，请让分享者重新分享",
-  "conversationShare.import.integrityFailed": "分享内容校验失败，请让分享者重新生成链接。",
-  "conversationShare.import.failed": "分享导入失败，请稍后重试；若仍失败，请联系支持。",
-  "conversationShare.import.integrityFailedWithArtifact":
-    "分享文件 {artifactDisplayName} 校验失败，已停止导入，请让分享者重新生成链接。",
-  "conversationShare.import.failedWithArtifact":
-    "分享文件 {artifactDisplayName} 在下载阶段失败，请检查网络后重试。",
-  "conversationShare.import.retry": "重试",
   "settings.resourceGroup.item.one": "{count} 项",
   "settings.resourceGroup.item.other": "{count} 项",
   "pluginCreator.add": "添加",
@@ -1435,7 +1028,6 @@ const zhCN: Record<string, string> = {
   "extensions.view.unavailable": "该扩展视图当前不可用。",
   "extensions.view.unsupported": "当前环境不支持扩展视图。",
   "extensions.view.failed": "扩展视图加载失败：{reason}",
-  // 扩展授权（docs/plugins/extension-host.md §17.7）。对话框正文是 spec 的原文。
   "extensions.grants.needsConsent": "需要授权",
   "extensions.grants.grant": "授权",
   "extensions.grants.tier.sessions.read": "读取会话",
@@ -1461,7 +1053,6 @@ const zhCN: Record<string, string> = {
   "extensions.grants.enable.bodyUnknown":
     "无法确认已授予的会话权限。\n\n扩展代码与其他扩展在同一个进程运行，彼此没有隔离。启用「{plugin}」后，它的代码同样能使用已授予任一扩展的权限。只启用你信任的插件。",
   "extensions.grants.enable.confirm": "启用",
-  // 从插件商店安装后、激活前的确认（§17.7）。
   "extensions.activation.needsConfirmation": "需要确认",
   "extensions.activation.description": "刚安装的扩展代码，还没有运行",
   "extensions.activation.review": "确认",
@@ -1830,8 +1421,6 @@ const zhCN: Record<string, string> = {
   "bots.unbindSuccess": "机器人已解绑",
   "bots.unbindFailed": "解绑机器人失败：{error}",
   "bots.deleteFailed": "删除机器人失败：{error}",
-
-  // 登录
   "welcome.title": "Welcome to ZCode",
   "welcome.username": "用户名",
   "welcome.password": "密码",
@@ -1846,11 +1435,9 @@ const zhCN: Record<string, string> = {
   "login.agreement.terms": "用户协议",
   "login.agreement.privacy": "隐私政策",
   "login.singleLogin.browserButton": "浏览器授权登录",
-  // 切换链接使用目标区域语言，和当前界面语言相反：给目标区域用户看的入口。
   "login.singleLogin.switchToGlobal": "Switch to Global",
   "login.singleLogin.switchToDomestic": "切换到中国",
   "login.singleLogin.waiting": "等待浏览器完成认证...",
-  "login.oauth.activeProviderHint": "当前已登录提供方：{provider}。新登录会替换当前登录身份。",
   "login.credentialStore.title": "凭据存储需要恢复",
   "login.credentialStore.description": "凭据文件已损坏。可先备份原件，再建立空的凭据存储。",
   "login.credentialStore.restore": "备份并重建凭据",
@@ -1863,8 +1450,6 @@ const zhCN: Record<string, string> = {
   "login.oauth.loadingProviders": "正在加载登录提供方...",
   "login.oauth.noProviders": "当前没有可用的登录提供方，请稍后重试。",
   "login.oauth.button": "继续使用 {provider}",
-  "login.oauth.button.zai": "连接 Z.ai 继续使用",
-  "login.oauth.button.bigmodel": "连接 BigModel 继续使用",
   "login.oauth.regionTag.zai": "全球",
   "login.oauth.regionTag.bigmodel": "中国",
   "login.oauth.waiting": "等待 {provider} 完成认证...",
@@ -1897,8 +1482,6 @@ const zhCN: Record<string, string> = {
   "settings.onboardingDescription":
     "重新选择职业、界面模式和使用偏好。数据迁移可在迁移设置中操作。",
   "settings.onboardingOpen": "打开引导",
-
-  // 应用头部
   "app.currentTheme": "当前: {theme}",
   "app.login": "连接使用",
   "app.logout": "断开连接",
@@ -2126,11 +1709,6 @@ const zhCN: Record<string, string> = {
   "subagentDirectory.status.failed": "失败",
   "subagentDirectory.status.cancelled": "已取消",
   "subagentDirectory.status.lost": "已丢失",
-  // workflow run 目录（任务页脚行 → 这一页 → 详情页）。状态词复用
-  // chat.toolCall.workflow.run.status.*，这里只有页面自己的结构文案。
-  //
-  // 页脚行刻意是「已结束的工作流」而不是「已完成」：这个桶里也有失败与取消的 run，
-  // 而恰恰是它们最值得回去看（可恢复的那些）。
   "workflowDirectory.title": "工作流实例",
   "workflowDirectory.running": "正在运行",
   "workflowDirectory.runningEmpty": "没有正在运行的工作流",
@@ -2741,8 +2319,6 @@ const zhCN: Record<string, string> = {
   "titleBar.menu.help.resourceManager": "资源管理器",
   "titleBar.menu.help.toggleZCodeStdioTap": "抓取 Agent stdio 通信",
   "titleBar.menu.help.clearAllData": "清除所有数据",
-
-  // 目录浏览
   "directoryBrowser.errorUnavailable":
     "无法打开此目录，请检查目录是否存在以及是否有访问权限，或选择其他目录。",
   "remote.directory.willOpen": "将打开 {path}",
@@ -2756,8 +2332,6 @@ const zhCN: Record<string, string> = {
   "directoryBrowser.opening": "正在打开…",
   "directoryBrowser.errorSystem": "无法获取系统信息",
   "directoryBrowser.errorReadDir": "无法读取目录：{error}",
-
-  // 更新按钮
   "updateReady.shortTitle": "更新",
   "updateReady.title": "更新 v{version}",
   "updateReady.releaseNotesTitle": "v{version} 更新日志",
@@ -2827,8 +2401,6 @@ const zhCN: Record<string, string> = {
     "错误已经限制在当前区域，其它功能可以继续使用。你可以先重试这个区域；如果问题持续，再刷新应用。",
   "appError.sectionRetry": "重试此区域",
   "appError.sectionHint": "错误详情已记录到诊断日志里，方便继续排查。",
-
-  // Workspace
   "workspace.openWorkspace": "打开工作区",
   "workspace.openFolder": "打开文件夹",
   "workspace.openPluginsSettings": "插件市场",
@@ -2938,8 +2510,6 @@ const zhCN: Record<string, string> = {
   "workspaceFileTree.openFailed": "无法打开该条目",
   "workspaceFileTree.addToChat": "添加到聊天",
   "workspaceFileTree.gitStatus.ignored": "已忽略",
-
-  // SSH 对话框
   "ssh.trigger": "SSH 连接",
   "ssh.title": "SSH 远程连接",
   "ssh.host": "主机",
@@ -3486,15 +3056,9 @@ const zhCN: Record<string, string> = {
   "docker.unavailable": "Docker 不可用",
   "docker.noContainers": "没有运行中的容器",
   "docker.validation.required": "容器名或 ID 不能为空",
-
-  // 语言切换
   "locale.switchLanguage": "切换语言",
-
-  // 文件树
   "fileTree.loading": "加载中...",
   "fileTree.error": "加载失败",
-
-  // 终端
   "terminal.exited": "[进程已退出]",
   "terminal.title": "终端",
   "terminal.show": "打开终端",
@@ -3510,12 +3074,10 @@ const zhCN: Record<string, string> = {
   "chat.pendingCommand.discarded": "CLI 重启前已提交的输入没有进入对话。请确认是否重新发送。",
   "chat.pendingCommand.resend": "重新发送",
   "chat.pendingCommand.dismiss": "稍后",
-  // 后台运行时（app-server）意外退出的会话横幅；0xE0000008 为系统内存不足。
   "chat.runtimeExit.outOfMemory":
     "后台运行时异常退出：系统内存不足，可能是其他程序占用了大量内存。正在运行的任务和子代理已中断。",
   "chat.runtimeExit.generic": "后台运行时异常退出。正在运行的任务和子代理已中断。",
   "chat.runtimeExit.dismiss": "关闭",
-  // 软门禁（D4）：工作区 Hook 待审核时 composer 图标与浮层
   "chat.workspaceHookPending.label": "待审核的工作区 Hook",
   "chat.workspaceHookPending.message": "{count} 个工作区 Hook 待审核，本会话暂未启用",
   "chat.workspaceHookPending.review": "去审核",
@@ -3525,8 +3087,6 @@ const zhCN: Record<string, string> = {
     "{count} 个工作区 MCP 待信任。信任变更在新建或重启会话时生效，聊天可继续。",
   "chat.workspaceMcpPending.review": "去审核",
   "chat.workspaceMcpPending.dismiss": "忽略",
-
-  // 任务列表
   "taskList.cronTaskLabel": "定时任务",
   "taskList.offPeakTaskLabel": "闲时任务",
   "taskList.workflowRun.ariaLabel": "工作流实例 {name}：{status}",
@@ -3560,7 +3120,6 @@ const zhCN: Record<string, string> = {
   "taskList.restart": "重启任务",
   "taskList.restarting": "正在重启任务…",
   "taskList.restartFailed": "重启失败，请查看任务状态后重试",
-  // 命令说明沿用 CLI 英文目录；任务菜单名称仍按界面语言展示。
   "chat.slash.app.reload.description":
     "Reload the task runtime, preserving history and stopping current execution.",
   "taskList.markAsUnread": "标记为未读",
@@ -3610,7 +3169,6 @@ const zhCN: Record<string, string> = {
   "chat.changeSummary.collapse": "收起已更改文件",
   "chat.changeSummary.diffUnavailable": "暂时无法预览这份 Diff。",
   "chat.changeSummary.review": "审查",
-  // 该中文词条新增时误复制了英文值，导致预览面板在未选择编辑器时显示英文提示。
   "chat.changeSummary.openInEditor": "在编辑器中打开",
   "chat.changeSummary.rewind": "撤销",
   "chat.changeSummary.rewindLocked": "会话正在运行或有待处理的请求，完成后可撤销",
@@ -3682,8 +3240,6 @@ const zhCN: Record<string, string> = {
   "sidebar.exportLogs.pending": "正在导出日志中",
   "sidebar.exportLogs.error": "导出日志失败：{error}",
   "sidebar.newTask": "新建任务",
-
-  // 设置页
   "settings.title": "设置",
   "settings.breadcrumbLabel": "设置路径",
   "settings.subtitle": "从左侧切换主要设置项，右侧查看详细配置。",
@@ -3881,8 +3437,6 @@ const zhCN: Record<string, string> = {
   "settings.httpProxyDescription":
     "模型、MCP、命令工具、扩展与应用渲染层的出口流量将经此代理，不读取系统环境变量。留空时这些流量直连，内置浏览器则跟随系统代理设置。修改后需重启应用生效；扩展也可在命令中心执行「重新加载扩展」立即生效。",
   "settings.httpProxyPlaceholder": "留空则内置浏览器跟随系统代理，例如 http://127.0.0.1:7890",
-  // 中文词条曾在批量文案调整中被误改为英文，导致中文设置页混入未翻译标签。
-  // 文案原因：「代理例外」含义模糊，沿用 Windows 系统代理的标准表述「不使用代理的地址」。
   "settings.httpProxyNoProxy": "不使用代理的地址",
   "settings.httpProxyNoProxyDescription":
     "匹配这些主机的请求将直连，不经过 HTTP 代理。多个规则用英文逗号分隔。修改后需重启应用生效。",
@@ -4250,7 +3804,6 @@ const zhCN: Record<string, string> = {
   "settings.mcp.group.plugin": "Plugin MCP 服务器",
   "settings.mcp.remoteSync.open": "同步 MCP",
   "settings.plugins.remoteContext": "当前远端工作区：{target}",
-  // 远程同步入口由独立文案演进，曾混用小写；并排展示时统一为 Skill/MCP/Plugin。
   "settings.plugins.remoteSync.open": "同步 Plugin",
   "settings.mcp.remoteContext": "当前远端工作区：{target}",
   "settings.mcp.plugin.active": "插件内置",
@@ -4562,7 +4115,6 @@ const zhCN: Record<string, string> = {
   "settings.modelProvider.codingPlan.bigmodel.unregisteredHint":
     "该 BigModel 账号尚未注册，请先完成注册。",
   "settings.modelProvider.codingPlan.bigmodel.registerAction": "去注册",
-  // Coding Plan 卡片直接使用这些 id，中文漏配会把 key 原样渲染到界面。
   "settings.modelProvider.codingPlan.description.disconnected": "请连接后查看 Coding Plan 权益。",
   "settings.modelProvider.codingPlan.description.checking":
     "正在使用当前供应商 API Key 查询 Coding Plan 权益。",
@@ -5457,7 +5009,6 @@ const zhCN: Record<string, string> = {
   "settings.skills.import.resultEmpty": "暂无技能导入结果。",
   "settings.skills.import.completeDescription": "技能列表已刷新。同名技能会保留现有版本。",
   "settings.skills.import.finish": "完成",
-  // skill 入口曾保留小写，与 MCP/Plugin 并排时不一致；统一技术名词首字母大写。
   "settings.skills.remoteSync.open": "同步 Skill",
   "settings.skills.userScopeDesktopOnly": "当前阶段用户级技能仅支持桌面端。",
   "settings.skills.detail.description": "描述",
@@ -5664,7 +5215,6 @@ const zhCN: Record<string, string> = {
   "settings.plugins.store.viewMoreFew": "查看 {names}",
   "settings.plugins.store.showLess": "收起",
   "settings.plugins.store.install": "安装",
-  // 带扩展的插件（docs/plugins/plugin-publishing.md §4.3–4.4）。档位名与完全访问原文复用 extensions.grants.*。
   "settings.plugins.store.extension.requiresUpdate": "需要更新 ZCode",
   "settings.plugins.store.extension.incompatibleHint":
     "这个插件需要更新版本的 ZCode。更新 ZCode 后再安装。",
@@ -5946,7 +5496,6 @@ const zhCN: Record<string, string> = {
   "settings.commands.import.resultList": "命令导入结果",
   "settings.commands.import.resultEmpty": "暂无命令导入结果。",
   "settings.commands.import.finish": "完成",
-
   "settings.hooks.review.trust": "信任",
   "settings.hooks.review.notice": "钩子可在沙盒外运行，因此，请审查最近安装或修改的所有钩子",
   "settings.hooks.review.worktreeNotice": "信任将同时作用于源仓库 {path} 及其 worktree",
@@ -6148,8 +5697,6 @@ const zhCN: Record<string, string> = {
   "onboarding.finish.summary.agentsFile": "AGENTS.md",
   "onboarding.finish.summary.settings.detail":
     "已导入 {imported}，已跳过 {skipped}，失败 {failed}。",
-
-  // 对话
   "chat.empty.title": "开始对话",
   "chat.empty.description": "开始在 {workspace} 项目新建任务",
   "chat.empty.description.beforeWorkspace": "开始在",
@@ -6244,7 +5791,6 @@ const zhCN: Record<string, string> = {
   "chat.message.mailbox.from": "来自 {sessionId} 的新消息",
   "chat.message.expand": "展开",
   "chat.message.collapse": "收起",
-  // 子代理 transcript 里折起来的引擎尾注。
   "chat.userInput.epilogue.label": "工作流引擎附加说明",
   "chat.message.bodyPreview.notice":
     "这条回复较大，当前只显示预览（{previewBytes} / {fullBytes}）。",
@@ -6290,7 +5836,6 @@ const zhCN: Record<string, string> = {
   "chat.queue.title": "待发送消息（{count}）",
   "chat.queue.drag": "拖拽排序",
   "chat.queue.sendNow": "立即",
-  // compact 队列项曾单独显示“立即执行”，与同一队列中的即时动作文案不一致。
   "chat.queue.runNow": "立即",
   "chat.queue.edit": "编辑",
   "chat.composerEdit.editingUserQuery": "正在编辑上一条消息",
@@ -6445,16 +5990,11 @@ const zhCN: Record<string, string> = {
   "chat.summaryPanel.stopRunningSubagent": "停止运行中的智能体",
   "chat.summaryPanel.stopSubagentFailed": "未能停止智能体，请重试。",
   "chat.summaryPanel.openRunningSubagentSession": "打开子智能体会话",
-  // workflow 从 bash 拆出后 badge 有三类：
-  // 恰好一类时用该类文案，混合仍走 tooltipMixed——三类两两组合再各写一句只会堆出六条同义句。
-  // 唯一在跑的工作流直达详情页时，徽标如实说出落点。
   "chat.summaryPanel.goalIterationValue": "第 {count} 次迭代",
   "chat.changeSummary.latest": "最近一次文件修改",
   "chat.changeSummary.retry": "变更加载失败，点击重试",
   "chat.changeSummary.separateEdits": "独立修改片段",
   "chat.statusPanel.viewAllChanges": "查看全部变更",
-  // Workflows 分区：与 Terminals / Agents 并列的
-  // 第三类实时活动。行内的状态词与步数复用 chat.toolCall.workflow.* 那一组，不另造词汇。
   "chat.statusPanel.runningStop": "停止",
   "chat.toolbar.connection.switchFailed": "切换连接失败，请重新选择后重试。",
   "chat.toolbar.combined.provider": "供应商",
@@ -6492,13 +6032,11 @@ const zhCN: Record<string, string> = {
   "chat.modelSwitch.contextWindowGuard.description":
     "当前会话已使用 {used} tokens，已超过目标模型 {modelName} 预留最大输出后的可用上下文 {target} tokens。\n请先使用当前模型压缩上下文。压缩完成且上下文用量小于目标模型可用上下文后，会继续切换模型。",
   "chat.modelSwitch.contextWindowGuard.compress": "压缩",
-  // guard 比较的是 effectiveContextWindow，运行中 toast 不能继续描述成原始 contextWindow 过小。
   "chat.modelSwitch.contextWindowGuard.runningBlocked":
     "当前会话已使用的上下文超过目标模型预留最大输出后的可用上下文，需要先压缩当前会话后才能切换。但当前任务正在运行，无法执行上下文压缩。请等待任务结束后再切换模型。",
   "chat.modelSwitch.contextWindowGuard.stillTooLarge":
     "压缩完成后，当前会话已使用的上下文仍大于目标模型预留最大输出后的可用上下文，模型切换已取消。",
   "chat.toolbar.mode.label": "切换模式",
-  // CUA 输入框常驻入口按钮
   "chat.toolbar.computerUse.label": "电脑操作",
   "chat.toolbar.computerUse.tooltip.idle": "电脑操作空闲——首次使用时自动启动",
   "chat.toolbar.computerUse.tooltip.starting": "正在启用电脑操作插件…",
@@ -6703,13 +6241,10 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.skill.args": "参数",
   "chat.toolCall.skill.unknown": "未知技能",
   "chat.toolCall.skill.noOutput": "没有输出。",
-  // kind 文案按行状态分相：「校验」只在 running 相成立（脚本早在确认弹窗前就被
-  // analyze 过），模型写脚本与等用户确认各有自己的说法。
   "chat.toolCall.workflow.writing": "正在编写工作流",
   "chat.toolCall.workflow.revising": "正在修改工作流",
   "chat.toolCall.workflow.draft": "工作流草稿",
   "chat.toolCall.workflow.draftOrdinal": "第 {ordinal} 稿",
-  // ── AmendWorkflow 行的修订词汇──
   "chat.toolCall.workflow.amend.writing": "正在调整工作流",
   "chat.toolCall.workflow.amend.revising": "正在修改工作流调整",
   "chat.toolCall.workflow.amend.draft": "工作流调整草稿",
@@ -6736,28 +6271,18 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.truncated": "部分诊断已省略。",
   "chat.toolCall.workflow.noScript": "未提供工作流脚本。",
   "chat.toolCall.workflow.graph.truncated": "图过大，部分参与者已省略。",
-  // 车道与药丸的文案。车道名是结构，作者原词原样显示。
   "chat.toolCall.workflow.graph.lane.script": "脚本",
   "chat.toolCall.workflow.graph.lane.unresolved": "未解析",
-  // 分析拿不到名字时的兜底：站点 id（actor#3）是身份，不能当名字显示。并存多条才编号。
   "chat.toolCall.workflow.graph.lane.anonymous": "未命名子代理",
   "chat.toolCall.workflow.graph.lane.anonymousIndexed": "未命名子代理 {index}",
-  // 侧栏子代理行的计数：一枚药丸代表该子代理在阶段内的全部 ask；脚本药丸数读取。
-  // 展示词是「任务」：脚本里的 .ask() 是派给子代理的任务，
-  // 「问题」只留给 escalate（子代理向主代理提问），两者不能同用一个词。
   "chat.toolCall.workflow.graph.card.tasks": "{count} 个任务",
   "chat.toolCall.workflow.graph.card.reads": "{count} 次读取",
-  // 药丸状态标记的 aria-label：状态永不只靠颜色或图形。
   "chat.toolCall.workflow.graph.status.running": "运行中",
   "chat.toolCall.workflow.graph.status.done": "已完成",
   "chat.toolCall.workflow.graph.status.failed": "已失败",
   "chat.toolCall.workflow.graph.status.pending": "待开始",
-  // ── 阶段名兜底──
-  // `unphased` 是合成阶段：它装的是首个 `phase()` 标记之前的 step，不是作者写下的名字。
   "chat.toolCall.workflow.graph.phase.unphased": "未分组",
-  // 无 `phase()` 标记的脚本的隐式唯一阶段：整个脚本就是一个阶段。
   "chat.toolCall.workflow.graph.phase.workflow": "工作流",
-  // ── 时间线──
   "chat.toolCall.workflow.timeline.rounds": "已到访 {count} 次",
   "chat.toolCall.workflow.timeline.openAgent": "打开 {name} 的会话记录",
   "chat.toolCall.workflow.timeline.openScript": "打开 {phase} 处的脚本步骤",
@@ -6770,22 +6295,17 @@ const zhCN: Record<string, string> = {
     "还有 {count} 个子代理 · 在运行侧栏里列出全部",
   "chat.toolCall.workflow.timeline.roster.door.list": "还有 {count} 个子代理 · 在这里列出",
   "chat.toolCall.workflow.timeline.roster.door.fold": "还有 {count} 个子代理 · 收起",
-  // 门后名单末尾的那一行：被淘汰的子代理没有行，差额在这里说明。
   "chat.toolCall.workflow.timeline.roster.unlisted.one": "另有 1 个子代理未列出",
   "chat.toolCall.workflow.timeline.roster.unlisted.many": "另有 {count} 个子代理未列出",
   "chat.toolCall.workflow.timeline.ledge.earlier": "{count} 个更早的阶段已滚出视野",
   "chat.toolCall.workflow.timeline.ledge.later": "{count} 个更晚的阶段已滚出视野",
   "chat.toolCall.workflow.timeline.scrollbar": "时间线滚动位置",
-  // ── 工具卡表头 / 页脚──
-  // 种类词按实例状态说话；steps 读作「已排程的里结算了几个」——动态工作流没有静态总数。
   "chat.toolCall.workflow.card.started": "工作流已启动",
   "chat.toolCall.workflow.card.running": "工作流运行中",
   "chat.toolCall.workflow.card.completed": "工作流已完成",
   "chat.toolCall.workflow.card.errored": "工作流出错",
   "chat.toolCall.workflow.card.stopped": "工作流已停止",
-  // lineage：被修订替代的 run 与修订出来的 run。
   "chat.toolCall.workflow.card.superseded": "工作流已被替代",
-  // run 不在活投影里（八条上限淘汰 / 冷恢复无 journal 命中）的中性种类词：不冒充某个终态。
   "chat.toolCall.workflow.card.ended": "工作流已结束",
   "chat.toolCall.workflow.card.steps": "{done}/{total} 步",
   "chat.toolCall.workflow.card.phase": "{count} 个阶段",
@@ -6797,14 +6317,10 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.card.tokens": "{count} tokens",
   "chat.toolCall.workflow.card.round": "第 {count} 轮",
   "chat.toolCall.workflow.card.rounds": "{count} 轮",
-  // 末段数产物（脚本经 artifact.* 交付给用户的产出），不是 report 条目——Results 区已撤走。
   "chat.toolCall.workflow.card.artifact": "{count} 个产物",
   "chat.toolCall.workflow.card.artifacts": "{count} 个产物",
-  // ── 轮尾摘要──
-  // 种类词、状态词与计数复用上面的 run 卡词汇表；这里只有芯片与 chevron 的文案。
   "chat.toolCall.workflow.digest.question": "{count} 个待答问题",
   "chat.toolCall.workflow.digest.questions": "{count} 个待答问题",
-  // ── 留白（docs/dynamic-workflow/presentation.md「Holes on the timeline」、transcript-and-notifications.md「The hole row's live state」）──
   "chat.toolCall.workflow.digest.hole": "{count} 处留白待补全",
   "chat.toolCall.workflow.digest.holes": "{count} 处留白待补全",
   "chat.toolCall.workflow.card.hole": "{count} 处留白",
@@ -6813,7 +6329,6 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.hole.head.title": "留白「{name}」· 由主代理补全 · {time}",
   "chat.toolCall.workflow.hole.head.title.untimed": "留白「{name}」· 由主代理补全",
   "chat.toolCall.workflow.hole.open": "打开补全「{name}」",
-  // FillWorkflowHole 行的种类词（与 CreateWorkflow / AmendWorkflow 同一张词表）。
   "chat.toolCall.workflow.hole.writing": "正在补全留白",
   "chat.toolCall.workflow.hole.revising": "正在修改留白补全",
   "chat.toolCall.workflow.hole.draft": "留白补全草稿",
@@ -6821,7 +6336,6 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.hole.ran": "留白补全",
   "chat.toolCall.workflow.hole.filled": "留白已补全",
   "chat.toolCall.workflow.hole.phasesAdded": "{count} 个阶段",
-  // 通知行展开体。
   "chat.toolCall.workflow.hole.stands.between": "留白位于「{before}」之后、「{after}」之前；",
   "chat.toolCall.workflow.hole.stands.after": "留白位于「{before}」之后；",
   "chat.toolCall.workflow.hole.stands.before": "留白位于「{after}」之前；",
@@ -6830,43 +6344,31 @@ const zhCN: Record<string, string> = {
   "chat.backgroundResult.workflow.hole.waiting": "工作流留白 · 等待补全",
   "chat.backgroundResult.workflow.hole.filled": "留白已补全",
   "chat.backgroundResult.workflow.hole.left": "工作流留白",
-  // 侧板。
   "chat.toolCall.workflow.run.hole.waitingFor": "等待主代理补全",
   "chat.toolCall.workflow.run.hole.filledAt": "已补全 · {time}",
-  // 确认窗。
   "chat.permission.workflow.hole.title": "补全此留白？",
   "chat.permission.workflow.holes.label": "留白",
   "chat.permission.workflow.holes.note": "运行到留白处会暂停，等主代理补全后继续。",
-  // 侧栏运行行。
   "taskList.workflowRun.holeWaiting": "{name} · 等待补全",
   "chat.toolCall.workflow.digest.showAgents": "显示子代理",
   "chat.toolCall.workflow.digest.hideAgents": "隐藏子代理",
-  // ── 完成卡──
-  // 种类词、状态词与产物文案复用既有词汇表；这里只有四格的标签与「拿不到」的无障碍名。
   "chat.toolCall.workflow.completion.time": "时间",
   "chat.toolCall.workflow.completion.tokens": "tokens",
   "chat.toolCall.workflow.completion.subagents": "子代理",
   "chat.toolCall.workflow.completion.phases": "阶段",
   "chat.toolCall.workflow.completion.unavailable": "暂无数据",
-  // 交付物行之后放不下的其余产物：`+N` 格的说明行；点开实例侧板看全部（title 复用 openRunDetails）。
   "chat.toolCall.workflow.completion.moreArtifacts": "还有 {count} 个",
-  // ── 侧栏阶段清单──
   "chat.toolCall.workflow.run.phase.expand": "展开阶段 {name}",
   "chat.toolCall.workflow.run.phase.collapse": "收起阶段 {name}",
-  // ── 直接启动的来龙去脉：run 详情侧板的 provenance 节。
   "chat.workflowLaunch.scope.project": "项目",
   "chat.workflowLaunch.scope.global": "全局",
   "chat.workflowLaunch.startedByYou": "由你从工作流中枢启动",
-  // 「配置」修订出来的 run 的来龙去脉块。
   "chat.workflowLaunch.settingsChangedByYou": "由你调整设置",
   "chat.workflowLaunch.settings.model": "子代理模型",
   "chat.workflowLaunch.settings.limit": "最大并发数",
   "chat.workflowLaunch.settings.sessionModel": "会话模型",
   "chat.workflowLaunch.settings.defaultLimit": "默认",
   "chat.workflowLaunch.settings.defaultLimitValue": "默认 {n}",
-  // ── 可复用工作流（docs/dynamic-workflow/launch.md）：SaveWorkflow / ListSavedWorkflows
-  // 的聊天卡。「覆盖」这个词由保存确认窗共用——同一次保存在两个面上必须同名，
-  // 照 run 卡复用 chat.toolCall.workflow.run.status.* 词汇表的同一条先例。
   "chat.toolCall.workflow.save.saving": "正在保存工作流",
   "chat.toolCall.workflow.save.saved": "已保存工作流",
   "chat.toolCall.workflow.save.overwrite": "覆盖",
@@ -6883,7 +6385,6 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.list.empty": "这个项目里还没有保存过工作流",
   "chat.toolCall.workflow.list.invalid": "{count} 个文件无法解析",
   "chat.toolCall.workflow.list.invalidOne": "{count} 个文件无法解析",
-  // ListModels 的目录卡。
   "chat.toolCall.workflow.models.listing": "正在列出模型",
   "chat.toolCall.workflow.models.listed": "可用模型",
   "chat.toolCall.workflow.models.count": "{count} 个模型",
@@ -6895,9 +6396,6 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.models.levelsNoDefault": "思考强度：{levels}",
   "chat.toolCall.workflow.models.noLevels": "没有思考强度档位",
   "chat.toolCall.workflow.models.truncated": "未显示全部模型",
-
-  // ── 已保存工作流的 GUI 中枢：自动化页「工作流」标签、
-  // 卡片、实参窗、详情页、运行历史。术语（run = 实例）。
   "automations.pageTab.ariaLabel": "自动化页面",
   "automations.pageTab.automation": "自动化",
   "automations.pageTab.workflow": "工作流",
@@ -7002,8 +6500,6 @@ const zhCN: Record<string, string> = {
   "workflows.hub.history.note":
     "运行记录来自本项目的工作流日志，重启后仍然保留；「查看实例」会回到发起它的对话并打开实例详情。",
   "workflows.hub.history.tokens": "{tokens} tokens",
-  // 中枢的产物条：详情页头部那条「最近产物」。
-  // 取的是**最近一次 completed run** 的产物，所以措辞不能读成"这个工作流的产物"。
   "workflows.hub.artifacts.latest": "最近产物",
   "workflows.hub.reason.invalid_name": "名字不合法",
   "workflows.hub.reason.not_found": "文件不存在",
@@ -7011,7 +6507,6 @@ const zhCN: Record<string, string> = {
   "workflows.hub.reason.read_error": "文件无法读取",
   "workflows.hub.time.duration.seconds": "{seconds} 秒",
   "workflows.hub.time.duration.minutes": "{minutes} 分 {seconds} 秒",
-  // ── 观察类工具卡──
   "chat.toolCall.workflow.getRun.fetching": "正在获取工作流状态",
   "chat.toolCall.workflow.getRun.runningNodes": "{count} 个节点运行中",
   "chat.toolCall.workflow.getRun.fetched": "工作流状态",
@@ -7024,8 +6519,6 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.getRun.logEmpty": "还没有日志",
   "chat.toolCall.workflow.getRun.interruptedHint":
     "本会话无法证实这个实例仍在运行：它可能已被中断。",
-  // 情势截面的词与读数（「Their cards」）。
-  // 词表与运行侧栏一致：子代理、阶段、运行中、已完成、等待槽位；年龄是裸时长 + 「前」。
   "chat.toolCall.workflow.getRun.age": "{age} 前",
   "chat.toolCall.workflow.getRun.truncated": "卡上省略了部分行。",
   "chat.toolCall.workflow.getRun.questionsUnknown":
@@ -7097,78 +6590,57 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.snippet.section.logs": "日志",
   "chat.toolCall.workflow.snippet.section.response": "返回值",
   "chat.toolCall.workflow.snippet.logsEmpty": "没有日志",
-  // ── Workflow 通知行──
-  // 后台 workflow 通知走既有工具卡语法（ToolLayout 行），这里只有 kindLabel：终态三状态 +
-  // 升级三态（按 pendingQuestions 联查活翻转）。run 名 / 问题正文 / 结果都不需要新键——
-  // 结果面板复用 submit-result 惯例，问题/背景标题复用 escalate 的 question/context，
-  // 侧板入口复用 chat.toolCall.workflow.openRunDetails。
   "chat.backgroundResult.workflow.completed": "工作流已完成",
   "chat.backgroundResult.workflow.errored": "工作流出错",
   "chat.backgroundResult.workflow.stopped": "工作流已停止",
-  // run 级停滞通知：run 还在跑，只是没有进展。
   "chat.backgroundResult.workflow.stall": "工作流等待模型",
   "chat.backgroundResult.workflow.stall.body":
     "本实例已有 {minutes} 分钟没有一次成功的模型请求。它仍在运行并按退避重试；不再需要时可在运行卡上停止。",
   "chat.backgroundResult.workflow.stall.reason": "重试原因",
   "chat.backgroundResult.workflow.stall.cap": "最大并发数",
-  // 主代理闲着、run 还欠着决定时的提醒：计数词复用 digest.question(s) / card.hole(s)。
   "chat.backgroundResult.workflow.blocked": "工作流等待主代理",
   "chat.backgroundResult.workflow.blocked.openFor": "已等待 {minutes} 分钟",
   "chat.backgroundResult.workflow.waiting": "子代理正在等待回答",
   "chat.backgroundResult.workflow.answered": "子代理的问题已回答",
   "chat.backgroundResult.workflow.asked": "子代理提出了问题",
-  // 通知行折叠头部的产物 chips 溢出计数（≤ 3 枚 chip + 「+N」）。
   "chat.backgroundResult.workflow.artifacts.more": "+{count}",
-  // ── 升级问答工具卡 ──
-  // escalate：子代理把阻塞问题升级给主代理，停驻等答案。asking 相可能持续很久，措辞要平静。
   "chat.toolCall.workflow.escalate.asking": "正在询问主代理",
   "chat.toolCall.workflow.escalate.asked": "已询问主代理",
   "chat.toolCall.workflow.escalate.question": "问题",
   "chat.toolCall.workflow.escalate.context": "背景",
   "chat.toolCall.workflow.escalate.answer": "答复",
   "chat.toolCall.workflow.escalate.fallbackName": "问题",
-  // ResolveWorkflowQuestion：主代理按 qid 作答。outcome 段既承载成功确认，也承载结构化拒绝。
   "chat.toolCall.workflow.resolveQuestion.answering": "正在回答问题",
   "chat.toolCall.workflow.resolveQuestion.answered": "已回答问题",
   "chat.toolCall.workflow.resolveQuestion.questionId": "问题 ID",
   "chat.toolCall.workflow.resolveQuestion.answer": "答复",
   "chat.toolCall.workflow.resolveQuestion.outcome": "结果",
   "chat.toolCall.workflow.resolveQuestion.fallbackName": "回答",
-  // ── workflow run 详情页──
   "chat.toolCall.workflow.openRunDetails": "查看实例详情",
   "chat.toolCall.workflow.run.status.pending": "待启动",
   "chat.toolCall.workflow.run.status.running": "运行中",
   "chat.toolCall.workflow.run.status.completed": "已完成",
   "chat.toolCall.workflow.run.status.errored": "出错",
   "chat.toolCall.workflow.run.status.stopped": "已停止",
-  // stopped 的原因词，跟在状态词后。
   "chat.toolCall.workflow.run.stopReason.user": "你停止的",
   "chat.toolCall.workflow.run.stopReason.model": "代理停止的",
   "chat.toolCall.workflow.run.stopReason.provider": "模型侧错误",
   "chat.toolCall.workflow.run.stopReason.interrupted": "进程已退出",
   "chat.toolCall.workflow.run.stopReason.superseded": "已被替代",
-  // 状态词与原因词之后的第三个词：由 CLI 用
-  // `resumable` 状态位发过来，UI 绝不自行推导——它是「停止 ≠ 丢弃」在状态行上的那一半。
   "chat.toolCall.workflow.run.resumable": "可恢复",
-  // 详情页状态头下的 lineage 行。
   "chat.toolCall.workflow.run.amends": "调整自 run",
   "chat.toolCall.workflow.run.supersededBy": "已被替代，后继 run",
   "chat.toolCall.workflow.run.outcome.ok": "成功",
   "chat.toolCall.workflow.run.outcome.failed": "失败",
   "chat.toolCall.workflow.run.outcome.cancelled": "取消",
-  // 用量是观察面，没有上限：只报已花 token 与步数。
   "chat.toolCall.workflow.run.usage.label": "用量",
   "chat.toolCall.workflow.run.usage.tokens": "{tokens} tokens",
   "chat.toolCall.workflow.run.usage.value": "{tokens} tokens · {steps} 步",
-  // 实例表撞界后卡与详情页各有的那一句：停的是每一步的**详情**，不是 run，
-  // 它上面那些计数已经把表外的实例算进来了（docs/dynamic-workflow/presentation.md）。
   "chat.toolCall.workflow.run.truncated": "仅展示 {shown}/{total} 步的详情",
   "chat.toolCall.workflow.run.cancel": "停止运行",
   "chat.toolCall.workflow.run.cancelling": "正在停止…",
   "chat.toolCall.workflow.run.cancelDisabled": "只有正在运行的工作流可以停止。",
-  // 停止钮提示的第二行：在做决定的那一刻就说清楚——停下的运行可以恢复。
   "chat.toolCall.workflow.run.stopHint": "停止后可以随时恢复，已完成的步骤会保留。",
-  // Stop / Resume 被拒时状态头下的一句话。
   "chat.toolCall.workflow.run.rejection.cancel.not_found":
     "这个运行并不在当前 agent 里执行，没有任何东西被停止。",
   "chat.toolCall.workflow.run.rejection.cancel.not_running":
@@ -7190,10 +6662,6 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.run.resume": "恢复运行",
   "chat.toolCall.workflow.run.resumeHint":
     "从停下的地方继续：已完成的步骤直接复用，被打断的步骤重新执行。",
-  // 「配置」弹层（docs/dynamic-workflow/presentation.md「The settings popover」）：改子代理模型与最大并发数，
-  // 应用即一次 GUI 修订（新 run 接着跑，旧 run 停下，已完成的步骤作缓存带过去）。
-  // 完成卡与 run 侧板上的「保存 / 再次运行」（docs/dynamic-workflow/transcript-and-notifications.md
-  // 「Saving the run, and running it again」）。两条路：交给 ZCode 提炼，或按原样直接写下去。
   "chat.toolCall.workflow.saveRun.action": "保存",
   "chat.toolCall.workflow.saveRun.runAgain": "再次运行",
   "chat.toolCall.workflow.saveRun.starting": "启动中…",
@@ -7252,7 +6720,6 @@ const zhCN: Record<string, string> = {
     "将以新设置另起一次运行接着跑，已完成的步骤会保留。",
   "chat.toolCall.workflow.run.settings.consequence.errored":
     "将以新设置另起一次运行重试，已完成的步骤会保留。",
-  // 只改并发上限、而且运行正在跑：就地生效（docs/dynamic-workflow/concurrency.md）。
   "chat.toolCall.workflow.run.settings.consequence.concurrencyLive":
     "立即应用到当前运行，不会新起一次运行。",
   "chat.toolCall.workflow.run.settings.apply": "应用",
@@ -7272,83 +6739,56 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.run.settings.rejection.unsupported":
     "当前 agent 不支持从这里调整工作流设置。",
   "chat.toolCall.workflow.run.settings.rejection.generic": "设置没能调整（{code}）。",
-  // 设置轮在转写里的那一行。
   "chat.toolCall.workflow.settingsChange.kind": "已调整设置",
   "chat.toolCall.workflow.settingsChange.model": "子代理改用 {model}",
   "chat.toolCall.workflow.settingsChange.modelSession": "子代理改回会话模型",
   "chat.toolCall.workflow.settingsChange.limit": "最多 {n} 个同时运行",
   "chat.toolCall.workflow.settingsChange.limitDefault": "上限恢复为默认",
   "chat.toolCall.workflow.run.result.title": "结果",
-  // resultPreview 本阶段恒缺席：产物只在 RunSettlement.artifact 里，不在事件也不在 journal。
-  // 所以完成态只能指路，绝不编造一个结果视图。
   "chat.toolCall.workflow.run.result.completedHint":
     "本实例已完成，结果以后台结果消息的形式投递到会话里。",
   "chat.toolCall.workflow.run.result.erroredTitle": "实例出错",
   "chat.toolCall.workflow.run.result.stoppedTitle": "实例已停止",
   "chat.toolCall.workflow.run.result.noError": "没有记录到错误详情。",
-  // Artifacts 区（用户面产物）：与上面那个「结果」
-  // **不是同一件事**——`result.title`（结果）是脚本的顶层返回值（给模型的），这一节（产物）
-  // 是脚本用 `artifact.*` 交付给**用户**的产出。两者在屏幕上必须可区分，措辞刻意不重叠。
   "chat.toolCall.workflow.run.artifacts.title": "产物",
-  // 折叠 aria-label。这一节**默认展开**（产物是交付物，紧贴图之下常开）。
   "chat.toolCall.workflow.run.artifacts.expand": "展开产物",
   "chat.toolCall.workflow.run.artifacts.collapse": "收起产物",
-  // 六个 kind 词 = facade `artifact.*` 的六个成员。file/markdown 是内容产物（有字节与版本），
-  // 其余四个是 journal 投影出来的看板（没有字节）。
   "chat.toolCall.workflow.run.artifacts.kind.file": "文件",
   "chat.toolCall.workflow.run.artifacts.kind.markdown": "文档",
   "chat.toolCall.workflow.run.artifacts.kind.chart": "图表",
   "chat.toolCall.workflow.run.artifacts.kind.table": "表格",
   "chat.toolCall.workflow.run.artifacts.kind.metrics": "指标",
   "chat.toolCall.workflow.run.artifacts.kind.board": "看板",
-  // 版本号。中文用「第 {n} 版」，英文用紧凑的 v{n}——两边各自读起来自然，不强行同形。
   "chat.toolCall.workflow.run.artifacts.version": "第 {version} 版",
-  // 药丸尾槽里的紧凑版号（14px 的格子；长写在 tooltip 里）。
   "chat.toolCall.workflow.run.artifacts.versionTail": "v{version}",
   "chat.toolCall.workflow.run.artifacts.versionOf": "第 {version} 版 / 共 {total} 版",
   "chat.toolCall.workflow.run.artifacts.previousVersion": "上一版",
   "chat.toolCall.workflow.run.artifacts.nextVersion": "下一版",
   "chat.toolCall.workflow.run.artifacts.open": "打开产物",
-  // 动作。「下载」（存到用户挑的位置）仍缺席；「作为文件打开」
-  // 落的是宿主 ~/.zcode/tmp 下的副本，不是用户挑的位置。
   "chat.toolCall.workflow.run.artifacts.reveal": "在工作区显示",
   "chat.toolCall.workflow.run.artifacts.copy": "复制",
   "chat.toolCall.workflow.run.artifacts.copied": "已复制",
   "chat.toolCall.workflow.run.artifacts.openAsFile": "作为文件打开",
   "chat.toolCall.workflow.run.artifacts.openAsFileFailed": "无法作为文件打开此产物",
   "chat.toolCall.workflow.run.artifacts.openInBrowser": "在浏览器中打开",
-  // 打开的是**工作区里的原文件**，不是这一版被钉住的字节（协议不给 renderer store 路径）。
-  // 卡上必须写明这件事，否则用户会以为自己在看历史版本。
   "chat.toolCall.workflow.run.artifacts.openInBrowserNote":
     "打开的是工作区里的那一份，不是这一版钉住的字节。",
-  // 远程工作区（SSH/WSL/Docker）拿不到本地文件路径，html 预览与「在工作区显示」都不可用。
   "chat.toolCall.workflow.run.artifacts.localOnly": "仅本地工作区可预览。",
   "chat.toolCall.workflow.run.artifacts.loading": "正在读取产物…",
-  // 元数据读完了但这个 id 不在清单里（run 的记录已被清理 / chip 指向一个不存在的产物）。
   "chat.toolCall.workflow.run.artifacts.missing": "这个产物已经不在了。",
   "chat.toolCall.workflow.run.artifacts.loadError": "这个产物读取失败。",
-  // 没有任何查看器认得这个类型时的兜底卡：只报事实（类型 / 大小），不假装能渲染。
   "chat.toolCall.workflow.run.artifacts.unsupported":
     "这个文件类型没有内置预览，它仍然留在工作区里。",
-  // 看板 spec 解析不出来（老 CLI 写的形状 / 手工改坏的 journal 行）时的降级卡。
   "chat.toolCall.workflow.run.artifacts.presetInvalid": "这个看板的定义无法渲染。",
-  // 产物元数据整个读不到（老 CLI 没有 workflowRunArtifacts 查询）时，预置卡退回这句。
   "chat.toolCall.workflow.run.artifacts.unavailable": "当前会话读不到产物详情。",
-  // 三句喂给预置渲染器的译文（PresetLabels）。渲染器自己不查 i18n。
   "chat.toolCall.workflow.run.artifacts.preset.otherColumn": "其他",
   "chat.toolCall.workflow.run.artifacts.preset.empty": "暂无数据",
   "chat.toolCall.workflow.run.artifacts.preset.items": "{count} 条",
-  // 待答问题区（升级问答）：actor 停驻在自己那次 ask 里等
-  // 主代理回话。只读——应答者是主代理，不是用户，所以文案不能读起来像在请用户作答。
   "chat.toolCall.workflow.run.questions.title": "待答问题",
   "chat.toolCall.workflow.run.graph.unavailable": "当前会话的可见历史里没有这张工作流图。",
-  // 被 8-run 上限淘汰后的措辞必须诚实：丢的是实时状态，run 本身与它的记录都还在。
   "chat.toolCall.workflow.run.untracked.title": "已不在实时跟踪范围内",
   "chat.toolCall.workflow.run.untracked.body":
     "这个实例不在保留实时状态的最近若干实例之内，但它的运行记录仍然完整。",
-  // Transcript 的未启动态：actor 会话在首个 ask 派发时才创建，提前订阅只会失败。
-  // 措辞不能说「没有会话记录」——它只是还没开始，而且面板会自己接上。
-  // ── 脚本步骤（脚本 transcript）──
   "chat.toolCall.workflow.script.title": "脚本",
   "chat.toolCall.workflow.script.notStarted.title": "脚本还没执行任何步骤",
   "chat.toolCall.workflow.script.notStarted.body":
@@ -7385,9 +6825,6 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.run.actor.notStarted.title": "尚未启动",
   "chat.toolCall.workflow.run.actor.notStarted.body":
     "这个子代理还没有被问过任何问题。它的首个步骤一派发，会话记录就会出现在这里。",
-  // 逐条引擎事件的标签（`workflowRunEventLines` 的词汇表）。run 侧板的事件日志区已撤走，
-  // 分区自己的表头与空/错文案随之删除；这一族**保留**——它是
-  // journal 事件的展示规则，回放导出桶（replay.ts）仍在静态数据上用它。
   "chat.toolCall.workflow.run.event.runStarted": "实例启动",
   "chat.toolCall.workflow.run.event.actorCreated": "创建子代理",
   "chat.toolCall.workflow.run.event.nodeQueued": "入队",
@@ -7398,41 +6835,27 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.run.event.nodeSettledCached": "结算 · {outcome}（命中缓存）",
   "chat.toolCall.workflow.run.event.usageUpdated": "用量更新",
   "chat.toolCall.workflow.run.event.log": "日志",
-  // amend-resume：第一笔工作区写入关闭了前驱缓存，此后的步骤全部实跑。
   "chat.toolCall.workflow.run.event.importCacheClosed": "工作区写入，前驱缓存已关闭",
-  // report 与 log 都是 fire-and-forget，但 report 有 site 身份、进 journal，所以自成一类。
   "chat.toolCall.workflow.run.event.report": "报告",
   "chat.toolCall.workflow.run.event.phaseEntered": "进入阶段",
-  // 升级问答：两行都以 qid 打头（它们通常隔着几十行，qid 是唯一的关联键）。措辞与专用工具卡
-  // （chat.toolCall.workflow.escalate.* / resolveQuestion.*）对齐：日志行与卡面说同一件事。
   "chat.toolCall.workflow.run.event.escalationRaised": "询问主代理",
   "chat.toolCall.workflow.run.event.escalationResolved": "已回答",
   "chat.toolCall.workflow.run.event.runSettled": "实例结算 · {status}",
   "chat.toolCall.workflow.run.event.unknown": "{type}",
-  // 自适应并发：被限流的 ask 与进程级并发闸门。
   "chat.toolCall.workflow.run.event.nodeWaitingSlot": "等待槽位",
   "chat.toolCall.workflow.run.event.nodeWaitingBackoff":
     "等待 provider（{reason}）· {seconds}s 后重试",
   "chat.toolCall.workflow.run.event.nodeExecuting": "请求已发出",
   "chat.toolCall.workflow.run.event.concurrencyChanged": "并发 {previous} → {next}",
-  // 上一条是治理器在压共享桶；这一条是用户改了这次 run 自己的上限（就地生效，不另起一次运行）。
   "chat.toolCall.workflow.run.event.runCapsChanged": "并发上限 {previous} → {next}",
   "chat.toolCall.workflow.run.throttle.reason.rateLimited": "限流",
   "chat.toolCall.workflow.run.throttle.reason.overloaded": "过载",
   "chat.toolCall.workflow.run.throttle.reason.offpeak": "闲时排队",
   "chat.toolCall.workflow.run.throttle.reason.transient": "瞬态错误",
-  // 芯片上的数是一条界（min(共享 cap, 本 run 的 limit)），不是此刻在跑的个数；
-  // 旧词「并发数」读起来像实时读数，子代理少于它、或 run 已完成时都显得自相矛盾。
   "chat.toolCall.workflow.run.concurrency.label": "最大并发数 {cap}",
   "chat.toolCall.workflow.run.concurrency.cooldown": "冷却至 {time}",
-  // 子代理模型：只在这次 run 被指定过模型时在场。
-  // 详情侧板摘要行的第一段——这一行本来就是「这条 run 的几个数」，模型是它的第一个词。
-  // `{model}` 是**解析过的模型名**（describeWorkflowSubagentModel），不是规范串：规范串里的
-  // providerId 可能是一个 UUID，它只住在 tooltip 里。
   "chat.toolCall.workflow.run.subagentModel.label": "子代理 {model}",
-  // 模型名 + 思考强度：确认窗与 tooltip 说整句，卡与侧板只取模型名。
   "chat.toolCall.workflow.subagentModel.withLevel": "{model} · 思考 {level}",
-  // 三个面共用的 tooltip：一句解释 + 换行 + 规范串（规范串由代码接在后面，不进词条）。
   "chat.toolCall.workflow.subagentModel.tooltip": "子代理运行在 {model}。主代理仍使用会话模型。",
   "chat.toolCall.todo.updating": "正在更新待办",
   "chat.toolCall.todo.updated": "已更新待办",
@@ -7455,7 +6878,6 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.explore.label": "查阅",
   "chat.toolCall.explore.emptySummary": "0 个文件",
   "chat.toolCall.source.subAgent": "子智能体",
-  // agent 工具块缺少 fallback 文案时会把内部 i18n id 直接渲染到界面。
   "chat.toolCall.agent.label": "子智能体",
   "chat.toolCall.agent.prompt": "提示词",
   "chat.toolCall.agent.fallback": "子智能体",
@@ -7597,7 +7019,6 @@ const zhCN: Record<string, string> = {
   "chat.slash.subagents.empty": "没有匹配的子智能体",
   "chat.slash.emptyUnavailable": "没有匹配的命令",
   "chat.slash.emptyResults": "没有匹配的 slash command",
-  // 错误
   "chat.error.connectionLost": "与代理的连接已断开",
   "chat.error.runtimeRecycledReconnectFailed": "ZCode agent runtime 已被回收，重连未成功",
   "chat.error.processExited": "代理进程意外退出",
@@ -7622,8 +7043,6 @@ const zhCN: Record<string, string> = {
   "chat.error.sendFailed": "发送失败，请稍后重试。",
   "chat.error.modelSettings": "模型设置",
   "chat.error.setModels": "配置",
-
-  // Start Plan 单桶额度提醒
   "chat.quota.startPlan.bucketDailyLow": "{model} 今日额度剩余 {percent}（{remaining} tokens）。",
   "chat.quota.startPlan.bucketActivityLow":
     "{model} 活动额度剩余 {percent}（{remaining} tokens）。",
@@ -7652,8 +7071,6 @@ const zhCN: Record<string, string> = {
   "chat.quota.action.switchModel": "切换模型",
   "chat.quota.action.switchProvider": "切换供应商",
   "chat.quota.action.refresh": "刷新额度",
-
-  // 权限请求
   "chat.permission.title": "需要权限",
   "chat.permission.awaitingApproval": "等待确认",
   "chat.permission.approve": "允许",
@@ -7683,28 +7100,15 @@ const zhCN: Record<string, string> = {
   "chat.permission.workflow.hideScript": "收起完整脚本",
   "chat.permission.workflow.refine": "提出修改",
   "chat.permission.workflow.refine.placeholder": "描述这个工作流应该怎么改…",
-  // 会话免确认：只活在本次会话，重启后再问。
   "chat.permission.workflow.allowForSession": "本会话内始终允许",
   "chat.permission.workflow.allowForSession.description": "本会话内运行工作流不再询问",
-  // ── 修订──
-  // 修订的确认窗只对别的会话的 run 出现：问句换词，多一行 lineage（前驱还在跑时再多一句）。
-  // 不导入预览、不放脚本 diff。
   "chat.permission.workflow.amend.title": "调整此工作流？",
   "chat.permission.workflow.amends": "调整 run",
   "chat.permission.workflow.amends.running": "仍在运行，将被停止",
   "chat.permission.workflow.amends.scriptUnchanged": "脚本不变",
-  // 并发上限：模型只在用户要求时才写
-  // 这个字段，所以这一行说的是用户自己提的条件。单位是「同时在跑的子代理」，不是请求数。
   "chat.permission.workflow.maxConcurrency": "最多 {count} 个子代理同时运行",
-  // 子代理模型：模型只在用户开口要求时才写 `subagent_model`，
-  // 所以这一行也是用户自己提的条件。只说子代理——主代理无论如何都留在会话模型上。
-  // `{model}` 是解析过的模型名（必要时带思考强度），不是规范串；规范串在这一行的 tooltip 里。
   "chat.permission.workflow.subagentModel": "子代理运行在 {model}",
-  // 脚本给某些子代理点名了模型时（docs/dynamic-workflow/launch.md「Models the script names」）：那些
-  // 名字不列（作者模型的选择），这一句只改口「默认」——它不再替每一个子代理说话。
   "chat.permission.workflow.subagentModelDefault": "子代理默认运行在 {model}",
-  // 确认窗里可调的两句（docs/dynamic-workflow/presentation.md「The confirmation window」）：句中的值
-  // 就是控件，所以句子被拆成控件前后的两截；改过的那一行句尾多一截「· 原为 X ↺」。
   "chat.permission.workflow.settings.model.lead": "子代理运行在",
   "chat.permission.workflow.settings.model.noCatalog": "子代理沿用会话模型",
   "chat.permission.workflow.settings.model.noCatalogReason": "当前 agent 没有模型目录",
@@ -7715,18 +7119,12 @@ const zhCN: Record<string, string> = {
   "chat.permission.workflow.settings.limit.none": "不设上限",
   "chat.permission.workflow.settings.was": "原为 {value}",
   "chat.permission.workflow.settings.reset": "恢复原值",
-  // 改过设置后前两个选项换描述（docs/dynamic-workflow/launch.md「The options」）：会话免确认只管
-  // 「以后不再问」，调整只随这一次应答走。
   "chat.permission.workflow.allowOnce.adjusted": "按调整后的设置运行一次",
   "chat.permission.workflow.allowForSession.adjusted":
     "本次按调整后的设置运行；之后的工作流不再询问，各用各的设置",
-  // ── 可复用工作流（docs/dynamic-workflow/launch.md）──
-  // saved 来源徽标（运行确认窗）：只说明脚本来自哪个文件、带了什么实参。
-  // 它不表达任何信任——保存不产生信任，已保存的工作流照样过完整的运行确认。
   "chat.permission.workflow.saved.badge": "已保存的工作流",
   "chat.permission.workflow.saved.scope.project": "project",
   "chat.permission.workflow.saved.args": "实参",
-  // 保存确认窗：覆盖与新建是两句不同的问句，不是同一句话加个标记。
   "chat.permission.workflow.save.title": "把这个工作流保存到项目里？",
   "chat.permission.workflow.save.overwriteTitle": "覆盖已保存的同名工作流？",
   "chat.permission.workflow.save.overwriteHint":
@@ -7753,8 +7151,6 @@ const zhCN: Record<string, string> = {
   "chat.cuaPermission.openScreenRecording": "打开屏幕录制设置",
   "chat.cuaPermission.opening": "正在打开...",
   "chat.cuaPermission.openFailed": "无法打开 CUA 权限引导：{error}",
-
-  // 用户问答
   "chat.elicitation.title": "需要确认",
   "chat.elicitation.keyboardHint": "使用 Tab / 上下键选择，回车或空格选中",
   "chat.elicitation.customAnswer": "自定义回答",
@@ -7792,8 +7188,6 @@ const zhCN: Record<string, string> = {
   "chat.permission.fileChange.addMany": "创建 {count} 个文件",
   "chat.permission.fileChange.updateMany": "编辑 {count} 个文件",
   "chat.permission.fileChange.mixedMany": "更新 {count} 个文件",
-
-  // 模式
   "mode.default": "默认",
   "mode.plan": "计划",
   "mode.acceptEdits": "接受编辑",
@@ -7841,8 +7235,6 @@ const zhCN: Record<string, string> = {
   "planTool.panel.syncing": "正在同步计划…",
   "planTool.guidance.enterMode": "已开启 Plan Mode",
   "chat.permission.switchMode.placeholder": "实施计划",
-
-  // ZCode Agent
   "zcode.unavailable": "AI 代理不可用",
   "zcode.initFailed": "启动 AI 代理失败",
   "zcode.error.TASK_OWNED_BY_OTHER_HOST": "该任务正在另一个已连接视图中运行。",
@@ -7882,15 +7274,11 @@ const zhCN: Record<string, string> = {
   "zcode.error.modelSuspiciousEmpty": "模型未返回任何内容。",
   "zcode.error.providerBusiness.2007": "上游服务暂时不可用，请稍后重试。",
   "zcode.error.providerBusiness.429": "请求过于频繁，请稍后重试。",
-
-  // 调试信息栏
   "debugInfo.taskId": "Task ID",
   "debugInfo.traceId": "Trace ID",
   "debugInfo.sessionId": "Session ID",
   "debugInfo.provider": "Provider",
   "debugInfo.copied": "已复制",
-
-  // 资源管理器
   "resourceManager.title": "资源管理器",
   "resourceManager.loading": "正在读取资源占用...",
   "resourceManager.unavailable": "资源管理器接口不可用",
@@ -7921,8 +7309,6 @@ const zhCN: Record<string, string> = {
   "resourceManager.sampling": "指标采集中",
   "resourceManager.column.process": "进程",
   "resourceManager.column.pid": "PID",
-
-  // 反馈
   "feedback.center.title": "问题上报",
   "feedback.center.description": "描述问题即可，提交后可查看处理进展。",
   "feedback.center.submitTitle": "提交反馈",
@@ -8228,7 +7614,6 @@ const zhCN: Record<string, string> = {
   "feedback.submission.logUploadPausedLabel": "已暂停日志上传",
   "feedback.submission.logUploadPausedDetail": "日志是定位问题的必需材料，请继续上传。",
   "feedback.submission.preparingUploadDetail": "准备上传",
-  // 表单通用
   "forms.labels.name": "名称",
   "forms.labels.description": "描述",
   "forms.labels.color": "颜色",
@@ -8246,16 +7631,12 @@ const zhCN: Record<string, string> = {
   "forms.validation.agentDescriptionHint": "简要描述子智能体的功能",
   "forms.validation.agentSystemPromptHint": "定义子智能体的行为和能力",
   "forms.validation.fileExists": "文件 {fileName} 已存在",
-
-  // ---- 自动化 / Automations ----
-  // Automations 同时包含定时任务和闲时任务，顶层入口不能误用其中一个子类型的名称。
   "workspace.openScheduledSettings": "自动化",
   "settings.automations.title": "自动化",
   "automations.breadcrumbLabel": "自动化路径",
   "settings.automations.betaBadge": "Beta",
   "automations.noWorkspace": "打开一个工作区以管理它的定时任务。",
   "automations.workspace.label": "项目",
-  // 页头只说明任务创建方式，避免把服务端滚动配额频次固化在全局空态文案中。
   "automations.description": "创建定时任务，或排队在闲时算力空闲时后台执行。",
   "automations.description.populated": "按计划运行任务，或在需要时随时执行。",
   "automations.refresh": "刷新",
@@ -8429,7 +7810,6 @@ const zhCN: Record<string, string> = {
   "automations.schedule.customMonthlyWeekday": "每 {interval} 个月的第一个周{day}，{time}",
   "automations.schedule.customYearly": "每 {interval} 年的 {month} 月 {day} 日，{time}",
   "automations.schedule.once": "一次性",
-  // 该值会填入“下次运行”模板；使用明确时间短语，避免拼成不通顺的“下次运行 即将”。
   "automations.time.soon": "1 分钟内",
   "automations.time.justNow": "刚刚",
   "automations.time.minutes": "{value} 分钟",
@@ -8514,7 +7894,6 @@ const zhCN: Record<string, string> = {
   "automations.runs.delete": "删除记录",
   "automations.runs.prevPage": "上一页",
   "automations.runs.nextPage": "下一页",
-  // CUA (Computer Use)
   "chat.cuaReadiness.toolsNotLoaded":
     "ZCode 电脑控制仍在准备中——工具尚未加载（已加载 {count} 个）。请先授予下方权限，Helper 就绪后工具会自动出现。",
   "chat.cuaReadiness.toolsPreparing":
@@ -8699,26 +8078,6 @@ const zhCN: Record<string, string> = {
   "chat.highspeed.statusTag": "HighSpeed",
   "chat.highspeed.cardExpiredFallback": "加速卡已到期，本轮后续内容将使用原模型继续生成",
   "chat.highspeed.requestFailedFallback": "加速服务暂不可用，本轮后续内容将使用原模型继续生成",
-  "globalNotice.highspeed.title": "本次加速已完成",
-  "globalNotice.highspeed.summary": "输出 {tokens} tokens · 用时 {duration} 秒",
-  "globalNotice.highspeed.tagline": "分享 Highspeed 加速时刻",
-  "globalNotice.highspeed.sidebarTagline": "分享你的加速时刻",
-  "globalNotice.highspeed.share": "分享",
-  "globalNotice.highspeed.view": "查看",
-  "globalNotice.highspeed.imageCopied": "已复制加速统计图片",
-  "globalNotice.highspeed.imageCopyFailed": "复制图片失败，请重试",
-  "globalNotice.highspeed.textCopied": "已复制分享文案",
-  "globalNotice.highspeed.textCopyFailed": "复制分享文案失败，请重试",
-  "globalNotice.highspeed.copyImage": "复制图片",
-  "globalNotice.highspeed.badge": "ZCode & Coding Plan 专属权益",
-  "globalNotice.highspeed.standardTaskSpeed": "标准生成速度",
-  "globalNotice.highspeed.relativeTaskDuration": "相对生成耗时",
-  "globalNotice.highspeed.speedSummary": "HighSpeed · {duration}",
-  "globalNotice.highspeed.lessWaiting": "减少等待 {percent}%",
-  "globalNotice.highspeed.copySummary":
-    "我用 ZCode 高速卡节省了 {duration} 秒的时间，你也来试试吧。下载 ZCode https://zcode.z.ai",
-  "globalNotice.highspeed.imageSummary": "{tokens} tokens · 节省 {duration} 秒",
-  "globalNotice.highspeed.close": "关闭加速分享卡片",
   "remoteSync.title": "数据同步",
   "remoteSync.description": "同步本机配置到远端。",
   "remoteSync.rules.title": "同步规则",
@@ -8876,7 +8235,225 @@ const zhCN: Record<string, string> = {
   "voiceInput.error.upstream_timeout": "语音识别超时，请重试。",
   "voiceInput.error.audio_limit_exceeded": "已达到单次录音时长上限，已保留识别到的文字。",
   "voiceInput.error.failed": "语音识别失败，请重试。",
-  ...requestSecurityMessagesZhCN,
+
+
+  // 引导组件直接引用这些 key；缺失时会显示原始 key，并影响复用该文案的界面。
+
+
+
+
+  // 通用
+  // 扩展授权（docs/plugins/extension-host.md §17.7）。对话框正文是 spec 的原文。
+  // 从插件商店安装后、激活前的确认（§17.7）。
+
+  // 登录
+  // 切换链接使用目标区域语言，和当前界面语言相反：给目标区域用户看的入口。
+
+  // 应用头部
+  // workflow run 目录（任务页脚行 → 这一页 → 详情页）。状态词复用
+  // chat.toolCall.workflow.run.status.*，这里只有页面自己的结构文案。
+  //
+  // 页脚行刻意是「已结束的工作流」而不是「已完成」：这个桶里也有失败与取消的 run，
+  // 而恰恰是它们最值得回去看（可恢复的那些）。
+
+  // 目录浏览
+
+  // 更新按钮
+
+  // Workspace
+
+  // SSH 对话框
+
+  // 语言切换
+
+  // 文件树
+
+  // 终端
+  // 后台运行时（app-server）意外退出的会话横幅；0xE0000008 为系统内存不足。
+  // 软门禁（D4）：工作区 Hook 待审核时 composer 图标与浮层
+
+  // 任务列表
+  // 命令说明沿用 CLI 英文目录；任务菜单名称仍按界面语言展示。
+  // 该中文词条新增时误复制了英文值，导致预览面板在未选择编辑器时显示英文提示。
+
+  // 设置页
+  // 中文词条曾在批量文案调整中被误改为英文，导致中文设置页混入未翻译标签。
+  // 文案原因：「代理例外」含义模糊，沿用 Windows 系统代理的标准表述「不使用代理的地址」。
+  // 远程同步入口由独立文案演进，曾混用小写；并排展示时统一为 Skill/MCP/Plugin。
+  // Coding Plan 卡片直接使用这些 id，中文漏配会把 key 原样渲染到界面。
+  // skill 入口曾保留小写，与 MCP/Plugin 并排时不一致；统一技术名词首字母大写。
+  // 带扩展的插件（docs/plugins/plugin-publishing.md §4.3–4.4）。档位名与完全访问原文复用 extensions.grants.*。
+
+
+  // 对话
+  // 子代理 transcript 里折起来的引擎尾注。
+  // compact 队列项曾单独显示“立即执行”，与同一队列中的即时动作文案不一致。
+  // workflow 从 bash 拆出后 badge 有三类：
+  // 恰好一类时用该类文案，混合仍走 tooltipMixed——三类两两组合再各写一句只会堆出六条同义句。
+  // 唯一在跑的工作流直达详情页时，徽标如实说出落点。
+  // Workflows 分区：与 Terminals / Agents 并列的
+  // 第三类实时活动。行内的状态词与步数复用 chat.toolCall.workflow.* 那一组，不另造词汇。
+  // guard 比较的是 effectiveContextWindow，运行中 toast 不能继续描述成原始 contextWindow 过小。
+  // CUA 输入框常驻入口按钮
+  // kind 文案按行状态分相：「校验」只在 running 相成立（脚本早在确认弹窗前就被
+  // analyze 过），模型写脚本与等用户确认各有自己的说法。
+  // ── AmendWorkflow 行的修订词汇──
+  // 车道与药丸的文案。车道名是结构，作者原词原样显示。
+  // 分析拿不到名字时的兜底：站点 id（actor#3）是身份，不能当名字显示。并存多条才编号。
+  // 侧栏子代理行的计数：一枚药丸代表该子代理在阶段内的全部 ask；脚本药丸数读取。
+  // 展示词是「任务」：脚本里的 .ask() 是派给子代理的任务，
+  // 「问题」只留给 escalate（子代理向主代理提问），两者不能同用一个词。
+  // 药丸状态标记的 aria-label：状态永不只靠颜色或图形。
+  // ── 阶段名兜底──
+  // `unphased` 是合成阶段：它装的是首个 `phase()` 标记之前的 step，不是作者写下的名字。
+  // 无 `phase()` 标记的脚本的隐式唯一阶段：整个脚本就是一个阶段。
+  // ── 时间线──
+  // 门后名单末尾的那一行：被淘汰的子代理没有行，差额在这里说明。
+  // ── 工具卡表头 / 页脚──
+  // 种类词按实例状态说话；steps 读作「已排程的里结算了几个」——动态工作流没有静态总数。
+  // lineage：被修订替代的 run 与修订出来的 run。
+  // run 不在活投影里（八条上限淘汰 / 冷恢复无 journal 命中）的中性种类词：不冒充某个终态。
+  // 末段数产物（脚本经 artifact.* 交付给用户的产出），不是 report 条目——Results 区已撤走。
+  // ── 轮尾摘要──
+  // 种类词、状态词与计数复用上面的 run 卡词汇表；这里只有芯片与 chevron 的文案。
+  // ── 留白（docs/dynamic-workflow/presentation.md「Holes on the timeline」、transcript-and-notifications.md「The hole row's live state」）──
+  // FillWorkflowHole 行的种类词（与 CreateWorkflow / AmendWorkflow 同一张词表）。
+  // 通知行展开体。
+  // 侧板。
+  // 确认窗。
+  // 侧栏运行行。
+  // ── 完成卡──
+  // 种类词、状态词与产物文案复用既有词汇表；这里只有四格的标签与「拿不到」的无障碍名。
+  // 交付物行之后放不下的其余产物：`+N` 格的说明行；点开实例侧板看全部（title 复用 openRunDetails）。
+  // ── 侧栏阶段清单──
+  // ── 直接启动的来龙去脉：run 详情侧板的 provenance 节。
+  // 「配置」修订出来的 run 的来龙去脉块。
+  // ── 可复用工作流（docs/dynamic-workflow/launch.md）：SaveWorkflow / ListSavedWorkflows
+  // 的聊天卡。「覆盖」这个词由保存确认窗共用——同一次保存在两个面上必须同名，
+  // 照 run 卡复用 chat.toolCall.workflow.run.status.* 词汇表的同一条先例。
+  // ListModels 的目录卡。
+
+  // ── 已保存工作流的 GUI 中枢：自动化页「工作流」标签、
+  // 卡片、实参窗、详情页、运行历史。术语（run = 实例）。
+  // 中枢的产物条：详情页头部那条「最近产物」。
+  // 取的是**最近一次 completed run** 的产物，所以措辞不能读成"这个工作流的产物"。
+  // ── 观察类工具卡──
+  // 情势截面的词与读数（「Their cards」）。
+  // 词表与运行侧栏一致：子代理、阶段、运行中、已完成、等待槽位；年龄是裸时长 + 「前」。
+  // ── Workflow 通知行──
+  // 后台 workflow 通知走既有工具卡语法（ToolLayout 行），这里只有 kindLabel：终态三状态 +
+  // 升级三态（按 pendingQuestions 联查活翻转）。run 名 / 问题正文 / 结果都不需要新键——
+  // 结果面板复用 submit-result 惯例，问题/背景标题复用 escalate 的 question/context，
+  // 侧板入口复用 chat.toolCall.workflow.openRunDetails。
+  // run 级停滞通知：run 还在跑，只是没有进展。
+  // 主代理闲着、run 还欠着决定时的提醒：计数词复用 digest.question(s) / card.hole(s)。
+  // 通知行折叠头部的产物 chips 溢出计数（≤ 3 枚 chip + 「+N」）。
+  // ── 升级问答工具卡 ──
+  // escalate：子代理把阻塞问题升级给主代理，停驻等答案。asking 相可能持续很久，措辞要平静。
+  // ResolveWorkflowQuestion：主代理按 qid 作答。outcome 段既承载成功确认，也承载结构化拒绝。
+  // ── workflow run 详情页──
+  // stopped 的原因词，跟在状态词后。
+  // 状态词与原因词之后的第三个词：由 CLI 用
+  // `resumable` 状态位发过来，UI 绝不自行推导——它是「停止 ≠ 丢弃」在状态行上的那一半。
+  // 详情页状态头下的 lineage 行。
+  // 用量是观察面，没有上限：只报已花 token 与步数。
+  // 实例表撞界后卡与详情页各有的那一句：停的是每一步的**详情**，不是 run，
+  // 它上面那些计数已经把表外的实例算进来了（docs/dynamic-workflow/presentation.md）。
+  // 停止钮提示的第二行：在做决定的那一刻就说清楚——停下的运行可以恢复。
+  // Stop / Resume 被拒时状态头下的一句话。
+  // 「配置」弹层（docs/dynamic-workflow/presentation.md「The settings popover」）：改子代理模型与最大并发数，
+  // 应用即一次 GUI 修订（新 run 接着跑，旧 run 停下，已完成的步骤作缓存带过去）。
+  // 完成卡与 run 侧板上的「保存 / 再次运行」（docs/dynamic-workflow/transcript-and-notifications.md
+  // 「Saving the run, and running it again」）。两条路：交给 ZCode 提炼，或按原样直接写下去。
+  // 只改并发上限、而且运行正在跑：就地生效（docs/dynamic-workflow/concurrency.md）。
+  // 设置轮在转写里的那一行。
+  // resultPreview 本阶段恒缺席：产物只在 RunSettlement.artifact 里，不在事件也不在 journal。
+  // 所以完成态只能指路，绝不编造一个结果视图。
+  // Artifacts 区（用户面产物）：与上面那个「结果」
+  // **不是同一件事**——`result.title`（结果）是脚本的顶层返回值（给模型的），这一节（产物）
+  // 是脚本用 `artifact.*` 交付给**用户**的产出。两者在屏幕上必须可区分，措辞刻意不重叠。
+  // 折叠 aria-label。这一节**默认展开**（产物是交付物，紧贴图之下常开）。
+  // 六个 kind 词 = facade `artifact.*` 的六个成员。file/markdown 是内容产物（有字节与版本），
+  // 其余四个是 journal 投影出来的看板（没有字节）。
+  // 版本号。中文用「第 {n} 版」，英文用紧凑的 v{n}——两边各自读起来自然，不强行同形。
+  // 药丸尾槽里的紧凑版号（14px 的格子；长写在 tooltip 里）。
+  // 动作。「下载」（存到用户挑的位置）仍缺席；「作为文件打开」
+  // 落的是宿主 ~/.zcode/tmp 下的副本，不是用户挑的位置。
+  // 打开的是**工作区里的原文件**，不是这一版被钉住的字节（协议不给 renderer store 路径）。
+  // 卡上必须写明这件事，否则用户会以为自己在看历史版本。
+  // 远程工作区（SSH/WSL/Docker）拿不到本地文件路径，html 预览与「在工作区显示」都不可用。
+  // 元数据读完了但这个 id 不在清单里（run 的记录已被清理 / chip 指向一个不存在的产物）。
+  // 没有任何查看器认得这个类型时的兜底卡：只报事实（类型 / 大小），不假装能渲染。
+  // 看板 spec 解析不出来（老 CLI 写的形状 / 手工改坏的 journal 行）时的降级卡。
+  // 产物元数据整个读不到（老 CLI 没有 workflowRunArtifacts 查询）时，预置卡退回这句。
+  // 三句喂给预置渲染器的译文（PresetLabels）。渲染器自己不查 i18n。
+  // 待答问题区（升级问答）：actor 停驻在自己那次 ask 里等
+  // 主代理回话。只读——应答者是主代理，不是用户，所以文案不能读起来像在请用户作答。
+  // 被 8-run 上限淘汰后的措辞必须诚实：丢的是实时状态，run 本身与它的记录都还在。
+  // Transcript 的未启动态：actor 会话在首个 ask 派发时才创建，提前订阅只会失败。
+  // 措辞不能说「没有会话记录」——它只是还没开始，而且面板会自己接上。
+  // ── 脚本步骤（脚本 transcript）──
+  // 逐条引擎事件的标签（`workflowRunEventLines` 的词汇表）。run 侧板的事件日志区已撤走，
+  // 分区自己的表头与空/错文案随之删除；这一族**保留**——它是
+  // journal 事件的展示规则，回放导出桶（replay.ts）仍在静态数据上用它。
+  // amend-resume：第一笔工作区写入关闭了前驱缓存，此后的步骤全部实跑。
+  // report 与 log 都是 fire-and-forget，但 report 有 site 身份、进 journal，所以自成一类。
+  // 升级问答：两行都以 qid 打头（它们通常隔着几十行，qid 是唯一的关联键）。措辞与专用工具卡
+  // （chat.toolCall.workflow.escalate.* / resolveQuestion.*）对齐：日志行与卡面说同一件事。
+  // 自适应并发：被限流的 ask 与进程级并发闸门。
+  // 上一条是治理器在压共享桶；这一条是用户改了这次 run 自己的上限（就地生效，不另起一次运行）。
+  // 芯片上的数是一条界（min(共享 cap, 本 run 的 limit)），不是此刻在跑的个数；
+  // 旧词「并发数」读起来像实时读数，子代理少于它、或 run 已完成时都显得自相矛盾。
+  // 子代理模型：只在这次 run 被指定过模型时在场。
+  // 详情侧板摘要行的第一段——这一行本来就是「这条 run 的几个数」，模型是它的第一个词。
+  // `{model}` 是**解析过的模型名**（describeWorkflowSubagentModel），不是规范串：规范串里的
+  // providerId 可能是一个 UUID，它只住在 tooltip 里。
+  // 模型名 + 思考强度：确认窗与 tooltip 说整句，卡与侧板只取模型名。
+  // 三个面共用的 tooltip：一句解释 + 换行 + 规范串（规范串由代码接在后面，不进词条）。
+  // agent 工具块缺少 fallback 文案时会把内部 i18n id 直接渲染到界面。
+  // 错误
+
+  // Start Plan 单桶额度提醒
+
+  // 权限请求
+  // 会话免确认：只活在本次会话，重启后再问。
+  // ── 修订──
+  // 修订的确认窗只对别的会话的 run 出现：问句换词，多一行 lineage（前驱还在跑时再多一句）。
+  // 不导入预览、不放脚本 diff。
+  // 并发上限：模型只在用户要求时才写
+  // 这个字段，所以这一行说的是用户自己提的条件。单位是「同时在跑的子代理」，不是请求数。
+  // 子代理模型：模型只在用户开口要求时才写 `subagent_model`，
+  // 所以这一行也是用户自己提的条件。只说子代理——主代理无论如何都留在会话模型上。
+  // `{model}` 是解析过的模型名（必要时带思考强度），不是规范串；规范串在这一行的 tooltip 里。
+  // 脚本给某些子代理点名了模型时（docs/dynamic-workflow/launch.md「Models the script names」）：那些
+  // 名字不列（作者模型的选择），这一句只改口「默认」——它不再替每一个子代理说话。
+  // 确认窗里可调的两句（docs/dynamic-workflow/presentation.md「The confirmation window」）：句中的值
+  // 就是控件，所以句子被拆成控件前后的两截；改过的那一行句尾多一截「· 原为 X ↺」。
+  // 改过设置后前两个选项换描述（docs/dynamic-workflow/launch.md「The options」）：会话免确认只管
+  // 「以后不再问」，调整只随这一次应答走。
+  // ── 可复用工作流（docs/dynamic-workflow/launch.md）──
+  // saved 来源徽标（运行确认窗）：只说明脚本来自哪个文件、带了什么实参。
+  // 它不表达任何信任——保存不产生信任，已保存的工作流照样过完整的运行确认。
+  // 保存确认窗：覆盖与新建是两句不同的问句，不是同一句话加个标记。
+
+  // 用户问答
+
+  // 模式
+
+  // ZCode Agent
+
+  // 调试信息栏
+
+  // 资源管理器
+
+  // 反馈
+  // 表单通用
+
+  // ---- 自动化 / Automations ----
+  // Automations 同时包含定时任务和闲时任务，顶层入口不能误用其中一个子类型的名称。
+  // 页头只说明任务创建方式，避免把服务端滚动配额频次固化在全局空态文案中。
+  // 该值会填入“下次运行”模板；使用明确时间短语，避免拼成不通顺的“下次运行 即将”。
+  // CUA (Computer Use)
 };
 
 export default zhCN;

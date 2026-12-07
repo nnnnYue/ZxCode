@@ -5,24 +5,21 @@ import {
   TID_V4_TURN_NAVIGATOR_ITEM,
   TID_V4_TURN_NAVIGATOR_TOOLTIP,
   testId,
-} from "@zcode/shared/test-ids";
+} from "@zcode/shared";
 import { cn } from "@/components/lib/utils.js";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card.js";
 import { useZCodeIntl } from "@/i18n/IntlProvider.js";
 import {
-  createConversationTurnNavigatorItemsSelector,
-  type ConversationTurnNavigatorItem,
+  buildConversationTurnNavigatorItems,
   resolveConversationTurnNavigatorActiveUnitIndex,
   resolveConversationTurnNavigatorBarVisualState,
   resolveConversationTurnNavigatorVisualFocusItemIndex,
   type ConversationTurnNavigatorVirtualItem,
 } from "@/v4/conversationTurnNavigatorHelpers.js";
-import type { ConversationTurnRenderUnitsPartition } from "@/v4/conversationTurnRenderUnits.js";
+import type { ConversationTurnRenderUnit } from "@/v4/conversationTurnRenderUnits.js";
 
 export interface ConversationTurnNavigatorProps {
-  enabled?: boolean;
-  /** 按「历史 + 尾轮」分区的 render unit；历史段引用在流式帧之间不变。 */
-  renderUnits: ConversationTurnRenderUnitsPartition;
+  renderUnits: readonly ConversationTurnRenderUnit[];
   scrollOffsetPx: number;
   viewportHeightPx: number;
   virtualItems: readonly ConversationTurnNavigatorVirtualItem[];
@@ -49,7 +46,6 @@ function usePrefersReducedMotion() {
 }
 
 function ConversationTurnNavigatorImpl({
-  enabled = true,
   renderUnits,
   scrollOffsetPx,
   viewportHeightPx,
@@ -61,10 +57,9 @@ function ConversationTurnNavigatorImpl({
   const { intl } = useZCodeIntl();
   const prefersReducedMotion = usePrefersReducedMotion();
   const [interactionItemIndex, setInteractionItemIndex] = useState<number | undefined>(undefined);
-  const selectItems = useMemo(() => createConversationTurnNavigatorItemsSelector(), []);
   const items = useMemo(
     () =>
-      selectItems(renderUnits, {
+      buildConversationTurnNavigatorItems(renderUnits, {
         assistantEmptyPreview: intl.formatMessage({
           id: "chat.turnNavigator.emptyAssistant",
         }),
@@ -75,7 +70,7 @@ function ConversationTurnNavigatorImpl({
           id: "chat.turnNavigator.userFallback",
         }),
       }),
-    [intl, renderUnits, selectItems],
+    [intl, renderUnits],
   );
 
   const activeUnitIndex = useMemo(
@@ -113,7 +108,6 @@ function ConversationTurnNavigatorImpl({
   const getRailScrollElement = useCallback(() => railScrollRef.current, []);
   const getRailItemKey = useCallback((index: number) => items[index]?.key ?? index, [items]);
   const railVirtualizer = useVirtualizer({
-    enabled,
     count: items.length,
     estimateSize: () => 10,
     getItemKey: getRailItemKey,
@@ -123,7 +117,7 @@ function ConversationTurnNavigatorImpl({
   const virtualRows = railVirtualizer.getVirtualItems();
 
   useEffect(() => {
-    if (!enabled || activeItemIndex < 0 || items.length < 2) return;
+    if (activeItemIndex < 0 || items.length < 2) return;
     railVirtualizer.scrollToIndex(activeItemIndex, { align: "auto" });
     const element = railScrollRef.current;
     if (!element) return;
@@ -134,7 +128,7 @@ function ConversationTurnNavigatorImpl({
       // 只同步 rail observer，确保活动项对应的可视窗口立即挂载。
       element.dispatchEvent(new Event("scroll"));
     });
-  }, [activeItemIndex, enabled, items.length, railVirtualizer]);
+  }, [activeItemIndex, items.length, railVirtualizer]);
 
   if (items.length < 2) {
     return null;
@@ -147,7 +141,7 @@ function ConversationTurnNavigatorImpl({
       data-testid={TID_V4_TURN_NAVIGATOR}
       data-item-count={items.length}
       data-rendered-item-count={virtualRows.length}
-      className="pointer-events-none invisible absolute inset-y-0 left-3 z-10 w-6 -translate-x-2 opacity-0 transition-[opacity,transform,visibility] duration-150 ease-out motion-reduce:transition-none @min-[800px]/conversation:visible @min-[800px]/conversation:translate-x-0 @min-[800px]/conversation:opacity-100"
+      className="pointer-events-none invisible absolute inset-y-0 left-3 z-10 w-6 -translate-x-2 opacity-0 transition-[opacity,transform,visibility] duration-150 ease-out motion-reduce:transition-none @min-[864px]/conversation:visible @min-[864px]/conversation:translate-x-0 @min-[864px]/conversation:opacity-100"
     >
       {/* 导航保留 12px 左侧间距；timeline 同步预留偏移，24px 命中区不截获正文行首操作。 */}
       <div
@@ -163,23 +157,94 @@ function ConversationTurnNavigatorImpl({
             const itemIndex = virtualRow.index;
             const item = items[itemIndex];
             if (!item) return null;
+            const active = itemIndex === activeItemIndex;
+            const visualState = resolveConversationTurnNavigatorBarVisualState({
+              itemIndex,
+              visualFocusItemIndex,
+            });
+            const showScrollActiveColor = visualFocusItemIndex === undefined && active;
             return (
-              <ConversationTurnNavigatorItemView
+              <div
                 key={item.key}
-                item={item}
-                itemIndex={itemIndex}
-                itemCount={items.length}
-                start={virtualRow.start}
-                active={itemIndex === activeItemIndex}
-                visualDistance={
-                  visualFocusItemIndex === undefined
-                    ? undefined
-                    : Math.min(3, Math.abs(itemIndex - visualFocusItemIndex))
-                }
-                prefersReducedMotion={prefersReducedMotion}
-                onInteractionChange={setInteractionItemIndex}
-                onJumpToQuery={onJumpToQuery}
-              />
+                className="absolute left-0 top-0 h-2.5 w-9"
+                style={{ transform: `translateY(${virtualRow.start}px)` }}
+              >
+                <HoverCard closeDelay={80} openDelay={120}>
+                  <HoverCardTrigger asChild>
+                    <button
+                      type="button"
+                      aria-current={active ? "location" : undefined}
+                      aria-label={intl.formatMessage(
+                        { id: "chat.turnNavigator.jumpToQuery" },
+                        { index: String(itemIndex + 1) },
+                      )}
+                      aria-posinset={itemIndex + 1}
+                      aria-setsize={items.length}
+                      data-testid={testId(TID_V4_TURN_NAVIGATOR_ITEM, item.key)}
+                      data-item-index={itemIndex}
+                      data-unit-index={item.unitIndex}
+                      data-turn-id={item.turnId}
+                      data-query-row-id={item.rowId}
+                      data-active={active ? "true" : "false"}
+                      data-running={item.isRunning ? "true" : "false"}
+                      data-visual-color-tone={visualState.colorTone}
+                      data-visual-scale={String(visualState.scaleX)}
+                      data-visual-tone={visualState.tone}
+                      onBlur={() => setInteractionItemIndex(undefined)}
+                      onClick={() =>
+                        onJumpToQuery(
+                          { unitIndex: item.unitIndex, rowId: item.rowId },
+                          prefersReducedMotion ? "auto" : "smooth",
+                        )
+                      }
+                      onFocus={() => setInteractionItemIndex(itemIndex)}
+                      onPointerEnter={() => setInteractionItemIndex(itemIndex)}
+                      onPointerLeave={() => setInteractionItemIndex(undefined)}
+                      className="flex h-2.5 w-9 items-center justify-start rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-input-border-focused focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    >
+                      <span
+                        className={cn(
+                          "block h-0.5 w-3 origin-left rounded-full transition-[height,opacity,transform,background-color] duration-150 ease-out motion-reduce:transition-none",
+                          visualState.colorTone === "focus" && "bg-foreground",
+                          visualState.colorTone === "muted" &&
+                            (showScrollActiveColor ? "bg-foreground" : "bg-foreground-subtlest"),
+                        )}
+                        style={{
+                          opacity: showScrollActiveColor
+                            ? 0.9
+                            : item.isRunning
+                              ? Math.max(visualState.opacity, 0.72)
+                              : visualState.opacity,
+                          transform: `scaleX(${visualState.scaleX})`,
+                        }}
+                      />
+                    </button>
+                  </HoverCardTrigger>
+                  <HoverCardContent
+                    align="start"
+                    side="right"
+                    sideOffset={8}
+                    data-testid={testId(TID_V4_TURN_NAVIGATOR_TOOLTIP, item.key)}
+                    className="w-80 max-w-[calc(100vw-2rem)] border border-popover-border bg-popover p-3 text-popover-foreground shadow-lg"
+                  >
+                    <div className="space-y-2">
+                      <p className="line-clamp-2 whitespace-pre-line text-ui-base font-medium leading-5">
+                        {item.userPreview}
+                      </p>
+                      <p
+                        className={cn(
+                          "line-clamp-3 whitespace-pre-line text-ui-base leading-5",
+                          item.assistantPreviewKind === "text"
+                            ? "text-popover-foreground/80"
+                            : "text-foreground-subtle",
+                        )}
+                      >
+                        {item.assistantPreview}
+                      </p>
+                    </div>
+                  </HoverCardContent>
+                </HoverCard>
+              </div>
             );
           })}
         </div>
@@ -188,135 +253,7 @@ function ConversationTurnNavigatorImpl({
   );
 }
 
-// 父级每个 hover/stream 都执行全部 HoverCard；按条目实际视觉输入隔离，仍保留邻近山峰变化。
-const ConversationTurnNavigatorItemView = memo(function ConversationTurnNavigatorItemView({
-  item,
-  itemIndex,
-  itemCount,
-  start,
-  active,
-  visualDistance,
-  prefersReducedMotion,
-  onInteractionChange,
-  onJumpToQuery,
-}: {
-  item: ConversationTurnNavigatorItem;
-  itemIndex: number;
-  itemCount: number;
-  start: number;
-  active: boolean;
-  visualDistance: number | undefined;
-  prefersReducedMotion: boolean;
-  onInteractionChange: (index: number | undefined) => void;
-  onJumpToQuery: ConversationTurnNavigatorProps["onJumpToQuery"];
-}) {
-  const { intl } = useZCodeIntl();
-  const visualState = resolveConversationTurnNavigatorBarVisualState({
-    itemIndex: 0,
-    visualFocusItemIndex: visualDistance,
-  });
-  const showScrollActiveColor = visualDistance === undefined && active;
-  return (
-    <div
-      className="absolute left-0 top-0 h-2.5 w-6"
-      style={{ transform: `translateY(${start}px)` }}
-    >
-      <HoverCard closeDelay={80} openDelay={120}>
-        <HoverCardTrigger asChild>
-          <button
-            type="button"
-            aria-current={active ? "location" : undefined}
-            aria-label={intl.formatMessage(
-              { id: "chat.turnNavigator.jumpToQuery" },
-              { index: String(itemIndex + 1) },
-            )}
-            aria-posinset={itemIndex + 1}
-            aria-setsize={itemCount}
-            data-testid={testId(TID_V4_TURN_NAVIGATOR_ITEM, item.key)}
-            data-item-index={itemIndex}
-            data-unit-index={item.unitIndex}
-            data-turn-id={item.turnId}
-            data-query-row-id={item.rowId}
-            data-active={active ? "true" : "false"}
-            data-running={item.isRunning ? "true" : "false"}
-            data-visual-color-tone={visualState.colorTone}
-            data-visual-scale={String(visualState.scaleX)}
-            data-visual-tone={visualState.tone}
-            onBlur={() => onInteractionChange(undefined)}
-            onClick={() =>
-              onJumpToQuery(
-                { unitIndex: item.unitIndex, rowId: item.rowId },
-                prefersReducedMotion ? "auto" : "smooth",
-              )
-            }
-            onFocus={() => onInteractionChange(itemIndex)}
-            onPointerEnter={() => onInteractionChange(itemIndex)}
-            onPointerLeave={() => onInteractionChange(undefined)}
-            className="flex h-2.5 w-6 items-center justify-start rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-input-border-focused focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            {/* 横线固定左端向右伸长，避免居中缩放造成长短线错位；入场位移与缩放分层，命中区保持不动。 */}
-            <span className="zcode-turn-navigator-enter block" aria-hidden="true">
-              <span
-                className={cn(
-                  "block h-0.5 w-2 origin-left rounded-full transition-[height,opacity,transform,background-color] duration-150 ease-out motion-reduce:transition-none",
-                  visualState.colorTone === "focus" && "bg-foreground",
-                  visualState.colorTone === "muted" &&
-                    (showScrollActiveColor ? "bg-foreground" : "bg-foreground-subtlest"),
-                )}
-                style={{
-                  opacity: showScrollActiveColor
-                    ? 0.9
-                    : item.isRunning
-                      ? Math.max(visualState.opacity, 0.72)
-                      : visualState.opacity,
-                  // 基础线从 12px 缩为 8px 只改变闲置态；山峰按原 12px 比例换算，峰值仍为 24px。
-                  transform: `scaleX(${visualState.tone === "idle" ? 1 : Math.min(visualState.scaleX * 1.5, 3)})`,
-                }}
-              />
-            </span>
-          </button>
-        </HoverCardTrigger>
-        <HoverCardContent
-          align="start"
-          side="right"
-          sideOffset={8}
-          data-testid={testId(TID_V4_TURN_NAVIGATOR_TOOLTIP, item.key)}
-          className="w-80 max-w-[calc(100vw-2rem)] border border-popover-border bg-popover p-3 text-popover-foreground shadow-lg"
-        >
-          <div className="space-y-2">
-            <p className="line-clamp-2 whitespace-pre-line text-ui-base font-medium leading-5">
-              {item.userPreview}
-            </p>
-            <p
-              className={cn(
-                "line-clamp-3 whitespace-pre-line text-ui-base leading-5",
-                item.assistantPreviewKind === "text"
-                  ? "text-popover-foreground/80"
-                  : "text-foreground-subtle",
-              )}
-            >
-              {item.assistantPreview}
-            </p>
-          </div>
-        </HoverCardContent>
-      </HoverCard>
-    </div>
-  );
-});
-
-export const ConversationTurnNavigator = memo(ConversationTurnNavigatorImpl, (previous, next) => {
-  if (previous.enabled !== next.enabled) return false;
-  // CSS 隐藏时保留外壳的过渡，但不传播正文更新；恢复 enabled 会读取完整的最新 props。
-  if (next.enabled === false) return true;
-  return (
-    previous.renderUnits === next.renderUnits &&
-    previous.isHydratingDirectory === next.isHydratingDirectory &&
-    previous.onJumpToQuery === next.onJumpToQuery &&
-    previous.activeQueryRowId === next.activeQueryRowId &&
-    // 已有精确 query 锚点时，像素偏移不会改变目录显示。尚未挂载锚点时仍更新 unit fallback。
-    (next.activeQueryRowId !== undefined ||
-      (previous.scrollOffsetPx === next.scrollOffsetPx &&
-        previous.viewportHeightPx === next.viewportHeightPx &&
-        previous.virtualItems === next.virtualItems))
-  );
-});
+// 合并修复：上游 v3.18.0 把条目渲染拆成 ConversationTurnNavigatorItemView 并新增 enabled prop，
+// fork 保留内联渲染与既有 memo 导出；此前冲突解决误保留了上游的 ItemView 定义与
+// 引用 enabled 的自定义比较器（渲染体未采用、props 无该字段），按 fork HEAD 移除。
+export const ConversationTurnNavigator = memo(ConversationTurnNavigatorImpl);

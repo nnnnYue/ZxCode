@@ -113,58 +113,6 @@ const ptBR: Record<string, string> = {
   "preview.image.copyFailed":
     "Não foi possível copiar a imagem. Verifique o acesso à área de transferência e tente novamente.",
   "archives.nav": "Gerenciar arquivados",
-  "conversationShare.manage.nav": "Compartilhamentos",
-  "conversationShare.manage.loginTitle": "Entre para gerenciar seus compartilhamentos",
-  "conversationShare.manage.loginDescription":
-    "Entre com a conta que você usou para criar os compartilhamentos.",
-  "conversationShare.manage.login": "Entrar",
-  "conversationShare.manage.loading": "Carregando…",
-  "conversationShare.manage.loadFailed": "Não foi possível carregar seus compartilhamentos.",
-  "conversationShare.manage.retry": "Tentar novamente",
-  "conversationShare.manage.emptyTitle": "Nenhum compartilhamento ativo",
-  "conversationShare.manage.emptyDescription":
-    "As conversas que você compartilhar aparecerão aqui. Compartilhamentos expirados não são exibidos.",
-  "conversationShare.manage.statusActive": "Ativo",
-  "conversationShare.manage.statusRevoked": "Interrompido",
-  "conversationShare.manage.visibilityPrivate": "Somente eu",
-  "conversationShare.manage.visibilityLink": "Qualquer pessoa com o link",
-  "conversationShare.manage.importReadonly": "Somente visualização",
-  "conversationShare.manage.importImportable": "Importar e continuar",
-  "conversationShare.manage.remainingDay": "Resta 1 dia",
-  "conversationShare.manage.remainingDays": "Restam {count} dias",
-  "conversationShare.manage.remainingHour": "Resta 1 hora",
-  "conversationShare.manage.remainingHours": "Restam {count} horas",
-  "conversationShare.manage.remainingLessThanHour": "Resta menos de 1 hora",
-  "conversationShare.manage.createdAt": "Criado em {time}",
-  "conversationShare.manage.expiresAt": "Expira em {time}",
-  "conversationShare.manage.openConversation": "Ir para a conversa",
-  "conversationShare.manage.copyLink": "Copiar link",
-  "conversationShare.manage.copied": "Copiado",
-  "conversationShare.manage.open": "Abrir página do compartilhamento",
-  "conversationShare.manage.more": "Mais ações",
-  "conversationShare.manage.revoke": "Parar de compartilhar",
-  "conversationShare.manage.restore": "Retomar compartilhamento",
-  "conversationShare.manage.remove": "Excluir",
-  "conversationShare.manage.loadMore": "Carregar mais",
-  "conversationShare.manage.loadingMore": "Carregando…",
-  "conversationShare.manage.loadMoreFailed": "Não foi possível carregar mais. Tente novamente.",
-  "conversationShare.manage.cancel": "Cancelar",
-  "conversationShare.manage.revokeTitle": "Interromper este compartilhamento?",
-  "conversationShare.manage.revokeDescription":
-    "O link deixa de funcionar imediatamente. Você pode retomá-lo depois. Links de download em páginas já abertas expiram em pouco tempo; cópias importadas não são afetadas.",
-  "conversationShare.manage.revokeDescriptionNoArtifactAccess":
-    "O link deixa de funcionar imediatamente. Você pode retomá-lo depois. Cópias importadas não são afetadas.",
-  "conversationShare.manage.revokeDescriptionWithArtifactTtl":
-    "O link deixa de funcionar imediatamente. Você pode retomá-lo depois. Quem já abriu este compartilhamento ainda pode baixar os anexos por até {minutes} min; cópias importadas não são afetadas.",
-  "conversationShare.manage.removeTitle": "Excluir este compartilhamento?",
-  "conversationShare.manage.removeDescription":
-    "O link deixa de funcionar permanentemente e o conteúdo compartilhado é removido. Não é possível desfazer.",
-  "conversationShare.manage.removeDescriptionWithArtifactTtl":
-    "O link deixa de funcionar permanentemente e o conteúdo compartilhado é removido. Não é possível desfazer. Quem já abriu este compartilhamento ainda pode baixar os anexos por até {minutes} min.",
-  "conversationShare.manage.rowFailed": "A ação falhou. Tente novamente.",
-  "conversationShare.manage.rowRateLimited": "Muitas solicitações. Tente novamente mais tarde.",
-  "conversationShare.manage.rowRemovedNotice":
-    "Um compartilhamento não está mais disponível e foi removido da lista.",
   "archives.checking": "Verificando…",
   "archives.checkingProgress": "Verificando sessões: {completed}/{total}…",
   "archives.checkingDescription":
@@ -803,16 +751,6 @@ const ptBR: Record<string, string> = {
   "remote.phase.channel.ssh": "Conectando ao host SSH",
   "remote.phase.channel.wsl": "Iniciando e conectando à distribuição",
   "remote.phase.channel.docker": "Conectando ao contêiner",
-  "startPlan.recommendation.subagentDescription":
-    "Seu Plano Start tem cota disponível para {model}. Mudar o modelo deste subagente para o Plano Start?",
-  "startPlan.recommendation.preferenceSaveFailed":
-    "Não foi possível salvar “Não mostrar novamente”. Continuando com sua escolha para esta operação.",
-  "startPlan.recommendation.title": "Cota do Plano Start disponível",
-  "startPlan.recommendation.description":
-    "Seu Plano Start ainda tem cota para {model}. Deseja usá-la?",
-  "startPlan.recommendation.switch": "Mudar de plano",
-  "startPlan.recommendation.decline": "Agora não",
-  "startPlan.recommendation.dismiss": "Não mostrar novamente",
   "occupationOnboarding.stepMode": "Modo de interface",
   "occupationOnboarding.modeTitle": "Escolha seu modo de interface",
   "occupationOnboarding.modeDescription": "Como você gostaria que o ZCode mostrasse o trabalho?",
@@ -1050,65 +988,6 @@ const ptBR: Record<string, string> = {
   "bots.group.confirmNotReceived": "Verificado: não recebido",
   "bots.group.resend": "Reenviar resultado",
   "bots.group.provider.feishu": "Feishu",
-  "manualClaimPlan.banner.aria": "Plano de avaliação disponível para resgate",
-  "manualClaimPlan.banner.tag": "Oferta por tempo limitado",
-  "manualClaimPlan.banner.unit.tokens": "TOKENS",
-  "manualClaimPlan.banner.subtitle.daily": "Bônus diário de {model}",
-  "manualClaimPlan.banner.subtitle.oneTime": "Bônus único de {model}",
-  "manualClaimPlan.claim.ticket.benefit": "{model} {amount} {unit}",
-  "manualClaimPlan.claim.ticket.benefit.daily": "{model} {amount} {unit} por dia",
-  "manualClaimPlan.banner.period.daily": "Diário",
-  "manualClaimPlan.banner.period.oneTime": "Único",
-  "manualClaimPlan.banner.bonus": "bônus",
-  "manualClaimPlan.banner.close": "Fechar oferta",
-  "manualClaimPlan.banner.claim": "Resgatar",
-  "manualClaimPlan.banner.dismissConfirm.title": "Você perderá uma oportunidade de resgate",
-  "manualClaimPlan.banner.dismissConfirm.description":
-    "As oportunidades de resgate desta oferta são limitadas. Se você fechá-la, poderá perder esta oportunidade. Deseja resgatá-la agora?",
-  "manualClaimPlan.banner.dismissConfirm.claim": "Resgatar agora",
-  "manualClaimPlan.banner.dismissConfirm.close": "Fechar mesmo assim",
-  "manualClaimPlan.claim.success.title": "Agora você tem acesso ao {plan}",
-  "manualClaimPlan.claim.success.description": "O Plano Start está pronto para uso.",
-  "manualClaimPlan.claim.success.description.prefix": "",
-  "manualClaimPlan.claim.success.description.suffix": " está pronto para uso.",
-  "manualClaimPlan.claim.success.pending.description.prefix": "",
-  "manualClaimPlan.claim.success.pending.description.beforeTime": " estará disponível em ",
-  "manualClaimPlan.claim.success.pending.description.afterTime": ".",
-  "manualClaimPlan.claim.failure.title": "Falha no resgate",
-  "manualClaimPlan.claim.failure.notFound": "Este plano não existe.",
-  "manualClaimPlan.claim.failure.unavailable": "Esta oferta foi encerrada ou não está disponível.",
-  "manualClaimPlan.claim.failure.alreadyClaimed": "Você já resgatou este plano.",
-  "manualClaimPlan.claim.failure.ineligible":
-    "Sua conta ou versão do app não está qualificada para esta oferta.",
-  "manualClaimPlan.claim.failure.quotaExhausted": "A cota de resgates de hoje se esgotou.",
-  "manualClaimPlan.claim.failure.quotaExhausted.nextTime":
-    "A cota de resgates de hoje se esgotou. Volte na próxima oportunidade.",
-  "manualClaimPlan.claim.failure.quotaExhausted.tomorrow":
-    "A cota de resgates de hoje se esgotou. Tente novamente amanhã.",
-  "manualClaimPlan.claim.failure.invalidRequest":
-    "Solicitação de resgate inválida. Atualize e tente novamente.",
-  "manualClaimPlan.claim.failure.loginRequired": "Entre antes de resgatar este plano.",
-  "manualClaimPlan.claim.failure.generic": "Falha no resgate. Tente novamente mais tarde.",
-  "manualClaimPlan.claim.startUsingUnavailable":
-    "O Plano Start ainda não está pronto. Suas configurações de modelo não foram alteradas; atualize e tente novamente mais tarde.",
-  "manualClaimPlan.claim.dialog.confirm": "Começar a usar",
-  "manualClaimPlan.claim.dialog.modelSettings": "Ver plano",
-  "manualClaimPlan.claim.dialog.acknowledge": "Entendi",
-  "manualClaimPlan.claim.dialog.startsAt": "Início",
-  "manualClaimPlan.claim.dialog.endsAt": "Válido até",
-  "manualClaimPlan.claim.dialog.replay": "Repetir animação do cupom",
-  "manualClaimPlan.claim.share.label": "Copiar e compartilhar",
-  "manualClaimPlan.claim.share.close": "Fechar compartilhamento",
-  "manualClaimPlan.claim.share.getImage": "Obter imagem",
-  "manualClaimPlan.claim.share.saveImage": "Salvar imagem",
-  "manualClaimPlan.claim.share.copyImage": "Copiar imagem",
-  "manualClaimPlan.claim.share.copyText": "Copiar texto",
-  "manualClaimPlan.claim.share.copyTextSucceeded": "Texto copiado",
-  "manualClaimPlan.claim.share.copyImageSucceeded": "Imagem copiada",
-  "manualClaimPlan.claim.share.actionFailed": "Falha ao compartilhar. Tente novamente.",
-  "manualClaimPlan.claim.share.twitterText":
-    "Resgatei {subtitle} no ZCode. Baixe e instale o ZCode para resgatar o seu. https://zcode.z.ai",
-  "manualClaimPlan.claim.share.twitterTextLabel": "Texto da publicação no Twitter/X",
   "common.loading": "Carregando...",
   "common.listSeparator": ", ",
   "common.generating": "Gerando...",
@@ -1126,354 +1005,7 @@ const ptBR: Record<string, string> = {
   "common.saveChanges": "Salvar alterações",
   "common.saving": "Salvando...",
   "common.delete": "Excluir",
-  "conversationShare.popover.title": "Compartilhar conversa",
-  "conversationShare.range.label": "Conteúdo compartilhado",
-  "conversationShare.range.all": "Todos os turnos concluídos · {count}",
-  "conversationShare.range.selected": "{count} selecionados",
-  "conversationShare.range.exceeded": "{count} linhas acima do limite",
-  "conversationShare.range.locate": "Localizar conversa",
-  "conversationShare.range.adjust": "Ajustar",
-  "conversationShare.range.confirm": "Confirmar",
-  "conversationShare.trigger": "Compartilhar",
-  "conversationShare.artifact.notIncluded": "Este artefato não foi incluído",
-  "conversationShare.artifact.sourceUnavailable": "Origem indisponível",
-  "conversationShare.artifact.unsupported": "Não compatível com este compartilhamento",
-  "conversationShare.artifact.limitExceeded": "Limite de tamanho do compartilhamento excedido",
-  "conversationShare.artifact.dashboardUnavailable": "Painel indisponível",
-  "conversationShare.artifact.dashboardInvalid": "Não foi possível exibir o painel",
-  "conversationShare.artifact.openDownload": "Abrir / baixar",
-  "conversationShare.artifact.openFile": "Abrir arquivo",
-  "conversationShare.artifact.resourceUnavailable": "Recurso indisponível",
-  "conversationShare.artifact.previewFailed": "Falha na pré-visualização; tente abrir o arquivo",
-  "conversationShare.artifact.loading": "Carregando…",
-  "conversationShare.workflowUnavailable": "Snapshot do fluxo de trabalho indisponível",
-  "conversationShare.workflowPartial":
-    "Alguns dados do fluxo de trabalho não estão disponíveis neste snapshot",
-  "conversationShare.capturedSnapshot": "Snapshot no momento do compartilhamento",
-  "conversationShare.readonly.computerUse": "Computer Use",
-  "conversationShare.readonly.explore": "Explorar",
-  "conversationShare.readonly.execute": "Executar",
-  "conversationShare.readonly.changes": "Alterações",
-  "conversationShare.readonly.artifactPreview": "Baixar arquivo",
   "conversation.row.unreadable": "Esta mensagem requer uma versão mais recente do ZCode",
-  "conversationShare.readonly.unsupportedRows":
-    "Parte do conteúdo requer uma versão mais recente do ZCode",
-  "conversationShare.workflowSnapshot":
-    "Snapshot no momento da execução da ferramenta; não é atualizado em tempo real",
-  "conversationShare.shareTitle": "Título do compartilhamento",
-  "conversationShare.permissionLabel": "Acesso",
-  "conversationShare.permission.private": "Somente eu",
-  "conversationShare.permission.linkViewer": "Link: somente visualização",
-  "conversationShare.permission.linkViewerSummary": "Link: somente visualização",
-  "conversationShare.permission.linkEditor": "Link: importar e continuar",
-  "conversationShare.permission.linkEditorSummary": "Link: importar e continuar",
-  "conversationShare.permission.privateSummary": "Somente eu",
-  "conversationShare.ttlLabel": "Expira após",
-  "conversationShare.ttl.hour": "1 hora",
-  "conversationShare.ttl.hours": "{count} horas",
-  "conversationShare.ttl.day": "1 dia",
-  "conversationShare.ttl.days": "{count} dias",
-  "conversationShare.error.shareRevoked": "Este compartilhamento foi revogado. Gere um novo link.",
-  "conversationShare.openLink": "Abrir página de compartilhamento",
-  "conversationShare.result.title": "Compartilhamento criado",
-  "conversationShare.result.openInBrowser": "Ver no navegador",
-  "conversationShare.result.dismiss": "Fechar resultado do compartilhamento",
-  "conversationShare.generatingLink": "Gerando link de compartilhamento",
-  "conversationShare.copyLink": "Copiar link",
-  "conversationShare.copySucceeded": "Link de compartilhamento copiado",
-  "conversationShare.publishSucceeded": "Link de compartilhamento criado",
-  "conversationShare.publishSucceededWithSkips":
-    "Link criado; parte do conteúdo não está totalmente incluída",
-  "conversationShare.copyFailed": "Não foi possível copiar o link de compartilhamento",
-  "conversationShare.error.serviceUnavailable":
-    "O serviço de compartilhamento está temporariamente indisponível. Tente novamente mais tarde.",
-  "conversationShare.error.safetyCheckRejected":
-    "O conteúdo não passou na verificação de segurança. Ajuste a conversa ou os arquivos selecionados.",
-  "conversationShare.error.safetyCheckUnavailable":
-    "O serviço de verificação de segurança está indisponível. Tente novamente mais tarde.",
-  "conversationShare.error.preparationNotFound":
-    "A preparação do compartilhamento não está mais disponível. Gere um novo link.",
-  "conversationShare.error.preparationExpired":
-    "A preparação do compartilhamento expirou. Gere um novo link.",
-  "conversationShare.import.notAllowed":
-    "Este compartilhamento é somente para visualização. Peça ao autor para permitir a importação.",
-  "conversationShare.import.unsupportedVersion":
-    "Este formato de compartilhamento não é compatível. Atualize o ZCode.",
-  "conversationShare.issue.ruleLabel": "Regra de validação",
-  "conversationShare.issue.pathLabel": "Caminho do campo",
-  "conversationShare.issue.fieldLabel": "Campo",
-  "conversationShare.issue.rowLabel": "Linha do conteúdo (a partir de 1)",
-  "conversationShare.issue.rowKindLabel": "Tipo de conteúdo",
-  "conversationShare.publishFailed":
-    "Não foi possível gerar o link de compartilhamento. Tente novamente.",
-  "conversationShare.error.authenticationRequired":
-    "Entre no ZCode antes de compartilhar. Se você já entrou, entre novamente e tente outra vez.",
-  "conversationShare.error.featureDisabled":
-    "O compartilhamento está indisponível no momento. Tente novamente mais tarde.",
-  "conversationShare.error.artifactNotAllowed":
-    "Um tipo de arquivo pré-visualizado não é compatível com o compartilhamento. Desmarque essa conversa e tente novamente.",
-  "conversationShare.error.limitExceeded":
-    "A conversa selecionada ou seus arquivos excedem o limite de compartilhamento. Selecione menos conversas.",
-  "conversationShare.error.rateLimited":
-    "Muitas tentativas de compartilhamento. Aguarde um momento e tente novamente.",
-  "conversationShare.error.rateLimitedWait":
-    "Muitas tentativas de compartilhamento. Tente novamente em {seconds} segundos.",
-  "conversationShare.error.invalidContractHttp":
-    "O serviço de compartilhamento retornou HTTP {status}. Tente novamente e, se o problema persistir, forneça os detalhes do erro.",
-  "conversationShare.error.invalidContract":
-    "O ZCode não conseguiu ler a resposta do serviço de compartilhamento, então o compartilhamento não foi concluído. Tente novamente mais tarde. Se o erro persistir, copie o ID da solicitação em Detalhes do erro e entre em contato com o suporte.",
-  "conversationShare.issue.clientRequestIdLabel": "ID da solicitação do cliente",
-  "conversationShare.issue.codeLabel": "Código do erro",
-  "conversationShare.error.network":
-    "A conexão de compartilhamento foi interrompida ou expirou. Verifique sua rede e tente novamente.",
-  "conversationShare.error.safetyCheckTimeout":
-    "A verificação de segurança do compartilhamento demorou demais. Tente novamente mais tarde.",
-  "conversationShare.error.invalidSelection":
-    "A conversa selecionada foi alterada. Reabra o painel de compartilhamento e selecione-a novamente.",
-  "conversationShare.error.invalidConversation":
-    "A conversa selecionada não pode ser publicada. Desmarque os turnos mais recentes e tente novamente. Se o erro persistir, copie o ID da solicitação nos detalhes do erro e informe o problema.",
-  "conversationShare.error.runningTurn":
-    "Um turno selecionado ainda está em execução. Desmarque-o e aguarde sua conclusão antes de compartilhar.",
-  "conversationShare.error.streamingRow":
-    "Uma resposta selecionada ainda está sendo gerada. Aguarde a conclusão do turno antes de compartilhar.",
-  "conversationShare.error.activeToolCall":
-    "Uma chamada de ferramenta selecionada ainda está ativa. Aguarde sua conclusão antes de compartilhar.",
-  "conversationShare.error.activeSubagent":
-    "Uma subtarefa selecionada ainda está em execução. Aguarde sua conclusão antes de compartilhar.",
-  "conversationShare.error.inputAttachment":
-    "Não foi possível compartilhar um anexo de entrada do usuário. Verifique se ele ainda existe e tente novamente.",
-  "conversationShare.error.inlineToolImage":
-    "Um turno selecionado contém uma imagem de ferramenta incorporada não compatível. Desmarque esse turno e tente novamente.",
-  "conversationShare.error.unsupportedTimeline":
-    "Um turno selecionado contém um registro de ramificação ou restauração não compatível. Desmarque esse turno e tente novamente.",
-  "conversationShare.error.unsafeUrl":
-    "O conteúdo selecionado contém uma URL de arquivo local ou incorporada. Remova-a antes de compartilhar.",
-  "conversationShare.error.missingProductTurn":
-    "A conversa selecionada está incompleta. Reabra o painel de compartilhamento e selecione o turno novamente.",
-  "conversationShare.error.artifactTypeNotAllowed":
-    "Um tipo de arquivo pré-visualizado não é permitido para compartilhamento. Desmarque o turno correspondente e tente novamente.",
-  "conversationShare.error.artifactExtensionMissing":
-    "Um arquivo pré-visualizado não tem uma extensão válida. Verifique o arquivo e tente novamente.",
-  "conversationShare.error.artifactOutsideWorkspace":
-    "Um arquivo pré-visualizado está fora do espaço de trabalho atual. Gere-o novamente ou mova-o e tente outra vez.",
-  "conversationShare.error.artifactChanged":
-    "Um arquivo pré-visualizado foi alterado antes do compartilhamento. Gere novamente o arquivo de pré-visualização e tente outra vez.",
-  "conversationShare.error.artifactReadFailed":
-    "Não foi possível ler um arquivo pré-visualizado. Verifique se ele ainda existe e está acessível e tente novamente.",
-  "conversationShare.error.artifactSizeLimit":
-    "Um arquivo excede o limite de tamanho por arquivo. Desmarque esse turno ou use um arquivo menor e tente novamente.",
-  "conversationShare.error.artifactManifest":
-    "O manifesto dos arquivos de pré-visualização está incompleto. Gere o arquivo novamente e atualize o painel de compartilhamento.",
-  "conversationShare.error.payloadLimit":
-    "A conversa ou os arquivos selecionados excedem o limite de compartilhamento. Selecione menos itens e tente novamente.",
-  "conversationShare.error.disclosureRequired":
-    "Revise e confirme o conteúdo compartilhado antes de criar o link.",
-  "conversationShare.error.uploadFailed":
-    "O upload está incompleto ou o estado do compartilhamento mudou. Tente novamente.",
-  "conversationShare.error.connectionUnavailable":
-    "A conexão com o desktop não está pronta. Reabra o painel de compartilhamento e tente novamente.",
-  "conversationShare.error.noShareableContent":
-    "A seleção atual não tem conteúdo compartilhável. Selecione outros turnos.",
-  "conversationShare.error.summary":
-    "Falha no compartilhamento: {count} problema(s) encontrado(s). Veja os detalhes no painel de compartilhamento.",
-  "conversationShare.issue.artifactTypeNotAllowed":
-    "Turno {turnOrdinal}: {artifactDisplayName} ({artifactType}) não pode ser compartilhado e será ignorado. Tipos compatíveis: {allowedFormats}.",
-  "conversationShare.issue.artifactExtensionMissing":
-    "Turno {turnOrdinal}: o arquivo de pré-visualização não tem uma extensão válida. Verifique o nome do arquivo e tente novamente.",
-  "conversationShare.issue.artifactOutsideWorkspace":
-    "Turno {turnOrdinal}: o arquivo de pré-visualização está fora do espaço de trabalho atual. Mova-o ou gere-o novamente e tente outra vez.",
-  "conversationShare.issue.artifactChanged":
-    "Turno {turnOrdinal}: {artifactDisplayName} foi alterado durante a leitura. Gere o arquivo novamente e tente outra vez.",
-  "conversationShare.issue.contentUnavailable":
-    "Parte do conteúdo do fluxo de trabalho é compartilhada como resumo. Veja as observações de disponibilidade no compartilhamento.",
-  "conversationShare.issue.artifactReadFailed":
-    "Turno {turnOrdinal}: não foi possível ler {artifactDisplayName}. Verifique se ele ainda existe e está acessível.",
-  "conversationShare.issue.inputAttachment":
-    "O turno {turnOrdinal} contém um anexo de entrada do usuário, que não é compatível com esta versão. Desmarque este turno.",
-  "conversationShare.issue.inputAttachmentUnavailable":
-    "O turno {turnOrdinal} contém um anexo de entrada do usuário que não existe mais ou não pode ser lido.",
-  "conversationShare.issue.inlineToolImage":
-    "O turno {turnOrdinal} contém uma imagem de ferramenta incorporada que não pode ser incluída em um compartilhamento público.",
-  "conversationShare.issue.runningTurn":
-    "O turno {turnOrdinal} ainda está em execução. Aguarde sua conclusão ou desmarque-o.",
-  "conversationShare.issue.streamingRow":
-    "O turno {turnOrdinal} ainda está sendo gerado. Aguarde sua conclusão ou desmarque-o.",
-  "conversationShare.issue.activeToolCall":
-    "O turno {turnOrdinal} tem uma chamada de ferramenta não concluída. Desmarque este turno.",
-  "conversationShare.issue.activeSubagent":
-    "O turno {turnOrdinal} tem uma subtarefa em execução. Aguarde sua conclusão ou desmarque-o.",
-  "conversationShare.issue.unsupportedTimeline":
-    "O turno {turnOrdinal} contém um registro da linha do tempo que não pode ser incluído em um compartilhamento público.",
-  "conversationShare.issue.noShareableContent":
-    "A seleção atual não tem conteúdo compartilhável. Selecione outros turnos.",
-  "conversationShare.issue.unsafeUrl":
-    "O turno {turnOrdinal} contém um endereço de arquivo local ou incorporado, o que não é compatível. Remova-o e tente novamente.",
-  "conversationShare.issue.missingProductTurn":
-    "Falta a identificação completa de um turno na seleção. Selecione a conversa novamente.",
-  "conversationShare.issue.invalidSelection":
-    "Os turnos selecionados foram alterados. Volte à seleção e escolha-os novamente.",
-  "conversationShare.issue.invalidConversation":
-    "A conversa selecionada está incompleta. Desmarque o(s) turno(s) afetado(s) e tente novamente.",
-  "conversationShare.issue.staleConversation":
-    "A conversa foi alterada durante a preparação do compartilhamento. Volte à seleção e tente novamente.",
-  "conversationShare.issue.rowsLimit":
-    "A conversa tem {actual} linhas, acima do limite de {limit}. Reduza os turnos selecionados.",
-  "conversationShare.issue.artifactCountLimit":
-    "A conversa tem {actual} artefatos, acima do limite de {limit}. Reduza os turnos selecionados.",
-  "conversationShare.issue.artifactSizeLimit":
-    "{artifactDisplayName} tem {actual}, acima do limite por arquivo de {limit}. Desmarque o turno ou gere novamente um arquivo menor.",
-  "conversationShare.issue.artifactTotalSizeLimit":
-    "Os artefatos somam {actual}, acima do limite de {limit}. Reduza os artefatos ou desmarque o(s) turno(s) afetado(s).",
-  "conversationShare.issue.payloadSizeLimit":
-    "A solicitação de compartilhamento tem {actual}, acima do limite de {limit}. Reduza os turnos ou artefatos selecionados.",
-  "conversationShare.issue.artifactManifest":
-    "O manifesto de artefatos de pré-visualização está duplicado ou incompleto. Gere os arquivos novamente e atualize o painel de compartilhamento.",
-  "conversationShare.issue.uploadIncomplete":
-    "A confirmação de upload de {artifactDisplayName} não corresponde ao arquivo. Verifique se ele não foi alterado e tente novamente.",
-  "conversationShare.issue.invalidServiceResponse":
-    "O serviço de compartilhamento retornou uma resposta ilegível. Tente novamente mais tarde.",
-  "conversationShare.issue.unknown":
-    "Falha ao compartilhar; não foi possível determinar a causa. Tente novamente e, se o problema persistir, forneça os detalhes do erro.",
-  "conversationShare.issue.unsupportedContent":
-    "Parte do conteúdo do turno {turnOrdinal} está em um formato não suportado pelo serviço de compartilhamento. Atualize o ZCode ou desmarque o turno e compartilhe novamente.",
-  "conversationShare.issue.artifactTypeRejected":
-    "{artifactDisplayName} ({artifactType}) no turno {turnOrdinal} não pode ser compartilhado. Desmarque o turno e tente novamente.",
-  "conversationShare.issue.artifactFormatMismatch":
-    "A extensão de {artifactDisplayName} no turno {turnOrdinal} não corresponde ao formato real. Corrija a extensão ou exporte o arquivo novamente, ou desmarque o turno.",
-  "conversationShare.issue.artifactDimensionsExceeded":
-    "{artifactDisplayName} no turno {turnOrdinal} é grande demais (máximo de 8192 pixels por lado). Redimensione e tente novamente, ou desmarque o turno.",
-  "conversationShare.issue.artifactCorrupted":
-    "{artifactDisplayName} no turno {turnOrdinal} está danificado ou incompleto. Exporte-o novamente e tente outra vez, ou desmarque o turno.",
-  "conversationShare.issue.artifactEncodingInvalid":
-    "{artifactDisplayName} no turno {turnOrdinal} não está codificado em UTF-8. Converta-o e tente novamente, ou desmarque o turno.",
-  "conversationShare.issue.artifactUploadRejected":
-    "Não é possível fazer upload de {artifactDisplayName} no turno {turnOrdinal}. Desmarque o turno e tente novamente. Se ainda falhar, copie o ID da solicitação nos detalhes do erro e informe-o.",
-  "conversationShare.issue.artifactUploadMissing":
-    "O upload de {artifactDisplayName} não foi concluído. Tente novamente.",
-  "conversationShare.issue.artifactUploadMissingAny":
-    "O upload de alguns arquivos não foi concluído. Tente novamente.",
-  "conversationShare.issue.contentBlocksLimit":
-    "A seleção contém {actual} blocos de conteúdo, acima do limite de {limit}. Selecione menos turnos.",
-  "conversationShare.issue.preparationStale":
-    "Esta tentativa de compartilhamento não é mais válida. Gere o link novamente.",
-  "conversationShare.issue.conversationSafetyRejected":
-    "O texto da conversa não passou na verificação de segurança. Selecione menos turnos ou ajuste a seleção e tente novamente.",
-  "conversationShare.issue.artifactSafetyRejected":
-    "{artifactDisplayName} no turno {turnOrdinal} não passou na verificação de segurança. Desmarque o turno ou remova o arquivo e tente novamente.",
-  "conversationShare.issue.details": "Detalhes do erro",
-  "conversationShare.issue.requestIdLabel": "ID da solicitação no servidor",
-  "conversationShare.issue.requestId": "ID da solicitação no servidor: {requestId}",
-  "conversationShare.issue.requestIdMissing": "Nenhum ID de solicitação foi recebido do servidor.",
-  "conversationShare.issue.copyRequestId": "Copiar ID da solicitação",
-  "conversationShare.issue.deselectTurn": "Desmarcar este turno",
-  "conversationShare.issue.retryPreflight": "Verificar novamente",
-  "conversationShare.issue.more": "Mais {count} problema(s) não exibido(s).",
-  "conversationShare.warning.banner":
-    "Parte do conteúdo não está totalmente incluída no compartilhamento",
-  "conversationShare.warning.details": "Ver detalhes",
-  "conversationShare.warning.popoverTitle": "Conteúdo não incluído por completo",
-  "conversationShare.warning.groupFiles": "Arquivos não enviados",
-  "conversationShare.warning.groupDegraded": "Exibido de forma simplificada",
-  "conversationShare.warning.artifactSkipped":
-    "Turno {turnOrdinal}: não foi possível ler {artifactDisplayName}, então ele foi ignorado. Se ele deveria ter sido compartilhado, gere o arquivo novamente e compartilhe outra vez.",
-  "conversationShare.warning.inputAttachmentSkipped":
-    "Turno {turnOrdinal}: o anexo de entrada não está incluído no compartilhamento; o texto do turno continua sendo compartilhado.",
-  "conversationShare.warning.inputAttachmentUnavailable":
-    "Turno {turnOrdinal}: {artifactDisplayName} não existe mais ou não pode ser lido e foi ignorado.",
-  "conversationShare.warning.artifactTypeSkipped":
-    "Turno {turnOrdinal}: {artifactDisplayName} ({artifactType}) não é suportado e foi ignorado. Tipos suportados: {allowedFormats}.",
-  "conversationShare.warning.artifactChangedSkipped":
-    "Turno {turnOrdinal}: {artifactDisplayName} foi alterado antes do compartilhamento e foi ignorado.",
-  "conversationShare.warning.toolPresentationUnavailable":
-    "Turno {turnOrdinal}: {actual} resultado(s) de ferramentas, como diffs de arquivos ou saída de terminal, aparecem apenas como texto na página compartilhada.",
-  "conversationShare.warning.toolPresentationLimit":
-    "{actual} resultado(s) de ferramentas excedem o limite de exibição ({limit} blocos de conteúdo) e aparecem apenas como texto na página compartilhada.",
-  "conversationShare.partial.panelLabel": "Selecione as conversas para compartilhar",
-  "conversationShare.partial.empty": "Não há conversas concluídas para compartilhar",
-  "conversationShare.preflight.reviewIssues": "Revisar problemas de compartilhamento",
-  "conversationShare.preflight.reviewSkipped": "Parte do conteúdo ficará incompleta · Detalhes",
-  "conversationShare.preflight.reviewDeferred":
-    "Alguns arquivos precisam de verificação · Detalhes",
-  "conversationShare.partial.preflightChecking": "Verificando o conteúdo do compartilhamento…",
-  "conversationShare.partial.preflightUnavailable":
-    "Não foi possível verificar este compartilhamento. Siga as instruções abaixo.",
-  "conversationShare.partial.preflightBlocked":
-    "Parte do conteúdo não pode ser compartilhada. Corrija primeiro os problemas abaixo.",
-  "conversationShare.partial.preflightDeferred":
-    "Alguns arquivos ainda não podem ser verificados. Eles serão verificados novamente na publicação.",
-  "conversationShare.publish.failedTitle": "Falha ao publicar o compartilhamento",
-  "conversationShare.publish.failedDescription":
-    "Revise o motivo da falha e os detalhes do erro abaixo.",
-  "conversationShare.publish.retry": "Tentar gerar novamente",
-  "conversationShare.publish.footerMeta": "Compartilhar {selected} turno(s) da conversa, {access}",
-  "conversationShare.publish.failedFooter":
-    "Sua seleção foi mantida. Revise o erro e tente novamente.",
-  "conversationShare.publish.failedFooterNeedsChange":
-    "Desmarque os turnos com problemas ou altere a seleção para gerar o link novamente.",
-  "conversationShare.partial.selectAll": "Selecionar tudo",
-  "conversationShare.partial.selectionCount": "{selected}/{total}",
-  "conversationShare.partial.cancel": "Cancelar",
-  "conversationShare.partial.confirm": "Criar link de compartilhamento",
-  "conversationShare.partial.publishing": "Gerando…",
-  "conversationShare.progress.collecting": "Coletando conversa e artefatos…",
-  "conversationShare.progress.uploading": "Fazendo upload dos artefatos…",
-  "conversationShare.progress.checking": "Confirmando a publicação…",
-  "conversationShare.progress.collectingFailed": "Falha ao coletar a conversa e os artefatos",
-  "conversationShare.progress.uploadingFailed": "Falha no upload dos artefatos",
-  "conversationShare.progress.checkingFailed": "Falha ao confirmar a publicação",
-  "conversationShare.phase.collecting": "Preparar conteúdo",
-  "conversationShare.phase.uploading": "Fazer upload dos artefatos",
-  "conversationShare.phase.checking": "Confirmar publicação",
-  "conversationShare.phase.collectingComplete": "Conversa e artefatos prontos",
-  "conversationShare.phase.uploadingComplete": "Upload dos artefatos concluído",
-  "conversationShare.phase.uploadingActive": "Enviando {completed} / {total}",
-  "conversationShare.phase.collectingPending": "Aguardando início",
-  "conversationShare.phase.uploadingPending": "Aguardando preparação",
-  "conversationShare.phase.checkingPending": "Aguardando upload",
-  "conversationShare.phase.failed": "Falhou",
-  "conversationShare.disclosure.description": "Sem verificações automáticas.",
-  "conversationShare.disclosure.checkbox": "Verifiquei: não há informações sensíveis.",
-  "conversationShare.disclosure.scope.trigger": "O que verificar",
-  "conversationShare.disclosure.scope.title": "Escopo da revisão",
-  "conversationShare.disclosure.scope.reviewLabel": "Revise estas áreas",
-  "conversationShare.disclosure.scope.conversation":
-    "Conteúdo da conversa: mensagens do usuário, respostas do assistente e títulos de tarefas",
-  "conversationShare.disclosure.scope.tools":
-    "Entradas e saídas de ferramentas: comandos, parâmetros e resultados",
-  "conversationShare.disclosure.scope.generated":
-    "Conteúdo gerado: código, arquivos e conteúdo de pré-visualização",
-  "conversationShare.disclosure.scope.sensitiveLabel": "Verifique com atenção",
-  "conversationShare.disclosure.scope.sensitive":
-    "Credenciais, tokens, senhas, chaves privadas, endereços internos e informações pessoais",
-  "conversationShare.disclosure.scope.note":
-    "O sistema não verifica nem oculta esse conteúdo automaticamente. Revise cada item antes de compartilhar.",
-  "conversationShare.import.source": "Importado do compartilhamento: {title}",
-  "conversationShare.import.dividerLabel": "Importado do compartilhamento",
-  "conversationShare.import.fallbackRemoteWorkspace":
-    "Importado do compartilhamento: {title}. O espaço de trabalho atual é remoto, o que ainda não é suportado pela importação, então a sessão foi criada no espaço de trabalho local {workspacePath}.",
-  "conversationShare.import.fallbackDefaultWorkspace":
-    "Importado do compartilhamento: {title}. Nenhum espaço de trabalho de destino estava disponível, então a sessão foi criada no espaço de trabalho padrão {workspacePath}.",
-  "conversationShare.import.downloading": "Baixando arquivos compartilhados: {completed}/{total}",
-  "conversationShare.import.installing": "Instalando arquivos compartilhados",
-  "conversationShare.import.committing": "Criando a conversa compartilhada",
-  "conversationShare.import.complete": "Importação do compartilhamento concluída",
-  "conversationShare.import.loginRequired":
-    "Este compartilhamento não pode ser importado anonimamente. Entre no ZCode e tente novamente",
-  "conversationShare.import.notFound":
-    "Compartilhamento não encontrado ou acesso negado. Verifique o link e sua conta.",
-  "conversationShare.import.expired":
-    "O compartilhamento expirou. Peça ao autor para criar um novo",
-  "conversationShare.import.revoked":
-    "Este compartilhamento foi revogado. Peça ao autor para compartilhar novamente",
-  "conversationShare.import.integrityFailed":
-    "Falha na verificação do compartilhamento. Peça ao autor para criar um novo link.",
-  "conversationShare.import.failed":
-    "Falha ao importar o compartilhamento. Tente novamente mais tarde; se o problema persistir, entre em contato com o suporte.",
-  "conversationShare.import.integrityFailedWithArtifact":
-    "Falha na verificação do arquivo compartilhado {artifactDisplayName}; a importação foi interrompida. Peça ao autor para criar um novo link.",
-  "conversationShare.import.failedWithArtifact":
-    "Falha ao baixar o arquivo compartilhado {artifactDisplayName}. Verifique sua conexão e tente novamente.",
-  "conversationShare.import.retry": "Tentar novamente",
   "settings.resourceGroup.item.one": "{count} item",
   "settings.resourceGroup.item.other": "{count} itens",
   "pluginCreator.add": "Adicionar",
@@ -2021,8 +1553,6 @@ const ptBR: Record<string, string> = {
   "login.singleLogin.switchToGlobal": "Mudar para Global",
   "login.singleLogin.switchToDomestic": "切换到中国",
   "login.singleLogin.waiting": "Aguardando autenticação no navegador...",
-  "login.oauth.activeProviderHint":
-    "Provedor ativo atual: {provider}. Entrar novamente substituirá a identidade atual.",
   "login.credentialStore.title": "O armazenamento de credenciais precisa ser recuperado",
   "login.credentialStore.description":
     "O arquivo de credenciais está corrompido. Você pode fazer backup dele e criar um armazenamento de credenciais vazio.",
@@ -2040,8 +1570,6 @@ const ptBR: Record<string, string> = {
   "login.oauth.noProviders":
     "Nenhum provedor de conta está disponível no momento. Tente novamente mais tarde.",
   "login.oauth.button": "Continuar com {provider}",
-  "login.oauth.button.zai": "Conectar ao Z.ai",
-  "login.oauth.button.bigmodel": "Conectar ao BigModel",
   "login.oauth.regionTag.zai": "Global",
   "login.oauth.regionTag.bigmodel": "CN",
   "login.oauth.waiting": "Aguardando autenticação do {provider}...",
@@ -4139,8 +3667,6 @@ const ptBR: Record<string, string> = {
   "settings.memory.workspaceMemory": "Memória do espaço de trabalho",
   "settings.memoryDescription":
     "Salve e reutilize contexto de longo prazo nos espaços de trabalho. Aplica-se a novas sessões e pode aumentar as solicitações ao modelo e os custos de tokens.",
-  "settings.memory.viewer.disabled":
-    "Ative a Memória do espaço de trabalho para ver as memórias salvas.",
   "settings.memory.viewer.remoteUnavailable":
     "Os detalhes da memória de dispositivos remotos ainda não estão disponíveis.",
   "settings.memory.viewer.localOnly":
@@ -6224,7 +5750,6 @@ const ptBR: Record<string, string> = {
   "settings.plugins.marketplacePlugins.install": "Instalar",
   "settings.plugins.marketplacePlugins.installed": "Instalado",
   "settings.plugins.marketplace.searchPlaceholder": "Pesquisar plugins, skills, MCPs...",
-  "settings.plugins.marketplace.recommendTitle": "Recomendados",
   "settings.plugins.marketplace.claudeCodePlugins": "Plugins do Claude Code",
   "settings.plugins.marketplace.catalogLoading": "Carregando plugins…",
   "settings.plugins.marketplace.sourceInfo.label": "Informações sobre as fontes da aba Descobrir",
@@ -9287,27 +8812,6 @@ const ptBR: Record<string, string> = {
     "O cartão Highspeed expirou. O restante deste turno continuará com o modelo original.",
   "chat.highspeed.requestFailedFallback":
     "O Highspeed está temporariamente indisponível. O restante deste turno continuará com o modelo original.",
-  "globalNotice.highspeed.title": "Execução Highspeed concluída",
-  "globalNotice.highspeed.summary": "{tokens} tokens de saída · {duration}s",
-  "globalNotice.highspeed.tagline": "Compartilhe um momento Highspeed",
-  "globalNotice.highspeed.sidebarTagline": "Compartilhe sua aceleração",
-  "globalNotice.highspeed.share": "Compartilhar",
-  "globalNotice.highspeed.view": "Ver",
-  "globalNotice.highspeed.imageCopied": "Estatísticas de aceleração copiadas",
-  "globalNotice.highspeed.imageCopyFailed": "Não foi possível copiar a imagem. Tente novamente.",
-  "globalNotice.highspeed.textCopied": "Texto de compartilhamento copiado",
-  "globalNotice.highspeed.textCopyFailed":
-    "Não foi possível copiar o texto de compartilhamento. Tente novamente.",
-  "globalNotice.highspeed.copyImage": "Copiar imagem",
-  "globalNotice.highspeed.badge": "Benefícios exclusivos ZCode & Coding Plan",
-  "globalNotice.highspeed.standardTaskSpeed": "Velocidade de geração padrão",
-  "globalNotice.highspeed.relativeTaskDuration": "Tempo de geração relativo",
-  "globalNotice.highspeed.speedSummary": "HighSpeed · {duration}",
-  "globalNotice.highspeed.lessWaiting": "{percent}% menos espera",
-  "globalNotice.highspeed.copySummary":
-    "Usei o cartão Highspeed do ZCode e economizei {duration}s. Experimente também. Baixe o ZCode https://zcode.z.ai",
-  "globalNotice.highspeed.imageSummary": "{tokens} tokens · {duration}s economizados",
-  "globalNotice.highspeed.close": "Fechar cartão de compartilhamento do Highspeed",
   "remoteSync.title": "Sincronização de dados",
   "remoteSync.description": "Sincronize a configuração local com dispositivos remotos.",
   "remoteSync.rules.title": "Regras de sincronização",
@@ -9496,6 +9000,6 @@ const ptBR: Record<string, string> = {
   "voiceInput.error.audio_limit_exceeded":
     "A gravação atingiu a duração máxima. O texto reconhecido foi mantido.",
   "voiceInput.error.failed": "Falha no reconhecimento de fala. Tente novamente.",
-};
 
+};
 export default ptBR;

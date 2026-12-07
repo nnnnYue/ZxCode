@@ -352,7 +352,7 @@ describe("prompt attachment provider content order", () => {
 
     it("counts pages of an uploaded PDF on its materialized path", async () => {
       const dataUrl = `data:application/pdf;base64,${pdfBytes.toString("base64")}`;
-      const artifactUri = "zcode-artifact://pdf-page-count-upload/attachment-1";
+      const artifactUri = "zxcode-artifact://pdf-page-count-upload/attachment-1";
       const derivedPath = "/tmp/zcode-pdf-cache/pdf-page-count-upload.pdf";
       const writeToolResultArtifact = vi.fn(async () => ({
         bytes: dataUrl.length,
@@ -394,7 +394,7 @@ describe("prompt attachment provider content order", () => {
     });
 
     it("counts pages of an artifact URI PDF through the same artifact without rewriting it", async () => {
-      const artifactUri = "zcode-artifact://pdf-page-count-existing/attachment-1";
+      const artifactUri = "zxcode-artifact://pdf-page-count-existing/attachment-1";
       const dataUrl = `data:application/pdf;base64,${pdfBytes.toString("base64")}`;
       const derivedPath = "/tmp/zcode-pdf-cache/pdf-page-count-existing.pdf";
       const writeToolResultArtifact = vi.fn();
@@ -435,7 +435,7 @@ describe("prompt attachment provider content order", () => {
 
     it("sends an uploaded PDF whole when its path cannot be materialized", async () => {
       const dataUrl = `data:application/pdf;base64,${pdfBytes.toString("base64")}`;
-      const artifactUri = "zcode-artifact://pdf-page-count-unmaterialized/attachment-1";
+      const artifactUri = "zxcode-artifact://pdf-page-count-unmaterialized/attachment-1";
       const writeToolResultArtifact = vi.fn(async () => ({
         bytes: dataUrl.length,
         contentType: "text/plain",

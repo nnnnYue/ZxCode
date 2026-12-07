@@ -4,12 +4,13 @@ import { SortableProjects } from "@/project-sidebar/SortableProjects.js";
 export { ArchiveManagement } from "@/project-sidebar/ArchiveManagement.js";
 export { useWebRemoteControlRendererActions } from "@/project-sidebar/useWebRemoteControlRendererActions.js";
 export { ProjectManagement } from "@/project-sidebar/ProjectManagement.js";
-import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ScrollFadeViewport } from "@/components/ui/scroll-fade-viewport.js";
 import { TID_SIDEBAR } from "@zcode/shared/test-ids";
 import { remoteHostIdFromWorkspaceIdentity } from "@/project-sidebar/contract.js";
 import type {
   ProjectSidebarProps,
+  SidebarFileTreeTarget,
   VirtualProject,
   Locale,
   Theme,
@@ -49,19 +50,22 @@ import {
   runProjectAction as action,
 } from "@/project-sidebar/ProjectSidebarNode.js";
 import { ProjectCreation } from "@/project-sidebar/ProjectCreation.js";
+import { ProjectRestoreGuide } from "@/project-sidebar/ProjectRestoreGuide.js";
+import { useProjectRestoreGuide } from "@/project-sidebar/useProjectRestoreGuide.js";
 import { ProjectEditor } from "@/project-sidebar/ProjectEditor.js";
+import { ManagedWorktreesDialog } from "@/project-sidebar/ManagedWorktreesDialog.js";
+import { useManagedWorktreeService } from "@/project-sidebar/useManagedWorktrees.js";
 import { RemoteProjectPicker } from "@/project-sidebar/RemoteProjectPicker.js";
 import { ProjectSections } from "@/project-sidebar/ProjectSections.js";
 import { ProjectSidebarListHeader } from "@/project-sidebar/ProjectSidebarListHeader.js";
 import { ProjectSidebarNavigation } from "@/project-sidebar/ProjectSidebarNavigation.js";
 import { HomeOnlyWorkspaceRows } from "@/project-sidebar/HomeOnlyWorkspaceRows.js";
 import { WorkspaceSidebarFooter } from "@/WorkspaceSidebarFooter.js";
-import { SidebarBottomActivity } from "@/sidebar-activity/SidebarBottomActivity.js";
+import { WorkspaceFileTree } from "@/workspace-file-tree/WorkspaceFileTree.js";
 import { useZCodeIntl } from "@/i18n/IntlProvider.js";
 import { useTabStoreApi } from "@/store/TabStoreProvider.js";
 import { useZCodeSessionStore } from "@/store/zcodeSessionStore.js";
 import { useZCodeStore } from "@/store/StoreProvider.js";
-import { useCodingPlanUpgradeDialog } from "@/settings/CodingPlanUpgradeDialogProvider.js";
 export { attachRemoteProjectWorkspace } from "@/project-sidebar/remote-navigation.js";
 export { useRemoteWorkspaceConnectionGate } from "@/project-sidebar/useRemoteWorkspaceConnectionGate.js";
 export { resolveEntryProject } from "@/project-sidebar/view.js";
@@ -103,7 +107,6 @@ export const ProjectSidebar = memo(function ProjectSidebar(props: ProjectSidebar
   const { intl, localePreference, setLocalePreference } = useZCodeIntl();
   const tabStore = useTabStoreApi();
   const setTheme = useZCodeStore((state) => state.setTheme);
-  const { openCodingPlanUpgrade } = useCodingPlanUpgradeDialog();
   const { view, setView } = preferences;
   const sidebarRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -184,6 +187,12 @@ export const ProjectSidebar = memo(function ProjectSidebar(props: ProjectSidebar
   const [groupedSticky, setGroupedSticky] = useState<HTMLDivElement | null>(null);
   const [editor, setEditor] = useState<{ project: VirtualProject | null } | null>(null);
   const [creating, setCreating] = useState(false);
+  const [worktreeProject, setWorktreeProject] = useState<VirtualProject | null>(null);
+  const managedWorktreeService = useManagedWorktreeService();
+  // 入口条件：桌面、非手机远控壳、Host 提供服务；是否 Git 仓库交给弹窗空状态表达。
+  const canManageWorktrees = Boolean(
+    managedWorktreeService && props.isDesktop && !props.isWebRemoteControl,
+  );
   // 当前任务只影响远端“创建项目”的默认设备；分组继承在点击时读，
   // 避免本地会话/草稿切换让全部项目的菜单与 Tooltip 重渲染。
   const hasActiveRemoteTask = useZCodeSessionStore((state) =>
@@ -193,7 +202,26 @@ export const ProjectSidebar = memo(function ProjectSidebar(props: ProjectSidebar
     ),
   );
   const [remotePicker, setRemotePicker] = useState<RemoteProjectHost | null>(null);
-  const { openFiles, openTaskFiles } = useProjectFileTree(props, directory, remoteService);
+  // 文件树覆盖面板（换骨架 Phase 3c 接线缺口，2026-11-11 bug 3b 修复）：「查看文件」此前
+  // 落 props.onOpenFileManager?.()——全仓无提供方，纯静默 no-op；且 WorkspaceFileTree 组件
+  // 换骨架后无渲染点。恢复旧骨架范式：侧栏内覆盖面板，shell 命令式请求（fileTreeOpenRequest，
+  // markdown 目录链接/Git reveal）与本地查看文件共用；外部显式提供 onOpenFileManager 时优先。
+  const [fileTreeTarget, setFileTreeTarget] = useState<SidebarFileTreeTarget | null>(null);
+  const [isFileTreeOpen, setIsFileTreeOpen] = useState(false);
+  const openFileManager = useCallback((target: SidebarFileTreeTarget) => {
+    setFileTreeTarget(target);
+    setIsFileTreeOpen(true);
+  }, []);
+  // 开合回传 shell：文件树覆盖侧栏时顶部 New Task 按钮仍可用（isSidebarFileTreeOpen）。
+  useEffect(() => {
+    props.onFileTreeOpenChange?.(isFileTreeOpen);
+    return () => props.onFileTreeOpenChange?.(false);
+  }, [isFileTreeOpen, props.onFileTreeOpenChange]);
+  const { openFiles, openTaskFiles } = useProjectFileTree(
+    { ...props, onOpenFileManager: props.onOpenFileManager ?? openFileManager },
+    directory,
+    remoteService,
+  );
   const remoteControlEnabled = useWebRemoteControlFeatureEnabled();
   const mobileStatus = useWebRemoteControlStatus({
     enabled: Boolean(props.isDesktop && remoteControlEnabled),
@@ -249,6 +277,15 @@ export const ProjectSidebar = memo(function ProjectSidebar(props: ProjectSidebar
     });
   };
   const projects = preferences.sort(selectSortedProjects(tree));
+  // 项目恢复引导：本机未删项目为 0 且存在未归类任务目录时的一次性卡片（specs/project-restore-guide.md）。
+  // 一键全量恢复（2026-11-10 拍板）：点击卡片即确认，成功后写标记并刷新树。
+  const restoreGuide = useProjectRestoreGuide({
+    service,
+    loading,
+    error,
+    localProjectsEmpty: !projects.some((project) => project.hostId === "local" && !project.deleted),
+    onRestored: () => void refresh().catch(() => undefined),
+  });
   const expandableProjects = projects.filter(
     (project) => availability.get(projectKey(project))?.online !== false,
   );
@@ -290,6 +327,7 @@ export const ProjectSidebar = memo(function ProjectSidebar(props: ProjectSidebar
       onEdit={setEditor}
       onViewFiles={openFiles}
       remoteActions={remoteSync.actions}
+      onOpenWorktrees={canManageWorktrees ? setWorktreeProject : undefined}
     />
   );
   const openSettings = useCallback(() => {
@@ -300,13 +338,6 @@ export const ProjectSidebar = memo(function ProjectSidebar(props: ProjectSidebar
     [setLocalePreference],
   );
   const changeTheme = useCallback((value: string) => setTheme(value as Theme), [setTheme]);
-  const upgrade = useCallback<
-    NonNullable<Parameters<typeof WorkspaceSidebarFooter>[0]["onUpgradeClick"]>
-  >(
-    (providerId, funnelContext) => openCodingPlanUpgrade({ providerId, funnelContext }),
-    [openCodingPlanUpgrade],
-  );
-  const banner = useMemo(() => <SidebarBottomActivity />, []);
   // 手机远控 home-only 没有 base attachment，也就没有项目契约；改用 relay 层工作区列表与重连入口。
   const homeOnlySwitcher = service ? undefined : props.webRemoteControlWorkspaceSwitcher;
   return (
@@ -376,6 +407,15 @@ export const ProjectSidebar = memo(function ProjectSidebar(props: ProjectSidebar
                               preferences.setAllExpanded(expandableProjects, !hasExpandedProjects)
                             }
                           />
+                          {restoreGuide.visible ? (
+                            <ProjectRestoreGuide
+                              count={restoreGuide.count}
+                              restoring={restoreGuide.restoring}
+                              error={restoreGuide.restoreError}
+                              onRestore={() => void restoreGuide.restore()}
+                              onDismiss={() => void restoreGuide.dismiss().catch(() => undefined)}
+                            />
+                          ) : null}
                         </>
                       ) : view === "grouped" ? (
                         <>
@@ -432,19 +472,45 @@ export const ProjectSidebar = memo(function ProjectSidebar(props: ProjectSidebar
                 onLocaleChange={changeLocale}
                 onThemeChange={changeTheme}
                 onSettingsButtonClick={openSettings}
-                onUsageClick={openSettings}
-                onUpgradeClick={upgrade}
-                onLogin={props.onLogin}
-                onLogout={props.onLogout}
-                user={props.user}
                 workspacePath={props.workspacePath}
                 // 项目侧栏不再从 tab 反推身份；远控入口必须沿用当前 attachment 的精确 scope。
                 workspaceIdentity={props.workspaceIdentity}
                 workspaceRemoteSessionId={props.workspaceRemoteSessionId}
                 isDesktop={props.isDesktop}
-                banner={banner}
               />
             </div>
+            {fileTreeTarget ? (
+              <div
+                className={`absolute inset-0 z-10 bg-sidebar transition-transform duration-200 ease-out ${
+                  isFileTreeOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
+                }`}
+                aria-hidden={!isFileTreeOpen}
+              >
+                <WorkspaceFileTree
+                  workspacePath={fileTreeTarget.workspacePath}
+                  workspaceName={fileTreeTarget.workspaceName}
+                  workspaceIdentity={fileTreeTarget.workspaceIdentity}
+                  workspaceRemoteSessionId={fileTreeTarget.workspaceRemoteSessionId}
+                  revealPath={fileTreeTarget.revealPath}
+                  temporaryExternalDirectory={fileTreeTarget.temporaryExternalDirectory}
+                  canOpenLocalFileManager={props.isDesktop}
+                  activePreviewPath={props.activePreviewPath}
+                  onClose={() => setIsFileTreeOpen(false)}
+                  onOpenBrowserUrl={props.isDesktop ? props.onOpenBrowserUrl : undefined}
+                  onOpenPreview={(source) => {
+                    // 文件树可以查看非当前 workspace 的文件：预览 source 携带 workspace 作用域，
+                    // PreviewPane 才能用正确 host 读取远程文件；同时不切换当前 workspace，
+                    // 避免「Add to chat」丢给错误的 composer。
+                    props.onOpenCodeViewer?.({
+                      ...source,
+                      workspacePath: fileTreeTarget.workspacePath,
+                      workspaceIdentity: fileTreeTarget.workspaceIdentity,
+                      workspaceRemoteSessionId: fileTreeTarget.workspaceRemoteSessionId,
+                    });
+                  }}
+                />
+              </div>
+            ) : null}
           </div>
           {creating && service && remoteService ? (
             <ProjectCreation
@@ -488,6 +554,15 @@ export const ProjectSidebar = memo(function ProjectSidebar(props: ProjectSidebar
               onClose={() => setEditor(null)}
               onSaved={refresh}
               onDeleted={refresh}
+            />
+          ) : null}
+          {worktreeProject && managedWorktreeService ? (
+            <ManagedWorktreesDialog
+              key={projectKey(worktreeProject)}
+              project={worktreeProject}
+              service={managedWorktreeService}
+              onClose={() => setWorktreeProject(null)}
+              onOpenTask={onSelectTask}
             />
           ) : null}
           {remoteSync.dialog}

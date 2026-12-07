@@ -266,10 +266,24 @@ export const TID_SSH_CANCEL_BUTTON = "ssh-cancel-button";
 // Sidebar
 /** 侧边栏容器 */
 export const TID_SIDEBAR = "sidebar";
+/** 侧边栏打开工作区按钮 */
+export const TID_WORKSPACE_OPEN_BUTTON = "workspace-open-button";
+/** 侧边栏工作区列表 */
+export const TID_WORKSPACE_LIST = "workspace-list";
+/** 侧边栏工作区条目（动态后缀为 workspacePath） */
+export const TID_WORKSPACE_ITEM = "workspace-item";
+/** 侧边栏关闭工作区按钮（动态后缀为 workspacePath） */
+export const TID_WORKSPACE_CLOSE = "workspace-close";
 /** 项目视图里的对话二级分区 */
 export const TID_CONVERSATION_SECTION = "conversation-section";
 /** 项目视图里的项目二级分区 */
 export const TID_PROJECT_SECTION = "project-section";
+/** 对话分区新建任务按钮 */
+export const TID_CONVERSATION_NEW_TASK = "conversation-new-task";
+/** 项目分区添加菜单按钮 */
+export const TID_PROJECT_ADD = "project-add";
+/** 侧边栏头像菜单剩余额度子菜单入口 */
+export const TID_SIDEBAR_USAGE_REMAINING_TRIGGER = "sidebar-usage-remaining-trigger";
 /** 项目分区新建项目按钮 */
 export const TID_VIRTUAL_PROJECT_ADD = "virtual-project-add";
 /** 任务分区新建任务按钮（全局新建，cwd 为默认执行目录） */
@@ -621,6 +635,8 @@ export const TID_WORKSPACE_MORE_BUTTON = "workspace-more-button";
 export const TID_WORKSPACE_HELP_MENU_TRIGGER = "workspace-help-menu-trigger";
 /** 问号帮助菜单里的「资源管理器」项（仅桌面端） */
 export const TID_WORKSPACE_HELP_MENU_RESOURCE_MANAGER = "workspace-help-menu-resource-manager";
+/** 侧边栏打开工作区文件树按钮（动态后缀为 workspacePath） */
+export const TID_WORKSPACE_FILE_TREE_BUTTON = "workspace-file-tree-button";
 /** 工作区文件树面板 */
 export const TID_WORKSPACE_FILE_TREE_PANEL = "workspace-file-tree-panel";
 /** 工作区文件树刷新按钮 */
@@ -828,6 +844,12 @@ export const TID_V4_SPLIT_CLOSE = "v4-split-close";
 export const TID_V4_SPLIT_DIVIDER = "v4-split-divider";
 /** v4 pane header 的 workspace 徽标（跨 workspace pane 显示归属） */
 export const TID_V4_PANE_WORKSPACE_BADGE = "v4-pane-workspace-badge";
+/** 侧栏会话项上下文菜单「在分屏打开」（仅桌面 shell，收尾） */
+export const TID_V4_TASK_OPEN_IN_SPLIT = "v4-task-open-in-split";
+/** v4 时间线空态占位 */
+export const TID_V4_TIMELINE_EMPTY = "v4-timeline-empty";
+/** v4 composer 当前会话后台任务入口 */
+export const TID_V4_COMPOSER_BACKGROUND_WORK_TRIGGER = "v4-composer-background-work-trigger";
 /** v4 时间线「加载更早」按钮（游标分页；窗口首行未到全序首行时出现） */
 export const TID_V4_TIMELINE_LOAD_OLDER = "v4-timeline-load-older";
 /** v4 对话轮次全局导航 rail（宽屏 2+ 可导航 turn 时出现） */
@@ -859,20 +881,7 @@ export const TID_AUTOMATIONS_STATUS_FILTER = "automations-status-filter";
 export const TID_AUTOMATION_CREATE_MENU = "automation-create-menu";
 export const TID_AUTOMATION_CREATE_MANUALLY = "automation-create-manually";
 export const TID_AUTOMATION_CARD = "automation-card";
-// 闲时任务（off-peak，独立面）
-export const TID_OFFPEAK_CREATE_BUTTON = "offpeak-create-button";
-export const TID_OFFPEAK_CARD = "offpeak-card";
-/** 闲时卡片脚注：绑定会话标题（会话内创建）。 */
-export const TID_OFFPEAK_CARD_SESSION = "offpeak-card-session";
-export const TID_OFFPEAK_CARD_MENU = "offpeak-card-menu";
-export const TID_OFFPEAK_EDIT_VIEW = "offpeak-edit-view";
-export const TID_OFFPEAK_EDIT_SUBMIT = "offpeak-edit-submit";
-export const TID_OFFPEAK_FORM_TITLE = "offpeak-form-title";
-export const TID_OFFPEAK_FORM_INSTRUCTIONS = "offpeak-form-instructions";
-export const TID_OFFPEAK_ACTION_PAUSE = "offpeak-action-pause";
-export const TID_OFFPEAK_ACTION_CONTINUE = "offpeak-action-continue";
-export const TID_OFFPEAK_ACTION_DELETE = "offpeak-action-delete";
-export const TID_OFFPEAK_TAB = "offpeak-tab";
+// fork：TID_OFFPEAK_* 随 off-peak 激活域剔除，不引入。
 export const TID_AUTOMATION_CARD_MENU = "automation-card-menu";
 export const TID_AUTOMATION_ACTION_TOGGLE = "automation-action-toggle";
 export const TID_AUTOMATION_ACTION_DELETE = "automation-action-delete";

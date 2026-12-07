@@ -1,4 +1,3 @@
-import { useSourceServerDisplayNames } from "@/hooks/useSourceServerDisplayNames.js";
 import {
   createContext,
   useCallback,
@@ -35,10 +34,14 @@ import { useProjectDisplayOrderSync } from "@/project-sidebar/useProjectDisplayO
 // 进程，各自独立基线互不影响。
 const unreadBaseline: UnreadAtBaseline = new Map();
 
+// fork 适配：deviceNames 原来自 source-server 显示名注册表（useSourceServerDisplayNames，
+// 剔除域）。remoteProjectService 是空目录桩、无远端设备，恒给空注册表保持消费方形状。
+const EMPTY_DEVICE_NAMES: ReadonlyMap<string, string> = new Map();
+
 function useDirectoryState(isDesktop: boolean) {
   const result = useProjectTree(isDesktop);
-  // 手机有项目目录不代表拥有 Source 管理权限；名称注册表仅在桌面订阅，手机沿用 Host 目录标签。
-  const deviceNames = useSourceServerDisplayNames(isDesktop);
+  void isDesktop;
+  const deviceNames = EMPTY_DEVICE_NAMES;
   const groups = useTaskGroups(result.factTree);
   const sortedProjects = useMemo(
     () => selectSortedProjects(result.factTree),

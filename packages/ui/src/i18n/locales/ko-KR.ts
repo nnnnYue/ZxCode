@@ -35,7 +35,6 @@ const koKR: Record<string, string> = {
   "chat.capsule.goal.verifying": "검증 중",
   "chat.capsule.goal.paused": "일시 중지됨",
   "chat.capsule.goal.notSatisfied": "미달성",
-
   "plugin.discovery.installAndEnable": "설치 후 현재 작업 공간에서 활성화",
   "plugin.discovery.enableInWorkspace": "현재 작업 공간에서 활성화",
   "plugin.discovery.workspaceInstall":
@@ -511,16 +510,6 @@ const koKR: Record<string, string> = {
   "remote.phase.channel.ssh": "SSH 호스트에 연결 중",
   "remote.phase.channel.wsl": "배포판을 시작하고 연결하는 중",
   "remote.phase.channel.docker": "컨테이너에 연결 중",
-  "startPlan.recommendation.subagentDescription":
-    "Start Plan에 {model}에 사용할 수 있는 할당량이 있습니다. 이 하위 에이전트의 모델을 Start Plan으로 전환하시겠습니까?",
-  "startPlan.recommendation.preferenceSaveFailed":
-    "“다시 묻지 않기”를 저장할 수 없습니다. 이번 작업은 선택한 대로 계속합니다.",
-  "startPlan.recommendation.title": "Start Plan 할당량 사용 가능",
-  "startPlan.recommendation.description":
-    "Start Plan에 아직 {model} 할당량이 남아 있습니다. 사용하시겠습니까?",
-  "startPlan.recommendation.switch": "플랜 전환",
-  "startPlan.recommendation.decline": "나중에",
-  "startPlan.recommendation.dismiss": "다시 표시하지 않기",
   "occupationOnboarding.stepMode": "UI 모드",
   "occupationOnboarding.modeTitle": "UI 모드 선택",
   "occupationOnboarding.modeDescription": "ZCode가 작업을 어떻게 보여 주길 원하시나요?",
@@ -737,65 +726,6 @@ const koKR: Record<string, string> = {
   "bots.group.confirmNotReceived": "확인됨: 수신 안 됨",
   "bots.group.resend": "결과 다시 보내기",
   "bots.group.provider.feishu": "Feishu",
-  "manualClaimPlan.banner.aria": "받을 수 있는 체험 플랜",
-  "manualClaimPlan.banner.tag": "기간 한정 혜택",
-  "manualClaimPlan.banner.unit.tokens": "TOKENS",
-  "manualClaimPlan.banner.subtitle.daily": "{model} 일일 보너스",
-  "manualClaimPlan.banner.subtitle.oneTime": "{model} 1회 보너스",
-  "manualClaimPlan.claim.ticket.benefit": "{model} {amount} {unit}",
-  "manualClaimPlan.claim.ticket.benefit.daily": "{model} 매일 {amount} {unit}",
-  "manualClaimPlan.banner.period.daily": "매일",
-  "manualClaimPlan.banner.period.oneTime": "1회",
-  "manualClaimPlan.banner.bonus": "보너스",
-  "manualClaimPlan.banner.close": "혜택 닫기",
-  "manualClaimPlan.banner.claim": "받기",
-  "manualClaimPlan.banner.dismissConfirm.title": "받을 기회를 놓치게 됩니다",
-  "manualClaimPlan.banner.dismissConfirm.description":
-    "이 혜택을 받을 수 있는 기회는 한정되어 있습니다. 닫으면 이번 기회를 놓칠 수 있습니다. 지금 받으시겠습니까?",
-  "manualClaimPlan.banner.dismissConfirm.claim": "지금 받기",
-  "manualClaimPlan.banner.dismissConfirm.close": "그래도 닫기",
-  "manualClaimPlan.claim.success.title": "이제 {plan}을(를) 사용할 수 있습니다",
-  "manualClaimPlan.claim.success.description": "Start Plan을 사용할 준비가 되었습니다.",
-  "manualClaimPlan.claim.success.description.prefix": "",
-  "manualClaimPlan.claim.success.description.suffix": " 사용 준비가 완료되었습니다.",
-  "manualClaimPlan.claim.success.pending.description.prefix": "",
-  "manualClaimPlan.claim.success.pending.description.beforeTime": "은(는) ",
-  "manualClaimPlan.claim.success.pending.description.afterTime": "부터 사용할 수 있습니다.",
-  "manualClaimPlan.claim.failure.title": "받기 실패",
-  "manualClaimPlan.claim.failure.notFound": "이 플랜은 존재하지 않습니다.",
-  "manualClaimPlan.claim.failure.unavailable": "이 혜택은 종료되었거나 사용할 수 없습니다.",
-  "manualClaimPlan.claim.failure.alreadyClaimed": "이미 이 플랜을 받았습니다.",
-  "manualClaimPlan.claim.failure.ineligible": "계정 또는 앱 버전이 이 혜택의 대상이 아닙니다.",
-  "manualClaimPlan.claim.failure.quotaExhausted": "오늘 받을 수 있는 수량이 모두 소진되었습니다.",
-  "manualClaimPlan.claim.failure.quotaExhausted.nextTime":
-    "오늘 받을 수 있는 수량이 모두 소진되었습니다. 다음 기회에 다시 확인하세요.",
-  "manualClaimPlan.claim.failure.quotaExhausted.tomorrow":
-    "오늘 받을 수 있는 수량이 모두 소진되었습니다. 내일 다시 시도하세요.",
-  "manualClaimPlan.claim.failure.invalidRequest":
-    "잘못된 요청입니다. 새로고침한 후 다시 시도하세요.",
-  "manualClaimPlan.claim.failure.loginRequired": "이 플랜을 받으려면 먼저 로그인하세요.",
-  "manualClaimPlan.claim.failure.generic": "받기에 실패했습니다. 나중에 다시 시도하세요.",
-  "manualClaimPlan.claim.startUsingUnavailable":
-    "Start Plan이 아직 준비되지 않았습니다. 모델 설정은 변경되지 않았습니다. 나중에 새로고침한 후 다시 시도하세요.",
-  "manualClaimPlan.claim.dialog.confirm": "사용 시작",
-  "manualClaimPlan.claim.dialog.modelSettings": "플랜 보기",
-  "manualClaimPlan.claim.dialog.acknowledge": "확인",
-  "manualClaimPlan.claim.dialog.startsAt": "시작",
-  "manualClaimPlan.claim.dialog.endsAt": "유효 기간",
-  "manualClaimPlan.claim.dialog.replay": "티켓 애니메이션 다시 보기",
-  "manualClaimPlan.claim.share.label": "복사 및 공유",
-  "manualClaimPlan.claim.share.close": "공유 닫기",
-  "manualClaimPlan.claim.share.getImage": "이미지 받기",
-  "manualClaimPlan.claim.share.saveImage": "이미지 저장",
-  "manualClaimPlan.claim.share.copyImage": "이미지 복사",
-  "manualClaimPlan.claim.share.copyText": "텍스트 복사",
-  "manualClaimPlan.claim.share.copyTextSucceeded": "텍스트가 복사되었습니다",
-  "manualClaimPlan.claim.share.copyImageSucceeded": "이미지가 복사되었습니다",
-  "manualClaimPlan.claim.share.actionFailed": "공유 작업에 실패했습니다. 다시 시도하세요.",
-  "manualClaimPlan.claim.share.twitterText":
-    "ZCode에서 {subtitle}을(를) 받았어요. ZCode를 다운로드하고 설치해서 받아 보세요. https://zcode.z.ai",
-  "manualClaimPlan.claim.share.twitterTextLabel": "Twitter/X 게시물 텍스트",
-  // Common
   "common.loading": "로드 중...",
   "common.listSeparator": ", ",
   "common.generating": "생성 중...",
@@ -813,307 +743,7 @@ const koKR: Record<string, string> = {
   "common.saveChanges": "변경 사항 저장",
   "common.saving": "저장 중...",
   "common.delete": "삭제",
-  "conversationShare.popover.title": "대화 공유",
-  "conversationShare.range.label": "공유 콘텐츠",
-  "conversationShare.range.all": "완료된 모든 턴 · {count}",
-  "conversationShare.range.selected": "{count}개 선택됨",
-  "conversationShare.range.exceeded": "한도 초과 {count}행",
-  "conversationShare.range.locate": "대화 위치 찾기",
-  "conversationShare.range.adjust": "조정",
-  "conversationShare.range.confirm": "확인",
-  "conversationShare.trigger": "공유",
-  "conversationShare.artifact.notIncluded": "이 산출물은 포함되지 않았습니다",
-  "conversationShare.artifact.sourceUnavailable": "소스를 사용할 수 없음",
-  "conversationShare.artifact.unsupported": "이 공유에서 지원되지 않음",
-  "conversationShare.artifact.limitExceeded": "공유 크기 한도 초과",
-  "conversationShare.artifact.dashboardUnavailable": "대시보드를 사용할 수 없음",
-  "conversationShare.artifact.dashboardInvalid": "대시보드를 표시할 수 없음",
-  "conversationShare.artifact.openDownload": "열기 / 다운로드",
-  "conversationShare.artifact.openFile": "파일 열기",
-  "conversationShare.artifact.resourceUnavailable": "리소스를 사용할 수 없음",
-  "conversationShare.artifact.previewFailed": "미리 보기에 실패했습니다. 파일을 열어 보세요",
-  "conversationShare.artifact.loading": "로드 중…",
-  "conversationShare.workflowUnavailable": "워크플로 스냅샷을 사용할 수 없음",
-  "conversationShare.workflowPartial": "이 스냅샷에서는 일부 워크플로 데이터를 사용할 수 없습니다",
-  "conversationShare.capturedSnapshot": "공유 시점의 스냅샷",
-  "conversationShare.readonly.computerUse": "Computer Use",
-  "conversationShare.readonly.explore": "탐색",
-  "conversationShare.readonly.execute": "실행",
-  "conversationShare.readonly.changes": "변경 사항",
-  "conversationShare.readonly.artifactPreview": "파일 다운로드",
   "conversation.row.unreadable": "이 내용을 보려면 최신 버전의 ZCode가 필요합니다",
-  "conversationShare.readonly.unsupportedRows": "일부 콘텐츠는 최신 버전의 ZCode가 필요합니다",
-  "conversationShare.workflowSnapshot":
-    "도구 실행 시점의 스냅샷이며 실시간으로 업데이트되지 않습니다",
-  "conversationShare.shareTitle": "공유 제목",
-  "conversationShare.permissionLabel": "액세스",
-  "conversationShare.permission.private": "나만",
-  "conversationShare.permission.linkViewer": "링크: 보기 전용",
-  "conversationShare.permission.linkViewerSummary": "링크: 보기 전용",
-  "conversationShare.permission.linkEditor": "링크: 가져오기 및 이어서 작업",
-  "conversationShare.permission.linkEditorSummary": "링크: 가져오기 및 이어서 작업",
-  "conversationShare.permission.privateSummary": "나만",
-  "conversationShare.openLink": "공유 페이지 열기",
-  "conversationShare.result.title": "공유가 생성되었습니다",
-  "conversationShare.result.openInBrowser": "브라우저에서 보기",
-  "conversationShare.result.dismiss": "공유 결과 닫기",
-  "conversationShare.generatingLink": "공유 링크 생성 중",
-  "conversationShare.copyLink": "링크 복사",
-  "conversationShare.copySucceeded": "공유 링크가 복사되었습니다",
-  "conversationShare.publishSucceeded": "공유 링크가 생성되었습니다",
-  "conversationShare.publishSucceededWithSkips":
-    "공유 링크를 만들었습니다. 일부 내용이 완전히 포함되지 않았습니다",
-  "conversationShare.copyFailed": "공유 링크를 복사할 수 없습니다",
-  "conversationShare.error.serviceUnavailable":
-    "공유 서비스를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하세요.",
-  "conversationShare.error.safetyCheckRejected":
-    "콘텐츠가 안전 검사를 통과하지 못했습니다. 선택한 대화나 파일을 조정하세요.",
-  "conversationShare.error.safetyCheckUnavailable":
-    "안전 검사 서비스를 사용할 수 없습니다. 나중에 다시 시도하세요.",
-  "conversationShare.error.preparationNotFound":
-    "공유 준비 정보를 더 이상 사용할 수 없습니다. 새 링크를 생성하세요.",
-  "conversationShare.error.preparationExpired": "공유 준비가 만료되었습니다. 새 링크를 생성하세요.",
-  "conversationShare.import.notAllowed":
-    "이 공유는 보기 전용입니다. 작성자에게 가져오기를 허용해 달라고 요청하세요.",
-  "conversationShare.import.unsupportedVersion":
-    "지원되지 않는 공유 형식입니다. ZCode를 업데이트하세요.",
-  "conversationShare.issue.ruleLabel": "검증 규칙",
-  "conversationShare.issue.pathLabel": "필드 경로",
-  "conversationShare.issue.fieldLabel": "필드",
-  "conversationShare.issue.rowLabel": "콘텐츠 행(1부터 시작)",
-  "conversationShare.issue.rowKindLabel": "콘텐츠 유형",
-  "conversationShare.publishFailed": "공유 링크를 생성할 수 없습니다. 다시 시도하세요.",
-  "conversationShare.error.authenticationRequired":
-    "공유하기 전에 ZCode에 로그인하세요. 이미 로그인되어 있다면 다시 로그인한 후 시도하세요.",
-  "conversationShare.error.featureDisabled":
-    "현재 공유를 사용할 수 없습니다. 나중에 다시 시도하세요.",
-  "conversationShare.error.artifactNotAllowed":
-    "미리 본 파일 유형 중 공유가 지원되지 않는 것이 있습니다. 해당 대화를 선택 해제하고 다시 시도하세요.",
-  "conversationShare.error.limitExceeded":
-    "선택한 대화 또는 파일이 공유 한도를 초과합니다. 대화를 더 적게 선택하세요.",
-  "conversationShare.error.rateLimited":
-    "공유 시도가 너무 많습니다. 잠시 기다린 후 다시 시도하세요.",
-  "conversationShare.error.invalidContractHttp":
-    "공유 서비스가 HTTP {status}을(를) 반환했습니다. 다시 시도하고, 문제가 계속되면 오류 세부 정보를 제공하세요.",
-  "conversationShare.error.invalidContract":
-    "ZCode가 공유 서비스의 응답을 읽을 수 없어 공유를 완료하지 못했습니다. 나중에 다시 시도하세요. 계속 실패하면 오류 세부 정보에서 요청 ID를 복사하여 지원팀에 문의하세요.",
-  "conversationShare.issue.clientRequestIdLabel": "클라이언트 요청 ID",
-  "conversationShare.issue.codeLabel": "오류 코드",
-  "conversationShare.error.network":
-    "공유 연결이 끊어졌거나 시간이 초과되었습니다. 네트워크를 확인하고 다시 시도하세요.",
-  "conversationShare.error.safetyCheckTimeout":
-    "공유 안전 검사가 너무 오래 걸렸습니다. 나중에 다시 시도하세요.",
-  "conversationShare.error.invalidSelection":
-    "선택한 대화가 변경되었습니다. 공유 패널을 다시 열고 다시 선택하세요.",
-  "conversationShare.error.invalidConversation":
-    "선택한 대화를 게시할 수 없습니다. 최근 선택한 턴을 선택 해제하고 다시 시도하세요. 계속 실패하면 오류 세부 정보에서 요청 ID를 복사해 신고하세요.",
-  "conversationShare.error.runningTurn":
-    "선택한 턴이 아직 실행 중입니다. 선택을 해제하고 완료될 때까지 기다린 후 공유하세요.",
-  "conversationShare.error.streamingRow":
-    "선택한 응답이 아직 스트리밍 중입니다. 턴이 끝날 때까지 기다린 후 공유하세요.",
-  "conversationShare.error.activeToolCall":
-    "선택한 도구 호출이 아직 진행 중입니다. 완료될 때까지 기다린 후 공유하세요.",
-  "conversationShare.error.activeSubagent":
-    "선택한 하위 작업이 아직 실행 중입니다. 완료될 때까지 기다린 후 공유하세요.",
-  "conversationShare.error.inputAttachment":
-    "사용자 입력 첨부 파일을 공유할 수 없습니다. 파일이 아직 존재하는지 확인하고 다시 시도하세요.",
-  "conversationShare.error.inlineToolImage":
-    "선택한 턴에 지원되지 않는 인라인 도구 이미지가 있습니다. 해당 턴을 선택 해제하고 다시 시도하세요.",
-  "conversationShare.error.unsupportedTimeline":
-    "선택한 턴에 지원되지 않는 분기 또는 복원 기록이 있습니다. 해당 턴을 선택 해제하고 다시 시도하세요.",
-  "conversationShare.error.unsafeUrl":
-    "선택한 콘텐츠에 로컬 또는 인라인 파일 URL이 있습니다. 공유하기 전에 제거하세요.",
-  "conversationShare.error.missingProductTurn":
-    "선택한 대화가 불완전합니다. 공유 패널을 다시 열고 턴을 다시 선택하세요.",
-  "conversationShare.error.artifactTypeNotAllowed":
-    "미리 본 파일 유형 중 공유가 허용되지 않는 것이 있습니다. 해당 턴을 선택 해제하고 다시 시도하세요.",
-  "conversationShare.error.artifactExtensionMissing":
-    "미리 본 파일에 올바른 확장자가 없습니다. 파일을 확인하고 다시 시도하세요.",
-  "conversationShare.error.artifactOutsideWorkspace":
-    "미리 본 파일이 현재 워크스페이스 밖에 있습니다. 다시 생성하거나 이동한 후 다시 시도하세요.",
-  "conversationShare.error.artifactChanged":
-    "공유 전에 미리 본 파일이 변경되었습니다. 미리 보기 파일을 다시 생성하고 다시 시도하세요.",
-  "conversationShare.error.artifactReadFailed":
-    "미리 본 파일을 읽을 수 없습니다. 파일이 아직 존재하고 액세스할 수 있는지 확인한 후 다시 시도하세요.",
-  "conversationShare.error.artifactSizeLimit":
-    "파일이 파일당 크기 한도를 초과합니다. 해당 턴을 선택 해제하거나 더 작은 파일을 사용한 후 다시 시도하세요.",
-  "conversationShare.error.artifactManifest":
-    "미리 보기 파일 매니페스트가 불완전합니다. 파일을 다시 생성하고 공유 패널을 새로고침하세요.",
-  "conversationShare.error.payloadLimit":
-    "선택한 대화 또는 파일이 공유 한도를 초과합니다. 더 적게 선택하고 다시 시도하세요.",
-  "conversationShare.error.disclosureRequired":
-    "링크를 만들기 전에 공유 콘텐츠를 검토하고 확인하세요.",
-  "conversationShare.error.uploadFailed":
-    "업로드가 완료되지 않았거나 공유 상태가 변경되었습니다. 다시 시도하세요.",
-  "conversationShare.error.connectionUnavailable":
-    "데스크톱 연결이 준비되지 않았습니다. 공유 패널을 다시 열고 다시 시도하세요.",
-  "conversationShare.error.noShareableContent":
-    "현재 선택 항목에 공유할 수 있는 콘텐츠가 없습니다. 다른 턴을 선택하세요.",
-  "conversationShare.error.summary":
-    "공유 실패: 문제 {count}개가 발견되었습니다. 자세한 내용은 공유 패널을 확인하세요.",
-  "conversationShare.issue.artifactTypeNotAllowed":
-    "{turnOrdinal}번째 턴: {artifactDisplayName}({artifactType})은(는) 공유할 수 없어 건너뜁니다. 지원 유형: {allowedFormats}.",
-  "conversationShare.issue.artifactExtensionMissing":
-    "{turnOrdinal}번째 턴: 미리 보기 파일에 올바른 확장자가 없습니다. 파일 이름을 확인하고 다시 시도하세요.",
-  "conversationShare.issue.artifactOutsideWorkspace":
-    "{turnOrdinal}번째 턴: 미리 보기 파일이 현재 워크스페이스 밖에 있습니다. 이동하거나 다시 생성한 후 다시 시도하세요.",
-  "conversationShare.issue.artifactChanged":
-    "{turnOrdinal}번째 턴: {artifactDisplayName}이(가) 읽는 도중 변경되었습니다. 파일을 다시 생성하고 다시 시도하세요.",
-  "conversationShare.issue.contentUnavailable":
-    "일부 워크플로 콘텐츠는 요약으로 공유됩니다. 공유의 사용 가능 여부 안내를 확인하세요.",
-  "conversationShare.issue.artifactReadFailed":
-    "{turnOrdinal}번째 턴: {artifactDisplayName}을(를) 읽을 수 없습니다. 파일이 아직 존재하고 액세스할 수 있는지 확인하세요.",
-  "conversationShare.issue.inputAttachment":
-    "{turnOrdinal}번째 턴에 이 버전에서 지원되지 않는 사용자 입력 첨부 파일이 있습니다. 이 턴을 선택 해제하세요.",
-  "conversationShare.issue.inputAttachmentUnavailable":
-    "{turnOrdinal}번째 턴에 더 이상 존재하지 않거나 읽을 수 없는 사용자 입력 첨부 파일이 있습니다.",
-  "conversationShare.issue.inlineToolImage":
-    "{turnOrdinal}번째 턴에 공개 공유에 포함할 수 없는 인라인 도구 이미지가 있습니다.",
-  "conversationShare.issue.runningTurn":
-    "{turnOrdinal}번째 턴이 아직 실행 중입니다. 완료될 때까지 기다리거나 선택을 해제하세요.",
-  "conversationShare.issue.streamingRow":
-    "{turnOrdinal}번째 턴이 아직 생성 중입니다. 완료될 때까지 기다리거나 선택을 해제하세요.",
-  "conversationShare.issue.activeToolCall":
-    "{turnOrdinal}번째 턴에 완료되지 않은 도구 호출이 있습니다. 이 턴을 선택 해제하세요.",
-  "conversationShare.issue.activeSubagent":
-    "{turnOrdinal}번째 턴에 실행 중인 하위 작업이 있습니다. 완료될 때까지 기다리거나 선택을 해제하세요.",
-  "conversationShare.issue.unsupportedTimeline":
-    "{turnOrdinal}번째 턴에 공개 공유에 포함할 수 없는 타임라인 기록이 있습니다.",
-  "conversationShare.issue.noShareableContent":
-    "현재 선택 항목에 공유할 수 있는 콘텐츠가 없습니다. 다른 턴을 선택하세요.",
-  "conversationShare.issue.unsafeUrl":
-    "{turnOrdinal}번째 턴에 지원되지 않는 로컬 또는 인라인 파일 주소가 있습니다. 제거한 후 다시 시도하세요.",
-  "conversationShare.issue.missingProductTurn":
-    "선택 항목에 완전한 턴 ID가 없습니다. 대화를 다시 선택하세요.",
-  "conversationShare.issue.invalidSelection":
-    "선택한 턴이 변경되었습니다. 선택 화면으로 돌아가 다시 선택하세요.",
-  "conversationShare.issue.invalidConversation":
-    "선택한 대화가 불완전합니다. 영향을 받는 턴을 선택 해제하고 다시 시도하세요.",
-  "conversationShare.issue.staleConversation":
-    "공유를 준비하는 동안 대화가 변경되었습니다. 선택 화면으로 돌아가 다시 시도하세요.",
-  "conversationShare.issue.rowsLimit":
-    "대화가 {actual}행으로 한도 {limit}행을 초과합니다. 선택한 턴을 줄이세요.",
-  "conversationShare.issue.artifactCountLimit":
-    "대화의 산출물이 {actual}개로 한도 {limit}개를 초과합니다. 선택한 턴을 줄이세요.",
-  "conversationShare.issue.artifactSizeLimit":
-    "{artifactDisplayName}의 크기가 {actual}(으)로 파일당 한도 {limit}을(를) 초과합니다. 해당 턴을 선택 해제하거나 더 작은 파일을 다시 생성하세요.",
-  "conversationShare.issue.artifactTotalSizeLimit":
-    "산출물 총 크기가 {actual}(으)로 한도 {limit}을(를) 초과합니다. 산출물을 줄이거나 영향을 받는 턴을 선택 해제하세요.",
-  "conversationShare.issue.payloadSizeLimit":
-    "공유 요청 크기가 {actual}(으)로 한도 {limit}을(를) 초과합니다. 선택한 턴이나 산출물을 줄이세요.",
-  "conversationShare.issue.artifactManifest":
-    "미리 보기 산출물 매니페스트가 중복되었거나 불완전합니다. 파일을 다시 생성하고 공유 패널을 새로고침하세요.",
-  "conversationShare.issue.uploadIncomplete":
-    "{artifactDisplayName}의 업로드 확인 정보가 파일과 일치하지 않습니다. 파일이 변경되지 않았는지 확인하고 다시 시도하세요.",
-  "conversationShare.issue.invalidServiceResponse":
-    "공유 서비스가 읽을 수 없는 응답을 반환했습니다. 나중에 다시 시도하세요.",
-  "conversationShare.issue.unknown":
-    "공유에 실패했으며 원인을 확인할 수 없습니다. 다시 시도하고, 문제가 계속되면 오류 세부 정보를 제공하세요.",
-  "conversationShare.issue.details": "오류 세부 정보",
-  "conversationShare.issue.requestIdLabel": "서버 요청 ID",
-  "conversationShare.issue.requestId": "서버 요청 ID: {requestId}",
-  "conversationShare.issue.requestIdMissing": "서버 요청 ID를 받지 못했습니다.",
-  "conversationShare.issue.copyRequestId": "요청 ID 복사",
-  "conversationShare.issue.deselectTurn": "이 턴 선택 해제",
-  "conversationShare.issue.retryPreflight": "다시 확인",
-  "conversationShare.issue.more": "표시되지 않은 문제 {count}개가 더 있습니다.",
-  "conversationShare.warning.banner": "일부 내용이 공유에 완전히 포함되지 않았습니다",
-  "conversationShare.warning.details": "자세히 보기",
-  "conversationShare.warning.popoverTitle": "완전히 포함되지 않은 내용",
-  "conversationShare.warning.groupFiles": "업로드되지 않은 파일",
-  "conversationShare.warning.groupDegraded": "간략하게 표시됨",
-  "conversationShare.warning.artifactSkipped":
-    "{turnOrdinal}번째 턴: {artifactDisplayName}을(를) 읽을 수 없어 건너뛰었습니다. 공유해야 하는 파일이라면 파일을 다시 생성하고 다시 공유하세요.",
-  "conversationShare.warning.inputAttachmentSkipped":
-    "{turnOrdinal}번째 턴: 입력 첨부 파일은 공유에 포함되지 않으며, 턴의 텍스트는 그대로 공유됩니다.",
-  "conversationShare.warning.inputAttachmentUnavailable":
-    "{turnOrdinal}번째 턴: {artifactDisplayName}이(가) 더 이상 존재하지 않거나 읽을 수 없어 건너뛰었습니다.",
-  "conversationShare.warning.artifactTypeSkipped":
-    "{turnOrdinal}번째 턴: {artifactDisplayName}({artifactType})은(는) 지원되지 않아 건너뛰었습니다. 지원 유형: {allowedFormats}.",
-  "conversationShare.warning.artifactChangedSkipped":
-    "{turnOrdinal}번째 턴: {artifactDisplayName}이(가) 공유 전에 변경되어 건너뛰었습니다.",
-  "conversationShare.warning.toolPresentationUnavailable":
-    "{turnOrdinal}번째 턴: 도구 결과 {actual}개(파일 diff, 터미널 출력 등)는 공유 페이지에 텍스트로만 표시됩니다.",
-  "conversationShare.warning.toolPresentationLimit":
-    "도구 결과 {actual}개가 공유 표시 한도(콘텐츠 블록 {limit}개)를 넘어 공유 페이지에 텍스트로만 표시됩니다.",
-  "conversationShare.partial.panelLabel": "공유할 대화 선택",
-  "conversationShare.partial.empty": "공유할 완료된 대화가 없습니다",
-  "conversationShare.preflight.reviewIssues": "공유 문제 검토",
-  "conversationShare.preflight.reviewSkipped": "일부 내용이 불완전합니다 · 자세히",
-  "conversationShare.preflight.reviewDeferred": "확인이 필요한 파일 있음 · 세부 정보",
-  "conversationShare.partial.preflightChecking": "공유 콘텐츠 확인 중…",
-  "conversationShare.partial.preflightUnavailable":
-    "이 공유를 확인할 수 없습니다. 아래 안내를 따르세요.",
-  "conversationShare.partial.preflightBlocked":
-    "일부 콘텐츠를 공유할 수 없습니다. 먼저 아래 문제를 해결하세요.",
-  "conversationShare.partial.preflightDeferred":
-    "일부 파일은 아직 확인할 수 없습니다. 게시할 때 다시 검증합니다.",
-  "conversationShare.publish.failedTitle": "공유 게시 실패",
-  "conversationShare.publish.failedDescription": "아래 실패 원인과 오류 세부 정보를 확인하세요.",
-  "conversationShare.publish.retry": "다시 생성",
-  "conversationShare.publish.footerMeta": "대화 턴 {selected}개 공유, {access}",
-  "conversationShare.publish.failedFooter":
-    "선택 항목은 유지됩니다. 오류를 확인하고 다시 시도하세요.",
-  "conversationShare.partial.selectAll": "모두 선택",
-  "conversationShare.partial.selectionCount": "{selected}/{total}",
-  "conversationShare.partial.cancel": "취소",
-  "conversationShare.partial.confirm": "공유 링크 만들기",
-  "conversationShare.partial.publishing": "생성 중…",
-  "conversationShare.progress.collecting": "대화와 산출물 수집 중…",
-  "conversationShare.progress.uploading": "산출물 업로드 중…",
-  "conversationShare.progress.checking": "게시 확인 중…",
-  "conversationShare.progress.collectingFailed": "대화와 산출물 수집 실패",
-  "conversationShare.progress.uploadingFailed": "산출물 업로드 실패",
-  "conversationShare.progress.checkingFailed": "게시 확인 실패",
-  "conversationShare.phase.collecting": "콘텐츠 준비",
-  "conversationShare.phase.uploading": "산출물 업로드",
-  "conversationShare.phase.checking": "게시 확인",
-  "conversationShare.phase.collectingComplete": "대화와 산출물 준비 완료",
-  "conversationShare.phase.uploadingComplete": "산출물 업로드 완료",
-  "conversationShare.phase.uploadingActive": "업로드 중 {completed} / {total}",
-  "conversationShare.phase.collectingPending": "시작 대기 중",
-  "conversationShare.phase.uploadingPending": "준비 대기 중",
-  "conversationShare.phase.checkingPending": "업로드 대기 중",
-  "conversationShare.phase.failed": "실패",
-  "conversationShare.disclosure.description": "자동 검사는 없습니다.",
-  "conversationShare.disclosure.checkbox": "민감한 정보가 없음을 확인했습니다.",
-  "conversationShare.disclosure.scope.trigger": "확인할 항목",
-  "conversationShare.disclosure.scope.title": "검토 범위",
-  "conversationShare.disclosure.scope.reviewLabel": "다음 항목을 검토하세요",
-  "conversationShare.disclosure.scope.conversation":
-    "대화 내용: 사용자 메시지, 어시스턴트 응답, 작업 제목",
-  "conversationShare.disclosure.scope.tools": "도구 입력 및 출력: 명령, 매개변수, 결과",
-  "conversationShare.disclosure.scope.generated": "생성된 콘텐츠: 코드, 파일, 미리 보기 콘텐츠",
-  "conversationShare.disclosure.scope.sensitiveLabel": "주의 깊게 확인",
-  "conversationShare.disclosure.scope.sensitive":
-    "자격 증명, 토큰, 비밀번호, 개인 키, 내부 주소, 개인 정보",
-  "conversationShare.disclosure.scope.note":
-    "시스템은 이 콘텐츠를 자동으로 검사하거나 가리지 않습니다. 공유하기 전에 각 항목을 검토하세요.",
-  "conversationShare.import.source": "공유에서 가져옴: {title}",
-  "conversationShare.import.dividerLabel": "공유에서 가져옴",
-  "conversationShare.import.fallbackRemoteWorkspace":
-    "공유에서 가져옴: {title}. 현재 워크스페이스는 원격이며 아직 가져오기를 지원하지 않아 로컬 워크스페이스 {workspacePath}에 세션을 만들었습니다.",
-  "conversationShare.import.fallbackDefaultWorkspace":
-    "공유에서 가져옴: {title}. 사용할 수 있는 대상 워크스페이스가 없어 기본 워크스페이스 {workspacePath}에 세션을 만들었습니다.",
-  "conversationShare.import.downloading": "공유 파일 다운로드 중: {completed}/{total}",
-  "conversationShare.import.installing": "공유 파일 설치 중",
-  "conversationShare.import.committing": "공유된 대화 생성 중",
-  "conversationShare.import.complete": "공유 가져오기 완료",
-  "conversationShare.import.loginRequired":
-    "이 공유는 익명으로 가져올 수 없습니다. ZCode에 로그인한 후 다시 시도하세요",
-  "conversationShare.import.notFound":
-    "공유를 찾을 수 없거나 액세스가 거부되었습니다. 링크와 계정을 확인하세요.",
-  "conversationShare.import.expired":
-    "공유가 만료되었습니다. 작성자에게 새로 만들어 달라고 요청하세요",
-  "conversationShare.import.integrityFailed":
-    "공유 검증에 실패했습니다. 작성자에게 새 링크를 만들어 달라고 요청하세요.",
-  "conversationShare.import.failed":
-    "공유를 가져오지 못했습니다. 나중에 다시 시도하고, 문제가 계속되면 지원팀에 문의하세요.",
-  "conversationShare.import.integrityFailedWithArtifact":
-    "공유 파일 {artifactDisplayName}의 검증에 실패하여 가져오기가 중지되었습니다. 작성자에게 새 링크를 만들어 달라고 요청하세요.",
-  "conversationShare.import.failedWithArtifact":
-    "공유 파일 {artifactDisplayName}을(를) 다운로드하지 못했습니다. 네트워크를 확인하고 다시 시도하세요.",
-  "conversationShare.import.retry": "다시 시도",
   "settings.resourceGroup.item.one": "{count}개 항목",
   "settings.resourceGroup.item.other": "{count}개 항목",
   "pluginCreator.add": "추가",
@@ -1526,7 +1156,6 @@ const koKR: Record<string, string> = {
   "bots.unbindSuccess": "봇 바인딩이 해제되었습니다",
   "bots.unbindFailed": "봇 바인딩을 해제하지 못했습니다: {error}",
   "bots.deleteFailed": "봇을 삭제하지 못했습니다: {error}",
-  // Welcome / Login
   "welcome.title": "ZCode에 오신 것을 환영합니다",
   "welcome.username": "사용자 이름",
   "welcome.password": "비밀번호",
@@ -1535,13 +1164,9 @@ const koKR: Record<string, string> = {
   "welcome.loginFailed": "로그인 실패",
   "login.title": "ZCode에 오신 것을 환영합니다",
   "login.description": "계정을 연결하여 ZCode 사용을 시작하세요",
-  "login.oauth.activeProviderHint":
-    "현재 활성 공급자: {provider}. 다시 로그인하면 현재 ID가 대체됩니다.",
   "login.oauth.loadingProviders": "계정 공급자 로드 중...",
   "login.oauth.noProviders": "현재 사용 가능한 계정 공급자가 없습니다. 잠시 후 다시 시도하세요.",
   "login.oauth.button": "{provider}(으)로 계속",
-  "login.oauth.button.zai": "Z.ai에 연결",
-  "login.oauth.button.bigmodel": "BigModel에 연결",
   "login.oauth.regionTag.zai": "글로벌",
   "login.oauth.regionTag.bigmodel": "CN",
   "login.oauth.waiting": "{provider} 인증 대기 중...",
@@ -1575,7 +1200,6 @@ const koKR: Record<string, string> = {
   "settings.onboardingDescription":
     "역할, 인터페이스 모드, 환경설정을 다시 선택합니다. 데이터를 가져오려면 마이그레이션 설정을 사용하세요.",
   "settings.onboardingOpen": "온보딩 열기",
-  // App header
   "app.currentTheme": "현재: {theme}",
   "app.login": "연결",
   "app.logout": "연결 해제",
@@ -2458,7 +2082,6 @@ const koKR: Record<string, string> = {
   "titleBar.menu.help.resourceManager": "리소스 관리자",
   "titleBar.menu.help.toggleZCodeStdioTap": "에이전트 stdio 트래픽 캡처",
   "titleBar.menu.help.clearAllData": "모든 데이터 지우기",
-  // Directory browser
   "directoryBrowser.errorUnavailable":
     "이 폴더를 열 수 없습니다. 폴더가 존재하고 액세스 권한이 있는지 확인하거나 다른 폴더를 선택하세요.",
   "remote.directory.willOpen": "{path}을(를) 엽니다",
@@ -2472,7 +2095,6 @@ const koKR: Record<string, string> = {
   "directoryBrowser.opening": "여는 중…",
   "directoryBrowser.errorSystem": "시스템 정보를 가져오지 못했습니다",
   "directoryBrowser.errorReadDir": "디렉터리를 읽지 못했습니다: {error}",
-  // Update ready button
   "updateReady.shortTitle": "업데이트",
   "updateReady.title": "v{version} 업데이트",
   "updateReady.releaseNotesTitle": "v{version} 릴리스 노트",
@@ -2545,7 +2167,6 @@ const koKR: Record<string, string> = {
     "오류가 이 섹션에만 국한되어 있어 앱의 나머지 부분은 계속 실행됩니다. 먼저 이 섹션을 다시 시도하고, 문제가 계속되면 앱을 새로고침하세요.",
   "appError.sectionRetry": "이 섹션 다시 시도",
   "appError.sectionHint": "조사에 도움이 되도록 진단 정보가 기록되었습니다.",
-  // Workspace
   "workspace.openWorkspace": "워크스페이스 열기",
   "workspace.openFolder": "폴더 열기",
   "workspace.openPluginsSettings": "플러그인 마켓플레이스",
@@ -2662,7 +2283,6 @@ const koKR: Record<string, string> = {
   "workspaceFileTree.openFailed": "이 항목을 열 수 없습니다",
   "workspaceFileTree.addToChat": "채팅에 추가",
   "workspaceFileTree.gitStatus.ignored": "무시됨",
-  // SSH dialog
   "ssh.trigger": "SSH 연결",
   "ssh.title": "SSH 원격 연결",
   "ssh.host": "호스트",
@@ -3237,12 +2857,9 @@ const koKR: Record<string, string> = {
   "docker.unavailable": "Docker를 사용할 수 없습니다",
   "docker.noContainers": "실행 중인 컨테이너가 없습니다",
   "docker.validation.required": "컨테이너 이름 또는 ID는 필수입니다",
-  // Locale switch
   "locale.switchLanguage": "언어 전환",
-  // File tree
   "fileTree.loading": "로드 중...",
   "fileTree.error": "불러오지 못했습니다",
-  // Terminal
   "terminal.exited": "[프로세스 종료됨]",
   "terminal.title": "터미널",
   "terminal.show": "터미널 전환",
@@ -3264,7 +2881,6 @@ const koKR: Record<string, string> = {
   "chat.runtimeExit.generic":
     "백그라운드 런타임이 예기치 않게 종료되었습니다. 실행 중이던 작업과 서브에이전트가 중단되었습니다.",
   "chat.runtimeExit.dismiss": "닫기",
-  // 软门禁（D4）：工作区 Hook 待审核时 composer 图标与浮层
   "chat.workspaceHookPending.label": "검토 대기 중인 워크스페이스 훅",
   "chat.workspaceHookPending.message":
     "워크스페이스 훅 {count}개가 검토 대기 중이며, 이 세션에서는 비활성화됩니다",
@@ -3275,7 +2891,6 @@ const koKR: Record<string, string> = {
     "워크스페이스 MCP 서버 {count}개가 신뢰를 기다리고 있습니다. 신뢰 변경 사항은 새 채팅 또는 다시 시작한 채팅에 적용되며, 채팅은 계속할 수 있습니다.",
   "chat.workspaceMcpPending.review": "검토",
   "chat.workspaceMcpPending.dismiss": "닫기",
-  // Task list
   "taskList.title": "작업 목록",
   "taskList.newThread": "새 작업",
   "taskList.forkedUntitled": "새 작업",
@@ -3304,7 +2919,6 @@ const koKR: Record<string, string> = {
   "taskList.restart": "작업 다시 시작",
   "taskList.restarting": "작업 다시 시작 중…",
   "taskList.restartFailed": "다시 시작하지 못했습니다. 작업 상태를 확인하고 다시 시도하세요.",
-  // 命令说明沿用 CLI 英文目录；任务菜单名称仍按界面语言展示。
   "chat.slash.app.reload.description":
     "Reload the task runtime, preserving history and stopping current execution.",
   "taskList.markAsUnread": "읽지 않음으로 표시",
@@ -3433,7 +3047,6 @@ const koKR: Record<string, string> = {
   "sidebar.exportLogs.pending": "로그 내보내는 중...",
   "sidebar.exportLogs.error": "로그를 내보내지 못했습니다: {error}",
   "sidebar.newTask": "새 작업",
-  // Settings
   "settings.title": "설정",
   "settings.breadcrumbLabel": "설정 경로",
   "settings.subtitle": "왼쪽에서 주요 설정을 전환하고 오른쪽 패널에서 세부 항목을 편집합니다.",
@@ -3595,8 +3208,6 @@ const koKR: Record<string, string> = {
   "settings.memory.workspaceMemory": "워크스페이스 메모리",
   "settings.memoryDescription":
     "워크스페이스에서 장기 컨텍스트를 저장하고 재사용합니다. 새 세션에 적용되며 모델 요청과 토큰 비용이 늘어날 수 있습니다.",
-  "settings.memory.viewer.disabled":
-    "저장된 메모리를 보려면 워크스페이스 메모리를 사용하도록 설정하세요.",
   "settings.memory.viewer.remoteUnavailable": "원격 기기의 메모리 상세 정보는 아직 볼 수 없습니다.",
   "settings.memory.viewer.localOnly":
     "메모리 세부 정보는 로컬 데스크톱 앱에서만 볼 수 있습니다. 해당 앱에서 메모리 설정을 열어 확인하세요.",
@@ -3698,14 +3309,6 @@ const koKR: Record<string, string> = {
     "메시지 스트림에 전체 추론을 표시합니다. 끄면 각 턴의 첫 번째 추론 항목만 표시됩니다.",
   "settings.messageStreamShowTodos": "할 일 표시",
   "settings.messageStreamShowTodosDescription": "메시지 스트림에 Todo 도구 카드를 표시합니다. ",
-  "settings.toolGroupingExplore": "탐색 도구 그룹화",
-  "settings.toolGroupingExploreDescription": "연속된 읽기와 검색을 탐색 섹션으로 묶습니다.",
-  "settings.toolGroupingTerminal": "터미널 명령 그룹화",
-  "settings.toolGroupingTerminalDescription":
-    "연속된 읽기 전용이 아닌 셸 명령을 터미널 섹션으로 묶습니다.",
-  "settings.toolGroupingChanges": "파일 변경 그룹화",
-  "settings.toolGroupingChangesDescription":
-    "연속된 Write, Edit, ApplyPatch 호출을 변경 사항 섹션으로 묶습니다.",
   "settings.zcodeInteractionBehavior": "상호 작용 방식",
   "settings.zcodeInteractionBehaviorDescription":
     "ZCode가 실행 중일 때 후속 동작을 대기열에 추가하거나, 다음 도구 호출 후 실행되도록 안내합니다.",
@@ -5608,7 +5211,6 @@ const koKR: Record<string, string> = {
   "settings.plugins.marketplacePlugins.install": "설치",
   "settings.plugins.marketplacePlugins.installed": "설치됨",
   "settings.plugins.marketplace.searchPlaceholder": "플러그인, 스킬, MCP 검색...",
-  "settings.plugins.marketplace.recommendTitle": "추천",
   "settings.plugins.marketplace.claudeCodePlugins": "Claude Code 플러그인",
   "settings.plugins.marketplace.catalogLoading": "플러그인 불러오는 중…",
   "settings.plugins.marketplace.sourceInfo.label": "둘러보기 출처 정보",
@@ -6050,7 +5652,6 @@ const koKR: Record<string, string> = {
   "onboarding.finish.summary.agentsFile": "AGENTS.md",
   "onboarding.finish.summary.settings.detail":
     "가져옴 {imported}, 건너뜀 {skipped}, 실패 {failed}.",
-  // Chat
   "chat.empty.title": "대화 시작",
   "chat.empty.description": "{workspace}에서 새 작업 시작",
   "chat.empty.description.beforeWorkspace": "새 작업 시작:",
@@ -6392,7 +5993,6 @@ const koKR: Record<string, string> = {
   "chat.modelSwitch.contextWindowGuard.stillTooLarge":
     "압축 후에도 이 대화가 사용한 컨텍스트가 최대 출력을 예약한 후 대상 모델에서 사용할 수 있는 컨텍스트보다 큽니다. 모델 전환이 취소되었습니다.",
   "chat.toolbar.mode.label": "모드 전환",
-  // CUA composer entry button
   "chat.toolbar.computerUse.label": "Computer Use",
   "chat.toolbar.computerUse.tooltip.idle":
     "Computer Use가 대기 중입니다. 처음 사용할 때 자동으로 시작됩니다",
@@ -6447,10 +6047,6 @@ const koKR: Record<string, string> = {
   "chat.toolCall.mcp.parameters": "매개변수",
   "chat.toolCall.toolCall": "도구 호출",
   "chat.toolCall.kind.read": "읽기",
-  "chat.toolCall.explore.bucket.fetch.one": "가져오기 {count}회",
-  "chat.toolCall.explore.bucket.fetch.other": "가져오기 {count}회",
-  "chat.toolCall.explore.bucket.fetch.few": "가져오기 {count}회",
-  "chat.toolCall.explore.bucket.fetch.many": "가져오기 {count}회",
   "chat.toolCall.kind.webFetch": "가져오기",
   "chat.toolCall.webFetch.fetching": "가져오는 중",
   "chat.toolCall.kind.search": "검색",
@@ -6484,20 +6080,10 @@ const koKR: Record<string, string> = {
   "chat.toolCall.execute.running": "실행 중",
   "chat.toolCall.execute.ran": "실행함",
   "chat.toolCall.execute.execute": "실행",
-  "chat.toolCall.executeGroup.label": "터미널",
-  "chat.toolCall.changesGroup.label": "변경 사항",
-  "chat.toolCall.changesGroup.file.one": "파일 {count}개",
-  "chat.toolCall.changesGroup.file.other": "파일 {count}개",
-  "chat.toolCall.changesGroup.tool.one": "도구 {count}개",
-  "chat.toolCall.changesGroup.tool.other": "도구 {count}개",
   "chat.toolCall.execute.terminal": "터미널",
   "chat.toolCall.execute.expandCommand": "전체 명령 표시",
   "chat.toolCall.execute.collapseCommand": "접기",
   "chat.toolCall.execute.noOutput": "출력이 없습니다.",
-  "chat.toolCall.executeGroup.command.one": "명령 {count}개",
-  "chat.toolCall.executeGroup.command.other": "명령 {count}개",
-  "chat.toolCall.executeGroup.failed": "{count}개 실패",
-  "chat.toolCall.executeGroup.stopped": "{count}개 중지됨",
   "chat.toolCall.nodeRepl.processing": "작업 중",
   "chat.toolCall.nodeRepl.completed": "완료됨",
   "chat.toolCall.nodeRepl.finished": "작업 완료",
@@ -6623,7 +6209,6 @@ const koKR: Record<string, string> = {
   "chat.toolCall.workflow.timeline.roster.door.list":
     "하위 에이전트 {count}개 더 · 여기에 목록 표시",
   "chat.toolCall.workflow.timeline.roster.door.fold": "하위 에이전트 {count}개 더 · 접기",
-  // 门后名单末尾的那一行：被淘汰的子代理没有行，差额在这里说明（本仓的轻量 intl 无 ICU 复数）。
   "chat.toolCall.workflow.timeline.roster.unlisted.one": "목록에 없는 에이전트 1개 더",
   "chat.toolCall.workflow.timeline.roster.unlisted.many": "목록에 없는 에이전트 {count}개 더",
   "chat.toolCall.workflow.timeline.ledge.earlier": "이전 단계 {count}개가 화면 밖에 있습니다",
@@ -6650,7 +6235,6 @@ const koKR: Record<string, string> = {
   "chat.toolCall.workflow.card.artifacts": "산출물 {count}개",
   "chat.toolCall.workflow.digest.question": "질문 {count}개",
   "chat.toolCall.workflow.digest.questions": "질문 {count}개",
-  // ── Holes (docs/dynamic-workflow/presentation.md "Holes on the timeline", transcript-and-notifications.md "The hole row's live state") ──
   "chat.toolCall.workflow.digest.hole": "채울 빈칸 {count}개",
   "chat.toolCall.workflow.digest.holes": "채울 빈칸 {count}개",
   "chat.toolCall.workflow.card.hole": "빈칸 {count}개",
@@ -6659,7 +6243,6 @@ const koKR: Record<string, string> = {
   "chat.toolCall.workflow.hole.head.title": "빈칸 “{name}” · 에이전트가 채움 · {time}",
   "chat.toolCall.workflow.hole.head.title.untimed": "빈칸 “{name}” · 에이전트가 채움",
   "chat.toolCall.workflow.hole.open": "“{name}” 채우기 열기",
-  // Kind words of the FillWorkflowHole row (same table as CreateWorkflow / AmendWorkflow).
   "chat.toolCall.workflow.hole.writing": "빈칸 채우는 중",
   "chat.toolCall.workflow.hole.revising": "빈칸 채우기 수정 중",
   "chat.toolCall.workflow.hole.draft": "빈칸 초안",
@@ -6667,7 +6250,6 @@ const koKR: Record<string, string> = {
   "chat.toolCall.workflow.hole.ran": "빈칸 채우기",
   "chat.toolCall.workflow.hole.filled": "빈칸 채움",
   "chat.toolCall.workflow.hole.phasesAdded": "단계 {count}개",
-  // The notification row's expanded body.
   "chat.toolCall.workflow.hole.stands.between":
     "빈칸은 “{before}” 다음, “{after}” 이전에 있습니다.",
   "chat.toolCall.workflow.hole.stands.after": "빈칸은 “{before}” 다음에 있습니다.",
@@ -6677,14 +6259,11 @@ const koKR: Record<string, string> = {
   "chat.backgroundResult.workflow.hole.waiting": "워크플로가 코드를 기다리는 중",
   "chat.backgroundResult.workflow.hole.filled": "빈칸 채움",
   "chat.backgroundResult.workflow.hole.left": "워크플로에 빈칸이 남았습니다",
-  // The run pane.
   "chat.toolCall.workflow.run.hole.waitingFor": "에이전트가 채우기를 기다리는 중",
   "chat.toolCall.workflow.run.hole.filledAt": "채움 · {time}",
-  // The confirmation window.
   "chat.permission.workflow.hole.title": "이 빈칸을 채우시겠습니까?",
   "chat.permission.workflow.holes.label": "빈칸",
   "chat.permission.workflow.holes.note": "에이전트가 빈칸을 채울 때까지 실행이 일시 중지됩니다.",
-  // The sidebar run line.
   "taskList.workflowRun.holeWaiting": "{name} · 대기 중",
   "chat.toolCall.workflow.digest.showAgents": "하위 에이전트 표시",
   "chat.toolCall.workflow.digest.hideAgents": "하위 에이전트 숨기기",
@@ -6705,9 +6284,6 @@ const koKR: Record<string, string> = {
   "chat.workflowLaunch.settings.sessionModel": "세션 모델",
   "chat.workflowLaunch.settings.defaultLimit": "기본값",
   "chat.workflowLaunch.settings.defaultLimitValue": "기본값 {n}",
-  // ── 可复用工作流（docs/dynamic-workflow/launch.md）：SaveWorkflow / ListSavedWorkflows
-  // 的聊天卡。overwrite 这个词由保存确认窗共用——同一次保存在两个面上必须同名，
-  // 照 run 卡复用 chat.toolCall.workflow.run.status.* 词汇表的同一条先例。
   "chat.toolCall.workflow.save.saving": "워크플로 저장 중",
   "chat.toolCall.workflow.save.saved": "워크플로 저장됨",
   "chat.toolCall.workflow.save.overwrite": "덮어쓰기",
@@ -6856,7 +6432,6 @@ const koKR: Record<string, string> = {
   "workflows.hub.reason.read_error": "파일을 읽을 수 없습니다",
   "workflows.hub.time.duration.seconds": "{seconds}초",
   "workflows.hub.time.duration.minutes": "{minutes}분 {seconds}초",
-  // ── Observation tool cards  ──
   "chat.toolCall.workflow.getRun.fetching": "워크플로 상태 확인 중",
   "chat.toolCall.workflow.getRun.runningNodes": "실행 중인 노드 {count}개",
   "chat.toolCall.workflow.getRun.fetched": "워크플로 상태",
@@ -6943,21 +6518,17 @@ const koKR: Record<string, string> = {
   "chat.backgroundResult.workflow.completed": "워크플로 완료됨",
   "chat.backgroundResult.workflow.errored": "워크플로 오류 발생",
   "chat.backgroundResult.workflow.stopped": "워크플로 중지됨",
-  // run 级停滞通知：run 还在跑，只是没有进展。
   "chat.backgroundResult.workflow.stall": "워크플로가 모델을 기다리는 중",
   "chat.backgroundResult.workflow.stall.body":
     "이 실행에서 {minutes}분 동안 성공한 모델 요청이 없습니다. 아직 실행 중이며 백오프로 재시도하고 있습니다. 더 이상 필요하지 않으면 실행 카드에서 중지하세요.",
   "chat.backgroundResult.workflow.stall.reason": "재시도 이유",
   "chat.backgroundResult.workflow.stall.cap": "최대 동시 실행 수",
-  // 主代理闲着、run 还欠着决定时的提醒：计数词复用 digest.question(s) / card.hole(s)。
   "chat.backgroundResult.workflow.blocked": "워크플로가 에이전트를 기다리는 중",
   "chat.backgroundResult.workflow.blocked.openFor": "{minutes}분째 열려 있음",
   "chat.backgroundResult.workflow.waiting": "하위 에이전트가 답변을 기다리는 중",
   "chat.backgroundResult.workflow.answered": "하위 에이전트 질문에 답변함",
   "chat.backgroundResult.workflow.asked": "하위 에이전트가 질문함",
   "chat.backgroundResult.workflow.artifacts.more": "+{count}",
-  // ── Escalation tool cards ──
-  // escalate：子代理把阻塞问题升级给主代理，停驻等答案。asking 相可能持续很久，措辞要平静。
   "chat.toolCall.workflow.escalate.asking": "메인 에이전트에게 질문 중",
   "chat.toolCall.workflow.escalate.asked": "메인 에이전트에게 질문함",
   "chat.toolCall.workflow.escalate.question": "질문",
@@ -6976,7 +6547,6 @@ const koKR: Record<string, string> = {
   "chat.toolCall.workflow.run.status.completed": "완료됨",
   "chat.toolCall.workflow.run.status.errored": "오류 발생",
   "chat.toolCall.workflow.run.status.stopped": "중지됨",
-  // stopped 的原因词，跟在状态词后。
   "chat.toolCall.workflow.run.stopReason.user": "사용자에 의해",
   "chat.toolCall.workflow.run.stopReason.model": "에이전트에 의해",
   "chat.toolCall.workflow.run.stopReason.provider": "모델 오류",
@@ -6991,8 +6561,6 @@ const koKR: Record<string, string> = {
   "chat.toolCall.workflow.run.usage.label": "사용량",
   "chat.toolCall.workflow.run.usage.tokens": "{tokens} 토큰",
   "chat.toolCall.workflow.run.usage.value": "{tokens} 토큰 · {steps}단계",
-  // 实例表撞界后卡与详情页各有的那一句：停的是每一步的**详情**，不是 run，
-  // 它上面那些计数已经把表外的实例算进来了（docs/dynamic-workflow/presentation.md）。
   "chat.toolCall.workflow.run.truncated": "{total}단계 중 {shown}단계의 상세 정보 표시",
   "chat.toolCall.workflow.run.cancel": "실행 중지",
   "chat.toolCall.workflow.run.cancelling": "중지 중…",
@@ -7024,10 +6592,6 @@ const koKR: Record<string, string> = {
   "chat.toolCall.workflow.run.resume": "실행 재개",
   "chat.toolCall.workflow.run.resumeHint":
     "중지된 지점부터 계속합니다. 완료된 단계는 재사용되고 중단된 단계는 다시 실행됩니다.",
-  // 「配置」弹层（docs/dynamic-workflow/presentation.md「The settings popover」）：改子代理模型与最大并发数，
-  // 应用即一次 GUI 修订（新 run 接着跑，旧 run 停下，已完成的步骤作缓存带过去）。
-  // 完成卡与 run 侧板上的「保存 / 再次运行」（docs/dynamic-workflow/transcript-and-notifications.md
-  // 「Saving the run, and running it again」）。两条路：交给 ZCode 提炼，或按原样直接写下去。
   "chat.toolCall.workflow.saveRun.action": "저장",
   "chat.toolCall.workflow.saveRun.runAgain": "다시 실행",
   "chat.toolCall.workflow.saveRun.starting": "시작 중…",
@@ -7092,7 +6656,6 @@ const koKR: Record<string, string> = {
     "이 설정으로 새 실행으로 계속합니다. 완료된 단계는 유지됩니다.",
   "chat.toolCall.workflow.run.settings.consequence.errored":
     "이 설정으로 새 실행으로 다시 시도합니다. 완료된 단계는 유지됩니다.",
-  // 只改并发上限、而且运行正在跑：就地生效（docs/dynamic-workflow/concurrency.md）。
   "chat.toolCall.workflow.run.settings.consequence.concurrencyLive":
     "이 실행에 즉시 적용되며 새 실행은 시작되지 않습니다.",
   "chat.toolCall.workflow.run.settings.apply": "적용",
@@ -7140,8 +6703,6 @@ const koKR: Record<string, string> = {
   "chat.toolCall.workflow.run.artifacts.previousVersion": "이전 버전",
   "chat.toolCall.workflow.run.artifacts.nextVersion": "다음 버전",
   "chat.toolCall.workflow.run.artifacts.open": "산출물 열기",
-  // 动作。「下载」（存到用户挑的位置）仍缺席；「作为文件打开」
-  // 落的是宿主 ~/.zcode/tmp 下的副本，不是用户挑的位置。
   "chat.toolCall.workflow.run.artifacts.reveal": "워크스페이스에서 표시",
   "chat.toolCall.workflow.run.artifacts.copy": "복사",
   "chat.toolCall.workflow.run.artifacts.copied": "복사됨",
@@ -7163,8 +6724,6 @@ const koKR: Record<string, string> = {
   "chat.toolCall.workflow.run.artifacts.preset.otherColumn": "기타",
   "chat.toolCall.workflow.run.artifacts.preset.empty": "아직 데이터가 없습니다",
   "chat.toolCall.workflow.run.artifacts.preset.items": "항목 {count}개",
-  // 待答问题区（升级问答）：actor 停驻在自己那次 ask 里等
-  // 主代理回话。只读——应答者是主代理，不是用户，所以文案不能读起来像在请用户作答。
   "chat.toolCall.workflow.run.questions.title": "답변 대기 중",
   "chat.toolCall.workflow.run.graph.unavailable":
     "워크플로 그래프가 이 대화의 표시 기록에 없습니다.",
@@ -7218,7 +6777,6 @@ const koKR: Record<string, string> = {
   "chat.toolCall.workflow.run.event.nodeSettledCached": "확정됨 · {outcome}(캐시됨)",
   "chat.toolCall.workflow.run.event.usageUpdated": "사용량 업데이트됨",
   "chat.toolCall.workflow.run.event.log": "로그",
-  // amend-resume: the first workspace write closed the predecessor cache; later steps run live.
   "chat.toolCall.workflow.run.event.importCacheClosed": "워크스페이스 쓰기로 캐시가 닫힘",
   "chat.toolCall.workflow.run.event.report": "보고함",
   "chat.toolCall.workflow.run.event.phaseEntered": "단계 진입",
@@ -7231,13 +6789,11 @@ const koKR: Record<string, string> = {
     "공급자 대기 중({reason}) · {seconds}초 후 재시도",
   "chat.toolCall.workflow.run.event.nodeExecuting": "요청 전송됨",
   "chat.toolCall.workflow.run.event.concurrencyChanged": "동시 실행 {previous} → {next}",
-  // 上一条是治理器在压共享桶；这一条是用户改了这次 run 自己的上限（就地生效，不另起一次运行）。
   "chat.toolCall.workflow.run.event.runCapsChanged": "동시 실행 제한 {previous} → {next}",
   "chat.toolCall.workflow.run.throttle.reason.rateLimited": "요청 한도 초과",
   "chat.toolCall.workflow.run.throttle.reason.overloaded": "과부하",
   "chat.toolCall.workflow.run.throttle.reason.offpeak": "유휴 시간 대기열",
   "chat.toolCall.workflow.run.throttle.reason.transient": "일시적 오류",
-  // 芯片上的数是一条界（min(共享 cap, 本 run 的 limit)），不是此刻在跑的个数。
   "chat.toolCall.workflow.run.concurrency.label": "최대 동시 실행 수 {cap}",
   "chat.toolCall.workflow.run.concurrency.cooldown": "{time}까지 쿨다운 중",
   "chat.toolCall.workflow.run.subagentModel.label": "하위 에이전트 {model}",
@@ -7263,19 +6819,6 @@ const koKR: Record<string, string> = {
   "chat.toolCall.sessionContext.result": "결과",
   "chat.toolCall.sessionContext.noResult": "반환된 컨텍스트가 없습니다.",
   "chat.toolCall.explore.label": "탐색",
-  "chat.toolCall.explore.bucket.search.one": "검색 {count}회",
-  "chat.toolCall.explore.bucket.search.other": "검색 {count}회",
-  "chat.toolCall.explore.bucket.search.few": "검색 {count}회",
-  "chat.toolCall.explore.bucket.search.many": "검색 {count}회",
-  "chat.toolCall.explore.bucket.list.one": "목록 조회 {count}회",
-  "chat.toolCall.explore.bucket.list.other": "목록 조회 {count}회",
-  "chat.toolCall.explore.bucket.list.few": "목록 조회 {count}회",
-  "chat.toolCall.explore.bucket.list.many": "목록 조회 {count}회",
-  "chat.toolCall.explore.bucket.file.one": "파일 {count}개",
-  "chat.toolCall.explore.bucket.file.other": "파일 {count}개",
-  "chat.toolCall.explore.bucket.file.few": "파일 {count}개",
-  "chat.toolCall.explore.bucket.file.many": "파일 {count}개",
-  "chat.toolCall.explore.bucket.items": "개 항목",
   "chat.toolCall.explore.emptySummary": "파일 0개",
   "chat.toolCall.source.subAgent": "하위 에이전트",
   "chat.toolCall.agent.label": "하위 에이전트",
@@ -7430,7 +6973,6 @@ const koKR: Record<string, string> = {
   "chat.slash.subagents.empty": "일치하는 에이전트가 없습니다",
   "chat.slash.emptyUnavailable": "현재 ZCode Agent 세션에 브로드캐스트된 슬래시 명령이 없습니다",
   "chat.slash.emptyResults": "일치하는 슬래시 명령이 없습니다",
-  // Errors
   "chat.error.connectionLost": "에이전트와의 연결이 끊어졌습니다",
   "chat.error.runtimeRecycledReconnectFailed":
     "ZCode 에이전트 런타임이 회수되어 다시 연결하지 못했습니다",
@@ -7457,7 +6999,6 @@ const koKR: Record<string, string> = {
   "chat.error.sendFailed": "보내지 못했습니다. 잠시 후 다시 시도하세요.",
   "chat.error.modelSettings": "모델 설정",
   "chat.error.setModels": "설정",
-  // Start Plan per-bucket quota reminders
   "chat.quota.startPlan.bucketDailyLow":
     "{model}의 일일 할당량이 {percent} 남았습니다({remaining} 토큰).",
   "chat.quota.startPlan.bucketActivityLow":
@@ -7485,7 +7026,6 @@ const koKR: Record<string, string> = {
   "chat.quota.action.switchModel": "모델 전환",
   "chat.quota.action.switchProvider": "공급자 전환",
   "chat.quota.action.refresh": "할당량 새로고침",
-  // Permissions
   "chat.permission.title": "권한 필요",
   "chat.permission.awaitingApproval": "승인 대기 중",
   "chat.permission.approve": "허용",
@@ -7526,12 +7066,8 @@ const koKR: Record<string, string> = {
   "chat.permission.workflow.amends.scriptUnchanged": "스크립트 변경 없음",
   "chat.permission.workflow.maxConcurrency": "최대 {count}개의 하위 에이전트 동시 실행",
   "chat.permission.workflow.subagentModel": "하위 에이전트는 {model}에서 실행됩니다",
-  // 脚本给某些子代理点名了模型时（docs/dynamic-workflow/launch.md「Models the script names」）：那些
-  // 名字不列（作者模型的选择），这一句只改口「默认」——它不再替每一个子代理说话。
   "chat.permission.workflow.subagentModelDefault":
     "기본적으로 하위 에이전트는 {model}에서 실행됩니다",
-  // 确认窗里可调的两句（docs/dynamic-workflow/presentation.md「The confirmation window」）：句中的值
-  // 就是控件，所以句子被拆成控件前后的两截；改过的那一行句尾多一截「· 原为 X ↺」。
   "chat.permission.workflow.settings.model.lead": "하위 에이전트 실행 모델:",
   "chat.permission.workflow.settings.model.noCatalog":
     "하위 에이전트는 세션 모델을 계속 사용합니다",
@@ -7545,14 +7081,9 @@ const koKR: Record<string, string> = {
   "chat.permission.workflow.settings.limit.none": "자체 제한 없음",
   "chat.permission.workflow.settings.was": "이전 값 {value}",
   "chat.permission.workflow.settings.reset": "제안된 값으로 되돌리기",
-  // 改过设置后前两个选项换描述（docs/dynamic-workflow/launch.md「The options」）：会话免确认只管
-  // 「以后不再问」，调整只随这一次应答走。
   "chat.permission.workflow.allowOnce.adjusted": "조정된 설정으로 한 번 실행",
   "chat.permission.workflow.allowForSession.adjusted":
     "조정된 설정으로 이번 실행. 이후 실행은 묻지 않으며 각자의 설정을 사용합니다",
-  // ── 可复用工作流（docs/dynamic-workflow/launch.md）──
-  // saved 来源徽标（运行确认窗）：只说明脚本来自哪个文件、带了什么实参。
-  // 它不表达任何信任——保存不产生信任，已保存的工作流照样过完整的运行确认。
   "chat.permission.workflow.saved.badge": "저장된 워크플로",
   "chat.permission.workflow.saved.scope.project": "프로젝트",
   "chat.permission.workflow.saved.args": "인수",
@@ -7582,7 +7113,6 @@ const koKR: Record<string, string> = {
   "chat.cuaPermission.openScreenRecording": "화면 기록 열기",
   "chat.cuaPermission.opening": "여는 중...",
   "chat.cuaPermission.openFailed": "CUA 권한을 열 수 없습니다: {error}",
-  // Elicitation
   "chat.elicitation.title": "입력 필요",
   "chat.elicitation.keyboardHint": "Tab / 화살표 키로 선택한 후 Enter 또는 Space로 선택하세요",
   "chat.elicitation.customAnswer": "직접 입력",
@@ -7620,7 +7150,6 @@ const koKR: Record<string, string> = {
   "chat.permission.fileChange.addMany": "파일 {count}개 생성",
   "chat.permission.fileChange.updateMany": "파일 {count}개 업데이트",
   "chat.permission.fileChange.mixedMany": "파일 {count}개 업데이트",
-  // Modes
   "mode.default": "기본",
   "mode.plan": "계획",
   "mode.acceptEdits": "편집 수락",
@@ -7673,7 +7202,6 @@ const koKR: Record<string, string> = {
   "planTool.panel.syncing": "계획 동기화 중…",
   "planTool.guidance.enterMode": "계획 모드에 진입했습니다",
   "chat.permission.switchMode.placeholder": "구현 계획",
-  // ZCode Agent
   "zcode.unavailable": "AI 에이전트를 사용할 수 없습니다",
   "zcode.initFailed": "AI 에이전트를 시작하지 못했습니다",
   "zcode.error.TASK_OWNED_BY_OTHER_HOST": "이 작업은 이미 연결된 다른 보기에서 실행 중입니다.",
@@ -7719,13 +7247,11 @@ const koKR: Record<string, string> = {
     "업스트림 서비스를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도하세요.",
   "zcode.error.providerBusiness.429":
     "요청을 너무 빠르게 보내고 있습니다. 잠시 후 다시 시도하세요.",
-  // Debug info bar
   "debugInfo.taskId": "작업 ID",
   "debugInfo.traceId": "Trace ID",
   "debugInfo.sessionId": "세션 ID",
   "debugInfo.provider": "공급자",
   "debugInfo.copied": "복사됨",
-  // Resource manager
   "resourceManager.title": "리소스 관리자",
   "resourceManager.loading": "리소스 사용량 읽는 중...",
   "resourceManager.unavailable": "리소스 관리자 브리지를 사용할 수 없습니다",
@@ -7757,7 +7283,6 @@ const koKR: Record<string, string> = {
   "resourceManager.sampling": "지표 샘플링 중",
   "resourceManager.column.process": "프로세스",
   "resourceManager.column.pid": "PID",
-  // Feedback
   "feedback.center.title": "피드백",
   "feedback.center.description": "문제를 설명하고 제출 후 진행 상황을 확인하세요.",
   "feedback.center.submitTitle": "피드백 제출",
@@ -8087,7 +7612,6 @@ const koKR: Record<string, string> = {
   "feedback.submission.logUploadPausedDetail":
     "조사를 위해 로그가 필요합니다. 업로드를 계속하세요.",
   "feedback.submission.preparingUploadDetail": "업로드 준비 중",
-  // Forms
   "forms.labels.name": "이름",
   "forms.labels.description": "설명",
   "forms.labels.color": "색상",
@@ -8105,7 +7629,6 @@ const koKR: Record<string, string> = {
   "forms.validation.agentDescriptionHint": "하위 에이전트의 용도를 간단히 설명하세요",
   "forms.validation.agentSystemPromptHint": "하위 에이전트의 동작과 기능을 정의하세요",
   "forms.validation.fileExists": "파일 {fileName}이(가) 이미 있습니다",
-  // ---- Scheduled tasks / Automations ----
   "taskList.cronTaskLabel": "예약된 작업",
   "taskList.offPeakTaskLabel": "유휴 시간 작업",
   "taskList.workflowRun.ariaLabel": "워크플로 실행 {name}: {status}",
@@ -8400,18 +7923,12 @@ const koKR: Record<string, string> = {
   "automations.runs.delete": "실행 기록 삭제",
   "automations.runs.prevPage": "이전",
   "automations.runs.nextPage": "다음",
-  // CUA (Computer Use)
   "chat.cuaReadiness.toolsNotLoaded":
     "ZCode Computer Use가 아직 준비 중이며 도구가 아직 로드되지 않았습니다({count}개 로드됨). 아래 권한을 부여하세요. 헬퍼가 준비되면 도구가 표시됩니다.",
   "chat.cuaReadiness.toolsPreparing":
     "ZCode Computer Use가 아직 준비 중이며 도구가 아직 로드되지 않았습니다. 아래 권한을 부여하세요. 헬퍼가 준비되면 도구가 표시됩니다.",
   "chat.toolCall.cua.requestAccess": "Computer Use 액세스 확인",
   "chat.toolCall.cua.appName": "Computer Use",
-  "chat.toolCall.cua.group.completedLabel": "Computer Use",
-  "chat.toolCall.cua.group.event.one": "이벤트 {count}개",
-  "chat.toolCall.cua.group.event.other": "이벤트 {count}개",
-  "chat.toolCall.cua.group.message.one": "메시지 {count}개",
-  "chat.toolCall.cua.group.message.other": "메시지 {count}개",
   "chat.toolCall.cua.listApps": "실행 중인 앱 나열",
   "chat.toolCall.cua.getAppState": "앱 인터페이스 읽기",
   "chat.toolCall.cua.listWindows": "앱 창 나열",
@@ -8599,26 +8116,6 @@ const koKR: Record<string, string> = {
     "Highspeed 카드가 만료되었습니다. 이번 턴의 나머지는 원래 모델로 계속됩니다.",
   "chat.highspeed.requestFailedFallback":
     "Highspeed를 일시적으로 사용할 수 없습니다. 이번 턴의 나머지는 원래 모델로 계속됩니다.",
-  "globalNotice.highspeed.title": "Highspeed 실행 완료",
-  "globalNotice.highspeed.summary": "출력 토큰 {tokens}개 · {duration}초",
-  "globalNotice.highspeed.tagline": "Highspeed 순간 공유하기",
-  "globalNotice.highspeed.sidebarTagline": "가속 효과 공유하기",
-  "globalNotice.highspeed.share": "공유",
-  "globalNotice.highspeed.view": "보기",
-  "globalNotice.highspeed.imageCopied": "가속 통계를 복사했습니다",
-  "globalNotice.highspeed.imageCopyFailed": "이미지를 복사할 수 없습니다. 다시 시도하세요.",
-  "globalNotice.highspeed.textCopied": "공유 텍스트를 복사했습니다",
-  "globalNotice.highspeed.textCopyFailed": "공유 텍스트를 복사할 수 없습니다. 다시 시도하세요.",
-  "globalNotice.highspeed.copyImage": "이미지 복사",
-  "globalNotice.highspeed.badge": "ZCode & Coding Plan 전용 혜택",
-  "globalNotice.highspeed.standardTaskSpeed": "표준 생성 속도",
-  "globalNotice.highspeed.relativeTaskDuration": "상대 생성 시간",
-  "globalNotice.highspeed.speedSummary": "HighSpeed · {duration}",
-  "globalNotice.highspeed.lessWaiting": "대기 시간 {percent}% 단축",
-  "globalNotice.highspeed.copySummary":
-    "ZCode Highspeed 카드로 {duration}초를 절약했습니다. 한번 사용해 보세요. ZCode 다운로드 https://zcode.z.ai",
-  "globalNotice.highspeed.imageSummary": "{tokens} 토큰 · {duration}초 절약",
-  "globalNotice.highspeed.close": "Highspeed 공유 카드 닫기",
   "remoteSync.title": "데이터 동기화",
   "remoteSync.description": "로컬 구성을 원격 기기에 동기화합니다.",
   "remoteSync.rules.title": "동기화 규칙",
@@ -8743,6 +8240,323 @@ const koKR: Record<string, string> = {
   "remoteSync.providers.error.sessionUnavailable": "원격 연결을 더 이상 사용할 수 없습니다",
   "remoteSync.providers.error.hostExecutionFailed": "이 기기에서 동기화를 실행할 수 없습니다",
   "remoteSync.providers.error.unknown": "알 수 없는 오류",
-};
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+};
 export default koKR;

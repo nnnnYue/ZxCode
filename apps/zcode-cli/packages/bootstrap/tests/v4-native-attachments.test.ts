@@ -822,7 +822,7 @@ describe("gateway v4 chunked attachment transaction", () => {
       bytes: 4,
     };
     const xlsx = {
-      ref: "zcode-artifact://sheet",
+      ref: "zxcode-artifact://sheet",
       fileName: "sheet.xlsx",
       mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       bytes: 4,

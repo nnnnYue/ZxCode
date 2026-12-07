@@ -1,5 +1,3 @@
-import type { FileManagerTarget } from "@/lib/workspaceSidePane.js";
-import type { ComposerDraftHandoff } from "@/v4/composer/composerDraftWorkspaceTransfer.js";
 import type { RefObject } from "react";
 import type {
   ZCodeProvider,
@@ -8,14 +6,10 @@ import type {
   ZCodeTaskMeta,
   GitChangeSourceId,
   DesktopWindowChromeState,
-  IPlatformService,
   RemoteTarget,
-  SourceServerUpdateTarget,
   RemoteWorkspaceSessionEntry,
-  UpdateStatePayload,
-  UserInfo,
 } from "@zcode/shared";
-import type { IFeedbackService, IServiceAccessor } from "@zcode/services";
+import type { IServiceAccessor } from "@zcode/services";
 import type { SavedWorkflowsOpenTarget } from "@/settings/saved-workflows/SavedWorkflowsSection.js";
 import type { SavedWorkflowHubTarget } from "@/v4/savedWorkflowHubContext.js";
 import type { WebRemoteControlWorkspaceSwitcherApi } from "@/root/types.js";
@@ -32,7 +26,6 @@ import type {
   OpenScopedWorkflowRunSideTabRequest,
   OpenScopedWorkflowActorSessionSideTabRequest,
   OpenScopedWorkflowArtifactSideTabRequest,
-  OpenScopedAttachmentPreviewSideTabRequest,
   OpenScopedWorkflowWorkspaceSideTabRequest,
   WorkspaceSidePaneState,
 } from "@/lib/workspaceSidePane.js";
@@ -80,7 +73,12 @@ export interface CreateTaskOptions {
   /** 新草稿输入框预填文本；只写草稿，不自动发送。 */
   initialPrompt?: string;
   /** 创建项目后的当前草稿交接，仅在 renderer 内存中传递。 */
-  initialComposerDraft?: ComposerDraftHandoff;
+  initialComposerDraft?: import("@/v4/composer/composerDraftWorkspaceTransfer.js").ComposerDraftHandoff;
+  /**
+   * 在新的受管 worktree 中准备草稿（docs/git/worktree.md §3.2）：Host 立即创建 worktree，
+   * 草稿迁入后由用户照常发送。仅本地项目；远程由 Host 拒绝。
+   */
+  worktree?: { startRef?: string };
   /** 与 initialPrompt canonical 前缀对应的结构化 mention；仅用于编辑器展示。 */
   initialPromptMention?: ComposerMentionPrefill;
   /** 新任务落在哪个 workspace；缺省取活动 workspace。 */
@@ -94,6 +92,9 @@ export interface CreateTaskOptions {
 
 export type CreateTaskRequest = ZCodeProvider | CreateTaskOptions;
 
+// 侧栏换骨架 Phase 3c：对齐上游 v3.17.2 的远程连接意图/恢复状态类型面
+// （project-sidebar 合同与 Root 接缝依赖；DeviceAdditionReturnTarget 是 renderer
+// 内存里的原 owner 引用，不序列化草稿或凭据）。
 export interface RemoteWorkspaceRecoveryStatus {
   mode: "automatic" | "manual";
   attempt?: number;
@@ -113,8 +114,7 @@ export type DeviceAdditionResult =
 export interface DeviceAdditionReturnTarget {
   /**
    * 已有设备连接留在原项目页；只有新增设备往返设置。
-   * data-sync：从「设置 → 数据同步」发起（连接已有设备或新增设备），完成后留在数据同步页，
-   * 不跳到「远程设备」页。
+   * fork：data-sync 分支为剔除域保留枚举占位，不产生消费方。
    */
   kind: "connect-device" | "add-device" | "data-sync";
   isCurrent(): boolean;
@@ -136,7 +136,7 @@ export interface RemoteConnectionOpenPreference {
     logs?: RemoteConnectionLogEntry[];
     profileId?: string;
     /** 交接前固定的非敏感失败身份，不从最新 Profile 重建。 */
-    failedTarget?: SourceServerUpdateTarget;
+    failedTarget?: import("@zcode/shared").SourceServerUpdateTarget;
     resolvedWslTarget?: Required<Extract<RemoteTarget, { kind: "wsl" }>>;
   };
   /** 已有项目的连接意图；安装、升级和凭据交互结束后仍打开该目录。 */
@@ -154,33 +154,29 @@ export interface RemoteConnectionOpenPreference {
 
 export interface AppProps {
   services: IServiceAccessor;
-  baseFeedbackService: IFeedbackService;
   onConnectRemote: (options: RemoteTarget, requestId?: string) => Promise<string>;
   onSelectRemoteProject: (
     sessionId: string,
     path: string,
     localWorkspacePath?: string,
-    preparedWorkspaceIdentity?: string,
-    isCurrent?: () => boolean | Promise<boolean>,
   ) => Promise<void>;
   onCancelRemoteProject: (sessionId: string) => Promise<void>;
   onReconnectRemoteWorkspace: (workspaceKey: string) => Promise<void>;
-  onLogout?: () => void;
-  onLogin?: () => void;
-  user?: UserInfo | null;
   reconnectingRemoteWorkspaceKeys: string[];
   remoteWorkspaceRecoveryByWorkspaceKey?: Record<string, RemoteWorkspaceRecoveryStatus>;
   remoteWorkspaceErrorByWorkspaceKey: Record<string, string>;
-
+  reconnectingRemoteWorkspaceLogsByWorkspaceKey?: Record<string, RemoteConnectionLogEntry[]>;
   remoteConnectionLogs?: RemoteConnectionLogEntry[];
   onCreateTask: (request?: CreateTaskRequest) => void;
   onCreateConversationTask?: () => void;
   onCreateConversationTaskOnSource?: (sourceServerId: string) => void;
-  /** 解析“在项目外工作”的目标；identity 由 Root 按 Source 归属给出，Shell 不得按路径反查。 */
-  onResolveConversationWorkspace?: () => Promise<{
-    workspacePath: string;
-    workspaceIdentity?: string;
-  }>;
+  platform?: import("@zcode/shared").IPlatformService;
+  handleOpenPluginMarket?: () => void;
+  handleOpenNewSidePaneTab?: () => void;
+  handleOpenFileManager?: (
+    target: import("@/project-sidebar/contract.js").SidebarFileTreeOpenRequest["target"],
+  ) => void;
+  onResolveConversationWorkspace?: () => Promise<string>;
   onOpenWorkspace: () => void;
   onOpenFolderFromWorkspaceMenu: () => void;
   onOpenRemoteWorkspace?: (preference?: RemoteConnectionOpenPreference) => void | boolean;
@@ -188,8 +184,8 @@ export interface AppProps {
   onReturnToWorkspace?: () => void;
   allowOpenWorkspace?: boolean;
   webRemoteControlWorkspaceSwitcher?: WebRemoteControlWorkspaceSwitcherApi;
-  initialSidebarFileTreeOpen?: boolean;
   initialWebRemoteControlMobileNavigationIntent?: import("@zcode/shared").WebRemoteControlMobileNavigationIntent;
+  initialWebRemoteControlWorkspaceList?: import("@zcode/shared").WebRemoteControlWorkspaceListResult;
   webRemoteControlTerminalTransportState?: WebRemoteControlTerminalTransportState;
   allowRemoteWorkspace?: boolean;
   remoteWorkspaceSessions?: RemoteWorkspaceSessionEntry[];
@@ -210,7 +206,15 @@ export interface GitChangeSummary {
 
 export type WorkspaceMainView = "chat" | "automations" | "plugin-store";
 
-export interface WorkspaceShellLayoutProps extends Omit<AppProps, "baseFeedbackService"> {
+export interface WorkspaceShellLayoutProps extends AppProps {
+  // useAppPanels 恒返回该回调（App 解构后传入）；file-manager 面板的目录导航依赖它，
+  // AnimatedSidePanePanel 按上游同样必填。
+  handleNavigateFileManager: (
+    tabId: string,
+    source: import("@/lib/codeViewer.js").CodeViewerSource,
+  ) => void;
+  /** 文件链接定位成功后回报请求 id，由侧边面板状态记到 tab 上（上游 focus 特性）。 */
+  handleCodeViewerFocusRequestApplied?: (tabId: string, requestId: string) => void;
   workspaceReadOnlyReason?: string;
   workspaceMainView: WorkspaceMainView;
   pluginStoreOpenVersion: number;
@@ -228,14 +232,13 @@ export interface WorkspaceShellLayoutProps extends Omit<AppProps, "baseFeedbackS
   onOpenAutomationConsumed: () => void;
   handleOpenAutomations: OpenAutomationsMain;
   handleOpenPluginStore: () => void;
+  handleManageInstalledPlugins: () => void;
   workspaceShellZCodeState: WorkspaceShellZCodeState;
   theme: Theme;
   isMacFullscreen: boolean;
   desktopWindowChromeState: DesktopWindowChromeState | null;
   macWindowControlsLeftPaddingPx: number;
   windowsWindowControlsRightPaddingPx: number;
-  updateReadyVersion: string | null;
-  updateState: UpdateStatePayload | null;
   sidebarContainerRef: RefObject<HTMLElement | null>;
   toggleSidebarShortcutLabel: string;
   newTaskShortcutLabel: string;
@@ -271,7 +274,7 @@ export interface WorkspaceShellLayoutProps extends Omit<AppProps, "baseFeedbackS
     availability?: import("@/store/tabStore.js").WorkspaceAvailability;
   }>;
   activeTaskId: string | null;
-  /** 右侧栏的正式会话归属 ID；草稿为空，不复制 pane 内部预热 session。 */
+  /** 右侧栏按对话隔离的归属 id：草稿态 = draftSessionId，正式态 = activeTaskId（两者同值衔接）。 */
   sidePaneOwnerId: string | null;
   handleSidePaneDraftPromotion: (sessionId: string) => void;
   activeTraceId: string | null;
@@ -308,7 +311,6 @@ export interface WorkspaceShellLayoutProps extends Omit<AppProps, "baseFeedbackS
   fileChangeFindQuery: string;
   onFileChangeFindMatchCountChange: (count: number) => void;
   appLogoUrl: string;
-  platform: IPlatformService;
   reloadSessionDisabled: boolean;
   reloadSessionPending: boolean;
   handleReloadSession: (options?: {
@@ -340,10 +342,6 @@ export interface WorkspaceShellLayoutProps extends Omit<AppProps, "baseFeedbackS
   handleOpenBrowserPermissionSettings: (origin: string) => void;
   handleOpenWhiteboard: () => void;
   handleOpenDeveloperTools: () => void;
-  handleOpenFileManager: (target?: FileManagerTarget) => void;
-  handleNavigateFileManager: (tabId: string, source: CodeViewerSource) => void;
-  handleCodeViewerFocusRequestApplied: (tabId: string, requestId: string) => void;
-  handleOpenPluginMarket: () => void;
   handleOpenTerminalTab: () => void;
   handleToggleGit: () => void;
   handleOpenGitReview: (sourceId?: GitChangeSourceId) => void;
@@ -368,10 +366,8 @@ export interface WorkspaceShellLayoutProps extends Omit<AppProps, "baseFeedbackS
   handleOpenWorkflowActorSession: (request: OpenScopedWorkflowActorSessionSideTabRequest) => void;
   handleOpenWorkflowWorkspace: (request: OpenScopedWorkflowWorkspaceSideTabRequest) => void;
   handleOpenWorkflowArtifact: (request: OpenScopedWorkflowArtifactSideTabRequest) => void;
-  handleOpenAttachmentPreview: (request: OpenScopedAttachmentPreviewSideTabRequest) => void;
   handleCloseCodeViewer: () => void;
   handleCloseGit: () => void;
-  handleOpenNewSidePaneTab: () => void;
   handleActivateSidePaneTab: (tabId: string) => void;
   handleReorderSidePaneTab: (activeTabId: string, overTabId: string) => void;
   handleCloseSidePaneTab: (tabId: string) => void;

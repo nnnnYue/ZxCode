@@ -2073,7 +2073,7 @@ describe("session history hydrator", () => {
     const sessionID = createSessionId("hydrate-pdf-page-limit");
     const userID = createMessageId("user-pdf-page-limit");
     const dataUrl = "data:application/pdf;base64,cGRm";
-    const artifactUri = "zcode-artifact://hydrate-pdf-page-limit/attachment-1";
+    const artifactUri = "zxcode-artifact://hydrate-pdf-page-limit/attachment-1";
     const derivedPath = "/tmp/zcode-pdf-cache/hydrated-report.pdf";
     const artifactStore = createMemoryArtifactStore(
       { [artifactUri]: dataUrl },

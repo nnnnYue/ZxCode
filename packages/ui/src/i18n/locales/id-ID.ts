@@ -112,58 +112,6 @@ const idID: Record<string, string> = {
   "preview.image.copyFailed":
     "Tidak dapat menyalin gambar. Periksa akses clipboard lalu coba lagi.",
   "archives.nav": "Manajemen arsip",
-  "conversationShare.manage.nav": "Berbagi",
-  "conversationShare.manage.loginTitle": "Masuk untuk mengelola tautan berbagi Anda",
-  "conversationShare.manage.loginDescription":
-    "Masuk dengan akun yang Anda gunakan untuk membuat tautan berbagi.",
-  "conversationShare.manage.login": "Masuk",
-  "conversationShare.manage.loading": "Memuat…",
-  "conversationShare.manage.loadFailed": "Tidak dapat memuat tautan berbagi Anda.",
-  "conversationShare.manage.retry": "Coba lagi",
-  "conversationShare.manage.emptyTitle": "Tidak ada tautan berbagi aktif",
-  "conversationShare.manage.emptyDescription":
-    "Percakapan yang Anda bagikan akan muncul di sini. Tautan berbagi yang kedaluwarsa tidak ditampilkan.",
-  "conversationShare.manage.statusActive": "Aktif",
-  "conversationShare.manage.statusRevoked": "Dihentikan",
-  "conversationShare.manage.visibilityPrivate": "Hanya saya",
-  "conversationShare.manage.visibilityLink": "Siapa pun yang memiliki tautan",
-  "conversationShare.manage.importReadonly": "Hanya lihat",
-  "conversationShare.manage.importImportable": "Impor & lanjutkan",
-  "conversationShare.manage.remainingDay": "Tersisa 1 hari",
-  "conversationShare.manage.remainingDays": "Tersisa {count} hari",
-  "conversationShare.manage.remainingHour": "Tersisa 1 jam",
-  "conversationShare.manage.remainingHours": "Tersisa {count} jam",
-  "conversationShare.manage.remainingLessThanHour": "Tersisa kurang dari 1 jam",
-  "conversationShare.manage.createdAt": "Dibuat {time}",
-  "conversationShare.manage.expiresAt": "Kedaluwarsa {time}",
-  "conversationShare.manage.openConversation": "Buka percakapan",
-  "conversationShare.manage.copyLink": "Salin tautan",
-  "conversationShare.manage.copied": "Disalin",
-  "conversationShare.manage.open": "Buka halaman berbagi",
-  "conversationShare.manage.more": "Tindakan lainnya",
-  "conversationShare.manage.revoke": "Hentikan berbagi",
-  "conversationShare.manage.restore": "Lanjutkan berbagi",
-  "conversationShare.manage.remove": "Hapus",
-  "conversationShare.manage.loadMore": "Muat lebih banyak",
-  "conversationShare.manage.loadingMore": "Memuat…",
-  "conversationShare.manage.loadMoreFailed": "Tidak dapat memuat lebih banyak. Coba lagi.",
-  "conversationShare.manage.cancel": "Batal",
-  "conversationShare.manage.revokeTitle": "Hentikan berbagi ini?",
-  "conversationShare.manage.revokeDescription":
-    "Tautan langsung berhenti berfungsi. Anda dapat melanjutkannya nanti. Tautan unduhan di halaman yang sudah terbuka akan segera kedaluwarsa; salinan yang telah diimpor tidak terpengaruh.",
-  "conversationShare.manage.revokeDescriptionNoArtifactAccess":
-    "Tautan langsung berhenti berfungsi. Anda dapat melanjutkannya nanti. Salinan yang telah diimpor tidak terpengaruh.",
-  "conversationShare.manage.revokeDescriptionWithArtifactTtl":
-    "Tautan langsung berhenti berfungsi. Anda dapat melanjutkannya nanti. Orang yang sudah membuka tautan ini masih dapat mengunduh lampirannya hingga {minutes} menit; salinan yang telah diimpor tidak terpengaruh.",
-  "conversationShare.manage.removeTitle": "Hapus tautan berbagi ini?",
-  "conversationShare.manage.removeDescription":
-    "Tautan akan berhenti berfungsi secara permanen dan konten yang dibagikan akan dihapus. Tindakan ini tidak dapat dibatalkan.",
-  "conversationShare.manage.removeDescriptionWithArtifactTtl":
-    "Tautan akan berhenti berfungsi secara permanen dan konten yang dibagikan akan dihapus. Tindakan ini tidak dapat dibatalkan. Orang yang sudah membuka tautan ini masih dapat mengunduh lampirannya hingga {minutes} menit.",
-  "conversationShare.manage.rowFailed": "Tindakan gagal. Coba lagi.",
-  "conversationShare.manage.rowRateLimited": "Terlalu banyak permintaan. Coba lagi nanti.",
-  "conversationShare.manage.rowRemovedNotice":
-    "Sebuah tautan berbagi tidak lagi tersedia dan telah dihapus dari daftar.",
   "archives.checking": "Memeriksa…",
   "archives.checkingProgress": "Memeriksa sesi: {completed}/{total}…",
   "archives.checkingDescription":
@@ -782,16 +730,6 @@ const idID: Record<string, string> = {
   "remote.phase.channel.ssh": "Menghubungkan ke host SSH",
   "remote.phase.channel.wsl": "Memulai dan menghubungkan ke distribusi",
   "remote.phase.channel.docker": "Menghubungkan ke kontainer",
-  "startPlan.recommendation.subagentDescription":
-    "Start Plan Anda masih memiliki kuota untuk {model}. Alihkan model subagen ini ke Start Plan?",
-  "startPlan.recommendation.preferenceSaveFailed":
-    "Tidak dapat menyimpan “Jangan tanya lagi”. Melanjutkan dengan pilihan Anda untuk operasi ini.",
-  "startPlan.recommendation.title": "Kuota Start Plan tersedia",
-  "startPlan.recommendation.description":
-    "Start Plan Anda masih memiliki kuota untuk {model}. Ingin menggunakannya?",
-  "startPlan.recommendation.switch": "Ganti paket",
-  "startPlan.recommendation.decline": "Lain kali",
-  "startPlan.recommendation.dismiss": "Jangan tampilkan lagi",
   "occupationOnboarding.stepMode": "Mode UI",
   "occupationOnboarding.modeTitle": "Pilih mode UI Anda",
   "occupationOnboarding.modeDescription": "Bagaimana Anda ingin ZCode menampilkan proses kerjanya?",
@@ -1023,66 +961,6 @@ const idID: Record<string, string> = {
   "bots.group.confirmNotReceived": "Diperiksa: tidak diterima",
   "bots.group.resend": "Kirim ulang hasil",
   "bots.group.provider.feishu": "Feishu",
-  "manualClaimPlan.banner.aria": "Paket uji coba yang dapat diklaim",
-  "manualClaimPlan.banner.tag": "Penawaran terbatas",
-  "manualClaimPlan.banner.unit.tokens": "TOKEN",
-  "manualClaimPlan.banner.subtitle.daily": "Bonus harian {model}",
-  "manualClaimPlan.banner.subtitle.oneTime": "Bonus satu kali {model}",
-  "manualClaimPlan.claim.ticket.benefit": "{model} {amount} {unit}",
-  "manualClaimPlan.claim.ticket.benefit.daily": "{model} {amount} {unit} harian",
-  "manualClaimPlan.banner.period.daily": "Harian",
-  "manualClaimPlan.banner.period.oneTime": "Satu kali",
-  "manualClaimPlan.banner.bonus": "bonus",
-  "manualClaimPlan.banner.close": "Tutup penawaran",
-  "manualClaimPlan.banner.claim": "Klaim",
-  "manualClaimPlan.banner.dismissConfirm.title": "Anda akan melewatkan kesempatan klaim",
-  "manualClaimPlan.banner.dismissConfirm.description":
-    "Kesempatan klaim untuk penawaran ini terbatas. Jika Anda menutupnya, Anda mungkin melewatkan kesempatan ini. Apakah Anda ingin mengklaimnya sekarang?",
-  "manualClaimPlan.banner.dismissConfirm.claim": "Klaim sekarang",
-  "manualClaimPlan.banner.dismissConfirm.close": "Tetap tutup",
-  "manualClaimPlan.claim.success.title": "Anda kini memiliki akses ke {plan}",
-  "manualClaimPlan.claim.success.description": "Start Plan siap digunakan.",
-  "manualClaimPlan.claim.success.description.prefix": "",
-  "manualClaimPlan.claim.success.description.suffix": " siap digunakan.",
-  "manualClaimPlan.claim.success.pending.description.prefix": "",
-  "manualClaimPlan.claim.success.pending.description.beforeTime": " akan tersedia pada ",
-  "manualClaimPlan.claim.success.pending.description.afterTime": ".",
-  "manualClaimPlan.claim.failure.title": "Klaim gagal",
-  "manualClaimPlan.claim.failure.notFound": "Paket ini tidak ada.",
-  "manualClaimPlan.claim.failure.unavailable": "Penawaran ini telah berakhir atau tidak tersedia.",
-  "manualClaimPlan.claim.failure.alreadyClaimed": "Anda sudah mengklaim paket ini.",
-  "manualClaimPlan.claim.failure.ineligible":
-    "Akun atau versi aplikasi Anda tidak memenuhi syarat untuk penawaran ini.",
-  "manualClaimPlan.claim.failure.quotaExhausted": "Kuota klaim hari ini telah habis.",
-  "manualClaimPlan.claim.failure.quotaExhausted.nextTime":
-    "Kuota klaim hari ini telah habis. Silakan kembali lain waktu.",
-  "manualClaimPlan.claim.failure.quotaExhausted.tomorrow":
-    "Kuota klaim hari ini telah habis. Silakan coba lagi besok.",
-  "manualClaimPlan.claim.failure.invalidRequest":
-    "Permintaan klaim tidak valid. Segarkan dan coba lagi.",
-  "manualClaimPlan.claim.failure.loginRequired":
-    "Masuk terlebih dahulu sebelum mengklaim paket ini.",
-  "manualClaimPlan.claim.failure.generic": "Klaim gagal. Silakan coba lagi nanti.",
-  "manualClaimPlan.claim.startUsingUnavailable":
-    "Start Plan belum siap. Pengaturan model Anda tidak diubah; segarkan dan coba lagi nanti.",
-  "manualClaimPlan.claim.dialog.confirm": "Mulai gunakan",
-  "manualClaimPlan.claim.dialog.modelSettings": "Lihat paket",
-  "manualClaimPlan.claim.dialog.acknowledge": "Mengerti",
-  "manualClaimPlan.claim.dialog.startsAt": "Mulai",
-  "manualClaimPlan.claim.dialog.endsAt": "Berlaku hingga",
-  "manualClaimPlan.claim.dialog.replay": "Putar ulang animasi tiket",
-  "manualClaimPlan.claim.share.label": "Salin & bagikan",
-  "manualClaimPlan.claim.share.close": "Tutup berbagi",
-  "manualClaimPlan.claim.share.getImage": "Dapatkan gambar",
-  "manualClaimPlan.claim.share.saveImage": "Simpan gambar",
-  "manualClaimPlan.claim.share.copyImage": "Salin gambar",
-  "manualClaimPlan.claim.share.copyText": "Salin teks",
-  "manualClaimPlan.claim.share.copyTextSucceeded": "Teks disalin",
-  "manualClaimPlan.claim.share.copyImageSucceeded": "Gambar disalin",
-  "manualClaimPlan.claim.share.actionFailed": "Gagal membagikan. Silakan coba lagi.",
-  "manualClaimPlan.claim.share.twitterText":
-    "Saya mengklaim {subtitle} di ZCode. Unduh dan instal ZCode untuk mengklaim milik Anda. https://zcode.z.ai",
-  "manualClaimPlan.claim.share.twitterTextLabel": "Teks postingan Twitter/X",
   "common.loading": "Memuat...",
   "common.listSeparator": ", ",
   "common.generating": "Membuat...",
@@ -1100,350 +978,7 @@ const idID: Record<string, string> = {
   "common.saveChanges": "Simpan perubahan",
   "common.saving": "Menyimpan...",
   "common.delete": "Hapus",
-  "conversationShare.popover.title": "Bagikan percakapan",
-  "conversationShare.range.label": "Konten yang dibagikan",
-  "conversationShare.range.all": "Semua giliran selesai · {count}",
-  "conversationShare.range.selected": "{count} dipilih",
-  "conversationShare.range.exceeded": "{count} baris melebihi batas",
-  "conversationShare.range.locate": "Temukan percakapan",
-  "conversationShare.range.adjust": "Sesuaikan",
-  "conversationShare.range.confirm": "Konfirmasi",
-  "conversationShare.trigger": "Bagikan",
-  "conversationShare.artifact.notIncluded": "Artefak ini tidak disertakan",
-  "conversationShare.artifact.sourceUnavailable": "Sumber tidak tersedia",
-  "conversationShare.artifact.unsupported": "Tidak didukung oleh berbagi ini",
-  "conversationShare.artifact.limitExceeded": "Batas ukuran berbagi terlampaui",
-  "conversationShare.artifact.dashboardUnavailable": "Dasbor tidak tersedia",
-  "conversationShare.artifact.dashboardInvalid": "Tidak dapat menampilkan dasbor",
-  "conversationShare.artifact.openDownload": "Buka / unduh",
-  "conversationShare.artifact.openFile": "Buka file",
-  "conversationShare.artifact.resourceUnavailable": "Sumber daya tidak tersedia",
-  "conversationShare.artifact.previewFailed": "Pratinjau gagal; coba buka file",
-  "conversationShare.artifact.loading": "Memuat…",
-  "conversationShare.workflowUnavailable": "Snapshot alur kerja tidak tersedia",
-  "conversationShare.workflowPartial": "Sebagian data alur kerja tidak tersedia dalam snapshot ini",
-  "conversationShare.capturedSnapshot": "Snapshot saat dibagikan",
-  "conversationShare.readonly.computerUse": "Computer Use",
-  "conversationShare.readonly.explore": "Jelajahi",
-  "conversationShare.readonly.execute": "Jalankan",
-  "conversationShare.readonly.changes": "Perubahan",
-  "conversationShare.readonly.artifactPreview": "Unduh file",
   "conversation.row.unreadable": "Pesan ini memerlukan versi ZCode yang lebih baru",
-  "conversationShare.readonly.unsupportedRows":
-    "Sebagian konten memerlukan versi ZCode yang lebih baru",
-  "conversationShare.workflowSnapshot":
-    "Snapshot saat alat dijalankan; tidak diperbarui secara langsung",
-  "conversationShare.shareTitle": "Judul berbagi",
-  "conversationShare.permissionLabel": "Akses",
-  "conversationShare.permission.private": "Hanya saya",
-  "conversationShare.permission.linkViewer": "Tautan: hanya lihat",
-  "conversationShare.permission.linkViewerSummary": "Tautan: hanya lihat",
-  "conversationShare.permission.linkEditor": "Tautan: impor & lanjutkan",
-  "conversationShare.permission.linkEditorSummary": "Tautan: impor & lanjutkan",
-  "conversationShare.permission.privateSummary": "Hanya saya",
-  "conversationShare.ttlLabel": "Kedaluwarsa setelah",
-  "conversationShare.ttl.hour": "1 jam",
-  "conversationShare.ttl.hours": "{count} jam",
-  "conversationShare.ttl.day": "1 hari",
-  "conversationShare.ttl.days": "{count} hari",
-  "conversationShare.error.shareRevoked": "Berbagi ini telah dicabut. Buat tautan baru.",
-  "conversationShare.openLink": "Buka halaman berbagi",
-  "conversationShare.result.title": "Berbagi dibuat",
-  "conversationShare.result.openInBrowser": "Lihat di browser",
-  "conversationShare.result.dismiss": "Tutup hasil berbagi",
-  "conversationShare.generatingLink": "Membuat tautan berbagi",
-  "conversationShare.copyLink": "Salin tautan",
-  "conversationShare.copySucceeded": "Tautan berbagi disalin",
-  "conversationShare.publishSucceeded": "Tautan berbagi dibuat",
-  "conversationShare.publishSucceededWithSkips":
-    "Tautan berbagi dibuat; sebagian konten tidak sepenuhnya disertakan",
-  "conversationShare.copyFailed": "Tidak dapat menyalin tautan berbagi",
-  "conversationShare.error.serviceUnavailable":
-    "Layanan berbagi sedang tidak tersedia. Coba lagi nanti.",
-  "conversationShare.error.safetyCheckRejected":
-    "Konten tidak lolos pemeriksaan keamanan. Sesuaikan percakapan atau file yang dipilih.",
-  "conversationShare.error.safetyCheckUnavailable":
-    "Layanan pemeriksaan keamanan tidak tersedia. Coba lagi nanti.",
-  "conversationShare.error.preparationNotFound":
-    "Persiapan berbagi sudah tidak tersedia. Buat tautan baru.",
-  "conversationShare.error.preparationExpired":
-    "Persiapan berbagi telah kedaluwarsa. Buat tautan baru.",
-  "conversationShare.import.notAllowed":
-    "Berbagi ini hanya untuk dilihat. Minta pembuatnya untuk mengaktifkan impor.",
-  "conversationShare.import.unsupportedVersion":
-    "Format berbagi ini tidak didukung. Perbarui ZCode.",
-  "conversationShare.issue.ruleLabel": "Aturan validasi",
-  "conversationShare.issue.pathLabel": "Jalur field",
-  "conversationShare.issue.fieldLabel": "Field",
-  "conversationShare.issue.rowLabel": "Baris konten (mulai dari 1)",
-  "conversationShare.issue.rowKindLabel": "Jenis konten",
-  "conversationShare.publishFailed": "Tidak dapat membuat tautan berbagi. Coba lagi.",
-  "conversationShare.error.authenticationRequired":
-    "Masuk ke ZCode sebelum berbagi. Jika Anda sudah masuk, masuk kembali lalu coba lagi.",
-  "conversationShare.error.featureDisabled":
-    "Fitur berbagi sedang tidak tersedia. Coba lagi nanti.",
-  "conversationShare.error.artifactNotAllowed":
-    "Jenis file pratinjau tidak didukung untuk dibagikan. Batalkan pilihan percakapan tersebut lalu coba lagi.",
-  "conversationShare.error.limitExceeded":
-    "Percakapan yang dipilih atau file-nya melebihi batas berbagi. Pilih lebih sedikit percakapan.",
-  "conversationShare.error.rateLimited":
-    "Terlalu banyak percobaan berbagi. Tunggu sebentar, lalu coba lagi.",
-  "conversationShare.error.rateLimitedWait":
-    "Terlalu banyak percobaan berbagi. Coba lagi dalam {seconds} detik.",
-  "conversationShare.error.invalidContractHttp":
-    "Layanan berbagi mengembalikan HTTP {status}. Coba lagi, dan berikan detail kesalahan jika masalah berlanjut.",
-  "conversationShare.error.invalidContract":
-    "ZCode tidak dapat membaca respons layanan berbagi, sehingga berbagi tidak dapat diselesaikan. Coba lagi nanti. Jika masih gagal, salin ID permintaan dari Detail kesalahan dan hubungi dukungan.",
-  "conversationShare.issue.clientRequestIdLabel": "ID permintaan klien",
-  "conversationShare.issue.codeLabel": "Kode kesalahan",
-  "conversationShare.error.network":
-    "Koneksi berbagi terputus atau habis waktu. Periksa jaringan Anda lalu coba lagi.",
-  "conversationShare.error.safetyCheckTimeout":
-    "Pemeriksaan keamanan berbagi memakan waktu terlalu lama. Coba lagi nanti.",
-  "conversationShare.error.invalidSelection":
-    "Percakapan yang dipilih telah berubah. Buka kembali panel berbagi dan pilih lagi.",
-  "conversationShare.error.invalidConversation":
-    "Percakapan yang dipilih tidak dapat dipublikasikan. Batalkan pilihan giliran terbaru lalu coba lagi. Jika masih gagal, salin ID permintaan dari detail kesalahan dan laporkan.",
-  "conversationShare.error.runningTurn":
-    "Giliran yang dipilih masih berjalan. Batalkan pilihannya dan tunggu hingga selesai sebelum berbagi.",
-  "conversationShare.error.streamingRow":
-    "Respons yang dipilih masih di-streaming. Tunggu hingga giliran selesai sebelum berbagi.",
-  "conversationShare.error.activeToolCall":
-    "Panggilan alat yang dipilih masih aktif. Tunggu hingga selesai sebelum berbagi.",
-  "conversationShare.error.activeSubagent":
-    "Subtugas yang dipilih masih berjalan. Tunggu hingga selesai sebelum berbagi.",
-  "conversationShare.error.inputAttachment":
-    "Lampiran input pengguna tidak dapat dibagikan. Pastikan lampiran masih ada lalu coba lagi.",
-  "conversationShare.error.inlineToolImage":
-    "Giliran yang dipilih berisi gambar alat inline yang tidak didukung. Batalkan pilihan giliran tersebut lalu coba lagi.",
-  "conversationShare.error.unsupportedTimeline":
-    "Giliran yang dipilih berisi cabang atau catatan pemulihan yang tidak didukung. Batalkan pilihan giliran tersebut lalu coba lagi.",
-  "conversationShare.error.unsafeUrl":
-    "Konten yang dipilih berisi URL file lokal atau inline. Hapus sebelum berbagi.",
-  "conversationShare.error.missingProductTurn":
-    "Percakapan yang dipilih tidak lengkap. Buka kembali panel berbagi dan pilih giliran lagi.",
-  "conversationShare.error.artifactTypeNotAllowed":
-    "Jenis file pratinjau tidak diizinkan untuk dibagikan. Batalkan pilihan gilirannya lalu coba lagi.",
-  "conversationShare.error.artifactExtensionMissing":
-    "File pratinjau tidak memiliki ekstensi yang valid. Periksa file lalu coba lagi.",
-  "conversationShare.error.artifactOutsideWorkspace":
-    "File pratinjau berada di luar workspace saat ini. Buat ulang atau pindahkan, lalu coba lagi.",
-  "conversationShare.error.artifactChanged":
-    "File pratinjau berubah sebelum dibagikan. Buat ulang file pratinjau lalu coba lagi.",
-  "conversationShare.error.artifactReadFailed":
-    "File pratinjau tidak dapat dibaca. Pastikan file masih ada dan dapat diakses, lalu coba lagi.",
-  "conversationShare.error.artifactSizeLimit":
-    "Sebuah file melebihi batas ukuran per file. Batalkan pilihan giliran tersebut atau gunakan file yang lebih kecil, lalu coba lagi.",
-  "conversationShare.error.artifactManifest":
-    "Manifes file pratinjau tidak lengkap. Buat ulang file dan segarkan panel berbagi.",
-  "conversationShare.error.payloadLimit":
-    "Percakapan atau file yang dipilih melebihi batas berbagi. Kurangi pilihan lalu coba lagi.",
-  "conversationShare.error.disclosureRequired":
-    "Tinjau dan konfirmasi konten yang dibagikan sebelum membuat tautan.",
-  "conversationShare.error.uploadFailed":
-    "Unggahan belum selesai atau status berbagi telah berubah. Coba lagi.",
-  "conversationShare.error.connectionUnavailable":
-    "Koneksi desktop belum siap. Buka kembali panel berbagi lalu coba lagi.",
-  "conversationShare.error.noShareableContent":
-    "Pilihan saat ini tidak memiliki konten yang dapat dibagikan. Pilih giliran lain.",
-  "conversationShare.error.summary":
-    "Berbagi gagal: ditemukan {count} masalah. Lihat panel berbagi untuk detailnya.",
-  "conversationShare.issue.artifactTypeNotAllowed":
-    "Giliran {turnOrdinal}: {artifactDisplayName} ({artifactType}) tidak dapat dibagikan dan akan dilewati. Jenis yang didukung: {allowedFormats}.",
-  "conversationShare.issue.artifactExtensionMissing":
-    "Giliran {turnOrdinal}: file pratinjau tidak memiliki ekstensi yang valid. Periksa nama file lalu coba lagi.",
-  "conversationShare.issue.artifactOutsideWorkspace":
-    "Giliran {turnOrdinal}: file pratinjau berada di luar workspace saat ini. Pindahkan atau buat ulang, lalu coba lagi.",
-  "conversationShare.issue.artifactChanged":
-    "Giliran {turnOrdinal}: {artifactDisplayName} berubah saat sedang dibaca. Buat ulang file lalu coba lagi.",
-  "conversationShare.issue.contentUnavailable":
-    "Sebagian konten alur kerja dibagikan sebagai ringkasan. Lihat catatan ketersediaan di halaman berbagi.",
-  "conversationShare.issue.artifactReadFailed":
-    "Giliran {turnOrdinal}: {artifactDisplayName} tidak dapat dibaca. Pastikan file masih ada dan dapat diakses.",
-  "conversationShare.issue.inputAttachment":
-    "Giliran {turnOrdinal} berisi lampiran input pengguna, yang tidak didukung di versi ini. Batalkan pilihan giliran ini.",
-  "conversationShare.issue.inputAttachmentUnavailable":
-    "Giliran {turnOrdinal} berisi lampiran input pengguna yang sudah tidak ada atau tidak dapat dibaca.",
-  "conversationShare.issue.inlineToolImage":
-    "Giliran {turnOrdinal} berisi gambar alat inline yang tidak dapat disertakan dalam berbagi publik.",
-  "conversationShare.issue.runningTurn":
-    "Giliran {turnOrdinal} masih berjalan. Tunggu hingga selesai atau batalkan pilihannya.",
-  "conversationShare.issue.streamingRow":
-    "Giliran {turnOrdinal} masih menghasilkan respons. Tunggu hingga selesai atau batalkan pilihannya.",
-  "conversationShare.issue.activeToolCall":
-    "Giliran {turnOrdinal} memiliki panggilan alat yang belum selesai. Batalkan pilihan giliran ini.",
-  "conversationShare.issue.activeSubagent":
-    "Giliran {turnOrdinal} memiliki subtugas yang sedang berjalan. Tunggu hingga selesai atau batalkan pilihannya.",
-  "conversationShare.issue.unsupportedTimeline":
-    "Giliran {turnOrdinal} berisi catatan linimasa yang tidak dapat disertakan dalam berbagi publik.",
-  "conversationShare.issue.noShareableContent":
-    "Pilihan saat ini tidak memiliki konten yang dapat dibagikan. Pilih giliran lain.",
-  "conversationShare.issue.unsafeUrl":
-    "Giliran {turnOrdinal} berisi alamat file lokal atau inline, yang tidak didukung. Hapus lalu coba lagi.",
-  "conversationShare.issue.missingProductTurn":
-    "Pilihan tidak memiliki identitas giliran yang lengkap. Pilih ulang percakapan.",
-  "conversationShare.issue.invalidSelection":
-    "Giliran yang dipilih telah berubah. Kembali ke pemilihan dan pilih lagi.",
-  "conversationShare.issue.invalidConversation":
-    "Percakapan yang dipilih tidak lengkap. Batalkan pilihan giliran yang terdampak lalu coba lagi.",
-  "conversationShare.issue.staleConversation":
-    "Percakapan berubah saat berbagi sedang dipersiapkan. Kembali ke pemilihan lalu coba lagi.",
-  "conversationShare.issue.rowsLimit":
-    "Percakapan memiliki {actual} baris, melebihi batas {limit}. Kurangi giliran yang dipilih.",
-  "conversationShare.issue.artifactCountLimit":
-    "Percakapan memiliki {actual} artefak, melebihi batas {limit}. Kurangi giliran yang dipilih.",
-  "conversationShare.issue.artifactSizeLimit":
-    "{artifactDisplayName} berukuran {actual}, melebihi batas per file {limit}. Batalkan pilihan giliran atau buat ulang file yang lebih kecil.",
-  "conversationShare.issue.artifactTotalSizeLimit":
-    "Total artefak {actual}, melebihi batas {limit}. Kurangi artefak atau batalkan pilihan giliran terkait.",
-  "conversationShare.issue.payloadSizeLimit":
-    "Permintaan berbagi berukuran {actual}, melebihi batas {limit}. Kurangi giliran atau artefak yang dipilih.",
-  "conversationShare.issue.artifactManifest":
-    "Manifes artefak pratinjau duplikat atau tidak lengkap. Buat ulang file dan segarkan panel berbagi.",
-  "conversationShare.issue.uploadIncomplete":
-    "Konfirmasi unggahan untuk {artifactDisplayName} tidak cocok dengan file. Pastikan file tidak berubah, lalu coba lagi.",
-  "conversationShare.issue.invalidServiceResponse":
-    "Layanan berbagi mengembalikan respons yang tidak dapat dibaca. Coba lagi nanti.",
-  "conversationShare.issue.unknown":
-    "Gagal berbagi; penyebabnya tidak dapat ditentukan. Coba lagi, dan berikan detail kesalahan jika masalah berlanjut.",
-  "conversationShare.issue.unsupportedContent":
-    "Sebagian konten di giliran {turnOrdinal} menggunakan format yang tidak didukung layanan berbagi. Perbarui ZCode, atau batalkan pilihan giliran tersebut dan bagikan lagi.",
-  "conversationShare.issue.artifactTypeRejected":
-    "{artifactDisplayName} ({artifactType}) di giliran {turnOrdinal} tidak dapat dibagikan. Batalkan pilihan giliran tersebut dan coba lagi.",
-  "conversationShare.issue.artifactFormatMismatch":
-    "Ekstensi {artifactDisplayName} di giliran {turnOrdinal} tidak sesuai dengan format sebenarnya. Perbaiki ekstensi atau ekspor ulang file, atau batalkan pilihan giliran tersebut.",
-  "conversationShare.issue.artifactDimensionsExceeded":
-    "{artifactDisplayName} di giliran {turnOrdinal} terlalu besar (maks. 8192 piksel per sisi). Ubah ukurannya dan coba lagi, atau batalkan pilihan giliran tersebut.",
-  "conversationShare.issue.artifactCorrupted":
-    "{artifactDisplayName} di giliran {turnOrdinal} rusak atau tidak lengkap. Ekspor ulang dan coba lagi, atau batalkan pilihan giliran tersebut.",
-  "conversationShare.issue.artifactEncodingInvalid":
-    "{artifactDisplayName} di giliran {turnOrdinal} tidak berenkode UTF-8. Konversi dan coba lagi, atau batalkan pilihan giliran tersebut.",
-  "conversationShare.issue.artifactUploadRejected":
-    "{artifactDisplayName} di giliran {turnOrdinal} tidak dapat diunggah. Batalkan pilihan giliran tersebut dan coba lagi. Jika masih gagal, salin ID permintaan dari detail kesalahan dan laporkan.",
-  "conversationShare.issue.artifactUploadMissing":
-    "{artifactDisplayName} tidak terunggah sepenuhnya. Coba lagi.",
-  "conversationShare.issue.artifactUploadMissingAny":
-    "Beberapa file tidak terunggah sepenuhnya. Coba lagi.",
-  "conversationShare.issue.contentBlocksLimit":
-    "Pilihan berisi {actual} blok konten, melebihi batas {limit}. Pilih lebih sedikit giliran.",
-  "conversationShare.issue.preparationStale":
-    "Upaya berbagi ini sudah tidak valid. Buat tautan lagi.",
-  "conversationShare.issue.conversationSafetyRejected":
-    "Teks percakapan tidak lolos pemeriksaan keamanan. Pilih lebih sedikit giliran atau sesuaikan pilihan, lalu coba lagi.",
-  "conversationShare.issue.artifactSafetyRejected":
-    "{artifactDisplayName} di giliran {turnOrdinal} tidak lolos pemeriksaan keamanan. Batalkan pilihan giliran tersebut atau hapus file, lalu coba lagi.",
-  "conversationShare.issue.details": "Detail kesalahan",
-  "conversationShare.issue.requestIdLabel": "ID permintaan server",
-  "conversationShare.issue.requestId": "ID permintaan server: {requestId}",
-  "conversationShare.issue.requestIdMissing": "Tidak ada ID permintaan server yang diterima.",
-  "conversationShare.issue.copyRequestId": "Salin ID permintaan",
-  "conversationShare.issue.deselectTurn": "Batalkan pilihan giliran ini",
-  "conversationShare.issue.retryPreflight": "Periksa lagi",
-  "conversationShare.issue.more": "{count} masalah lainnya tidak ditampilkan.",
-  "conversationShare.warning.banner": "Sebagian konten tidak sepenuhnya disertakan dalam berbagi",
-  "conversationShare.warning.details": "Lihat detail",
-  "conversationShare.warning.popoverTitle": "Konten yang tidak sepenuhnya disertakan",
-  "conversationShare.warning.groupFiles": "File yang tidak diunggah",
-  "conversationShare.warning.groupDegraded": "Ditampilkan dalam bentuk sederhana",
-  "conversationShare.warning.artifactSkipped":
-    "Giliran {turnOrdinal}: {artifactDisplayName} tidak dapat dibaca sehingga dilewati. Jika file ini seharusnya dibagikan, buat ulang file dan bagikan lagi.",
-  "conversationShare.warning.inputAttachmentSkipped":
-    "Giliran {turnOrdinal}: lampiran input tidak disertakan dalam berbagi; teks giliran tetap dibagikan.",
-  "conversationShare.warning.inputAttachmentUnavailable":
-    "Giliran {turnOrdinal}: {artifactDisplayName} sudah tidak ada atau tidak dapat dibaca sehingga dilewati.",
-  "conversationShare.warning.artifactTypeSkipped":
-    "Giliran {turnOrdinal}: {artifactDisplayName} ({artifactType}) tidak didukung sehingga dilewati. Jenis yang didukung: {allowedFormats}.",
-  "conversationShare.warning.artifactChangedSkipped":
-    "Giliran {turnOrdinal}: {artifactDisplayName} berubah sebelum dibagikan sehingga dilewati.",
-  "conversationShare.warning.toolPresentationUnavailable":
-    "Giliran {turnOrdinal}: {actual} hasil alat, seperti diff file atau output terminal, hanya ditampilkan sebagai teks di halaman berbagi.",
-  "conversationShare.warning.toolPresentationLimit":
-    "{actual} hasil alat melebihi batas tampilan ({limit} blok konten) dan hanya ditampilkan sebagai teks di halaman berbagi.",
-  "conversationShare.partial.panelLabel": "Pilih percakapan untuk dibagikan",
-  "conversationShare.partial.empty": "Tidak ada percakapan selesai yang dapat dibagikan",
-  "conversationShare.preflight.reviewIssues": "Tinjau masalah berbagi",
-  "conversationShare.preflight.reviewSkipped": "Sebagian konten akan tidak lengkap · Detail",
-  "conversationShare.preflight.reviewDeferred": "Beberapa file perlu diperiksa · Detail",
-  "conversationShare.partial.preflightChecking": "Memeriksa konten berbagi…",
-  "conversationShare.partial.preflightUnavailable":
-    "Tidak dapat memeriksa berbagi ini. Ikuti petunjuk di bawah.",
-  "conversationShare.partial.preflightBlocked":
-    "Sebagian konten tidak dapat dibagikan. Perbaiki masalah di bawah terlebih dahulu.",
-  "conversationShare.partial.preflightDeferred":
-    "Beberapa file belum dapat diperiksa. File tersebut akan diverifikasi lagi saat dipublikasikan.",
-  "conversationShare.publish.failedTitle": "Publikasi berbagi gagal",
-  "conversationShare.publish.failedDescription":
-    "Tinjau penyebab kegagalan dan detail kesalahan di bawah.",
-  "conversationShare.publish.retry": "Coba buat lagi",
-  "conversationShare.publish.footerMeta": "Bagikan {selected} giliran percakapan, {access}",
-  "conversationShare.publish.failedFooter":
-    "Pilihan Anda tetap tersimpan. Tinjau kesalahan dan coba lagi.",
-  "conversationShare.publish.failedFooterNeedsChange":
-    "Batalkan pilihan giliran yang bermasalah atau ubah pilihan untuk membuat tautan lagi.",
-  "conversationShare.partial.selectAll": "Pilih semua",
-  "conversationShare.partial.selectionCount": "{selected}/{total}",
-  "conversationShare.partial.cancel": "Batal",
-  "conversationShare.partial.confirm": "Buat tautan berbagi",
-  "conversationShare.partial.publishing": "Membuat…",
-  "conversationShare.progress.collecting": "Mengumpulkan percakapan dan artefak…",
-  "conversationShare.progress.uploading": "Mengunggah artefak…",
-  "conversationShare.progress.checking": "Mengonfirmasi publikasi…",
-  "conversationShare.progress.collectingFailed": "Gagal mengumpulkan percakapan dan artefak",
-  "conversationShare.progress.uploadingFailed": "Gagal mengunggah artefak",
-  "conversationShare.progress.checkingFailed": "Konfirmasi publikasi gagal",
-  "conversationShare.phase.collecting": "Siapkan konten",
-  "conversationShare.phase.uploading": "Unggah artefak",
-  "conversationShare.phase.checking": "Konfirmasi publikasi",
-  "conversationShare.phase.collectingComplete": "Percakapan dan artefak siap",
-  "conversationShare.phase.uploadingComplete": "Artefak terunggah",
-  "conversationShare.phase.uploadingActive": "Mengunggah {completed} / {total}",
-  "conversationShare.phase.collectingPending": "Menunggu dimulai",
-  "conversationShare.phase.uploadingPending": "Menunggu persiapan",
-  "conversationShare.phase.checkingPending": "Menunggu unggahan",
-  "conversationShare.phase.failed": "Gagal",
-  "conversationShare.disclosure.description": "Tidak ada pemeriksaan otomatis.",
-  "conversationShare.disclosure.checkbox": "Saya sudah memeriksa: tidak ada info sensitif.",
-  "conversationShare.disclosure.scope.trigger": "Apa yang perlu diperiksa",
-  "conversationShare.disclosure.scope.title": "Cakupan pemeriksaan",
-  "conversationShare.disclosure.scope.reviewLabel": "Tinjau area berikut",
-  "conversationShare.disclosure.scope.conversation":
-    "Konten percakapan: pesan pengguna, balasan asisten, dan judul tugas",
-  "conversationShare.disclosure.scope.tools":
-    "Input dan output alat: perintah, parameter, dan hasil",
-  "conversationShare.disclosure.scope.generated":
-    "Konten yang dihasilkan: kode, file, dan konten pratinjau",
-  "conversationShare.disclosure.scope.sensitiveLabel": "Periksa dengan cermat",
-  "conversationShare.disclosure.scope.sensitive":
-    "Kredensial, token, kata sandi, kunci privat, alamat internal, dan informasi pribadi",
-  "conversationShare.disclosure.scope.note":
-    "Sistem tidak memindai atau menyamarkan konten ini secara otomatis. Tinjau setiap item sebelum berbagi.",
-  "conversationShare.import.source": "Diimpor dari berbagi: {title}",
-  "conversationShare.import.dividerLabel": "Diimpor dari berbagi",
-  "conversationShare.import.fallbackRemoteWorkspace":
-    "Diimpor dari berbagi: {title}. Workspace saat ini berada di perangkat jarak jauh, yang belum didukung untuk impor, sehingga sesi dibuat di workspace lokal {workspacePath}.",
-  "conversationShare.import.fallbackDefaultWorkspace":
-    "Diimpor dari berbagi: {title}. Tidak ada workspace tujuan yang tersedia, sehingga sesi dibuat di workspace default {workspacePath}.",
-  "conversationShare.import.downloading": "Mengunduh file berbagi: {completed}/{total}",
-  "conversationShare.import.installing": "Memasang file berbagi",
-  "conversationShare.import.committing": "Membuat percakapan berbagi",
-  "conversationShare.import.complete": "Impor berbagi selesai",
-  "conversationShare.import.loginRequired":
-    "Berbagi ini tidak dapat diimpor secara anonim. Masuk ke ZCode dan coba lagi",
-  "conversationShare.import.notFound":
-    "Berbagi tidak ditemukan atau akses ditolak. Periksa tautan dan akun Anda.",
-  "conversationShare.import.expired":
-    "Berbagi sudah kedaluwarsa. Minta pembuatnya untuk membuat yang baru",
-  "conversationShare.import.revoked":
-    "Berbagi ini telah dicabut. Minta pembuatnya untuk membagikannya lagi",
-  "conversationShare.import.integrityFailed":
-    "Verifikasi berbagi gagal. Minta pembuatnya untuk membuat tautan baru.",
-  "conversationShare.import.failed":
-    "Impor berbagi gagal. Coba lagi nanti; jika masalah berlanjut, hubungi dukungan.",
-  "conversationShare.import.integrityFailedWithArtifact":
-    "Verifikasi gagal untuk file berbagi {artifactDisplayName}; impor dihentikan. Minta pembuatnya untuk membuat tautan baru.",
-  "conversationShare.import.failedWithArtifact":
-    "Gagal mengunduh file berbagi {artifactDisplayName}. Periksa jaringan Anda dan coba lagi.",
-  "conversationShare.import.retry": "Coba lagi",
   "settings.resourceGroup.item.one": "{count} item",
   "settings.resourceGroup.item.other": "{count} item",
   "pluginCreator.add": "Tambah",
@@ -1992,8 +1527,6 @@ const idID: Record<string, string> = {
   "login.singleLogin.switchToGlobal": "Beralih ke Global",
   "login.singleLogin.switchToDomestic": "切换到中国",
   "login.singleLogin.waiting": "Menunggu autentikasi melalui browser...",
-  "login.oauth.activeProviderHint":
-    "Penyedia yang aktif saat ini: {provider}. Jika Anda masuk lagi, identitas saat ini akan diganti.",
   "login.credentialStore.title": "Penyimpanan kredensial perlu dipulihkan",
   "login.credentialStore.description":
     "File kredensial rusak. Anda dapat mencadangkannya lalu membuat penyimpanan kredensial yang kosong.",
@@ -2010,8 +1543,6 @@ const idID: Record<string, string> = {
   "login.oauth.loadingProviders": "Memuat penyedia akun...",
   "login.oauth.noProviders": "Saat ini tidak ada penyedia akun yang tersedia. Coba lagi nanti.",
   "login.oauth.button": "Lanjutkan dengan {provider}",
-  "login.oauth.button.zai": "Hubungkan ke Z.ai",
-  "login.oauth.button.bigmodel": "Hubungkan ke BigModel",
   "login.oauth.regionTag.zai": "Global",
   "login.oauth.regionTag.bigmodel": "CN",
   "login.oauth.waiting": "Menunggu autentikasi dari {provider}...",
@@ -4105,8 +3636,6 @@ const idID: Record<string, string> = {
   "settings.memory.workspaceMemory": "Memori workspace",
   "settings.memoryDescription":
     "Simpan dan gunakan kembali konteks jangka panjang di workspace. Pengaturan ini berlaku untuk sesi baru dan dapat meningkatkan jumlah permintaan ke model serta biaya token.",
-  "settings.memory.viewer.disabled":
-    "Aktifkan Memori workspace untuk melihat memori yang tersimpan.",
   "settings.memory.viewer.remoteUnavailable": "Detail memori perangkat jarak jauh belum tersedia.",
   "settings.memory.viewer.localOnly":
     "Detail memori hanya tersedia di aplikasi desktop lokal. Buka pengaturan Memori di aplikasi tersebut untuk melihatnya.",
@@ -6173,7 +5702,6 @@ const idID: Record<string, string> = {
   "settings.plugins.marketplacePlugins.install": "Pasang",
   "settings.plugins.marketplacePlugins.installed": "Terpasang",
   "settings.plugins.marketplace.searchPlaceholder": "Cari plugin, skill, MCP...",
-  "settings.plugins.marketplace.recommendTitle": "Rekomendasi",
   "settings.plugins.marketplace.claudeCodePlugins": "Plugin Claude Code",
   "settings.plugins.marketplace.catalogLoading": "Memuat plugin…",
   "settings.plugins.marketplace.sourceInfo.label": "Informasi sumber halaman Jelajahi",
@@ -9227,26 +8755,6 @@ const idID: Record<string, string> = {
     "Kartu Highspeed telah kedaluwarsa. Sisa giliran ini akan dilanjutkan dengan model semula.",
   "chat.highspeed.requestFailedFallback":
     "Highspeed untuk sementara tidak tersedia. Sisa giliran ini akan dilanjutkan dengan model semula.",
-  "globalNotice.highspeed.title": "Proses Highspeed selesai",
-  "globalNotice.highspeed.summary": "{tokens} token keluaran · {duration} detik",
-  "globalNotice.highspeed.tagline": "Bagikan momen Highspeed",
-  "globalNotice.highspeed.sidebarTagline": "Bagikan hasil percepatan Anda",
-  "globalNotice.highspeed.share": "Bagikan",
-  "globalNotice.highspeed.view": "Lihat",
-  "globalNotice.highspeed.imageCopied": "Statistik percepatan telah disalin",
-  "globalNotice.highspeed.imageCopyFailed": "Gagal menyalin gambar. Coba lagi.",
-  "globalNotice.highspeed.textCopied": "Teks untuk dibagikan telah disalin",
-  "globalNotice.highspeed.textCopyFailed": "Gagal menyalin teks untuk dibagikan. Coba lagi.",
-  "globalNotice.highspeed.copyImage": "Salin gambar",
-  "globalNotice.highspeed.badge": "Manfaat eksklusif ZCode & Coding Plan",
-  "globalNotice.highspeed.standardTaskSpeed": "Kecepatan pembuatan standar",
-  "globalNotice.highspeed.relativeTaskDuration": "Waktu pembuatan relatif",
-  "globalNotice.highspeed.speedSummary": "HighSpeed · {duration}",
-  "globalNotice.highspeed.lessWaiting": "Waktu tunggu berkurang {percent}%",
-  "globalNotice.highspeed.copySummary":
-    "Saya memakai kartu Highspeed ZCode dan menghemat {duration} detik. Coba juga. Unduh ZCode di https://zcode.z.ai",
-  "globalNotice.highspeed.imageSummary": "{tokens} token · hemat {duration} detik",
-  "globalNotice.highspeed.close": "Tutup kartu berbagi Highspeed",
   "remoteSync.title": "Sinkronisasi data",
   "remoteSync.description": "Sinkronkan konfigurasi lokal ke perangkat jarak jauh.",
   "remoteSync.rules.title": "Aturan sinkronisasi",
@@ -9431,6 +8939,6 @@ const idID: Record<string, string> = {
   "voiceInput.error.audio_limit_exceeded":
     "Rekaman telah mencapai durasi maksimum. Teks yang sudah dikenali tetap disimpan.",
   "voiceInput.error.failed": "Pengenalan ucapan gagal. Coba lagi.",
-};
 
+};
 export default idID;

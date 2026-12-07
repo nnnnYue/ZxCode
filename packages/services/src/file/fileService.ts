@@ -33,6 +33,7 @@ const DEFAULT_TEXT_READ_BYTES = 128 * 1024;
 // 文本读取的硬上限，本地与远程 Source Server 共用。必须与 UI 的 FILE_VIEWER_MAX_TEXT_BYTES
 // （packages/ui/src/lib/codeViewer.ts）一致，否则预览拿不到 UI 期望的长度。
 const MAX_TEXT_READ_BYTES = 512 * 1024;
+const MAX_TEXT_WRITE_BYTES = 1024 * 1024;
 const DEFAULT_MEDIA_PREVIEW_BYTES = 4 * 1024 * 1024;
 const MAX_MEDIA_PREVIEW_BYTES = 8 * 1024 * 1024;
 const DEFAULT_BINARY_READ_BYTES = 256 * 1024;
@@ -304,6 +305,7 @@ export function createFileService(options: CreateFileServiceOptions = {}): IFile
   const workspaceFileSearchFilter =
     options.workspaceFileSearchFilter ?? defaultWorkspaceFileSearchFilter;
   const workspaceIgnoreLogger = createServiceLogger("workspace-file-ignore");
+  const fileWriteLogger = createServiceLogger("file-write");
   const fileExistenceCache = new FileExistenceCache();
   // 索引归服务实例；不同 Host/注入过滤器不能通过模块全局缓存复用同路径结果。
   const workspaceFileListCache = new Map<string, WorkspaceFileIndex>();
@@ -593,6 +595,23 @@ export function createFileService(options: CreateFileServiceOptions = {}): IFile
       } finally {
         await handle.close();
       }
+    },
+    async writeTextFile(params: { path: string; content: string }): Promise<void> {
+      const contentBytes = Buffer.byteLength(params.content, "utf8");
+      if (contentBytes > MAX_TEXT_WRITE_BYTES) {
+        throw new Error(`File is too large to save: ${params.path}`);
+      }
+      // 保存永远针对已打开的文件：stat 前置校验“已存在的普通文件”，
+      // 防止该 RPC 通道被用于在任意位置创建新文件或覆盖目录。
+      const fileStat = await stat(params.path);
+      if (!fileStat.isFile()) {
+        throw new Error(`Path is not a file: ${params.path}`);
+      }
+      await writeFile(params.path, params.content, "utf8");
+      fileWriteLogger.info(undefined, "[file] text file saved", {
+        path: params.path,
+        bytes: contentBytes,
+      });
     },
     async readFileRange(params: {
       path: string;

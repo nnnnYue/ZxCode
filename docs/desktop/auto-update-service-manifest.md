@@ -174,11 +174,9 @@ skippedElectronUpdateVersions?: Partial<Record<"stable" | "preview", string>>;
 
 - 旧安装包若仍按包内 `app-update.yml` 从 CDN stable feed 检查更新，不再由当前 CI 全量阶段自动刷新对应 feed。需要兼容旧包时，应由服务端 manifest 迁移策略、单独的应急发布动作或旧 feed 运维流程承接，避免把新 release 状态再次绑定到 CI 的静态 feed 覆盖。
 - 新安装包默认使用服务端 manifest provider。打包态更新入口只允许既有官方生产或测试 HTTPS 域名，其他通用后端覆盖不会授权更新源，回到官方生产入口。打包后的应用忽略 `ZCODE_UPDATE_FEED_URL`、`--zcode-update-feed-url` 以及内部传入的自定义 manifest URL；深链或启动参数不得改变更新源。未打包的开发态可指定完整 manifest 接口 URL，仍由客户端覆盖 `platform` / `device_mid` / `channel` 查询参数和对应 header。`--` 后的参数不再作为更新器开关解析。
-- Windows 签名构建仍读取应用的有效 Authenticode 签名，并写入 `app-update.yml` 的 `publisherName`。该字段记录构建签名身份，不作为未来更新的 DN 白名单；签名或配置读取失败时构建失败。
-- 打包版 Windows NSIS 更新的下载阶段只校验官方清单的文件哈希；下载完成表示文件完整，并不表示已验签。`electron-updater` 的下载阶段不再验数字签名。所有安装入口统一在退出 Host/Agent 前对实际将交给 NSIS 的 EXE 验签，以 `WinVerifyTrust` 为主路径；只接受有效签名及该签名的非空主签名者，不比较旧 DN。
-- 原生组件无法完成查询，或 Windows 明确表示暂时无法查询证书吊销信息时，同一次安装请求内可对同一文件用 Windows PowerShell 的 `Get-AuthenticodeSignature` 尝试一次。两条路径都必须获得 Windows 的有效签名结果和非空签名者；不关闭证书信任检查。原生返回明确无效或未识别的信任状态时不切换到后备，不能用其他工具覆盖 Windows 的拒绝。
-- Main 进程持有验签状态和目标。安装入口锁定目标后立即发布正在验证；重复操作不启动第二次安装尝试。签名明确无效时拒绝安装同一包；仍未能确认信任时保留包，允许在原处重试验签，不重新下载。两种失败都不退出应用、不启动安装器。下载缓存和重启后确认恢复的目标不跳过安装前验签，不持久化验签通过结果。
-- 更新弹窗显示「正在验证安装包」和分类失败原因；失败时保持弹窗打开。菜单和强更入口也必须能说明失败，不能只写日志。UI 不显示本机路径、原生错误细节或签名证书数据。两条验签路径均在普通用户权限下运行；构建验签和其他 PowerShell 用途不变。
+- Windows 签名构建仍读取应用的有效 Authenticode 签名，并写入 `app-update.yml` 的 `publisherName`，以激活 electron-updater 6.8.10 的自定义签名检查入口。该字段只保留签名身份作为诊断信息，不是未来更新的 DN 白名单；不能直接删除字段，否则当前依赖会跳过验证。签名或配置读取失败时构建失败。
+- Windows 更新使用显式 Authenticode 校验：下载后及交给安装器之前均要求 Windows 返回有效签名和非空签名者；无签名、损坏、不可信证书、PowerShell 错误均拒绝。子进程仅静默模块初始化进度，避免进度 CLIXML 被误判为 stderr 错误；实际 stderr 和失败退出仍拒绝。不比较旧 DN，所以更新证书或发布者 DN 不需要用户预装过渡版。安装前使用既有 `preparing` 状态锁定目标，在退出 Host/Agent 前完成检查。
+- Windows 签名查询在普通用户权限下执行；其专用命令避免受限语言模式禁止的 .NET 方法调用，使允许 `Get-AuthenticodeSignature` 的 ConstrainedLanguage 环境也可完成查询。路径字面量必须双写 ASCII 及 PowerShell 识别的四种排版单引号（U+2018、U+2019、U+201A、U+201B），拒绝 NUL、CR、LF，避免用户名或临时目录中的撇号中断字符串或被解释为代码。PowerShell 模块或签名查询若仍被设备策略禁止、结果文件缺失或无法解析，继续拒绝下载完成或安装，不提权、不修改设备策略、不退回免检。独立子进程切换语言模式的测试只验证脚本兼容，不代表所有 WDAC/AppLocker 策略已验收。
 - post-update release notes、已下载待安装状态和 Windows 安装前资源释放逻辑继续沿用现有实现。
 - Windows 从 `quitAndInstall()` 到 NSIS 的进程退出、快捷方式和完成页启动边界见
   `docs/desktop/windows-update-install-handoff.md`。
@@ -193,7 +191,7 @@ skippedElectronUpdateVersions?: Partial<Record<"stable" | "preview", string>>;
 
 `publisherName` 的旧 DN 不参与批准或拒绝，`ZCODE_WINDOWS_UPDATE_TRUSTED_PUBLISHER_DNS` 过渡配置不再使用。新旧证书可以具有不同 DN，但新安装包必须具有 Windows 认可的有效 Authenticode 签名。带有效时间戳的旧签名可在证书到期后继续验证；证书吊销、不可信证书链或操作系统信任策略仍可能导致拒绝。
 
-验收需覆盖真实旧正式包到修复包的升级、不同 DN 的有效签名通过、无签名及损坏签名拒绝、PowerShell 不可用时有效包通过，以及缓存安装前验签。只有原生查询失败或已知的吊销查询暂时不可用才允许一次后备，且两条路径都失败时不得交接安装。下载阶段不得调用验签器；同包重试只验证，不重新传输。不同 DN 验证必须区分真实证书运行结果和受控替身；测试不能宣称所有 Windows 环境均已覆盖。未修改 macOS/Linux 的签名和安装链路。
+验收需覆盖真实旧正式包到修复包的升级、不同 DN 的有效签名通过、无签名及损坏签名拒绝、PowerShell 故障拒绝，以及缓存安装前检查。不同 DN 验证必须区分真实证书运行结果和受控替身；测试不能宣称所有 Windows 环境均已覆盖。未修改 macOS/Linux 的签名和安装链路。
 
 ## 自定义 CA 的 TLS 验证边界
 
@@ -255,4 +253,4 @@ pnpm dev:desktop:prod
 
 候选 E2E：packages/desktop/test/e2e/ui-shell/updates/manual-review/pending/update-window-background-download.test.mjs，直接用 node --test 运行。采用真实 Electron 窗口、生产更新窗口函数、生产 updater owner 和生产 UI；仅替换宿主启动、网络下载源和原生安装动作，不连接用户账号或更新服务。
 
-验收包含：下载中系统关闭与“后台下载”、关闭后传输继续、现有入口重开同一进度、隐藏时完成/失败后重开、连续关闭重开、关闭后迟到的加载结果、监听回收、关闭不触发取消/安装、真正 app.quit 沿用退出准备，以及 Zai Light/Dark × 中/英界面。Windows 还须验证安装前等待、暂时失败后原窗口重试同一份包、签名被拒绝时不交接安装器。未在原生 Windows/Linux 跑过不得将其列为通过。候选测试不自动转正或加入正式套件。
+验收包含：下载中系统关闭与“后台下载”、关闭后传输继续、现有入口重开同一进度、隐藏时完成/失败后重开、连续关闭重开、关闭后迟到的加载结果、监听回收、关闭不触发取消/安装、真正 app.quit 沿用退出准备，以及 Zai Light/Dark × 中/英界面。未在原生 Windows/Linux 跑过不得将其列为通过。候选测试不自动转正或加入正式套件。

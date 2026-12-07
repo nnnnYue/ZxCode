@@ -18,16 +18,16 @@ export function AutomationsMainBreadcrumbFrame({
   isDesktop,
   leadingInsetClassName,
   sectionLabel,
-  showWindowControls,
+  showWindowControls = false,
 }: {
   ariaLabel: string;
   children: ReactNode;
   isDesktop: boolean;
   /** 侧栏收起时让出左上角浮层的留白，由 WorkspaceShellLayout 按 resolveTopOverlayLeadingPaddingClass 注入。 */
-  leadingInsetClassName: string | false;
+  leadingInsetClassName?: string | false;
   sectionLabel: string;
   /** Windows/Linux 自绘窗控平台为 true，由 WorkspaceShellLayout 的 usesInlineWindowControls 注入。 */
-  showWindowControls: boolean;
+  showWindowControls?: boolean;
 }) {
   const [items, setItems] = useState<readonly SettingsBreadcrumbItem[]>([]);
 

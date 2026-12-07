@@ -10,7 +10,7 @@ import type {
   ZCodeSessionSettingsState,
 } from "@zcode/shared";
 import {
-  ZCODE_MODEL_REASONING_SEPARATOR,
+  ZXCODE_MODEL_REASONING_SEPARATOR,
   ZCODE_PROTOCOL_NAME,
   ZCODE_PROTOCOL_VERSION,
   botsConfigFileSchema,
@@ -216,7 +216,7 @@ function parseModelSelectionForTest(value: string): ModelSelection {
   }
   const providerId = value.slice(0, separatorIndex);
   const rawModelId = value.slice(separatorIndex + 1);
-  const reasoningSeparatorIndex = rawModelId.indexOf(ZCODE_MODEL_REASONING_SEPARATOR);
+  const reasoningSeparatorIndex = rawModelId.indexOf(ZXCODE_MODEL_REASONING_SEPARATOR);
   if (reasoningSeparatorIndex <= 0 || reasoningSeparatorIndex >= rawModelId.length - 1) {
     return { providerId, modelId: rawModelId };
   }

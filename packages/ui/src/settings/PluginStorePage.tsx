@@ -44,21 +44,33 @@ import {
 } from "@/settings/pluginStoreTryPrompt.js";
 
 interface PluginStorePageProps {
+  /** 侧栏全页嵌入口的返回目标；设置页直连时不传。fork 侧栏 market 域保留此入口。 */
+  onBack?: (() => void) | undefined;
   isWebRemoteControl?: boolean;
+  embedded?: boolean;
   workspacePath?: string | null;
   workspaceIdentity?: string;
+  /** 侧栏嵌入口的会话上下文；设置页直连时不传（fork 页面实现暂未消费，仅保持入口形状）。 */
+  remoteSessionId?: string;
+  sessionId?: string | null;
+  paneId?: string;
+  isDesktop?: boolean;
+  isWindowsDesktop?: boolean;
+  isMacDesktop?: boolean;
   onCreateTask?: (request?: CreateTaskRequest) => void;
-  onManageInstalled: () => void;
+  onManageInstalled?: () => void;
 }
 
 type PluginStoreView = "store" | "detail";
 
 export function PluginStorePage({
+  onBack,
   isWebRemoteControl = false,
+  embedded = false,
   workspacePath,
   workspaceIdentity,
   onCreateTask,
-  onManageInstalled,
+  onManageInstalled = () => undefined,
 }: PluginStorePageProps) {
   const { intl, locale } = useZCodeIntl();
   const { pluginManagementService, skillsService } = useServices();

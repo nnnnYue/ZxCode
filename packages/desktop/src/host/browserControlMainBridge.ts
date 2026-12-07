@@ -147,7 +147,7 @@ export function createBrowserControlMainBridge(deps: {
   };
   const descriptor: Omit<BrowserBackendDescriptor, "id" | "generation"> = {
     type: "iab",
-    name: "ZCode In-app Browser",
+    name: "ZxCode In-app Browser",
     capabilities: {
       // capability collection 只列 optional capability；tabs/cua/screenshot/dialog 是 core API，
       // 不能伪装成 capability。viewport 是 Playwright-like Tab 核心 API；browser capability
@@ -214,7 +214,9 @@ export function createBrowserControlMainBridge(deps: {
         return {
           ok: false,
           elapsedMs: 0,
-          ...(command.method === "openScope" && controlScopeId
+          // fork：shared BrowserCommand 联合尚未收编 openScope（scope 指令由扩展 backend 直连处理）；
+          // 桥只做字符串级识别以携带 scope 回执，不扩大 shared 命令联合。
+          ...((command.method as string) === "openScope" && controlScopeId
             ? { scope: { id: controlScopeId, state: "rejected" as const } }
             : {}),
           error: { code: "backend_unavailable", message: "browser owner is not initialized" },
