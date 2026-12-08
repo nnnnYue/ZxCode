@@ -175,7 +175,6 @@ export function useRootWorkspaceActions({
       const {
         activeWorkspacePath: currentActiveWorkspacePath,
         activeWorkspaceIdentity: currentActiveWorkspaceIdentity,
-        activateTabByPath: focusWorkspace,
       } = state;
       const workbenchGroupState = useWorkbenchGroupStore.getState();
       const activeGroup =
@@ -371,17 +370,13 @@ export function useRootWorkspaceActions({
         }
         // 目录准备成功才提交导航；失败保留当前会话和分屏。
         const provider = typeof request === "string" ? request : request?.provider;
-        if (
-          !focusWorkspace(
-            target.workspacePath,
-            target.workspaceIdentity ? { workspaceIdentity: target.workspaceIdentity } : undefined,
-          )
-        ) {
-          addTab(target.workspacePath, {
-            workspacePurpose: target.projectId ? "project" : "conversation",
-            ...(target.workspaceIdentity ? { workspaceIdentity: target.workspaceIdentity } : {}),
-          });
-        }
+        // 新建入口必须自行补全 tab 分类（SPT08 草稿阶段）：prepareSession 定稿归属后合并
+        // workspacePurpose；addTab 命中已存在 tab 时只合并选项并激活，不会覆盖其它元数据，
+        // 只在 tab 缺失时才建 tab 的写法会漏掉已存在 tab 的分类补全。
+        addTab(target.workspacePath, {
+          workspacePurpose: target.projectId ? "project" : "conversation",
+          ...(target.workspaceIdentity ? { workspaceIdentity: target.workspaceIdentity } : {}),
+        });
 
         setWorkspaceActionError(null);
         const rawInitialPrompt = typeof request === "string" ? undefined : request?.initialPrompt;
