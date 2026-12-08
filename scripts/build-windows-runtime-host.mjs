@@ -119,7 +119,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const args = process.argv.slice(2);
   const arch =
     args.find((arg) => arg.startsWith("--arch="))?.slice(7) ||
-    process.env.ZCODE_TARGET_ARCH ||
+    // Bugfix: 打包链路（bundle.mjs / target-platform.mjs）统一注入的是 ZXCODE_TARGET_ARCH；
+    // 这里历史残留读 ZCODE_TARGET_ARCH 导致跨平台打包时永远查不到，回退 process.arch，
+    // 在 arm64 mac 上交叉编译 win32-x64 runtime host 时会误选 aarch64 编译器直接失败。
+    // 与仓库其余脚本（prepare-agent-node-bundle、native-search 系列）对齐为 ZXCODE_ 前缀。
+    process.env.ZXCODE_TARGET_ARCH ||
     process.arch;
   const outputDir =
     args.find((arg) => arg.startsWith("--output-dir="))?.slice(13) ||
