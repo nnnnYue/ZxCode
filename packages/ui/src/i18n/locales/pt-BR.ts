@@ -833,6 +833,7 @@ const ptBR: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "Escolha quais recursos ativar.",
   "occupationOnboarding.migration": "Migrar conversas",
   "occupationOnboarding.migrationDescription": "Migrar o histórico de conversas do Claude Code",
+  "occupationOnboarding.memoryDescription": "Lembra o contexto e as preferências do workspace entre sessões.",
   "occupationOnboarding.memory": "Ativar memória do espaço de trabalho",
   "occupationOnboarding.suggestions": "Ativar sugestões proativas de tarefas",
   "occupationOnboarding.suggestionsDescription":
@@ -5277,6 +5278,7 @@ const ptBR: Record<string, string> = {
   "settings.hooks.review.reason.rejected": "Solicitação rejeitada",
   "settings.hooks.title": "Hooks",
   "settings.workspaceFileSearch.title": "Escopo de pesquisa do espaço de trabalho",
+  "settings.custom.title": "Personalizado",
   "settings.workspaceFileSearch.description":
     "Edite as regras do .zcodeignore (sintaxe do gitignore) que definem o escopo da pesquisa de arquivos do espaço de trabalho. Entra em vigor na próxima pesquisa após salvar.",
   "settings.workspaceFileSearch.templateHint":
@@ -7595,6 +7597,7 @@ const ptBR: Record<string, string> = {
     "Atualize o macOS antes de usar. A configuração de permissões não pode ser concluída em versões mais antigas.",
   "cuaPermission.ready": "Permissões prontas",
   "settings.computerUse.title": "Computer Use",
+  "settings.mobileRelay.title": "Controle remoto pelo celular",
   "settings.computerUse.toggleLabel": "Ativar Computer Use",
   "settings.computerUse.toggleDescription":
     "Ativar esta opção habilita o Computer Use — seu servidor MCP e suas skills.",

@@ -572,6 +572,7 @@ const koKR: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "사용할 기능을 선택하세요.",
   "occupationOnboarding.migration": "대화 마이그레이션",
   "occupationOnboarding.migrationDescription": "Claude Code의 대화 기록을 마이그레이션합니다",
+  "occupationOnboarding.memoryDescription": "워크스페이스 컨텍스트와 환경설정을 기억하여 세션 간에 작업을 이어갑니다.",
   "occupationOnboarding.memory": "워크스페이스 메모리 사용",
   "occupationOnboarding.suggestions": "능동적 작업 제안 사용",
   "occupationOnboarding.suggestionsDescription":
@@ -4775,6 +4776,7 @@ const koKR: Record<string, string> = {
   "settings.hooks.review.reason.rejected": "요청이 거부되었습니다",
   "settings.hooks.title": "훅",
   "settings.workspaceFileSearch.title": "워크스페이스 검색 범위",
+  "settings.custom.title": "사용자 지정",
   "settings.workspaceFileSearch.description":
     "워크스페이스 파일 검색 범위를 정하는 .zcodeignore 규칙(gitignore 구문)을 편집합니다. 저장 후 다음 검색부터 적용됩니다.",
   "settings.workspaceFileSearch.templateHint":
@@ -6961,6 +6963,7 @@ const koKR: Record<string, string> = {
     "사용하기 전에 macOS를 업그레이드하세요. 이전 버전에서는 권한 설정을 완료할 수 없습니다.",
   "cuaPermission.ready": "권한 준비 완료",
   "settings.computerUse.title": "Computer Use",
+  "settings.mobileRelay.title": "모바일 원격 제어",
   "settings.computerUse.toggleLabel": "Computer Use 사용",
   "settings.computerUse.toggleDescription":
     "켜면 Computer Use와 해당 MCP 서버 및 스킬이 사용 설정됩니다.",

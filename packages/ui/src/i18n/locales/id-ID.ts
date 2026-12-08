@@ -810,6 +810,7 @@ const idID: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "Pilih fitur yang ingin diaktifkan.",
   "occupationOnboarding.migration": "Migrasikan percakapan",
   "occupationOnboarding.migrationDescription": "Migrasikan riwayat percakapan dari Claude Code",
+  "occupationOnboarding.memoryDescription": "Ingat konteks dan preferensi workspace di seluruh sesi.",
   "occupationOnboarding.memory": "Aktifkan Memori Workspace",
   "occupationOnboarding.suggestions": "Aktifkan saran tugas proaktif",
   "occupationOnboarding.suggestionsDescription":
@@ -5241,6 +5242,7 @@ const idID: Record<string, string> = {
   "settings.hooks.review.reason.rejected": "Permintaan ditolak",
   "settings.hooks.title": "Hook",
   "settings.workspaceFileSearch.title": "Cakupan pencarian workspace",
+  "settings.custom.title": "Kustom",
   "settings.workspaceFileSearch.description":
     "Edit aturan .zcodeignore dengan sintaks .gitignore untuk mengatur cakupan pencarian file di workspace. Aturan berlaku pada pencarian berikutnya setelah disimpan.",
   "settings.workspaceFileSearch.templateHint":
@@ -7544,6 +7546,7 @@ const idID: Record<string, string> = {
     "Tingkatkan versi macOS sebelum menggunakan Computer Use. Penyiapan izin tidak dapat diselesaikan pada versi lama.",
   "cuaPermission.ready": "Izin siap",
   "settings.computerUse.title": "Computer Use",
+  "settings.mobileRelay.title": "Kendali Jarak Jauh Seluler",
   "settings.computerUse.toggleLabel": "Aktifkan Computer Use",
   "settings.computerUse.toggleDescription":
     "Mengaktifkan opsi ini akan mengaktifkan Computer Use beserta server MCP dan skill terkait.",

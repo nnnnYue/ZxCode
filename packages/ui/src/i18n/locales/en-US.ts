@@ -792,6 +792,7 @@ const enUS: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "Choose which features to enable.",
   "occupationOnboarding.migration": "Migrate conversations",
   "occupationOnboarding.migrationDescription": "Migrate conversation history from Claude Code",
+  "occupationOnboarding.memoryDescription": "Remember workspace context and preferences across sessions.",
   "occupationOnboarding.memory": "Enable Workspace Memory",
   "occupationOnboarding.suggestions": "Enable proactive task suggestions",
   "occupationOnboarding.suggestionsDescription":
@@ -5158,6 +5159,7 @@ const enUS: Record<string, string> = {
   "settings.hooks.review.reason.rejected": "Request rejected",
   "settings.hooks.title": "Hooks",
   "settings.workspaceFileSearch.title": "Workspace Search Scope",
+  "settings.custom.title": "Custom",
   "settings.workspaceFileSearch.description":
     "Edit .zcodeignore rules (gitignore syntax) that scope workspace file search. Takes effect on the next search after saving.",
   "settings.workspaceFileSearch.templateHint":
@@ -7422,6 +7424,7 @@ const enUS: Record<string, string> = {
     "Please upgrade macOS before using it. Permission setup cannot be completed on older versions.",
   "cuaPermission.ready": "Permissions ready",
   "settings.computerUse.title": "Computer Use",
+  "settings.mobileRelay.title": "Mobile Remote Control",
   "settings.computerUse.toggleLabel": "Enable Computer Use",
   "settings.computerUse.toggleDescription":
     "Turning this on enables Computer Use — its MCP server and skills.",

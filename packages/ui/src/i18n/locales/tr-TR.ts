@@ -819,6 +819,7 @@ const trTR: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "Etkinleştirmek istediğiniz özellikleri seçin.",
   "occupationOnboarding.migration": "Sohbetleri taşı",
   "occupationOnboarding.migrationDescription": "Claude Code’daki sohbet geçmişini taşı",
+  "occupationOnboarding.memoryDescription": "Oturumlar arasında çalışma alanı bağlamını ve tercihlerini hatırla.",
   "occupationOnboarding.memory": "Çalışma alanı belleğini etkinleştir",
   "occupationOnboarding.suggestions": "Proaktif görev önerilerini etkinleştir",
   "occupationOnboarding.suggestionsDescription":
@@ -5259,6 +5260,7 @@ const trTR: Record<string, string> = {
   "settings.hooks.review.reason.rejected": "İstek reddedildi",
   "settings.hooks.title": "Kancalar",
   "settings.workspaceFileSearch.title": "Çalışma alanı arama kapsamı",
+  "settings.custom.title": "Özel",
   "settings.workspaceFileSearch.description":
     "Çalışma alanındaki dosya aramalarının kapsamını belirlemek için .zcodeignore kurallarını gitignore söz dizimiyle düzenleyin. Değişiklikler kaydedildikten sonraki ilk aramada geçerli olur.",
   "settings.workspaceFileSearch.templateHint":
@@ -7560,6 +7562,7 @@ const trTR: Record<string, string> = {
     "Bu özelliği kullanmadan önce macOS’i yükseltin. Eski sürümlerde izin ayarları tamamlanamaz.",
   "cuaPermission.ready": "İzinler hazır",
   "settings.computerUse.title": "Computer Use",
+  "settings.mobileRelay.title": "Mobil Uzaktan Kontrol",
   "settings.computerUse.toggleLabel": "Computer Use özelliğini etkinleştir",
   "settings.computerUse.toggleDescription":
     "Bu ayarı açtığınızda Computer Use, MCP sunucusu ve becerileriyle birlikte etkinleşir.",

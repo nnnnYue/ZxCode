@@ -586,6 +586,7 @@ const ruRU: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "Выберите, какие функции включить.",
   "occupationOnboarding.migration": "Перенос диалогов",
   "occupationOnboarding.migrationDescription": "Перенести историю диалогов из Claude Code",
+  "occupationOnboarding.memoryDescription": "Запоминать контекст рабочей области и настройки для непрерывной работы между сессиями.",
   "occupationOnboarding.memory": "Включить память рабочего пространства",
   "occupationOnboarding.suggestions": "Включить проактивные подсказки задач",
   "occupationOnboarding.suggestionsDescription":
@@ -4856,6 +4857,7 @@ const ruRU: Record<string, string> = {
   "settings.hooks.review.reason.rejected": "Запрос отклонён",
   "settings.hooks.title": "Хуки",
   "settings.workspaceFileSearch.title": "Область поиска в рабочем пространстве",
+  "settings.custom.title": "Пользовательские",
   "settings.workspaceFileSearch.description":
     "Редактируйте правила .zcodeignore (синтаксис gitignore), ограничивающие поиск файлов в рабочем пространстве. Вступают в силу при следующем поиске после сохранения.",
   "settings.workspaceFileSearch.templateHint":
@@ -7081,6 +7083,7 @@ const ruRU: Record<string, string> = {
     "Перед использованием обновите macOS. На старых версиях настройку разрешений завершить нельзя.",
   "cuaPermission.ready": "Разрешения готовы",
   "settings.computerUse.title": "Computer Use",
+  "settings.mobileRelay.title": "Удалённое управление с мобильного",
   "settings.computerUse.toggleLabel": "Включить Computer Use",
   "settings.computerUse.toggleDescription": "Включает Computer Use — его MCP-сервер и навыки.",
   "settings.computerUse.composerEntry.label": "Показывать кнопку Computer Use в поле ввода",

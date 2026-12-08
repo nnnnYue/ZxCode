@@ -593,6 +593,7 @@ const jaJP: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "有効にする機能を選択してください。",
   "occupationOnboarding.migration": "会話を移行",
   "occupationOnboarding.migrationDescription": "Claude Code から会話履歴を移行します",
+  "occupationOnboarding.memoryDescription": "ワークスペースのコンテキストと設定を記憶し、セッションをまたいで作業を継続します。",
   "occupationOnboarding.memory": "ワークスペースメモリを有効にする",
   "occupationOnboarding.suggestions": "タスクの提案を有効にする",
   "occupationOnboarding.suggestionsDescription":
@@ -4879,6 +4880,7 @@ const jaJP: Record<string, string> = {
   "settings.hooks.review.reason.rejected": "リクエストが拒否されました",
   "settings.hooks.title": "フック",
   "settings.workspaceFileSearch.title": "ワークスペースの検索範囲",
+  "settings.custom.title": "カスタム",
   "settings.workspaceFileSearch.description":
     "ワークスペースのファイル検索範囲を決める .zcodeignore ルール（gitignore 構文）を編集します。保存後の次回の検索から有効になります。",
   "settings.workspaceFileSearch.templateHint":
@@ -7109,6 +7111,7 @@ const jaJP: Record<string, string> = {
     "使用する前に macOS をアップグレードしてください。古いバージョンでは権限の設定を完了できません。",
   "cuaPermission.ready": "権限の準備ができました",
   "settings.computerUse.title": "Computer Use",
+  "settings.mobileRelay.title": "モバイルリモートコントロール",
   "settings.computerUse.toggleLabel": "Computer Use を有効にする",
   "settings.computerUse.toggleDescription":
     "オンにすると、Computer Use（その MCP サーバーとスキル）が有効になります。",

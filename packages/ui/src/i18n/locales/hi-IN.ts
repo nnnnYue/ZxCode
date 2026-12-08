@@ -779,6 +779,7 @@ const hiIN: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "चुनें कि कौन-सी सुविधाएँ चालू करनी हैं।",
   "occupationOnboarding.migration": "बातचीत माइग्रेट करें",
   "occupationOnboarding.migrationDescription": "Claude Code से बातचीत का इतिहास माइग्रेट करें",
+  "occupationOnboarding.memoryDescription": "सत्रों के बीच वर्कस्पेस संदर्भ और प्राथमिकताएँ याद रखें।",
   "occupationOnboarding.memory": "वर्कस्पेस मेमोरी चालू करें",
   "occupationOnboarding.suggestions": "टास्क के सुझाव अपने आप दिखाना चालू करें",
   "occupationOnboarding.suggestionsDescription":
@@ -5077,6 +5078,7 @@ const hiIN: Record<string, string> = {
   "settings.hooks.review.reason.rejected": "अनुरोध अस्वीकार हुआ",
   "settings.hooks.title": "हुक",
   "settings.workspaceFileSearch.title": "वर्कस्पेस में खोज का दायरा",
+  "settings.custom.title": "कस्टम",
   "settings.workspaceFileSearch.description":
     "वर्कस्पेस में फ़ाइल खोज का दायरा तय करने के लिए .zcodeignore के नियम संपादित करें (gitignore सिंटैक्स)। सहेजने के बाद नियम अगली खोज से लागू होंगे।",
   "settings.workspaceFileSearch.templateHint":
@@ -7292,6 +7294,7 @@ const hiIN: Record<string, string> = {
     "Computer Use इस्तेमाल करने से पहले macOS अपग्रेड करें। पुराने वर्शन पर अनुमतियों का सेटअप पूरा नहीं किया जा सकता।",
   "cuaPermission.ready": "अनुमतियाँ तैयार हैं",
   "settings.computerUse.title": "Computer Use",
+  "settings.mobileRelay.title": "मोबाइल रिमोट कंट्रोल",
   "settings.computerUse.toggleLabel": "Computer Use चालू करें",
   "settings.computerUse.toggleDescription":
     "इसे चालू करने पर Computer Use के साथ उसका MCP सर्वर और उसकी स्किल भी सक्रिय हो जाती हैं।",
