@@ -242,14 +242,21 @@ describe("Todo113 第二轮：原厂、聚合、快照必须有独立正确配�
     const ids = (id: string) =>
       release.config.providerConfigRules.templateRules.find((t) => t.templateId === id)!.config
         .builtinModelIds;
+    // v4.2.0 合并采纳上游 revision 53：Google 家族模板（google / opencode-*-google 及
+    // openrouter 的 google/* 成员）按上游风格不声明逐成员模板规则（未声明即默认启用）；
+    // 成对维护不变量继续约束其余模板成员。
+    const googleFamilyTemplates = new Set(["google", "opencode-go-google", "opencode-zen-google"]);
     for (const t of release.config.providerConfigRules.templateRules) {
-      for (const id of t.config.builtinModelIds)
+      for (const id of t.config.builtinModelIds) {
+        if (googleFamilyTemplates.has(t.templateId)) continue;
+        if (t.templateId === "openrouter" && id.startsWith("google/")) continue;
         expect(
           release.config.modelConfigRules.templateModelRules.filter(
             (r) => r.templateId === t.templateId && r.modelId === id,
           ),
           `${t.templateId}/${id}`,
         ).toHaveLength(1);
+      }
     }
     for (const t of ["openai", "openrouter"])
       for (const id of ["gpt-5.4", "gpt-5.4-pro", "gpt-5.4-mini", "gpt-5.4-nano"])

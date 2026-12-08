@@ -1,5 +1,15 @@
 /** Japanese translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const jaJP: Record<string, string> = {
+  "bots.storageRecovery.action": "バックアップして復元",
+  "bots.storageRecovery.backupDescription": "破損ファイルはまず元のディレクトリにバックアップされます。バックアップに失敗した場合は復元しません。認証情報とタスク履歴は保持されます。",
+  "bots.storageRecovery.configImpact": "設定ファイルが破損しています。復元後、既存のボットを再度追加する必要があります。",
+  "bots.storageRecovery.confirm": "復元を確認",
+  "bots.storageRecovery.confirmTitle": "ボットデータをバックアップして復元しますか？",
+  "bots.storageRecovery.description": "{files} が破損しています。バックアップを取って再構築すると、ボットを追加できるようになります。",
+  "bots.storageRecovery.failed": "復元が完了しませんでした。ディレクトリの権限と空きディスク容量を確認してから再試行してください。データが変更されていた場合は、復元内容を再度確認してください。",
+  "bots.storageRecovery.stateImpact": "状態ファイルが破損しています。ボット設定は保持されますが、現在のセッション関連付け・グループ認可・メッセージカーソルはリセットされます。セッションを再開するか、グループ認可をやり直してください。",
+  "bots.storageRecovery.success": "バックアップと復元が完了しました。ボットを再度追加できます。バックアップは元のファイルのディレクトリにあります。",
+  "bots.storageRecovery.title": "ボットデータの復元が必要です",
   "newTab.unavailable": "この環境では利用できません",
   "newTab.open": "開く",
   "newTab.recent": "最近開いたサイト",
@@ -20,6 +30,7 @@ const jaJP: Record<string, string> = {
   "chat.capsule.todo.pending": "待機中",
   "chat.capsule.files.one": "{count} ファイルを変更",
   "chat.capsule.files": "{count} ファイルを変更",
+  "chat.attachments.inlineTextTruncated": "[内容が長すぎるため切断されました]",
   "chat.capsule.activity.completed": "完了",
   "chat.capsule.activity.stopped": "停止",
   "chat.capsule.activity.failed": "失敗",
@@ -142,8 +153,8 @@ const jaJP: Record<string, string> = {
     "このコンピューター上のプロジェクトは、後でこのページの「削除済みプロジェクト」から復元できます。",
   "projectManagement.confirm.restoreRemote":
     "リモートプロジェクトを後で戻すには、そのデバイスから再度追加してください。",
-  "projectManagement.confirm.data.option": "ZCode のデータも削除する",
-  "projectManagement.confirm.data.optionOne": "ZCode のデータも削除する",
+  "projectManagement.confirm.data.option": "ZxCode のデータも削除する",
+  "projectManagement.confirm.data.optionOne": "ZxCode のデータも削除する",
   "projectManagement.confirm.data.note":
     "このコンピューター上の {count} 個のプロジェクトのセッション、セッションファイル、チェックポイント、メモリ。",
   "projectManagement.confirm.data.noteOne":
@@ -234,8 +245,8 @@ const jaJP: Record<string, string> = {
   "project.hasUnread": "プロジェクトに未読のタスクがあります",
   "project.projectOrder": "プロジェクトの順序",
   "project.taskOrder": "タスクの順序",
-  "project.browseHint": "ZCode はこれらのフォルダを読み取り・編集できます",
-  "project.connectAndBrowseHint": "デバイスの状態: {status}。ZCode が先に接続します。",
+  "project.browseHint": "ZxCode はこれらのフォルダを読み取り・編集できます",
+  "project.connectAndBrowseHint": "デバイスの状態: {status}。ZxCode が先に接続します。",
   "project.selectHost": "リモート接続を選択",
   "project.back": "戻る",
   "project.next": "次へ",
@@ -248,7 +259,7 @@ const jaJP: Record<string, string> = {
   "project.trustFolderTitle": "このフォルダを信頼しますか？",
   "project.trustFoldersTitle": "これらのフォルダを信頼しますか？",
   "project.trustFoldersDescription":
-    "ZCode はこれらのフォルダ内のファイルを読み取り・編集し、現在の権限設定の範囲でコマンドを実行できます。一覧のすべてのフォルダを信頼できる場合のみ続行してください。",
+    "ZxCode はこれらのフォルダ内のファイルを読み取り・編集し、現在の権限設定の範囲でコマンドを実行できます。一覧のすべてのフォルダを信頼できる場合のみ続行してください。",
   "project.trustFoldersAndCreate": "フォルダを信頼して作成",
   "project.trustFoldersAndRestore": "フォルダを信頼して復元",
   "project.existingOnDeviceHint": "このデバイスに既存のプロジェクトがありますか？",
@@ -269,6 +280,9 @@ const jaJP: Record<string, string> = {
   "project.projects": "プロジェクト",
   "project.timeline": "タイムライン",
   "project.view": "表示の絞り込み",
+  "settings.dataBaseDirMigrationCorrupt": "データベースの整合性チェックに失敗しました。パスと元のファイルは変更されていません。",
+  "settings.dataBaseDirMigrationSymlink": "ソースデータディレクトリにシンボリックリンクが含まれています。パスは変更されていません。移行したいリンクを実際のファイルまたはフォルダーに置き換えてから、再試行してください。",
+  "settings.dataBaseDirMigrationUnverified": "移行を検証できませんでした。パスは変更されていません。元のファイルを保持したまま確認してから再試行するか、別のフォルダーを選択してください。",
   "taskGroup.newGroup": "新しいグループ",
   "taskGroup.emptyDropZoneAction": "新しいタスクを作成するか、ここにドラッグします。",
   "taskGroup.renameAction": "名前を変更",
@@ -382,8 +396,6 @@ const jaJP: Record<string, string> = {
   "remote.action.update-desktop": "デスクトップアプリを更新",
   "remote.action.downgrade-server": "リモートを {version}に切り替え",
   "remote.downgradeConfirmTitle": "リモートを {version}に切り替えますか？",
-  "remote.downgradeConfirmDescription":
-    "リモートの ZCode サービスを {current}から、このデスクトップアプリと同じ {version}に切り替えます。新しいデスクトップアプリを使っているデバイスは、接続時に再度リモートを更新する必要があります。新しいバージョンで書き込まれた内容は、古いバージョンでは完全に表示されない場合があります。",
   "remote.downgradeConfirm": "切り替え",
   "remote.downgradedHint":
     "古いデスクトップアプリによって、このリモートは {from}から現在のバージョンに切り替えられました。リモートは確認後にのみ更新されます。",
@@ -412,8 +424,6 @@ const jaJP: Record<string, string> = {
     "デバイスの ID が保存済みの記録と異なります。known hosts を更新する前に、管理者に確認してください。",
   "remote.error.sourceServerReleaseDnsFailed":
     "リモートサービスのダウンロード先を名前解決できません",
-  "remote.error.sourceServerReleaseDnsFailed.reason":
-    "この端末のネットワークまたは ZCode のプロキシ設定を確認してください。",
   "remote.error.downloadFailed.reason":
     "インストールパッケージをダウンロードできませんでした。接続を確認して再試行してください。",
   "remote.error.uploadFailed.reason":
@@ -532,7 +542,7 @@ const jaJP: Record<string, string> = {
   "remote.phase.channel.docker": "コンテナーに接続中",
   "occupationOnboarding.stepMode": "UI モード",
   "occupationOnboarding.modeTitle": "UI モードを選択",
-  "occupationOnboarding.modeDescription": "ZCode の作業内容をどのように表示しますか？",
+  "occupationOnboarding.modeDescription": "ZxCode の作業内容をどのように表示しますか？",
   "occupationOnboarding.coding": "コーディングモード",
   "occupationOnboarding.codingDescription":
     "開発の過程で、コード、コマンド出力、変更の詳細を確認したい。",
@@ -584,28 +594,25 @@ const jaJP: Record<string, string> = {
   "occupationOnboarding.migration": "会話を移行",
   "occupationOnboarding.migrationDescription": "Claude Code から会話履歴を移行します",
   "occupationOnboarding.memory": "ワークスペースメモリを有効にする",
-  "occupationOnboarding.memoryDescription":
-    "ZCode があなたの好みや作業のコンテキストを記憶します。",
   "occupationOnboarding.suggestions": "タスクの提案を有効にする",
   "occupationOnboarding.suggestionsDescription":
     "新しい会話で提案を表示します。クリックすると入力欄に入力されます。",
   "occupationOnboarding.close": "オンボーディングを終了",
-  "startup.global.silent": "ZCode を起動中",
+  "startup.global.silent": "ZxCode を起動中",
   "startup.global.upgrading": "ローカルデータをアップグレード中",
   "startup.global.initializing": "ローカルデータを初期化中",
   "startup.global.waiting": "データベースの準備を待っています",
   "startup.global.saving": "更新を保存中",
   "startup.global.finishing": "起動処理を完了中",
   "startup.global.servicesFailed":
-    "ローカルデータの準備はできましたが、アプリのサービスを起動できませんでした。診断情報をコピーしてから、ZCode を終了して再度開いてください。",
+    "ローカルデータの準備はできましたが、アプリのサービスを起動できませんでした。診断情報をコピーしてから、ZxCode を終了して再度開いてください。",
   "startup.global.starting": "ローカルデータを準備中",
   "startup.global.preparing_host_storage": "タスクのインデックスを準備中",
   "startup.global.preparing_session_storage": "チャット履歴を準備中",
-  "startup.global.starting_services": "ZCode を起動中",
   "startup.global.ready": "ローカルデータの準備ができました",
   "startup.global.failed": "起動の準備に失敗しました",
   "startup.global.help":
-    "準備が完了すると ZCode が開きます。履歴が多い場合は時間がかかることがあります。アプリを起動したままにしてください。",
+    "準備が完了すると ZxCode が開きます。履歴が多い場合は時間がかかることがあります。アプリを起動したままにしてください。",
   "startup.global.diagnostic": "診断 ID",
   "startup.global.copy": "診断情報をコピー",
   "startup.global.exportLogs": "ログをエクスポート",
@@ -630,15 +637,15 @@ const jaJP: Record<string, string> = {
   "startup.global.error.open_failed":
     "データベースを開けませんでした。データディレクトリが存在しアクセス可能であることを確認してから再試行してください。",
   "startup.global.error.lock_timeout":
-    "データベースの書き込みロックの待機がタイムアウトしました。別の ZCode または CLI プロセスがデータを更新している可能性があります。完了してから再試行してください。",
+    "データベースの書き込みロックの待機がタイムアウトしました。別の ZxCode または CLI プロセスがデータを更新している可能性があります。完了してから再試行してください。",
   "startup.global.error.sql_failed":
     "準備が完了しませんでした。診断情報をコピーしてログを確認し、問題を解決してから手動で再試行してください。アプリは自動では再試行しません。",
   "startup.global.error.startup_status_timeout":
-    "起動ステータスを受信できませんでした。ZCode を終了して再度開いてください。再び失敗する場合は、診断情報をサポートに提供してください。",
+    "起動ステータスを受信できませんでした。ZxCode を終了して再度開いてください。再び失敗する場合は、診断情報をサポートに提供してください。",
   "startup.global.error.transport_closed":
-    "準備プロセスが終了したか、接続が切れました。ZCode を終了して再度開き、移行記録をもう一度確認してください。",
+    "準備プロセスが終了したか、接続が切れました。ZxCode を終了して再度開き、移行記録をもう一度確認してください。",
   "startup.global.error.unsupported_runtime":
-    "構成されているエージェントはストレージの準備に対応していません。同梱のエージェントに戻してから、ZCode を再度開いてください。",
+    "構成されているエージェントはストレージの準備に対応していません。同梱のエージェントに戻してから、ZxCode を再度開いてください。",
   "startup.database.checking": "履歴を確認中",
   "startup.database.waiting_for_lock": "別のウィンドウでのデータ準備を待っています",
   "startup.database.migrating": "履歴をアップグレード中",
@@ -673,7 +680,6 @@ const jaJP: Record<string, string> = {
   "chat.selections.file": "{name} · 選択範囲",
   "chat.selections.mixedCount": "{count} 件の選択範囲",
   "chat.previewCards.openExternalFailed": "このファイルをブラウザで開けませんでした",
-  "settings.modelProvider.connectionMode.switchToStartPlan": "Start Plan に切り替え",
   "chat.composer.contextSearchHint": "入力してプラグイン、ファイル、チャットを検索",
   "chat.composer.contextShortcut": "コンテキストを追加",
   "chat.composer.capabilityShortcut": "機能を選択",
@@ -684,7 +690,7 @@ const jaJP: Record<string, string> = {
   "chat.permission.feedback.ariaLabel": "拒否時にモデルへ伝えるフィードバック（任意）",
   "chat.permission.feedback.placeholder": "代わりに何をすべきかモデルに伝えてください...",
   "settings.computerUse.disabledToast":
-    "Computer Use を無効にしました。既存の会話に反映するには ZCode の再起動が必要です。",
+    "Computer Use を無効にしました。既存の会話に反映するには ZxCode の再起動が必要です。",
   "settings.modelProvider.connectionUnavailableNotice": "現在のプランは利用できません。",
   "settings.modelProvider.switchConnection": "「{connection}」に切り替え",
   "settings.modelProvider.connectionSuggestionStale":
@@ -730,7 +736,6 @@ const jaJP: Record<string, string> = {
   "bots.topic.correction": "訂正は新しいリクエストとして送信してください。元の記録は保持されます。",
   "bots.group.syncing": "返信は Feishu/Lark グループに同期されます",
   "bots.group.paused": "グループの同期は一時停止中です",
-  "bots.group.sharedWorkspace": "メンバーはワークスペースのファイルを共有します。",
   "bots.group.deliveryUnknown": "Feishu への配信は未確認です",
   "bots.group.deliveryFailed": "Feishu への配信に失敗しました",
   "bots.group.confirmReceived": "確認済み: 受信あり",
@@ -754,7 +759,7 @@ const jaJP: Record<string, string> = {
   "common.saveChanges": "変更を保存",
   "common.saving": "保存中...",
   "common.delete": "削除",
-  "conversation.row.unreadable": "この内容の表示には新しいバージョンの ZCode が必要です",
+  "conversation.row.unreadable": "この内容の表示には新しいバージョンの ZxCode が必要です",
   "settings.resourceGroup.item.one": "{count} 件",
   "settings.resourceGroup.item.other": "{count} 件",
   "pluginCreator.add": "追加",
@@ -864,7 +869,7 @@ const jaJP: Record<string, string> = {
     "操作または一覧の更新に失敗しました。更新して残りのタスクを確認してください。",
   "taskList.noArchivedTasks": "アーカイブ済みのタスクはありません",
   "bots.title": "ボット",
-  "bots.description": "外部チャットや Webhook を ZCode ボットに接続します。",
+  "bots.description": "外部チャットや Webhook を ZxCode ボットに接続します。",
   "bots.listTitle": "ボット",
   "bots.addBot": "新しいボット",
   "bots.addBinding": "バインドを追加",
@@ -921,10 +926,6 @@ const jaJP: Record<string, string> = {
     "Telegram でバインド成功が確認できたら、ここに戻ってください。",
   "bots.setup.guide.weixin.create.1":
     "Weixin の QR サインインを開始し、Weixin で QR コードをスキャンしてから、スマートフォンで確認します。",
-  "bots.setup.guide.weixin.create.2":
-    "ZCode は iLink から返された bot_token を自動で保存します。スキャン後、Weixin でボットに任意のメッセージを送信してチャットを有効化してください。",
-  "bots.setup.guide.weixin.create.3":
-    "ZCode は内蔵の iLink クライアントを使用します: ロングポーリングに `/ilink/bot/getupdates`、返信に `/ilink/bot/sendmessage` を使います。",
   "bots.setup.guide.weixin.bind.1": "バインドしたい Weixin の個別チャットを開きます。",
   "bots.setup.guide.weixin.bind.2": "{command}を送信します。",
   "bots.setup.guide.weixin.bind.3":
@@ -940,14 +941,10 @@ const jaJP: Record<string, string> = {
   "bots.setup.guide.feishu.bind.2": "その個別チャットで {command}を送信します。",
   "bots.setup.guide.feishu.bind.3":
     "バインドに成功したらここに戻り、ワークスペースと CLI のデフォルト設定を完了してください。",
-  "bots.setup.guide.webhook.create.1":
-    "Webhook モードではサードパーティ製品側にネイティブボットは不要です。連携先は ZCode にメッセージを POST するだけで済みます。",
   "bots.setup.guide.webhook.create.2":
     "まず共有シークレットを設定します。非同期の返信をプッシュしたい場合は、送信用 Webhook URL も追加してください。",
   "bots.setup.guide.webhook.create.3":
     "バインドや以降のコンテキストが同じ人物に紐づくよう、外部ユーザーごとに固定の userId を使ってください。",
-  "bots.setup.guide.webhook.bind.1":
-    "ZCode の `/api/bots/webhook` エンドポイントにプライベートメッセージのコールバックを POST します。",
   "bots.setup.guide.webhook.bind.2":
     'ペイロードには少なくともこの botId、固定の userId、`chatType: "private"` を含め、text を {command}に設定してください。',
   "bots.setup.guide.webhook.bind.3":
@@ -1092,7 +1089,7 @@ const jaJP: Record<string, string> = {
   "bots.runtime.telegramLongPollingStarting": "Telegram のロングポーリングを開始しています。",
   "bots.runtime.telegramLongPollingStopped": "Telegram のロングポーリングは停止しています。",
   "bots.runtime.telegramLongPollingHandledElsewhere":
-    "Telegram のロングポーリングは別の ZCode ウィンドウで処理されています。",
+    "Telegram のロングポーリングは別の ZxCode ウィンドウで処理されています。",
   "bots.runtime.telegramTokenMissing": "Telegram ボットの認証情報がありません。",
   "bots.runtime.telegramPollingFailedRetrying":
     "Telegram のポーリングに失敗しました。再試行しています。",
@@ -1182,35 +1179,14 @@ const jaJP: Record<string, string> = {
   "bots.unbindSuccess": "ボットのバインドを解除しました",
   "bots.unbindFailed": "ボットのバインドを解除できませんでした: {error}",
   "bots.deleteFailed": "ボットを削除できませんでした: {error}",
-  "welcome.title": "ZCode へようこそ",
+  "welcome.title": "ZxCode へようこそ",
   "welcome.username": "ユーザー名",
   "welcome.password": "パスワード",
   "welcome.login": "サインイン",
   "welcome.loggingIn": "サインイン中...",
   "welcome.loginFailed": "サインインに失敗しました",
-  "login.title": "ZCode へようこそ",
-  "login.description": "アカウントを接続して ZCode を使い始めましょう",
   "login.oauth.regionTag.zai": "Global",
   "login.oauth.regionTag.bigmodel": "CN",
-  "login.expired.title": "セッションの有効期限が切れました",
-  "login.expired.description": "アカウントの安全のため、もう一度サインインしてください。",
-  "login.expired.action": "再度サインイン",
-  "login.expired.restart": "確認して再起動",
-  "login.useApiKey": "API Key を使用",
-  "login.apiKey.title": "API Key",
-  "login.apiKey.placeholder": "API Key を入力",
-  "login.apiKey.providerLabel": "API Key のプロバイダー",
-  "login.apiKey.provider.zai": "Z.ai",
-  "login.apiKey.provider.bigmodel": "BigModel",
-  "login.apiKey.getApiKey": "API Key を取得",
-  "login.apiKey.cancel": "キャンセル",
-  "login.apiKey.continue": "続行",
-  "login.apiKey.emptyError": "API Key を入力してください。",
-  "login.apiKey.providerMissingError":
-    "{provider}の組み込みプロバイダー構成が見つかりません。しばらくしてからもう一度お試しください。",
-  "login.apiKey.saveError": "API Key を保存できませんでした: {error}",
-  "login.apiKey.skipError": "API Key の設定をスキップできませんでした: {error}",
-  "login.skip": "今はスキップ",
   "settings.onboarding": "オンボーディング",
   "settings.onboardingDescription":
     "役割、インターフェースモード、各種設定を選び直します。データのインポートには移行設定を使用してください。",
@@ -1218,7 +1194,6 @@ const jaJP: Record<string, string> = {
   "app.currentTheme": "現在: {theme}",
   "app.login": "接続",
   "app.logout": "接続を解除",
-  "logout.confirm.title": "接続を解除して ZCode を再起動しますか？",
   "logout.confirm.descriptionWithRunningSessions":
     "現在 {count} 件のセッションが実行中です。接続を解除するとそれらは中断され、アプリが再起動します。",
   "logout.confirm.descriptionDefault":
@@ -1573,7 +1548,7 @@ const jaJP: Record<string, string> = {
   "modelTrajectory.close": "閉じる",
   "modelTrajectory.loading": "軌跡を読み込み中…",
   "modelTrajectory.empty":
-    "モデル呼び出しの記録はありません（model-io を書き込むのは ZCode Agent のみです）",
+    "モデル呼び出しの記録はありません（model-io を書き込むのは ZxCode Agent のみです）",
   "modelTrajectory.error": "軌跡を読み込めませんでした",
   "modelTrajectory.truncatedNotice": "記録が多すぎるため、最新の呼び出しのみ表示しています",
   "modelTrajectory.summaryCalls": "{count} 回の呼び出し",
@@ -2105,7 +2080,7 @@ const jaJP: Record<string, string> = {
   "titleBar.menu.view.actualSize": "実際のサイズ",
   "titleBar.menu.view.zoomIn": "拡大",
   "titleBar.menu.view.zoomOut": "縮小",
-  "titleBar.menu.help.about": "ZCode について",
+  "titleBar.menu.help.about": "ZxCode について",
   "titleBar.menu.help.checkForUpdates": "アップデートを確認",
   "titleBar.menu.help.feedback": "フィードバック",
   "sidebar.menu.community": "コミュニティ",
@@ -2166,14 +2141,6 @@ const jaJP: Record<string, string> = {
   "update.toast.ready": "v{version}をダウンロードしました。再起動してインストールしてください",
   "update.toast.devSkipped": "開発ビルドではアップデートは無効です",
   "update.toast.error": "アップデートの確認に失敗しました: {error}",
-  "forceUpdate.title": "続行するには ZCode をアップデートしてください",
-  "forceUpdate.description":
-    "現在のバージョン v{currentVersion}は、サポートされる最低バージョン v{minimalVersion}を下回っています。このクライアントを引き続き使用するには、先にアップデートしてください。",
-  "forceUpdate.currentVersion": "現在のバージョン",
-  "forceUpdate.minimalVersion": "最低バージョン",
-  "forceUpdate.action.check": "アップデートを確認してダウンロード",
-  "forceUpdate.action.restart": "再起動してアップデートをインストール",
-  "forceUpdate.action.reload": "ページを再読み込み",
   "desktopMenu.help.checkingForUpdates": "アップデートを確認中...",
   "desktopMenu.help.updateAvailableVersion": "アップデートあり {version}",
   "desktopMenu.help.downloadingUpdateVersion": "アップデート {version}をダウンロード中...",
@@ -2256,7 +2223,7 @@ const jaJP: Record<string, string> = {
   "remote.error.credentialsRequired":
     "使用できる SSH パスワードまたは秘密鍵の認証情報がありません。設定に戻って追加してください。",
   "remote.error.sourceServerUpgradeRequired":
-    "リモートデバイスはこのバージョンの ZCode Desktop と互換性がないため、アップグレードが必要です。",
+    "リモートデバイスはこのバージョンの ZxCode Desktop と互換性がないため、アップグレードが必要です。",
   "remote.error.sourceServerRunningTasks":
     "リモートデバイスでまだタスクが実行中です。完了を待つか、強制更新を確認してください。",
   "remote.error.sourceServerDowngradeUnconfirmed":
@@ -2297,7 +2264,7 @@ const jaJP: Record<string, string> = {
   "remote.error.retryableHint": "しばらくしてからもう一度お試しください。",
   "remote.error.connectionClosed": "リモート接続が閉じられました",
   "workspaceSidebar.unavailableLocalDirectory":
-    "ワークスペースのディレクトリが存在しないか、アクセスできません。現在は履歴の閲覧のみ可能です。続行するにはディレクトリを復元して ZCode を再起動してください。",
+    "ワークスペースのディレクトリが存在しないか、アクセスできません。現在は履歴の閲覧のみ可能です。続行するにはディレクトリを復元して ZxCode を再起動してください。",
   "workspaceSidebar.toggleSidebar": "サイドバーの表示切り替え",
   "workspaceSidebar.resizeSidebar": "サイドバーのサイズを変更",
   "workspaceSidebar.showFileTree": "ファイルを表示",
@@ -2332,7 +2299,7 @@ const jaJP: Record<string, string> = {
   "ssh.assetInstallMode.local-download-upload": "ローカルでダウンロードしてアップロード",
   "ssh.assetInstallMode.remote-download": "リモートサーバーでダウンロード",
   "ssh.assetInstallModeDescription":
-    "リモートサーバーでダウンロードするとアップロードの待ち時間を短縮できますが、サーバーが ZCode CDN に接続でき、ダウンロード・展開・チェックサム用のツールを備えている必要があります。",
+    "リモートサーバーでダウンロードするとアップロードの待ち時間を短縮できますが、サーバーが ZxCode CDN に接続でき、ダウンロード・展開・チェックサム用のツールを備えている必要があります。",
   "ssh.password": "パスワード",
   "ssh.passwordPlaceholder": "SSH パスワードを入力",
   "ssh.privateKey": "秘密鍵",
@@ -2424,7 +2391,7 @@ const jaJP: Record<string, string> = {
     "接続に失敗しました · 再試行するか、構成を調整してもう一度お試しください",
   "remote.phase.channel": "デバイスに接続",
   "remote.phase.identify": "デバイスを識別",
-  "remote.phase.deploy": "ZCode Server をインストール",
+  "remote.phase.deploy": "ZxCode Server をインストール",
   "remote.phase.handshake": "起動して互換性をチェック",
   "remote.phase.workspace": "プロジェクトフォルダを開く",
   "remote.phaseSub.workspaceReading": "{path}を読み込み中",
@@ -2434,7 +2401,6 @@ const jaJP: Record<string, string> = {
   "remote.progress.copyError": "エラーの詳細をコピー",
   "remote.progress.copied": "コピーしました",
   "remote.link.local": "このデバイス",
-  "remote.link.localVersion": "ZCode v{version}",
   "remote.link.deviceHint": "接続後にデバイスの詳細が表示されます",
   "remote.link.devicePending": "リモートデバイス",
   "remote.recognizedDevice": "デバイス {device}に接続しました",
@@ -2466,7 +2432,7 @@ const jaJP: Record<string, string> = {
   "remote.phaseSub.channelEstablished.docker": "コンテナーに接続しました",
   "remote.phaseSub.channelEstablished": "デバイスに接続しました",
   "remote.phaseSub.identifyExisting": "デバイス {device}に接続しました",
-  "remote.phaseSub.identifyNew": "新しいデバイス · ZCode Server は未インストール",
+  "remote.phaseSub.identifyNew": "新しいデバイス · ZxCode Server は未インストール",
   "remote.phaseSub.deploySkipped": "リモートは既に v{version}です · デプロイをスキップしました",
   "remote.phaseSub.deployWaitingConfirm": "インストールの確認を待っています…",
   "remote.phaseSub.deployUploading": "{file}をアップロード中 · {sent} / {total}",
@@ -2597,8 +2563,6 @@ const jaJP: Record<string, string> = {
   "remote.kind.server": "Server",
   "remote.kind.wsl": "WSL",
   "remote.kind.docker": "Docker",
-  "remote.kind.server.note":
-    "Server（実行中の ZCode サービスへの直接接続）は開発ビルドでのみ表示されます。",
   "remote.addAndConnect": "追加して接続",
   "remote.connect": "接続",
   "remote.connecting": "接続中...",
@@ -2609,16 +2573,12 @@ const jaJP: Record<string, string> = {
   "remote.connectionLog": "接続ログ",
   "remote.connectionLogEmpty": "接続の出力を待っています...",
   "remote.connectingConfirmTitle": "現在の接続を中止しますか？",
-  "remote.sourceServerInstallTitle": "ZCode Server のインストールが必要です",
-  "remote.sourceServerInstallDescription":
-    "ZCode は対応するリリースをアップロードして ~/.zcode/server にインストールし、リモートサービスを起動します。既存の旧リモートファイルは保持されます。",
+  "remote.sourceServerInstallTitle": "ZxCode Server のインストールが必要です",
   "remote.sourceServerInstallConfirm": "インストールして続行",
   "remote.installTarget": "インストール先アカウント",
   "remote.installVersion": "インストールするバージョン",
   "remote.installLocation": "インストール先",
   "remote.sourceServerBoundaryTitle": "ローカルがオフラインでもタスクは継続",
-  "remote.sourceServerBoundaryDescription":
-    "ZCode を閉じたりコンピューターをスリープさせたりしても、リモートタスクは実行を続けます。",
   "remote.sourceServerBoundaryEyebrow": "新しいリモート接続",
   "remote.sourceServerBoundaryLocalDevice": "このコンピューター",
   "remote.sourceServerBoundaryLocalStatus": "スリープ中 / 終了",
@@ -2641,8 +2601,6 @@ const jaJP: Record<string, string> = {
     "接続先の ID が変更されたためアーカイブしました。記録として保持しています",
   "settings.source.retiredEntryNote": "接続先が変更されました。新しい ID を確認済みです",
   "settings.source.retiredNameSuffix": "（旧）",
-  "settings.source.reinstallRequired":
-    "ZCode Server はリモートでアンインストールされました。接続とタスクの記録はこのデバイスに残っています。",
   "settings.source.reinstallAndConnect": "再インストールして接続",
   "settings.source.copyDeviceId": "デバイス ID をコピー",
   "common.justNow": "たった今",
@@ -2663,8 +2621,6 @@ const jaJP: Record<string, string> = {
   "settings.source.reinstallRemoteServiceHint":
     "このコンピューターのバージョンを使用します。プロジェクトとタスクは保持されます。",
   "settings.source.reinstallRemoteServiceTitle": "リモートサービスを再インストールしますか？",
-  "settings.source.reinstallRemoteServiceDescription":
-    "{source}に ZCode Server {version}を再インストールします。破損したプログラムファイルは置き換えられます。プロジェクト、タスク、設定、サインイン情報は保持されます。",
   "settings.source.reinstallRemoteServiceConfirm": "再インストール",
   "settings.source.stopRemoteService": "リモートサービスを停止",
   "settings.source.stopRemoteServiceTitle": "リモートサービスを停止しますか？",
@@ -2673,10 +2629,6 @@ const jaJP: Record<string, string> = {
   "settings.source.remoteServiceRunningTasksUnavailable":
     "デバイスからタスク一覧が提供されませんでした。",
   "settings.source.remoteServiceNoRunningTasks": "現在このデバイスで実行中のタスクはありません。",
-  "settings.source.remoteServiceOtherClientsNotice":
-    "別のコンピューターの ZCode がこのデバイスに接続している場合、リモートサービスが再起動される可能性があります。",
-  "settings.source.stopRemoteServiceStartupReconnectNotice":
-    "「起動時に自動で再接続」がオンのため、次回 ZCode を開くとリモートサービスが再び起動します。",
   "settings.source.remoteServiceUpdateRequired": "リモートサービスの更新後に利用できます",
   "settings.source.removeOpenProjects": "次の開いているプロジェクトは切断されます:\n{projects}",
   "settings.source.noOpenProjects": "このデバイスに開いているプロジェクトはありません。",
@@ -2684,7 +2636,6 @@ const jaJP: Record<string, string> = {
   "settings.machine.unknownRemote": "リモートデバイス",
   "settings.source.connectionName": "接続名",
   "settings.source.connectionAddress": "アドレス",
-  "settings.source.connectionNameHint": "ZCode 内でこの接続を区別するためだけに使用します。",
   "settings.source.deviceNameRequired": "デバイス名は必須です。",
   "settings.source.error.connection-profile-unavailable":
     "この接続は利用できなくなりました。更新してもう一度お試しください。",
@@ -2722,15 +2673,10 @@ const jaJP: Record<string, string> = {
   "settings.source.hideMigrationReport": "移行レポートを非表示",
   "settings.source.online": "接続済み",
   "settings.source.unknownDevice": "リモートデバイス",
-  "settings.source.updateAvailable": "リモートコンポーネントの更新があります。",
-  "settings.source.updateRequired": "接続する前にリモートコンポーネントを更新してください。",
-  "settings.source.updateInProgress": "リモートコンポーネントを更新中…",
-  "settings.source.updateProgress": "リモートコンポーネントの更新の進行状況",
   "settings.source.updatePhase.preparing": "更新を準備中",
   "settings.source.updatePhase.checking": "デバイスと更新ファイルをチェック中",
   "settings.source.updatePhase.downloading": "更新ファイルをダウンロード中",
   "settings.source.updatePhase.uploading": "更新ファイルをアップロード中",
-  "settings.source.updatePhase.installing": "ZCode Server をインストール中",
   "settings.source.updatePhase.reconnecting": "サービスを起動して再接続中",
   "settings.source.updatePhase.completed": "更新が完了しました",
   "settings.source.updateLog": "更新ログ（{count}）",
@@ -2797,14 +2743,10 @@ const jaJP: Record<string, string> = {
   "sourceServer.restartCompletedToast": "{source}のリモートサービスを再起動して再接続しました。",
   "sourceServer.restartFailedToast":
     "{source}のリモートサービスを再起動できませんでした。詳細を確認してください。",
-  "sourceServer.controllerUpdateAvailableToast":
-    "{source} 向けの ZCode の更新があります\nデスクトップ {current} → {available}。この Source に合わせて ZCode を更新してください。",
   "settings.source.forceUpdate": "強制更新",
   "settings.source.forceUpdateTitle": "このデバイスを強制更新しますか？",
   "settings.source.forceUpdateDescription":
     "強制更新すると、このデバイスで実行中のタスクが停止します。それらのタスクが中断されてもよいか確認してください。",
-  "settings.source.controllerUpdateRequired":
-    "先にこの ZCode Desktop を更新してください。ここから Server を更新することはできません。",
   "settings.source.neverConnected": "未接続",
   "settings.source.unidentifiedProfiles": "未接続",
   "settings.source.unidentifiedProfilesDescription":
@@ -2866,7 +2808,7 @@ const jaJP: Record<string, string> = {
   "remote.log.dockerTarget": "Docker コンテナーのターゲット: {container}",
   "remote.log.requestingSession": "ホストプロセスにリモートセッションの作成を要求しています...",
   "remote.log.sessionReady": "リモートセッションを作成しました。次にディレクトリを選択できます。",
-  "server.description": "既に実行中の ZCode サーバーに接続します。",
+  "server.description": "既に実行中の ZxCode サーバーに接続します。",
   "server.url": "サーバー URL",
   "server.urlPlaceholder": "例: https://studio.example.com:3030",
   "server.name": "表示名",
@@ -3021,7 +2963,7 @@ const jaJP: Record<string, string> = {
   "chat.changeSummary.reverted": "元に戻しました",
   "chat.changeSummary.rewindDialog.title": "ファイルの変更を元に戻す",
   "chat.changeSummary.rewindDialog.description":
-    "ZCode は書き込む前に現在のファイル内容を再確認します。別のプロセスがファイルを変更していた場合、ファイルは一切書き込まれません。",
+    "ZxCode は書き込む前に現在のファイル内容を再確認します。別のプロセスがファイルを変更していた場合、ファイルは一切書き込まれません。",
   "chat.changeSummary.rewindDialog.loading": "元に戻せるファイルを確認中…",
   "chat.changeSummary.rewindDialog.safeTitle": "安全に元に戻せるもの {count}",
   "chat.changeSummary.rewindDialog.unsafeTitle": "安全に元に戻せないもの {count}",
@@ -3067,7 +3009,7 @@ const jaJP: Record<string, string> = {
   "chat.previewCards.video": "動画",
   "chat.previewCards.audio": "音声",
   "chat.previewCards.openExternal": "ブラウザで開く",
-  "chat.message.link.openInZCode": "ZCode で開く",
+  "chat.message.link.openInZCode": "ZxCode で開く",
   "chat.previewCards.previewInSidePane": "プレビュー",
   "chat.previewCards.openDefaultApp": "既定のアプリで開く",
   "chat.previewCards.openWith": "このアプリで開く",
@@ -3206,7 +3148,7 @@ const jaJP: Record<string, string> = {
     "内蔵ターミナルの起動時に、可能な限りログインシェルの環境、プロキシ、Kubernetes 変数、ローカルのターミナルフォントを継承します。",
   "settings.terminalFontFamily": "ターミナルのフォント",
   "settings.terminalFontFamilyDescription":
-    "空欄の場合はシステムのターミナル設定を自動検出します。値を設定すると ZCode のターミナルフォントを上書きします。",
+    "空欄の場合はシステムのターミナル設定を自動検出します。値を設定すると ZxCode のターミナルフォントを上書きします。",
   "settings.terminalFontFamilyPlaceholder": "空欄で継承（例: MesloLGS NF, monospace）",
   "settings.integratedTerminalShell": "統合ターミナルのシェル",
   "settings.integratedTerminalShellDescription":
@@ -3361,7 +3303,7 @@ const jaJP: Record<string, string> = {
     "メッセージストリームに ToDo ツールのカードを表示します。",
   "settings.zcodeInteractionBehavior": "操作の動作",
   "settings.zcodeInteractionBehaviorDescription":
-    "ZCode の実行中に追加した操作を、キューに入れるか、軌道修正として次のツール呼び出しの後に反映します。",
+    "ZxCode の実行中に追加した操作を、キューに入れるか、軌道修正として次のツール呼び出しの後に反映します。",
   "settings.zcodeInteractionBehavior.option.queue": "キュー",
   "settings.zcodeInteractionBehavior.option.guide": "ガイド",
   "settings.askUserQuestionAutoResolution": "質問を自動で続行",
@@ -3405,7 +3347,7 @@ const jaJP: Record<string, string> = {
   "settings.dataBaseDirCopying": "データをコピー中です。アプリを閉じないでください...",
   "settings.dataBaseDirCopyFailed": "データのコピーに失敗しました。パスは変更されていません。",
   "settings.dataBaseDirForbiddenInstallDir":
-    "Windows では、データディレクトリを ZCode のインストールフォルダにすることはできません。アプリのインストール先以外のフォルダを選択してください。",
+    "Windows では、データディレクトリを ZxCode のインストールフォルダにすることはできません。アプリのインストール先以外のフォルダを選択してください。",
   "settings.dataBaseDirRestartRequired":
     "データを保存しました。反映するにはアプリを再起動してください。",
   "settings.locale.system": "システムのデフォルト",
@@ -3421,8 +3363,6 @@ const jaJP: Record<string, string> = {
   "sidebar.settings.theme.dark": "ダークテーマ",
   "settings.migration.title": "移行",
   "settings.migration.sectionTitle": "Claude 履歴の移行",
-  "settings.migration.sectionDescription":
-    "このマシン上の Claude Code のネイティブ履歴をスキャンし、必要に応じてワークスペースとアクティビティ期間で絞り込んでから、選択したセッションを対応する ZCode のタスク一覧にインポートします。",
   "settings.migration.badge.localOnly": "ローカルの Claude 記録",
   "settings.migration.badge.manualOnly": "手動のみ",
   "settings.migration.currentWorkspace": "現在のワークスペース",
@@ -3478,14 +3418,14 @@ const jaJP: Record<string, string> = {
   "settings.usageTitle": "使用状況",
   "settings.usageDescription":
     "ローカルのセッションから集計したおおよそのアクティビティとモデルの使用量を確認します。",
-  "resourceManager.storage.summaryTotal": "ZCode の合計使用量",
+  "resourceManager.storage.summaryTotal": "ZxCode の合計使用量",
   "resourceManager.storage.scanning": "計算中…",
   "resourceManager.storage.lastScanned": "最終計算 {time}",
   "resourceManager.storage.idle": "まだ計算していません",
   "resourceManager.storage.failed": "計算に失敗しました",
   "resourceManager.storage.rescan": "再計算",
   "resourceManager.storage.disk": "ディスク",
-  "resourceManager.storage.diskUsage": "ZCode の使用量 {used}",
+  "resourceManager.storage.diskUsage": "ZxCode の使用量 {used}",
   "resourceManager.storage.diskFree": "{total} 中 {free} 空き",
   "resourceManager.storage.diskUnknown": "ディスク容量を取得できません",
   "resourceManager.storage.roots": "データディレクトリ",
@@ -3561,7 +3501,7 @@ const jaJP: Record<string, string> = {
   "settings.embeddedBrowserAllowInsecureCertificatesSavedHint":
     "証明書の設定を保存しました。反映にはアプリの再起動が必要です。",
   "settings.browser.data.section": "ブラウザデータ",
-  "settings.browser.desktopOnly": "ブラウザデータは ZCode デスクトップアプリでのみ管理できます。",
+  "settings.browser.desktopOnly": "ブラウザデータは ZxCode デスクトップアプリでのみ管理できます。",
   "settings.browser.otherBrowser.defaultBrowser": "既定のブラウザ",
   "settings.browser.otherBrowser.defaultBrowserDescription":
     "内蔵ブラウザか、Google Chrome などの外部ブラウザを選択します。",
@@ -3573,7 +3513,7 @@ const jaJP: Record<string, string> = {
   "settings.browser.otherBrowser.control.edge": "自分の Microsoft Edge を操作",
   "settings.browser.otherBrowser.connected": "接続済み",
   "settings.browser.otherBrowser.notInstalled":
-    "拡張機能が見つかりません。{browser} に「ZCode Browser Bridge」拡張機能をインストールしてください。",
+    "拡張機能が見つかりません。{browser} に「ZxCode Browser Bridge」拡張機能をインストールしてください。",
   "settings.browser.otherBrowser.steps.chrome":
     "インストール方法：ブラウザで {url} を開き、右上の「デベロッパー モード」をオンにしてから、左上に表示される「パッケージ化されていない拡張機能を読み込む」をクリックし、下のフォルダを選択します。",
   "settings.browser.otherBrowser.steps.edge":
@@ -3585,7 +3525,7 @@ const jaJP: Record<string, string> = {
   "settings.browser.otherBrowser.openFolder": "拡張機能フォルダを開く",
   "settings.browser.otherBrowser.openFailed": "拡張機能フォルダを開けませんでした。",
   "settings.browser.otherBrowser.unavailable":
-    "接続ポートが使用中です。余分な ZCode を終了してから ZCode を再起動してください。",
+    "接続ポートが使用中です。余分な ZxCode を終了してから ZxCode を再起動してください。",
   "settings.browser.import.title": "Chrome のサインイン状態をインポート",
   "settings.browser.import.description":
     "Chrome のサインイン状態を内蔵ブラウザに一度取り込むと、AI がサインイン済みのサイトを開けるようになり、作業がスムーズになります。",
@@ -3603,13 +3543,13 @@ const jaJP: Record<string, string> = {
   "settings.browser.import.elevationCancelled":
     "Windows の管理者権限がキャンセルされました。Cookie はインポートされていません。",
   "settings.browser.import.helperVerificationFailed":
-    "ZCode の Windows 用セキュアインポートコンポーネントを検証できませんでした。Cookie をインポートする前に ZCode を再インストールまたは更新してください。",
+    "ZxCode の Windows 用セキュアインポートコンポーネントを検証できませんでした。Cookie をインポートする前に ZxCode を再インストールまたは更新してください。",
   "settings.browser.import.appBoundFailed":
     "Windows で Chrome の App-Bound Cookie のロックを解除できませんでした。Cookie はインポートされていません。",
   "settings.browser.import.adminConfirmTitle":
     "Chrome の Cookie をインポートするために管理者権限を許可しますか？",
   "settings.browser.import.adminConfirmDescription":
-    "Windows の Chrome は App-Bound 暗号化で Cookie を保護しています。今回のインポートに限り、ZCode は管理者権限を要求して一時的なシステムサービスを起動し、終了後すぐに削除します。Chrome のパスワードが読み取られたりインポートされたりすることはありません。",
+    "Windows の Chrome は App-Bound 暗号化で Cookie を保護しています。今回のインポートに限り、ZxCode は管理者権限を要求して一時的なシステムサービスを起動し、終了後すぐに削除します。Chrome のパスワードが読み取られたりインポートされたりすることはありません。",
   "settings.browser.import.adminConsent": "今回の Cookie インポートに限り管理者権限を許可します",
   "settings.browser.import.adminConfirmAction": "続行して権限を要求",
   "settings.browser.import.cookieProtected":
@@ -3675,7 +3615,6 @@ const jaJP: Record<string, string> = {
   "settings.mcp.trust.trusted": "現在の宣言は信頼済みです",
   "settings.mcp.trust.failed":
     "宣言が変更されたか、信頼を設定できません。更新してもう一度お試しください。",
-  "settings.mcp.description": "ZCode Agent が使用する MCP サーバーの構成を管理します。",
   "settings.mcp.create.open": "MCP サーバーを追加",
   "settings.mcp.import.open": "外部エージェントから MCP サーバーをインポート",
   "settings.mcp.import.action": "インポート",
@@ -3712,7 +3651,7 @@ const jaJP: Record<string, string> = {
     "認可を開いて、このプラグインの MCP サーバーへの接続を完了してください。",
   "settings.mcp.oauth.openAuthorization": "認可を開く",
   "settings.mcp.statusOnlyUnsupported":
-    "この ZCode Agent は OAuth の状態を更新できません。ZCode をアップグレードまたは再起動してから、MCP 設定を開き直して完全な更新を実行してください。",
+    "この ZxCode Agent は OAuth の状態を更新できません。ZxCode をアップグレードまたは再起動してから、MCP 設定を開き直して完全な更新を実行してください。",
   "settings.mcp.refreshFailed": "MCP の状態を更新できませんでした: {error}",
   "settings.mcp.status.toolCount": "{count} 個のツール",
   "settings.mcp.status.connectedReason": "接続済みで利用できます。",
@@ -3738,7 +3677,7 @@ const jaJP: Record<string, string> = {
   "settings.mcp.failure.official_origin_untrusted":
     "MCP サーバーの URL がセキュリティチェックを通過しなかったため、接続をブロックしました。",
   "settings.mcp.failure.not_authenticated":
-    "サインインしていません。この MCP サーバーを使用するには ZCode にサインインしてください。",
+    "サインインしていません。この MCP サーバーを使用するには ZxCode にサインインしてください。",
   "settings.mcp.failure.coding_plan_required":
     "このアカウントには Coding Plan がありません。この MCP サーバーを使用するには Coding Plan を購入または構成してください。",
   "settings.mcp.failure.server_not_found":
@@ -3758,7 +3697,7 @@ const jaJP: Record<string, string> = {
   "settings.mcp.failureAdvice.config_invalid":
     "MCP のコマンド、引数、サーバーアドレス、環境変数を確認してください。設定を修正してから状態を更新してください。",
   "settings.mcp.failureAdvice.runtime_unavailable":
-    "この MCP を実行しているデバイスで、必要なランタイムをインストールまたは設定し、ZCode が起動コマンドを見つけられるようにしてください。",
+    "この MCP を実行しているデバイスで、必要なランタイムをインストールまたは設定し、ZxCode が起動コマンドを見つけられるようにしてください。",
   "settings.mcp.failureAdvice.process_start_failed":
     "この MCP を実行しているデバイスで、起動コマンド、作業ディレクトリ、スクリプトのパス、実行権限を確認してください。Python の依存関係は、そのコマンドのインタプリターまたは仮想環境で、プラグインの requirements ファイル（requirements.txt など）からインストールしてください。Node の MCP では Node.js とパッケージの依存関係を確認してください。環境を修正してから更新してください。",
   "settings.mcp.failureAdvice.network_unreachable":
@@ -3772,11 +3711,11 @@ const jaJP: Record<string, string> = {
   "settings.mcp.failureAdvice.unexpected_disconnect":
     "下のエラーとサーバーログを確認してください。プロセスの終了、依存関係の不足、接続の中断がないか確認してから、状態を更新してください。",
   "settings.mcp.failureAdvice.oauth_authorization_failed":
-    "この MCP サーバーの認可リンクをもう一度開き、ブラウザーで認可を完了してから ZCode に戻り、状態を更新してください。",
+    "この MCP サーバーの認可リンクをもう一度開き、ブラウザーで認可を完了してから ZxCode に戻り、状態を更新してください。",
   "settings.mcp.failureAdvice.official_origin_untrusted":
     "プラグインとサーバーアドレスが信頼できる設定に由来するか確認してください。セキュリティチェックを無効にしたり、不明なアドレスにログイン情報を入力したりしないでください。",
   "settings.mcp.failureAdvice.not_authenticated":
-    "ZCode にサインインしてから MCP の状態を更新してください。アカウントがサインイン済みに見える場合は、サインインし直してください。",
+    "ZxCode にサインインしてから MCP の状態を更新してください。アカウントがサインイン済みに見える場合は、サインインし直してください。",
   "settings.mcp.failureAdvice.coding_plan_required":
     "モデル設定で、アカウントの Coding Plan と選択中のチームまたはプロジェクトを確認してください。利用可能になったことを確認してから更新してください。",
   "settings.mcp.failureAdvice.server_not_found":
@@ -3856,7 +3795,7 @@ const jaJP: Record<string, string> = {
   "settings.mcpServers.import.targetLabel": "インポート先",
   "settings.mcpServers.import.target.global": "グローバルにインポート",
   "settings.mcpServers.import.target.project": "プロジェクトにインポート",
-  "settings.mcpServers.import.importing": "MCP サーバーを ZCode にインポート中",
+  "settings.mcpServers.import.importing": "MCP サーバーを ZxCode にインポート中",
   "settings.mcpServers.import.imported": "インポート済み",
   "settings.mcpServers.import.skipped": "スキップ",
   "settings.mcpServers.import.failed": "失敗",
@@ -3962,15 +3901,9 @@ const jaJP: Record<string, string> = {
   "settings.modelProvider.or": "または",
   "settings.modelProvider.connectionMode": "接続モード",
   "settings.modelProvider.connectionMode.oauth": "OAuth",
-  "settings.modelProvider.connectionMode.codingPlan": "個人プラン",
-  "settings.modelProvider.connectionMode.startPlan": "Start Plan",
-  "settings.modelProvider.connectionMode.startPlanCount": "Start Plan × {count}",
-  "settings.modelProvider.connectionMode.switchToStartPlanPrefix": "切り替え先:",
   "settings.modelProvider.connectionMode.teamPlan": "チームプラン",
   "settings.modelProvider.connectionMode.apiKeyBadge": "API",
   "settings.modelProvider.connectionMode.usageBasedApi": "従量課金 API",
-  "settings.modelProvider.connectionMode.codingPlanBadge": "個人",
-  "settings.modelProvider.connectionMode.startPlanBadge": "無料",
   "settings.modelProvider.connectionMode.teamPlanBadge": "チーム",
   "settings.modelProvider.connectionMode.loadFailed": "接続設定を読み込めませんでした",
   "settings.modelProvider.connectionMode.noAvailablePlan": "利用可能なプランはありません",
@@ -4000,7 +3933,7 @@ const jaJP: Record<string, string> = {
   "settings.modelProvider.startPlan.highlight.trial.label": "トライアル期間",
   "settings.modelProvider.startPlan.highlight.trial.value": "5 日間（暦日）",
   "settings.modelProvider.startPlan.highlight.trial.description":
-    "ZCode 3.x にサインインした時点から計算されます。",
+    "ZxCode 3.x にサインインした時点から計算されます。",
   "settings.modelProvider.startPlan.highlight.quota.label": "毎日のクォータ",
   "settings.modelProvider.startPlan.highlight.quota.value": "毎日 3M トークン",
   "settings.modelProvider.startPlan.highlight.quota.description":
@@ -4010,510 +3943,15 @@ const jaJP: Record<string, string> = {
   "settings.modelProvider.startPlan.highlight.metering.description":
     "プラットフォームの GLM フラッグシップモデルを使用した場合にのみ計測されます。",
   "settings.modelProvider.startPlan.compatibility":
-    "BYOK と BYOA に対応しています。Base URL、API 形式、API Key は ZCode が自動で管理します。",
-  "settings.modelProvider.codingPlan.title": "{provider} - Coding Plan",
-  "settings.modelProvider.codingPlan.webview.title": "プランをアップグレード",
-  "settings.modelProvider.codingPlan.webview.authInjectFailed":
-    "プランページにサインインできませんでした。再試行してください。",
-  "settings.modelProvider.codingPlan.webview.retry": "再試行",
-  "settings.modelProvider.codingPlan.webview.loadFailed": "プランページを読み込めませんでした。",
-  "settings.modelProvider.codingPlan.webview.openWebsite": "公式サイトで購入",
-  "settings.modelProvider.codingPlan.status.loginRequired": "未サインイン",
-  "settings.modelProvider.codingPlan.status.disconnected": "未接続",
-  "settings.modelProvider.codingPlan.status.checking": "確認中",
-  "settings.modelProvider.codingPlan.status.notPurchased": "未購読。購読後に有効になります",
-  "settings.modelProvider.codingPlan.status.purchased": "購読済み",
-  "settings.modelProvider.codingPlan.status.unavailable": "取得に失敗しました",
+    "BYOK と BYOA に対応しています。Base URL、API 形式、API Key は ZxCode が自動で管理します。",
   "settings.modelProvider.remoteOAuthNotReady":
     "リモートの Source では OAuth サインインを直接開始できません。API Key を設定するか、ローカルの Source からサインイン済みのアカウントを同期してください。",
-  "settings.modelProvider.codingPlan.status.teamExpired":
-    "チームプランの有効期限が切れました。チームの管理者にお問い合わせください。",
-  "settings.modelProvider.codingPlan.status.teamUnavailable":
-    "チームプランが割り当てられていません。チームの管理者にお問い合わせください。",
-  "settings.modelProvider.codingPlan.status.unsupported": "まだ対応していません",
-  "settings.modelProvider.codingPlan.bigmodel.unregisteredHint":
-    "この BigModel アカウントはまだ登録されていません。先に登録してください。",
-  "settings.modelProvider.codingPlan.bigmodel.registerAction": "登録",
-  "settings.modelProvider.codingPlan.description.disconnected":
-    "Coding Plan の利用権を表示するには接続してください。",
-  "settings.modelProvider.codingPlan.description.checking":
-    "現在のプロバイダーの API Key で Coding Plan の利用権を確認しています。",
-  "settings.modelProvider.codingPlan.description.notPurchased":
-    "現在の API Key またはアカウントに有効な Coding Plan が見つかりませんでした。",
-  "settings.modelProvider.codingPlan.description.purchased":
-    "Coding Plan は有効で、このプロバイダーで使用できます。",
-  "settings.modelProvider.codingPlan.description.credentialFailed":
-    "プランを取得できませんでした。もう一度サインインして再試行してください。",
-  "settings.modelProvider.codingPlan.description.unavailable":
-    "Coding Plan の利用権を確認できませんでした。再度接続して再試行してください。",
-  "settings.modelProvider.codingPlan.description.unsupported":
-    "このプロバイダーは Coding Plan の状態確認にまだ対応していません。",
-  "settings.modelProvider.codingPlan.login": "{provider}にサインイン",
-  "settings.modelProvider.codingPlan.connect": "{provider}に接続",
-  "settings.modelProvider.codingPlan.purchaseLoginRequiredShort": "サインインして購入",
-  "settings.modelProvider.codingPlan.purchaseConnectRequiredShort": "接続して購入",
-  "settings.modelProvider.codingPlan.disconnect": "連携を解除",
-  "settings.modelProvider.codingPlan.subscribe": "購読",
-  "settings.modelProvider.codingPlan.upgrade": "アップグレード",
-  "settings.modelProvider.codingPlan.renew": "更新",
-  "settings.modelProvider.codingPlan.currentPlan": "現在",
-  "settings.modelProvider.codingPlan.purchased": "購入済み",
-  "settings.modelProvider.codingPlan.startPlan.expiredBadge": "期限切れ",
-  "settings.modelProvider.codingPlan.startPlan.expiredAction": "終了",
-  "settings.modelProvider.codingPlan.cancelUpgrade": "戻る",
-  "settings.modelProvider.codingPlan.purchase.title": "Coding Plan をアップグレード",
-  "settings.modelProvider.codingPlan.purchase.pricingTitle": "料金",
-  "settings.modelProvider.codingPlan.purchase.pricingDescription":
-    "最適なプランを見つけて、AI コーディングを始めましょう。",
-  "settings.modelProvider.codingPlan.purchase.moreInfo": "詳細",
-  "settings.modelProvider.codingPlan.purchase.billingCycleTitle": "請求サイクルを選択",
-  "settings.modelProvider.codingPlan.purchase.paymentConfirmTitle": "支払いを確認",
-  "settings.modelProvider.codingPlan.purchase.paymentTitle": "支払い",
-  "settings.modelProvider.codingPlan.purchase.personal": "個人",
-  "settings.modelProvider.codingPlan.purchase.team": "チーム",
-  "settings.modelProvider.codingPlan.purchase.individualsSectionTitle": "個人向け",
-  "settings.modelProvider.codingPlan.purchase.teamsSectionTitle": "チーム向け",
-  "settings.modelProvider.codingPlan.purchaseBanner.startPlanTitle": "Start Plan",
-  "settings.modelProvider.codingPlan.purchaseBanner.startPlanDescription":
-    "プラットフォームの GLM フラッグシップモデルのクォータを無料で試せます。",
-  "settings.modelProvider.codingPlan.purchaseBanner.personalTitle": "個人向け",
-  "settings.modelProvider.codingPlan.purchaseBanner.personalDescription":
-    "専用の Coding Plan クォータを持つ個人開発者向け。",
-  "settings.modelProvider.codingPlan.purchaseBanner.temporarilySoldOut": "一時的に売り切れ",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamTitle": "チーム向け",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamDescription":
-    "シートと一括請求でチームでの共同作業に。",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamStandardDescription":
-    "共有のクォータとシート管理が必要な小規模チーム向け。",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamAdvancedDescription":
-    "より多くのクォータと柔軟なシートが必要な、高スループットのエンジニアリングチーム向け。",
-  "settings.modelProvider.codingPlan.purchase.choosePlan": "プランを選択",
-  "settings.modelProvider.codingPlan.purchase.choosePlanDescription":
-    "まずプランの容量を比較してください。請求サイクルと最終的な支払いは次のステップで確認します。",
-  "settings.modelProvider.codingPlan.purchase.selectPlan": "選択",
-  "settings.modelProvider.codingPlan.purchase.select": "選択",
-  "settings.modelProvider.codingPlan.purchase.selected": "選択済み",
-  "settings.modelProvider.codingPlan.purchase.fromPrice": "{price}〜",
-  "settings.modelProvider.codingPlan.purchase.fromPriceSuffix": "",
-  "settings.modelProvider.codingPlan.purchase.previewLoading": "支払い金額を計算中",
-  "settings.modelProvider.codingPlan.purchase.previewLoadingDescription":
-    "しばらくお待ちください。確認と支払いには同じ支払い情報が使用されます。",
-  "settings.modelProvider.codingPlan.purchase.previewUnavailableDescription":
-    "支払い金額を取得できません。戻って請求サイクルを選び直してください。",
-  "settings.modelProvider.codingPlan.purchase.teamTitle": "チームプラン",
-  "settings.modelProvider.codingPlan.purchase.teamDescription":
-    "シート、共有のクォータ、一括請求は今後提供予定です。",
-  "settings.modelProvider.codingPlan.purchase.teamCardDescription":
-    "共有のクォータ、シート管理、一括請求。",
-  "settings.modelProvider.codingPlan.purchase.comingSoon": "近日公開",
-  "settings.modelProvider.codingPlan.purchase.chooseBillingCycle": "{plan}の請求サイクルを選択",
-  "settings.modelProvider.codingPlan.purchase.billingCycleDescription":
-    "価格と割引は支払い前に更新されます。最終金額は支払いのステップで確認します。",
-  "settings.modelProvider.codingPlan.purchase.continueToPayment": "支払いに進む",
-  "settings.modelProvider.codingPlan.purchase.summaryPlan": "プラン",
-  "settings.modelProvider.codingPlan.purchase.summaryBillingCycle": "請求サイクル",
-  "settings.modelProvider.codingPlan.purchase.summaryDueToday": "本日のお支払い",
-  "settings.modelProvider.codingPlan.purchase.summaryStatus": "ステータス",
-  "settings.modelProvider.codingPlan.purchase.servicePeriod": "サービス期間",
-  "settings.modelProvider.codingPlan.purchase.durationValue": "{duration} {unit}",
-  "settings.modelProvider.codingPlan.purchase.autoRenewPeriod": "{period}ごとに自動更新",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyTitle": "更新ポリシー",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyCharge":
-    "キャンセルしない限り、サブスクリプションは {price}{unit}で自動更新されます。",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyPreview":
-    "最終的な割引、クレジット、支払い金額は次の支払いプレビューで確認します。",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyCancel":
-    "次回の更新前に、プラン管理から自動更新をオフにできます。",
-  "settings.modelProvider.codingPlan.purchase.termsAccepted":
-    "更新ポリシーとサブスクリプション規約を理解し、同意します。",
-  "settings.modelProvider.codingPlan.purchase.paymentPreparing": "支払いを準備中",
-  "settings.modelProvider.codingPlan.purchase.securityChecking": "セキュリティ認証を待っています",
-  "settings.modelProvider.codingPlan.purchase.paymentPolling": "支払いの確認を待っています",
-  "settings.modelProvider.codingPlan.purchase.paymentStarted":
-    "この支払いページで支払いを完了してください",
-  "settings.modelProvider.codingPlan.purchase.paymentStartedDescription":
-    "支払いチャネルの処理が終わるまで、このパネルを開いたままにしてください。支払いが成功する前であれば、支払い確認ページに戻れます。",
-  "settings.modelProvider.codingPlan.purchase.paymentInProgress": "支払い処理中",
-  "settings.modelProvider.codingPlan.purchase.successTitle": "支払いが完了しました",
-  "settings.modelProvider.codingPlan.purchase.successDescription":
-    "Coding Plan の支払いが完了しました。このパネルを閉じると、プロバイダーの状態が更新されます。",
-  "settings.modelProvider.codingPlan.purchase.successRefreshingDescription":
-    "支払いが完了しました。プランの状態を更新中です。このパネルを閉じても、プロバイダーのページで更新が続きます。",
-  "settings.modelProvider.codingPlan.purchase.statusSyncing": "同期中",
-  "settings.modelProvider.codingPlan.purchase.statusActive": "有効",
-  "settings.modelProvider.codingPlan.purchase.refreshNow": "今すぐ更新",
-  "settings.modelProvider.codingPlan.purchase.done": "完了",
-  "settings.modelProvider.codingPlan.purchase.teamMemberNoticeTitle":
-    "チームプランにメンバーを割り当てる",
-  "settings.modelProvider.codingPlan.purchase.teamMemberNoticeDescription":
-    "BigModel のチームプラン管理ページで、自分または他のメンバーを追加してください。割り当てが完了すると、ZCode でチームのクォータを使用できるようになります。",
-  "settings.modelProvider.codingPlan.purchase.manageTeamPlan": "チームプランを管理",
-  "settings.modelProvider.codingPlan.manage": "管理",
-  "settings.modelProvider.planCard.codingPlan": "Coding Plan",
-  "settings.modelProvider.planCard.startPlan": "Start Plan",
   "settings.modelProvider.planCard.usage.fiveHour": "5 時間の使用量",
   "settings.modelProvider.planCard.usage.week": "1 週間の使用量",
   "settings.modelProvider.planCard.usage.totalTokens": "合計トークン数",
-  "settings.modelProvider.codingPlan.recheck": "再確認",
-  "settings.modelProvider.codingPlan.checkingPlans": "確認中...",
-  "settings.modelProvider.codingPlan.switchAccount": "アカウントを切り替え",
-  "settings.modelProvider.codingPlan.useApiKeyProvider": "API Key を使用",
-  "settings.modelProvider.codingPlan.nextResetAt": "クォータのリセット: {date}",
-  "settings.modelProvider.codingPlan.renewsAt": "更新日: {date}",
-  "settings.modelProvider.codingPlan.expiresAt": "有効期限: {date}",
   "settings.modelProvider.startPlan.pendingUntil": "保留中: {date}",
   "settings.modelProvider.startPlan.refreshEntitlement": "アクセス権を更新",
   "settings.modelProvider.startPlan.expiresAt": "有効期限: {date}",
-  "settings.modelProvider.codingPlan.openApiKeyProvider": "BigModel - API Key を開く",
-  "settings.modelProvider.codingPlan.plansTitle": "Coding Plan",
-  "settings.modelProvider.codingPlan.billingDiscountInfo.open":
-    "150% クォータキャンペーンの詳細を表示",
-  "settings.modelProvider.codingPlan.audience.personal": "個人",
-  "settings.modelProvider.codingPlan.audience.enterprise": "法人",
-  "settings.modelProvider.codingPlan.period.monthly": "月額",
-  "settings.modelProvider.codingPlan.period.quarterly": "四半期",
-  "settings.modelProvider.codingPlan.period.yearly": "年額",
-  "settings.modelProvider.codingPlan.unit.usd.month": "/月",
-  "settings.modelProvider.codingPlan.unit.usd.quarter": "/四半期",
-  "settings.modelProvider.codingPlan.unit.usd.year": "/年",
-  "settings.modelProvider.codingPlan.unit.cny.month": "/月",
-  "settings.modelProvider.codingPlan.unit.cny.quarter": "/四半期",
-  "settings.modelProvider.codingPlan.unit.cny.year": "/年",
-  "settings.modelProvider.codingPlan.monthlyEquivalent": "月額 {price} 相当",
-  "settings.modelProvider.codingPlan.monthlyFlexibleBilling": "柔軟な月額課金",
-  "settings.modelProvider.codingPlan.providerFormDescription":
-    "これらの設定は Coding Plan によって管理されています。キーを手動で設定する場合は API Key の項目を使用してください。",
-  "settings.modelProvider.codingPlan.retry": "再試行",
-  "settings.modelProvider.codingPlan.viewPrices": "料金を表示",
-  "settings.modelProvider.codingPlan.productsLoading": "Coding Plan を読み込み中",
-  "settings.modelProvider.codingPlan.productsLoadingDescription":
-    "{provider}から最新のプランと料金を取得しています。",
-  "settings.modelProvider.codingPlan.purchase.authStateError":
-    "サインイン状態を取得できませんでした。もう一度お試しください。",
-  "settings.modelProvider.codingPlan.purchase.authStateRetry": "サインイン状態を再取得",
-  "settings.modelProvider.codingPlan.productsError": "プランを読み込めませんでした",
-  "settings.modelProvider.codingPlan.productsReconnectTitle": "接続してプランを表示",
-  "settings.modelProvider.codingPlan.reconnectToViewPlans": "再接続",
-  "settings.modelProvider.codingPlan.productsLoginRequired":
-    "{provider} アカウントを再接続すると、料金と利用可能な Coding Plan 製品が更新されます。",
-  "settings.modelProvider.codingPlan.purchaseLoginRequired":
-    "アカウントを再接続してから、もう一度お試しください。",
-  "settings.modelProvider.codingPlan.productsEmpty": "利用可能なプランはありません",
-  "settings.modelProvider.codingPlan.productsEmptyDescription":
-    "{provider}から、このアカウントで購入可能な Coding Plan 製品が返されませんでした。",
-  "settings.modelProvider.codingPlan.dynamicUnsupportedTitle": "動的プランは利用できません",
-  "settings.modelProvider.codingPlan.dynamicUnsupportedDescription":
-    "アプリ内サブスクリプションは現在、Z.ai / BigModel の Coding Plan のみに対応しています。",
-  "settings.modelProvider.codingPlan.priceUnavailable": "料金を取得できません",
-  "settings.modelProvider.codingPlan.systemBusy":
-    "システムが混雑しています。しばらくしてからもう一度お試しください。",
-  "settings.modelProvider.codingPlan.subscriptionBusy": "サブスクリプションが混雑しています",
-  "settings.modelProvider.codingPlan.subscriptionBusyButton": "システム混雑中",
-  "settings.modelProvider.codingPlan.pendingOrder":
-    "未完了の注文があります。新たに購入する前に、その注文を完了またはキャンセルしてください。",
-  "settings.modelProvider.codingPlan.paymentTimeout":
-    "お支払いはまだ保留中です。支払いページでの手続きが完了したら、Coding Plan のステータスを再確認してください。",
-  "settings.modelProvider.codingPlan.zaiOverseasPaymentRequired":
-    "Z.ai のグローバルプランは、Alipay の契約フローではなく、PayPal または Z.ai 公式の支払いページでお支払いいただく必要があります。",
-  "settings.modelProvider.codingPlan.paypalSetupRequired":
-    "お支払いを続ける前に PayPal を承認してください。",
-  "settings.modelProvider.codingPlan.paypalApproveUrlMissing":
-    "PayPal から承認リンクが返されませんでした。しばらくしてからもう一度お試しください。",
-  "settings.modelProvider.codingPlan.paypalUnsupported":
-    "このアカウントまたは地域では PayPal はサポートされていません。",
-  "settings.modelProvider.codingPlan.paypalCancelled":
-    "PayPal の承認がキャンセルされました。再試行するには、もう一度 PayPal を選択してください。",
-  "settings.modelProvider.codingPlan.paypalSubscribeFailed":
-    "PayPal サブスクリプションを作成できませんでした。PayPal の承認が完了していることを確認してから再試行するか、カードでお支払いください。",
-  "settings.modelProvider.codingPlan.securityVerificationRequired":
-    "購入を続けるには、セキュリティ認証を完了してください。",
-  "settings.modelProvider.codingPlan.securityVerificationCancelled":
-    "セキュリティ認証がキャンセルされました。",
-  "settings.modelProvider.codingPlan.securityVerificationFailed":
-    "セキュリティ認証に失敗しました。しばらくしてからもう一度お試しください。",
-  "settings.modelProvider.codingPlan.start.loginEnable": "接続して有効化",
-  "settings.modelProvider.codingPlan.start.loginTrial": "Z.ai に接続",
-  "settings.modelProvider.codingPlan.start.enabled": "有効",
-  "settings.modelProvider.codingPlan.start.freeBadge": "無料",
-  "settings.modelProvider.codingPlan.start.freeEquityTitle": "無料プランを開始",
-  "settings.modelProvider.codingPlan.start.freeEquityDetails":
-    "サインインすると基本的なコーディング機能を利用できます。",
-  "settings.modelProvider.codingPlan.paymentDialog.title": "{product} 自動更新プラン",
-  "settings.modelProvider.codingPlan.paymentDialog.close": "支払いダイアログを閉じる",
-  "settings.modelProvider.codingPlan.paymentDialog.originalAmount": "プラン料金",
-  "settings.modelProvider.codingPlan.paymentDialog.discountActivity": "割引",
-  "settings.modelProvider.codingPlan.paymentDialog.currentPlanCredit": "現在のプランの残存価値",
-  "settings.modelProvider.codingPlan.paymentDialog.payAmount": "お支払い金額",
-  "settings.modelProvider.codingPlan.paymentDialog.deductions": "差し引き",
-  "settings.modelProvider.codingPlan.paymentDialog.alipayScan": "Alipay でスキャンして支払う",
-  "settings.modelProvider.codingPlan.paymentDialog.polling": "支払いの確認を待っています",
-  "settings.modelProvider.codingPlan.paymentDialog.qrAlt": "支払い用 QR コード",
-  "settings.modelProvider.codingPlan.paymentDialog.qrLoading": "QR コードを生成中",
-  "settings.modelProvider.codingPlan.paymentDialog.qrError":
-    "QR コードを生成できませんでした。もう一度お試しください。",
-  "settings.modelProvider.codingPlan.paymentDialog.qrExpired": "QR コードの有効期限が切れました",
-  "settings.modelProvider.codingPlan.paymentDialog.refreshQr": "QR コードを更新",
-  "settings.modelProvider.codingPlan.paymentDialog.tipAutoRenew":
-    "サブスクリプションは月額 {price}で自動更新されます。",
-  "settings.modelProvider.codingPlan.paymentDialog.tipDeduction":
-    "差し引きの優先順位: クレジット、残高、Alipay の順です。",
-  "settings.modelProvider.codingPlan.paymentDialog.tipPeriodic":
-    "プランは、サービス規約に従って解約するまで毎月更新されます。",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancel":
-    "自動更新は、更新日の 3 日前までにプランの概要からオフにできます。",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancelPrefix":
-    "自動更新は、更新日の 3 日前までに次の画面からオフにできます:",
-  "settings.modelProvider.codingPlan.paymentDialog.planOverviewLink": "プランの概要",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancelSuffix": "。",
-  "settings.modelProvider.codingPlan.paymentDialog.ruleTitle": "アカウント利用ポリシー",
-  "settings.modelProvider.codingPlan.paymentDialog.ruleDescription":
-    "サブスクリプションを契約したアカウントは、公式に許可された製品の範囲内でのみご利用ください。第三者への貸与、譲渡、提供は禁止されており、不正または規約違反の行為に使用することもできません。違反が確認された場合、プラットフォームは返金なしでアカウントを制限または停止することがあります。",
-  "settings.modelProvider.codingPlan.paymentDialog.agreement":
-    "お支払いをもって、サービス規約およびサブスクリプション自動更新規約に同意したものとみなされます。デジタル商品はお支払い後の返金はできません。",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethod": "サービス方式",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodTooltipTitle": "サービス方式の詳細",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodTooltipDescription":
-    "1. 月単位の一括購入は 1、3、6、12 か月のみ対応しています。12 か月の場合は 10% 割引になります。\n2. 継続サブスクリプション: 自動更新時は、ギフト残高 > 残高 > Alipay の順に差し引かれます。",
-  "settings.modelProvider.codingPlan.enterprise.tier.lite": "Lite",
-  "settings.modelProvider.codingPlan.enterprise.tier.pro": "Pro",
-  "settings.modelProvider.codingPlan.enterprise.tier.max": "Max",
-  "settings.modelProvider.codingPlan.enterprise.configTitle": "チームプランの構成",
-  "settings.modelProvider.codingPlan.enterprise.packageType": "プランの種類",
-  "settings.modelProvider.codingPlan.enterprise.packageSeats": "プランのシート数",
-  "settings.modelProvider.codingPlan.enterprise.autoRenewAuthorization":
-    "自動更新の有効化を当社に許可します",
-  "settings.modelProvider.codingPlan.enterprise.seatMonthlyPrice": "{price} / シート / 月",
-  "settings.modelProvider.codingPlan.enterprise.refresh": "更新",
-  "settings.modelProvider.codingPlan.enterprise.singleSeatPrice": "1 シートあたりの料金",
-  "settings.modelProvider.codingPlan.enterprise.singleSeatFrom": "1 シートあたりの料金",
-  "settings.modelProvider.codingPlan.enterprise.unitPrice": "1 シートあたりの料金",
-  "settings.modelProvider.codingPlan.enterprise.seats": "シート数",
-  "settings.modelProvider.codingPlan.enterprise.seatInputUnit": "シート",
-  "settings.modelProvider.codingPlan.enterprise.seatsUnit": "シート",
-  "settings.modelProvider.codingPlan.enterprise.duration": "期間",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.month": "か月",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.quarter": "四半期",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.year": "年",
-  "settings.modelProvider.codingPlan.enterprise.durationInputUnit.month": "か月",
-  "settings.modelProvider.codingPlan.enterprise.durationInputUnit.year": "年",
-  "settings.modelProvider.codingPlan.enterprise.durationDiscountOption": "10% オフ",
-  "settings.modelProvider.codingPlan.enterprise.calculating": "計算中",
-  "settings.modelProvider.codingPlan.enterprise.productsLoadingDescription":
-    "BigModel からチームプランの料金を読み込んでいます。",
-  "settings.modelProvider.codingPlan.enterprise.productsEmptyDescription":
-    "現在利用可能なチームプラン製品はありません。",
-  "settings.modelProvider.codingPlan.enterprise.productsError":
-    "チームプランを読み込めませんでした",
-  "settings.modelProvider.codingPlan.enterprise.choosePurchaseMethod": "サービス方式",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodDescription":
-    "自動更新の有効化を当社に許可します。お支払いを確定する前に、サービス方式、シート数、一括購入の期間を選択してください。",
-  "settings.modelProvider.codingPlan.enterprise.continuousDescription":
-    "選択した請求期間で自動更新されます。",
-  "settings.modelProvider.codingPlan.enterprise.oneTimeDescription":
-    "選択した期間分を一括で購入します。",
-  "settings.modelProvider.codingPlan.enterprise.unit.monthly": "/ シート / 月",
-  "settings.modelProvider.codingPlan.enterprise.unit.quarterly": "/ シート / 四半期",
-  "settings.modelProvider.codingPlan.enterprise.unit.yearly": "/ シート / 年",
-  "settings.modelProvider.codingPlan.enterprise.benefitSeats": "シート単位のチームアクセス",
-  "settings.modelProvider.codingPlan.enterprise.benefitBilling": "請求と支払いの一元管理",
-  "settings.modelProvider.codingPlan.enterprise.benefitQuota": "チームのコーディングクォータ",
-  "settings.modelProvider.codingPlan.enterprise.balanceTitle": "残高からの差し引き",
-  "settings.modelProvider.codingPlan.enterprise.useGiftBalance": "ギフト残高を使用",
-  "settings.modelProvider.codingPlan.enterprise.useCashBalance": "残高を使用",
-  "settings.modelProvider.codingPlan.enterprise.currentGiftBalance": "現在のギフト残高 {amount}",
-  "settings.modelProvider.codingPlan.enterprise.currentCashBalance":
-    "現在のアカウント残高 {amount}",
-  "settings.modelProvider.codingPlan.enterprise.recharge": "チャージ",
-  "settings.modelProvider.codingPlan.enterprise.giftBalance": "ギフト残高",
-  "settings.modelProvider.codingPlan.enterprise.cashBalance": "現金残高",
-  "settings.modelProvider.codingPlan.enterprise.balanceAvailable": "利用可能 {amount}",
-  "settings.modelProvider.codingPlan.enterprise.giftBalanceDeduction": "ギフト残高からの差し引き",
-  "settings.modelProvider.codingPlan.enterprise.cashBalanceDeduction": "現金残高からの差し引き",
-  "settings.modelProvider.codingPlan.enterprise.calculateDescription":
-    "注文の見積もりが完了すると、お支払い金額が更新されます。",
-  "settings.modelProvider.codingPlan.enterprise.paymentNotesTitle": "お支払いに関する注意事項",
-  "settings.modelProvider.codingPlan.enterprise.paymentNotesDescription":
-    "残高およびギフトからの差し引き額は BigModel による見積もりです。継続サブスクリプションでは、必要な最低額を第三者決済で支払う必要があります。",
-  "settings.modelProvider.codingPlan.enterprise.amountDetails": "金額の内訳",
-  "settings.modelProvider.codingPlan.enterprise.seatQuantity": "シート数",
-  "settings.modelProvider.codingPlan.enterprise.seatCountValue": "{count} シート",
-  "settings.modelProvider.codingPlan.enterprise.orderOriginalAmount": "注文の元の金額",
-  "settings.modelProvider.codingPlan.enterprise.orderDiscount": "{discount} 割引",
-  "settings.modelProvider.codingPlan.enterprise.teamAgreementPrefix": "次の内容に同意します:",
-  "settings.modelProvider.codingPlan.enterprise.teamAgreementLink": "チームプラン購入契約",
-  "settings.modelProvider.codingPlan.enterprise.cancel": "キャンセル",
-  "settings.modelProvider.codingPlan.enterprise.confirmPay": "確認して支払う",
-  "settings.modelProvider.codingPlan.enterprise.confirmTitle": "{product} 法人プランを購入",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.title":
-    "{product} 法人プランのお支払い",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipTotal":
-    "QR コードの金額は、シート数と購入期間から算出された合計額です。",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipDeduction":
-    "残高およびギフトからの差し引きは、支払い確認ページで確定した見積もりに従います。",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipComplete":
-    "お支払いが完了すると、法人向け料金と Coding Plan の利用権が自動的に更新されます。",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderTitle": "未払いの注文があります",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderDescription":
-    "この注文を続行しますか？この注文をキャンセルして新しいプランを選ぶか、元の注文の支払いを続けることができます。",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderCancel": "注文をキャンセル",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderContinue": "支払いを続ける",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderProductMissing":
-    "この未払い注文のプランが見つかりませんでした。プランを更新してから、もう一度お試しください。",
-  "settings.modelProvider.codingPlan.overseasPayment.title": "{product} グローバルお支払い",
-  "settings.modelProvider.codingPlan.overseasPayment.description":
-    "お支払い金額: {price}。PayPal を選択するか、Z.ai 公式の支払いページで続行してください。",
-  "settings.modelProvider.codingPlan.overseasPayment.paypal": "PayPal",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalDescription":
-    "PayPal の承認画面を開き、完了したらここに戻って続行してください。",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalAuthorize": "PayPal へ進む",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalContinue":
-    "PayPal を承認しました。支払いを続ける",
-  "settings.modelProvider.codingPlan.overseasPayment.selectPaymentMethod": "支払い方法",
-  "settings.modelProvider.codingPlan.overseasPayment.cardPayment":
-    "クレジットカード / デビットカード",
-  "settings.modelProvider.codingPlan.overseasPayment.savedCards": "保存済みのカード",
-  "settings.modelProvider.codingPlan.overseasPayment.refreshCards": "カードを更新",
-  "settings.modelProvider.codingPlan.overseasPayment.deleteCard": "カードを削除",
-  "settings.modelProvider.codingPlan.overseasPayment.cardsLoading":
-    "保存済みのカードを読み込み中...",
-  "settings.modelProvider.codingPlan.overseasPayment.noSavedCards":
-    "保存済みのカードはまだありません。",
-  "settings.modelProvider.codingPlan.overseasPayment.addCard": "カードを追加",
-  "settings.modelProvider.codingPlan.overseasPayment.changeCard": "カードを変更",
-  "settings.modelProvider.codingPlan.overseasPayment.cardExpires": "有効期限 {month}/{year}",
-  "settings.modelProvider.codingPlan.overseasPayment.cardInformation": "カード情報",
-  "settings.modelProvider.codingPlan.overseasPayment.nameOnCard": "カード名義",
-  "settings.modelProvider.codingPlan.overseasPayment.billingAddress": "請求先住所",
-  "settings.modelProvider.codingPlan.overseasPayment.country": "国",
-  "settings.modelProvider.codingPlan.overseasPayment.countryRequired":
-    "請求先の国または地域を選択してください。",
-  "settings.modelProvider.codingPlan.overseasPayment.addressLine1": "住所 1 行目",
-  "settings.modelProvider.codingPlan.overseasPayment.city": "市区町村",
-  "settings.modelProvider.codingPlan.overseasPayment.postalCode": "郵便番号",
-  "settings.modelProvider.codingPlan.overseasPayment.payWithCard": "カードで支払う",
-  "settings.modelProvider.codingPlan.overseasPayment.saveCard": "カードを保存",
-  "settings.modelProvider.codingPlan.overseasPayment.confirm": "確認",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.originalAmount": "元の価格",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.discountActivity": "割引",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.currentPlanCredit":
-    "現在のプランのクレジット",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.payAmount": "お支払い金額",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.deductions": "差し引き",
-  "settings.modelProvider.codingPlan.overseasPayment.addCardBeforeConfirm":
-    "確認する前にカードを追加してください。",
-  "settings.modelProvider.codingPlan.overseasPayment.stripeNotReady":
-    "Stripe を読み込み中です。しばらくしてからもう一度お試しください。",
-  "settings.modelProvider.codingPlan.overseasPayment.cardElementMissing":
-    "カード入力の準備ができていません。更新してからもう一度お試しください。",
-  "settings.modelProvider.codingPlan.overseasPayment.stripe3dsFailed":
-    "Stripe 3DS 認証に失敗しました。",
-  "settings.modelProvider.codingPlan.overseasPayment.stripePaymentMethodFailed":
-    "Stripe の支払い方法でエラーが発生しました。",
-  "settings.modelProvider.codingPlan.overseasPayment.stripePublishableKeyMissing":
-    "このビルドでは Stripe のカード入力が構成されていません。",
-  "settings.modelProvider.codingPlan.overseasPayment.close": "あとで",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalPolicyTitle": "更新ポリシー",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyTitle": "アカウント利用ポリシー",
-  "settings.modelProvider.codingPlan.overseasPayment.period.month": "月",
-  "settings.modelProvider.codingPlan.overseasPayment.period.quarter": "四半期",
-  "settings.modelProvider.codingPlan.overseasPayment.period.year": "年",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.month": "毎月",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.quarter": "四半期ごと",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.year": "毎年",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCharge":
-    "{period}ごとに {price}が自動的に請求されます。",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalChargeFallback":
-    "今後の更新は、選択したサブスクリプションの周期に従います。実際の更新金額は更新時の請求書に基づきます。",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalDeduction":
-    "お支払いは、ボーナスクレジット、アカウント残高、クレジットカードの順に差し引かれます。",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalMinimum":
-    "クレジットカードへの請求には少額の最低金額が適用されます。残りの金額がこれを下回る場合は、最低金額まで切り上げて請求されます。",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalRecurring":
-    "{period}の請求は、利用規約に従って解約するまで継続的に行われます。",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCancelPrefix":
-    "自動更新は、更新日の 1 日前までに次の画面から無効にできます:",
-  "settings.modelProvider.codingPlan.overseasPayment.subscriptionSettingLink":
-    "サブスクリプション設定",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCancelSuffix": "。",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyPrefix":
-    "GLM Coding Plan は、契約者本人による次の範囲内での利用に厳しく限定されています:",
-  "settings.modelProvider.codingPlan.overseasPayment.supportedProductsLink":
-    "公式にサポートされている製品",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyAfterSupportedProducts":
-    "。共有、転売、譲渡、第三者によるアクセスは固く禁止されています。不適切、無許可、またはポリシーに違反する利用が確認された場合、返金なしで直ちにアカウントが制限または停止されることがあります。次の内容を遵守してください:",
-  "settings.modelProvider.codingPlan.overseasPayment.termsLink": "利用規約",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyBetween": " および",
-  "settings.modelProvider.codingPlan.overseasPayment.policyLink": "ポリシー",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicySuffix": "。",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationPrefix":
-    "お客様は、Z.ai が上記金額を現在およびサブスクリプションプランに従って継続的にカードへ請求することに同意します。この請求は、次の規定に従って解約するまで続きます:",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationTermsLink": "規約",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationSuffix": "。",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementPrefix":
-    "お支払いをもって、次の内容に同意したものとみなされます:",
-  "settings.modelProvider.codingPlan.paymentDialog.serviceAgreementLink": "サービス契約",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementBetween": " および",
-  "settings.modelProvider.codingPlan.paymentDialog.subscriptionAgreementLink":
-    "サブスクリプションおよび自動更新契約",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementSuffix":
-    "。デジタル商品はお支払い後の返金はできません。",
-  "settings.modelProvider.codingPlan.product.soldOut": "売り切れ",
-  "settings.modelProvider.codingPlan.product.forbidden": "このアカウントでは利用できません",
-  "settings.modelProvider.codingPlan.product.unavailable": "利用不可",
-  "settings.modelProvider.codingPlan.product.subscribeNow": "今すぐ購読",
-  "settings.modelProvider.codingPlan.product.unavailableTooltipPrefix":
-    "このプランは購入できません。",
-  "settings.modelProvider.codingPlan.product.unavailableTooltipLink": "詳細を表示",
-  "settings.modelProvider.codingPlan.product.included": "含まれています",
-  "settings.modelProvider.codingPlan.product.firstPromo": "初回購読割引",
-  "settings.modelProvider.codingPlan.product.delay": "{time}から有効",
-  "settings.modelProvider.codingPlan.zai.plan.lite.name": "Lite",
-  "settings.modelProvider.codingPlan.zai.plan.lite.summary": "基本の使用量の上限",
-  "settings.modelProvider.codingPlan.zai.plan.pro.name": "Pro",
-  "settings.modelProvider.codingPlan.zai.plan.pro.summary":
-    "Lite のすべての機能に加え、Lite の 5 倍の利用量",
-  "settings.modelProvider.codingPlan.zai.plan.max.name": "Max",
-  "settings.modelProvider.codingPlan.zai.plan.max.summary":
-    "Pro のすべての機能に加え、Lite の 20 倍の利用量",
-  "settings.modelProvider.codingPlan.bigmodel.plan.lite.name": "Lite",
-  "settings.modelProvider.codingPlan.bigmodel.plan.lite.summary": "基本の利用クォータ",
-  "settings.modelProvider.codingPlan.bigmodel.plan.pro.name": "Pro",
-  "settings.modelProvider.codingPlan.bigmodel.plan.pro.summary":
-    "Lite の 5 倍の利用クォータ + Lite のすべての特典",
-  "settings.modelProvider.codingPlan.bigmodel.plan.max.name": "Max",
-  "settings.modelProvider.codingPlan.bigmodel.plan.max.summary":
-    "Lite の 20 倍の利用クォータ + Pro のすべての特典",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail0": "基本の利用枠",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail1":
-    "小規模リポジトリでの軽めの反復作業",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail2": "最新モデルを順次提供",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail3":
-    "20 以上のコーディングツール",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail0": "Lite の 5 倍の利用枠",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail1":
-    "中規模リポジトリでの日常的な開発",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail2":
-    "最新モデルへの優先アクセス",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail3": "厳選された MCP ツール",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail0": "Lite の 20 倍の利用枠",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail1":
-    "中〜大規模リポジトリでの本格的な作業",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail2":
-    "最新モデルへの先行アクセス",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail3": "ピーク時のリソース優先",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail0": "基本の利用量を含む",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail1":
-    "小規模リポジトリでの反復作業",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail2": "最新モデルを順次提供",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail3": "20 以上のコーディングツール",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail0": "Lite の 5 倍の利用量",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail1": "中規模リポジトリの開発",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail2": "モデルへの優先アクセス",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail3": "厳選された MCP ツール",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail0": "Lite の 20 倍の利用量",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail1": "中〜大規模リポジトリでの作業",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail2": "モデルへの先行アクセス",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail3": "ピーク時の優先",
   "settings.modelProvider.enabledStatus": "有効",
   "settings.modelProvider.enableModel": "有効にする",
   "settings.modelProvider.disabledStatus": "無効",
@@ -4531,7 +3969,7 @@ const jaJP: Record<string, string> = {
   "settings.modelProvider.resetForm": "フォームをリセット",
   "settings.modelProvider.fieldHelp": "{field}について",
   "settings.modelProvider.help.contextWindow":
-    "モデルが一度に処理できるコンテキストの容量（トークン単位）です。ZCode はこの値を使ってコンテキストを管理します。\nモデルの実際の上限を超えないようにしてください。",
+    "モデルが一度に処理できるコンテキストの容量（トークン単位）です。ZxCode はこの値を使ってコンテキストを管理します。\nモデルの実際の上限を超えないようにしてください。",
   "settings.modelProvider.help.maxOutputTokens":
     "1 回のモデルリクエストで生成できるトークンの最大数です。\nモデルの実際の上限を超えないようにしてください。",
   "settings.modelProvider.help.inputModalities":
@@ -4547,7 +3985,7 @@ const jaJP: Record<string, string> = {
   "settings.modelProvider.help.advanced":
     "**MFJS tool schema**: Moonshot Flavored JSON Schema との互換性を有効にします。主に Moonshot の Kimi モデル API で使用されます。モデル API がこの形式を必要とする場合にのみ有効にしてください。",
   "settings.modelProvider.help.followRecommendedConfig":
-    "モデル ID、Base URL、API 形式をもとに推奨構成を照合します。ZCode は推奨構成を継続的に更新し、自動的に同期します。\n設定を手動で変更すると、その設定は手動管理となり、推奨構成の更新に追従しなくなります。その他の設定は引き続きスマート構成で管理されます。",
+    "モデル ID、Base URL、API 形式をもとに推奨構成を照合します。ZxCode は推奨構成を継続的に更新し、自動的に同期します。\n設定を手動で変更すると、その設定は手動管理となり、推奨構成の更新に追従しなくなります。その他の設定は引き続きスマート構成で管理されます。",
   "settings.modelProvider.modelDefaultsLoaded": "このモデルのスマート構成が適用されました",
   "settings.modelProvider.modelConfigIncomplete": "モデルの構成が不完全です",
   "settings.modelProvider.models": "モデル一覧",
@@ -4612,7 +4050,6 @@ const jaJP: Record<string, string> = {
   "settings.usage.sectionTitle": "使用状況の統計",
   "settings.usage.sectionDescription": "ローカルのアプリセッション履歴から集計しています。",
   "settings.usage.tab.appUsage": "アプリの使用状況",
-  "settings.usage.tab.codingPlan": "個人プラン",
   "settings.usage.sectionDescriptionRemote":
     "選択したプロバイダーのモニター API から同期した、実際のトークンとツールの使用状況です。",
   "settings.usage.remoteTokenHint": "選択したプロバイダーのモデル使用量 API より",
@@ -4625,99 +4062,21 @@ const jaJP: Record<string, string> = {
     "選択したプロバイダーのツール使用量 API より: Network Search / Web Reader / Zread の呼び出し回数。",
   "settings.usage.sourceProvider": "ソース: {provider}",
   "settings.usage.billingBanner.title": "{provider} Coding Plan",
-  "settings.usage.billingBanner.description":
-    "{provider} アカウントを接続して Coding Plan の利用権を確認し、購入または設定後も引き続き ZCode でコーディングできます。",
   "settings.usage.billingBanner.compactDescription":
     "{provider} アカウントを接続して使用状況を同期します。",
   "settings.usage.billingBanner.buy": "Coding Plan を購入",
   "settings.usage.billingBanner.apiKeys": "API Key",
   "settings.usage.billingBanner.usageDetails": "使用状況の詳細",
-  "settings.usage.entitlementTitle": "Coding Plan の利用権",
-  "settings.usage.entitlementDescription":
-    "接続済みの Coding Plan アカウントから、正確なプランレベル、5 時間のプロンプトプール、週間クォータ、月間ツールクォータを同期します。",
-  "settings.usage.entitlementError":
-    "Coding Plan の利用権を読み込めません。しばらくしてからもう一度お試しいただくか、プロバイダーの構成を確認してください。",
   "usage.error.entitlement.credential":
     "Coding Plan の利用権が見つかりませんでした。Coding Plan アカウントを再接続するか、アカウントに有効なプランがあることを確認してください。",
   "usage.error.entitlement.generic":
     "Coding Plan の利用権を読み込めません。しばらくしてからもう一度お試しいただくか、プロバイダーの構成を確認してください。",
-  "settings.usage.entitlementRemaining": "ツールの使用状況",
-  "settings.usage.entitlementRealtime": "プロバイダーのクォータ API から同期",
-  "settings.usage.entitlementHidden": "プロバイダーによりこの残高は非表示に設定されています",
-  "settings.usage.entitlementPlan": "有効なプラン",
-  "settings.usage.entitlementPlanLevel": "プランレベル",
-  "settings.usage.entitlementNoPlan": "有効な Coding Plan はありません",
-  "settings.usage.entitlementExpires": "有効期限: {date}",
-  "settings.usage.entitlementResetTime": "次回リセット",
-  "settings.usage.entitlementTokenUsage": "5 時間のプロンプトプール使用率 {percent}",
   "settings.usage.quotaTitle": "残りのクォータ",
-  "codingPlan.quotaReset.openDialog": "リセット可能なクォータを {count} 回分取得",
-  "codingPlan.quotaReset.countdown.daysHours": "{days}日 {hours}時間",
-  "codingPlan.quotaReset.countdown.daysOnly": "{days}日",
-  "codingPlan.quotaReset.countdown.hoursMinutes": "{hours}時間 {minutes}分",
-  "codingPlan.quotaReset.countdown.hoursOnly": "{hours}時間",
-  "codingPlan.quotaReset.countdown.minutesSeconds": "{minutes}分 {seconds}秒",
-  "codingPlan.quotaReset.dialog.title": "リセット可能なクォータ",
-  "codingPlan.quotaReset.dialog.remaining": "残りのクォータ",
-  "codingPlan.quotaReset.dialog.resettable": "利用可能なリセット",
-  "codingPlan.quotaReset.dialog.fiveHour": "5 時間クォータのリセット",
-  "codingPlan.quotaReset.dialog.week": "週間クォータのリセット",
-  "codingPlan.quotaReset.dialog.expiresIn": "あと {time}で期限切れ",
-  "codingPlan.quotaReset.dialog.expiresInSoonest": "最短の期限切れまで {time}",
-  "codingPlan.quotaReset.dialog.itemCount": "×{count}",
-  "codingPlan.quotaReset.dialog.back": "戻る",
-  "codingPlan.quotaReset.dialog.confirmHint":
-    "リセットを 1 回分使用します（有効期限 {date}）。この操作は元に戻せません。",
-  "codingPlan.quotaReset.opportunity": "リセット {count} 回分が利用可能",
-  "codingPlan.quotaReset.expiresIn": "あと {time}で期限切れ",
-  "codingPlan.quotaReset.contextReminder.available": "リセット {count} 回分が利用可能",
-  "codingPlan.quotaReset.contextReminder.expiresIn": "リセットの期限まで",
-  "codingPlan.quotaReset.contextReminder.dismiss": "リマインダーを閉じる",
-  "codingPlan.quotaReset.reset": "リセット",
-  "codingPlan.quotaReset.resetAria": "5 時間クォータをリセット",
-  "codingPlan.quotaReset.resetAriaWeek": "週間クォータをリセット",
-  "codingPlan.quotaReset.confirm": "リセット",
-  "codingPlan.quotaReset.confirmTitle": "5 時間クォータをリセットしますか？",
-  "codingPlan.quotaReset.confirmTitleWeek": "今週のクォータをリセットしますか？",
-  "codingPlan.quotaReset.confirmAria": "5 時間クォータのリセットを確認",
-  "codingPlan.quotaReset.confirmAriaWeek": "週間クォータのリセットを確認",
-  "codingPlan.quotaReset.success": "リセットしました",
-  "codingPlan.quotaReset.failed": "リセットに失敗しました。もう一度お試しください。",
-  "codingPlan.quotaReset.processing": "5 時間クォータをリセット中…",
-  "codingPlan.quotaReset.processingWeek": "週間クォータをリセット中…",
-  "codingPlan.quotaReset.done": "5 時間クォータをリセットしました",
-  "codingPlan.quotaReset.doneWeek": "週間クォータをリセットしました",
-  "codingPlan.quotaReset.completed": "リセット済み",
-  "codingPlan.quotaReset.completedAt": "{time}にリセット",
   "settings.usage.trendsTitle": "使用状況の推移",
-  "settings.usage.entitlementFiveHourUsage": "5 時間の残り",
-  "settings.usage.entitlementWeeklyUsage": "週間の残り",
-  "settings.usage.entitlementMonthlyMcpUsage": "ツール呼び出し",
-  "settings.usage.entitlementServerMcpUsage": "ZCode MCP",
-  "settings.usage.entitlementResetAt": "リセット: {time}",
-  "settings.usage.entitlementUsageDetails": "ツール使用状況の詳細",
-  "settings.usage.entitlementPromptCap": "5 時間のプロンプトプール",
-  "settings.usage.entitlementPromptCapValue": "{value} プロンプト",
-  "settings.usage.entitlementToolCap": "月間 MCP/ツールクォータ",
-  "settings.usage.entitlementToolCapValue": "{value}/月",
-  "settings.usage.entitlementConcurrency": "同時実行の優先度",
-  "settings.usage.entitlementConcurrencyValue": "{value}",
-  "settings.usage.entitlementPolicyHint":
-    "クォータの値は現在の利用ガイドに基づいており、プラットフォームのポリシーにより変更される場合があります。",
-  "settings.usage.entitlementLoginRequired": "サインインが必要です",
-  "settings.usage.entitlementNotConfigured":
-    "クォータを照会できる Z.ai または BigModel の Coding Plan アカウントが接続されていません。先に Coding Plan アカウントを接続してください。",
-  "settings.usage.entitlementStatusActive": "有効",
-  "settings.usage.entitlementStatusError": "エラー",
-  "settings.usage.entitlementStatusLoading": "読み込み中",
-  "settings.usage.entitlementStatusLoginRequired": "サインインが必要です",
-  "settings.usage.entitlementStatusNoPlan": "未購読",
-  "settings.usage.entitlementStatusNotConfigured": "未構成",
   "sidebar.usage.summaryTitle": "過去 30 日間",
   "sidebar.usage.plan.title": "残りの使用量",
   "sidebar.usage.plan.upgrade": "アップグレード",
   "sidebar.usage.plan.renew": "更新",
-  "sidebar.usage.plan.codingPlanTitle": "Coding Plan",
   "sidebar.usage.plan.audienceIndividual": "個人",
   "sidebar.usage.plan.audienceTeam": "チーム",
   "sidebar.usage.plan.open": "詳細",
@@ -4751,10 +4110,6 @@ const jaJP: Record<string, string> = {
   "sidebar.usage.plan.fiveHour": "5 時間",
   "sidebar.usage.plan.weekly": "週間",
   "sidebar.usage.plan.toolCalls": "ツール呼び出し",
-  "sidebar.usage.plan.mcp": "ZCode MCP",
-  "sidebar.usage.plan.zcodeMcp": "ZCode MCP",
-  "sidebar.usage.plan.zcodeMcpDescription":
-    "ZCode 組み込みプラグイン MCP の 1 日あたりの合計クォータ",
   "chat.planUsage.title": "プランの使用状況",
   "chat.planUsage.titleWithPlan": "{plan} プランの使用状況",
   "chat.planUsage.providerFallback": "現在のプロバイダー",
@@ -4780,15 +4135,6 @@ const jaJP: Record<string, string> = {
   "settings.usage.range.7d": "過去 7 日間",
   "settings.usage.range.30d": "過去 30 日間",
   "settings.usage.appUsageRangeTitle": "期間",
-  "settings.usage.codingPlanRange.today": "今日",
-  "settings.usage.codingPlanRange.7d": "7 日間",
-  "settings.usage.codingPlanRange.30d": "30 日間",
-  "settings.usage.codingPlanRange.custom": "カスタム",
-  "settings.usage.codingPlanMetric.credits": "クレジット",
-  "settings.usage.codingPlanMetric.usage": "使用量",
-  "settings.usage.codingPlanSubject.model": "モデル",
-  "settings.usage.codingPlanSubject.tool": "ツール",
-  "settings.usage.codingPlanLegendTotal": "合計",
   "settings.usage.healthTitle": "システムの稼働状況",
   "settings.usage.healthRange.7d": "過去 7 日間",
   "settings.usage.healthProMaxDecode": "Max&Pro ピーク時の平均デコード速度",
@@ -4797,8 +4143,6 @@ const jaJP: Record<string, string> = {
   "settings.usage.loadingTitle": "使用状況を計算中",
   "settings.usage.appUsageLoadingDescription":
     "ローカルのアプリセッション履歴を読み込んでいるため、しばらく時間がかかる場合があります。",
-  "settings.usage.codingPlanLoadingDescription":
-    "選択したプロバイダーのモニター API を読み込んでいるため、しばらく時間がかかる場合があります。",
   "settings.usage.lastRefreshTime": "最終更新: {time}",
   "settings.usage.error":
     "使用状況の統計を読み込めません。しばらくしてからもう一度お試しいただくか、ネットワークとプロバイダーの構成を確認してください。",
@@ -4817,7 +4161,6 @@ const jaJP: Record<string, string> = {
   "settings.usage.messages": "メッセージ",
   "settings.usage.activeDays": "アクティブ日数",
   "settings.usage.favoriteModel": "よく使うモデル",
-  "settings.usage.favoriteModelShare": "割合 {share}",
   "settings.usage.longestSession": "最長セッション",
   "settings.usage.totalUsageDuration": "合計使用時間",
   "settings.usage.activityTitle": "アクティビティ",
@@ -4826,8 +4169,6 @@ const jaJP: Record<string, string> = {
   "settings.usage.currentStreak": "現在の連続日数",
   "settings.usage.longestStreak": "最長の連続日数",
   "settings.usage.cacheHitRate": "キャッシュヒット率",
-  "settings.usage.creditsTotal": "クレジット合計",
-  "settings.usage.averageDailyCredits": "1 日あたりの平均クレジット",
   "settings.usage.peakHour": "ピーク時間帯",
   "settings.usage.peakHourTokens": "{tokens} トークン",
   "settings.usage.unknownModel": "不明なモデル",
@@ -4857,12 +4198,6 @@ const jaJP: Record<string, string> = {
   "settings.usage.toolUsageTitle": "ツールの使用状況",
   "settings.usage.tokenTotal": "合計トークン使用量",
   "settings.usage.timesUnit": " 回",
-  "settings.usage.codingPlanNotConfiguredTitle": "Coding Plan が接続されていません",
-  "settings.usage.codingPlanNotConfiguredDescription":
-    "モデル設定で Z.ai または BigModel の Coding Plan プロバイダーを接続すると、プランのクォータ、モデルの使用状況、ツールの使用状況を表示できます。",
-  "settings.usage.codingPlanCurrentConnectionTitle": "現在の接続は Coding Plan を使用していません",
-  "settings.usage.codingPlanCurrentConnectionDescription":
-    "ワークスペースのモデル接続を個人プランまたはチームプランに切り替えると、ここにクォータと使用状況が表示されます。",
   "settings.usage.modelChartDescription": "現在最も割合が高いのは {model}で、約 {share}です。",
   "settings.usage.modelChart.other": "その他のモデル",
   "settings.usage.modelChart.input": "入力",
@@ -4940,7 +4275,6 @@ const jaJP: Record<string, string> = {
   "settings.skills.delete.title": "スキルを削除",
   "settings.skills.delete.description":
     "「{name}」を削除しますか？スキルのフォルダがディスクから削除され、元に戻すことはできません。",
-  "settings.skills.agent.glm": "ZCode Agent",
   "settings.skills.agent.unknown": "不明なソース",
   "settings.skills.create.open": "新しいスキル",
   "settings.skills.create.taskCreateFailed":
@@ -4981,10 +4315,10 @@ const jaJP: Record<string, string> = {
   "settings.skills.import.mode.copy": "コピー",
   "settings.skills.import.mode.symlink": "シンボリックリンク",
   "settings.skills.import.mode.copy.description":
-    "スキルのディレクトリ全体を ZCode にコピーします。外部エージェントのディレクトリで後から行った変更は自動的に同期されません。",
+    "スキルのディレクトリ全体を ZxCode にコピーします。外部エージェントのディレクトリで後から行った変更は自動的に同期されません。",
   "settings.skills.import.mode.symlink.description":
-    "外部エージェントのスキルへのディレクトリリンクを作成します。ZCode はソースの変更に追従しますが、スキルはそのソースパスが引き続き利用可能であることに依存します。",
-  "settings.skills.import.importing": "ZCode にスキルをインポート中",
+    "外部エージェントのスキルへのディレクトリリンクを作成します。ZxCode はソースの変更に追従しますが、スキルはそのソースパスが引き続き利用可能であることに依存します。",
+  "settings.skills.import.importing": "ZxCode にスキルをインポート中",
   "settings.skills.import.imported": "インポート済み",
   "settings.skills.import.skipped": "スキップ",
   "settings.skills.import.failed": "失敗",
@@ -5035,8 +4369,6 @@ const jaJP: Record<string, string> = {
     "SKILL.md が大きすぎるため、内容が切り詰められました",
   "settings.skills.diagnostics.code.skill_not_found": "スキルが見つかりません",
   "settings.subagents.title": "サブエージェント",
-  "settings.subagents.description":
-    "ZCode Agent が使用するユーザーレベルのサブエージェント Markdown ファイルを管理します。",
   "settings.subagents.workspaceScopeUnsupported":
     "ワークスペースレベルでの作成や編集はサポートされていません",
   "settings.subagents.searchPlaceholder": "サブエージェントを検索...",
@@ -5440,10 +4772,10 @@ const jaJP: Record<string, string> = {
   "settings.plugins.import.mode.copy": "コピー",
   "settings.plugins.import.mode.symlink": "シンボリックリンク",
   "settings.plugins.import.mode.copy.description":
-    "プラグインのディレクトリ全体を ZCode にコピーし、plugins.dirs に登録します。外部エージェントのディレクトリで後から行った変更は自動的に同期されません。",
+    "プラグインのディレクトリ全体を ZxCode にコピーし、plugins.dirs に登録します。外部エージェントのディレクトリで後から行った変更は自動的に同期されません。",
   "settings.plugins.import.mode.symlink.description":
-    "外部エージェントのプラグインへのディレクトリリンクを作成し、plugins.dirs に登録します。ZCode はソースの変更に追従しますが、プラグインはそのソースパスが引き続き利用可能であることに依存します。",
-  "settings.plugins.import.importing": "ZCode にプラグインをインポート中",
+    "外部エージェントのプラグインへのディレクトリリンクを作成し、plugins.dirs に登録します。ZxCode はソースの変更に追従しますが、プラグインはそのソースパスが引き続き利用可能であることに依存します。",
+  "settings.plugins.import.importing": "ZxCode にプラグインをインポート中",
   "settings.plugins.import.imported": "インポート済み",
   "settings.plugins.import.skipped": "スキップ",
   "settings.plugins.import.failed": "失敗",
@@ -5451,10 +4783,8 @@ const jaJP: Record<string, string> = {
   "settings.plugins.import.resultEmpty": "プラグインの結果が返されませんでした。",
   "settings.plugins.import.finish": "完了",
   "settings.commands.title": "コマンド",
-  "settings.commands.description":
-    "ZCode Agent の .md コマンドファイルを管理します。コマンドはチャットで /command-name で呼び出せます。",
   "settings.commands.sourceFilterLabel": "ソースで絞り込み",
-  "settings.commands.source.zcodeAgent": "ZCode Agent",
+  "settings.commands.source.zcodeAgent": "ZxCode Agent",
   "settings.commands.add": "新規",
   "settings.commands.addNew": "新しいコマンド",
   "settings.commands.addDescription": "コマンド名とプロンプトを入力し、保存すると一覧に戻ります。",
@@ -5513,10 +4843,10 @@ const jaJP: Record<string, string> = {
   "settings.commands.import.mode.copy": "コピー",
   "settings.commands.import.mode.symlink": "シンボリックリンク",
   "settings.commands.import.mode.copy.description":
-    "コマンドファイルを ZCode にコピーします。外部エージェントのファイルで後から行った変更は自動的に同期されません。",
+    "コマンドファイルを ZxCode にコピーします。外部エージェントのファイルで後から行った変更は自動的に同期されません。",
   "settings.commands.import.mode.symlink.description":
-    "外部エージェントのコマンドへのファイルリンクを作成します。ZCode はソースの変更に追従しますが、コマンドはそのソースパスが引き続き利用可能であることに依存します。",
-  "settings.commands.import.importing": "ZCode にコマンドをインポート中",
+    "外部エージェントのコマンドへのファイルリンクを作成します。ZxCode はソースの変更に追従しますが、コマンドはそのソースパスが引き続き利用可能であることに依存します。",
+  "settings.commands.import.importing": "ZxCode にコマンドをインポート中",
   "settings.commands.import.imported": "インポート済み",
   "settings.commands.import.skipped": "スキップ",
   "settings.commands.import.failed": "失敗",
@@ -5614,7 +4944,6 @@ const jaJP: Record<string, string> = {
   "settings.hooks.customJsonObjectError":
     "カスタムフィールドは JSON オブジェクトである必要があります。",
   "settings.hooks.customJsonParseError": "カスタムフィールド JSON の解析に失敗しました。",
-  "settings.plugins.zcodeOnly": "ZCode Agent のみ",
   "settingsSync.dialog.title": "設定をインポート",
   "settingsSync.dialog.description":
     "まだ存在しない項目のみインポートされます。既存の設定は自動的にスキップされます。",
@@ -5623,8 +4952,7 @@ const jaJP: Record<string, string> = {
   "settingsSync.action.rescanning": "スキャン中...",
   "settingsSync.action.importSelected": "選択した項目をインポート",
   "settingsSync.action.importing": "インポート中...",
-  "settingsSync.action.finish": "ZCode を使い始める",
-  "settingsSync.agent.zcode": "ZCode Agent",
+  "settingsSync.action.finish": "ZxCode を使い始める",
   "settingsSync.agent.claudeCode": "Claude Code",
   "settingsSync.agent.codexCli": "Codex CLI",
   "settingsSync.agent.openCode": "OpenCode",
@@ -5642,6 +4970,7 @@ const jaJP: Record<string, string> = {
   "settingsSync.agent.roo": "Roo Code",
   "settingsSync.agent.codeBuddy": "CodeBuddy",
   "settingsSync.agent.agents": "共有 .agents",
+  "settingsSync.agent.zxcode": "ZxCode Agent",
   "settingsSync.category.providers": "プロバイダー",
   "settingsSync.category.providers.description": "モデルと認証情報",
   "settingsSync.category.skills": "スキル",
@@ -5673,8 +5002,6 @@ const jaJP: Record<string, string> = {
   "settingsSync.discovery.title": "インポート可能な設定が見つかりました",
   "settingsSync.discovery.description":
     "インポート可能なエージェント設定は自動的にスキャンされなくなりました。",
-  "settingsSync.discovery.helper":
-    "まだ存在しない項目のみインポートされ、現在の ZCode の設定は上書きされません。",
   "settingsSync.discovery.agentCount": "見つかったエージェント: {count}",
   "settingsSync.discovery.categoryCount": "見つかったカテゴリ: {count}",
   "settingsSync.discovery.error": "スキャンに失敗しました: {error}",
@@ -5701,7 +5028,7 @@ const jaJP: Record<string, string> = {
   "onboarding.stepDescription.agentSettings":
     "どのエージェントのプロバイダーを取り込むか選択してください。",
   "onboarding.stepDescription.migration":
-    "移行を開始し、ZCode が選択した項目をインポートするまでお待ちください。",
+    "移行を開始し、ZxCode が選択した項目をインポートするまでお待ちください。",
   "onboarding.sessions.empty":
     "ワークスペースはまだありません。ローカル履歴をスキャンしてから、移行するワークスペースを選択してください。",
   "onboarding.sessions.count": "{count} 件のセッション",
@@ -5722,7 +5049,7 @@ const jaJP: Record<string, string> = {
   "onboarding.agentsFile.error": "AGENTS.md の移行状況を確認できませんでした: {error}",
   "onboarding.agentsFile.confirmTitle": "デフォルトの AGENTS.md を上書きしますか？",
   "onboarding.agentsFile.confirmDescription":
-    "ZCode は {source}を {target}にコピーします。\nコピー先のファイルがすでに存在する場合、ZCode のデフォルトの AGENTS 構成は上書きされます。",
+    "ZxCode は {source}を {target}にコピーします。\nコピー先のファイルがすでに存在する場合、ZxCode のデフォルトの AGENTS 構成は上書きされます。",
   "onboarding.agentsFile.confirmAction": "上書きして移行",
   "onboarding.finish.summary.label.imported": "インポート済み",
   "onboarding.finish.summary.label.skipped": "スキップ",
@@ -5812,8 +5139,8 @@ const jaJP: Record<string, string> = {
   "chat.emptyResult.description":
     "このタスクはチャット内容なしで終了しました。モデルが応答を生成する前に停止された可能性があります。",
   "chat.placeholder.newTask":
-    "ZCode に何でも質問できます。@ でコンテキストを追加、/ でコマンドや機能を呼び出せます",
-  "chat.placeholder.newTaskMobile": "ZCode に何でも質問…",
+    "ZxCode に何でも質問できます。@ でコンテキストを追加、/ でコマンドや機能を呼び出せます",
+  "chat.placeholder.newTaskMobile": "ZxCode に何でも質問…",
   "chat.placeholder.followUpAsk": "追加の変更を依頼",
   "chat.placeholder.followUpQueue": "入力を続けると、追加の変更をキューに入れられます",
   "chat.placeholder.loading": "タスクを初期化中...",
@@ -6094,8 +5421,6 @@ const jaJP: Record<string, string> = {
   "chat.compact.duplicateBlocked": "圧縮はすでに実行中またはキューに入っています。",
   "chat.modelSwitch.contextWindowGuard.title":
     "モデルを切り替える前にコンテキストを圧縮してください",
-  "chat.modelSwitch.contextWindowGuard.description":
-    "この会話では {used} トークンを使用しており、最大出力を確保した後の {modelName}の利用可能なコンテキスト {target} トークンを超えています。\nまず現在のモデルで現在の会話を圧縮してください。圧縮後のコンテキストが収まれば、ZCode はモデルの切り替えを続行します。",
   "chat.modelSwitch.contextWindowGuard.compress": "圧縮",
   "chat.modelSwitch.contextWindowGuard.runningBlocked":
     "この会話で使用しているコンテキストは、最大出力を確保した後の切り替え先モデルの利用可能なコンテキストを超えています。モデルを切り替える前に会話を圧縮する必要がありますが、現在のタスクがまだ実行中のため、今はコンテキストを圧縮できません。タスクの終了を待ってから、もう一度モデルを切り替えてください。",
@@ -6107,11 +5432,11 @@ const jaJP: Record<string, string> = {
     "Computer Use は待機中です。初回使用時に自動的に起動します",
   "chat.toolbar.computerUse.tooltip.starting": "Computer Use プラグインを有効化中…",
   "chat.toolbar.computerUse.tooltip.ready":
-    "Computer Use の準備ができました。ZCode にしてほしいことを伝えてください",
+    "Computer Use の準備ができました。ZxCode にしてほしいことを伝えてください",
   "chat.toolbar.computerUse.tooltip.permissionRequired":
     "macOS の権限が不足しています。クリックして許可してください",
   "chat.toolbar.computerUse.tooltip.error":
-    "Computer Use の有効化に失敗しました。ZCode アプリを再起動して再試行するか、ZCode にログの調査を依頼してください",
+    "Computer Use の有効化に失敗しました。ZxCode アプリを再起動して再試行するか、ZxCode にログの調査を依頼してください",
   "chat.toolbar.computerUse.tooltip.sessionBusy":
     "会話を実行中のため、今は Computer Use を切り替えられません。終了後にもう一度お試しください。",
   "chat.toolbar.mode.description":
@@ -6447,7 +5772,7 @@ const jaJP: Record<string, string> = {
     "ローカルエージェントに接続できなかったため、グローバルワークフローは利用できません。",
   "workflows.hub.empty.title": "開いているプロジェクトに保存済みのワークフローはまだありません",
   "workflows.hub.empty.hint":
-    "チャットで ZCode と一緒にワークフローを設計し、動作したらプロジェクトに保存してもらいましょう。開いていないプロジェクトはここに表示されません。",
+    "チャットで ZxCode と一緒にワークフローを設計し、動作したらプロジェクトに保存してもらいましょう。開いていないプロジェクトはここに表示されません。",
   "workflows.hub.noWorkspace": "ワークスペースを開くと、そのワークフローを表示できます。",
   "workflows.hub.loadError": "ワークフローを読み取れませんでした: {error}",
   "workflows.hub.invalid": "{count} 個のファイルを読み取れませんでした",
@@ -6512,7 +5837,7 @@ const jaJP: Record<string, string> = {
   "workflows.hub.detail.description": "説明",
   "workflows.hub.detail.whenToUse": "使用するタイミング",
   "workflows.hub.detail.whenToUse.help":
-    "ZCode 向けのルーティングのヒントです。このワークフローが適しているのはどんなときかを記述します。",
+    "ZxCode 向けのルーティングのヒントです。このワークフローが適しているのはどんなときかを記述します。",
   "workflows.hub.detail.args": "引数",
   "workflows.hub.detail.args.name": "名前",
   "workflows.hub.detail.args.type": "型",
@@ -6533,7 +5858,7 @@ const jaJP: Record<string, string> = {
   "workflows.hub.detail.meta.descriptionRequired": "説明は必須です",
   "workflows.hub.detail.script": "スクリプト",
   "workflows.hub.detail.script.note":
-    "スクリプトは読み取り専用です。変更するには、チャットで ZCode と一緒に修正し、新しいバージョンを保存してください。",
+    "スクリプトは読み取り専用です。変更するには、チャットで ZxCode と一緒に修正し、新しいバージョンを保存してください。",
   "workflows.hub.detail.script.copy": "スクリプトをコピー",
   "workflows.hub.detail.loadError": "このワークフローを読み取れませんでした: {reason}",
   "workflows.hub.detail.notFound": "このワークフローはプロジェクト内に存在しなくなりました。",
@@ -6719,10 +6044,10 @@ const jaJP: Record<string, string> = {
   "chat.toolCall.workflow.saveRun.announce.project": "プロジェクトに保存しました",
   "chat.toolCall.workflow.saveRun.announce.global": "グローバルワークフローとして保存しました",
   "chat.toolCall.workflow.saveRun.title": "ワークフローを保存",
-  "chat.toolCall.workflow.saveRun.lead": "ZCode に改善して保存してもらう",
+  "chat.toolCall.workflow.saveRun.lead": "ZxCode に改善して保存してもらう",
   "chat.toolCall.workflow.saveRun.lead.hint":
-    "ZCode が再利用可能なワークフローを抽出し、確認を求めます。",
-  "chat.toolCall.workflow.saveRun.lead.sending": "ZCode に渡しました…",
+    "ZxCode が再利用可能なワークフローを抽出し、確認を求めます。",
+  "chat.toolCall.workflow.saveRun.lead.sending": "ZxCode に渡しました…",
   "chat.toolCall.workflow.saveRun.lead.unsupported": "このエージェントは直接保存できません。",
   "chat.toolCall.workflow.saveRun.or": "またはそのまま保存",
   "chat.toolCall.workflow.saveRun.name": "名前",
@@ -7099,11 +6424,11 @@ const jaJP: Record<string, string> = {
   "chat.slash.subagents.title": "エージェント",
   "chat.slash.subagents.empty": "一致するエージェントはありません",
   "chat.slash.emptyUnavailable":
-    "現在の ZCode Agent セッションではスラッシュコマンドが配信されていません",
+    "現在の ZxCode Agent セッションではスラッシュコマンドが配信されていません",
   "chat.slash.emptyResults": "一致するスラッシュコマンドはありません",
   "chat.error.connectionLost": "エージェントとの接続が切断されました",
   "chat.error.runtimeRecycledReconnectFailed":
-    "ZCode エージェントのランタイムが回収され、再接続に失敗しました",
+    "ZxCode エージェントのランタイムが回収され、再接続に失敗しました",
   "chat.error.processExited": "エージェントのプロセスが予期せず終了しました",
   "chat.error.dismiss": "エラーを閉じる",
   "chat.error.retry": "再試行",
@@ -7144,9 +6469,9 @@ const jaJP: Record<string, string> = {
   "chat.quota.startPlan.concurrentLimit.switchModel":
     "現在のモデルのリクエスト同時実行数の上限に達しました。モデルを切り替えて現在のタスクを続行してください。",
   "chat.quota.mcp.quotaExhausted":
-    "ZCode MCP「{server}」の本日のクォータを使い切りました。明日リセットされます。",
+    "ZxCode MCP「{server}」の本日のクォータを使い切りました。明日リセットされます。",
   "chat.quota.mcp.codingPlanRequired":
-    "ZCode MCP「{server}」のクォータがありません。使用するにはサインインするか、Coding Plan を入手してください。",
+    "ZxCode MCP「{server}」のクォータがありません。使用するにはサインインするか、Coding Plan を入手してください。",
   "chat.quota.providerLimited":
     "現在のアカウントのクォータまたはプランの上限に達しました。続行するにはアップグレードするか、プランを調整してください。",
   "chat.quota.action.upgrade": "アップグレード",
@@ -7332,6 +6657,7 @@ const jaJP: Record<string, string> = {
   "planTool.panel.syncing": "プランを同期中…",
   "planTool.guidance.enterMode": "プランモードに入りました",
   "chat.permission.switchMode.placeholder": "実装計画",
+  "zcode.error.modelSuspiciousEmpty": "モデルが何も返しませんでした。",
   "zcode.unavailable": "AI エージェントを利用できません",
   "zcode.initFailed": "AI エージェントの起動に失敗しました",
   "zcode.error.TASK_OWNED_BY_OTHER_HOST":
@@ -7403,7 +6729,7 @@ const jaJP: Record<string, string> = {
   "resourceManager.network.empty": "新しいネットワークリクエストを待っています…",
   "resourceManager.network.noMatches": "一致するリクエストはありません",
   "resourceManager.storage": "ストレージ",
-  "resourceManager.appUsage": "ZCode",
+  "resourceManager.appUsage": "ZxCode",
   "resourceManager.systemUsage": "システム",
   "resourceManager.category.base": "基本サービス",
   "resourceManager.category.task": "タスクプロセス",
@@ -7413,34 +6739,10 @@ const jaJP: Record<string, string> = {
   "resourceManager.sampling": "メトリクスをサンプリング中",
   "resourceManager.column.process": "プロセス",
   "resourceManager.column.pid": "PID",
-  "feedback.submit.template.section.errorHeading":
-    "使用中にエラーが発生しました。調査をお願いします。",
   "feedback.submit.template.section.errorSummary": "エラーの概要",
-  "feedback.submit.template.section.errorSummaryLine": "エラーの概要: {message}",
   "feedback.submit.template.section.errorDetail": "エラーの詳細",
   "feedback.submit.template.section.errorTraceId": "TraceID: {traceId}",
-  "feedback.submit.template.section.copyErrorHeading": "ZCode のエラー情報",
-  "feedback.submit.template.section.notProvided": "未入力",
-  "feedback.submit.template.section.remoteLogEmpty": "接続ログは取得されていません",
-  "feedback.submit.template.section.taskFeedbackTitle": "タスクに関するフィードバック: {title}",
-  "feedback.submit.template.section.remoteConnectFailed": "リモート接続に失敗しました",
-  "feedback.submit.template.section.taskHeading":
-    "このタスクで問題が発生しました。調査をお願いします。",
-  "feedback.submit.template.section.taskInfo": "タスク情報",
-  "feedback.submit.template.section.taskTitle": "タスクのタイトル: {title}",
-  "feedback.submit.template.section.taskId": "タスク ID: {id}",
-  "feedback.submit.template.section.taskWorkspace": "ワークスペース: {path}",
-  "feedback.submit.template.section.taskSessionPath": "タスクのセッション: {path}",
-  "feedback.submit.template.section.taskLogPath": "タスクのログ: {path}",
-  "feedback.submit.template.section.problem": "問題",
-  "feedback.submit.template.section.whatDoing": "行っていた操作",
-  "feedback.submit.template.section.expectedResult": "期待される結果",
-  "feedback.submit.template.section.supplement": "内容を記述してください:",
-  "feedback.submit.template.section.remoteHeading":
-    "リモート接続中にエラーが発生しました。調査をお願いします。",
-  "feedback.submit.template.section.remoteLog": "接続ログ（直近 30 件）",
-  "feedback.submit.template.section.remoteEnvironment": "接続しようとしていた環境",
-  "feedback.submit.template.section.featureSource": "ソース",
+  "feedback.submit.template.section.copyErrorHeading": "ZxCode のエラー情報",
   "forms.labels.name": "名前",
   "forms.labels.description": "説明",
   "forms.labels.color": "色",
@@ -7491,7 +6793,7 @@ const jaJP: Record<string, string> = {
   "automations.statusFilter.failed": "失敗",
   "automations.statusFilter.empty": "このフィルターに一致するタスクはありません",
   "offPeak.keepAwakeBanner":
-    "ZCode がチャットを実行している間は、コンピューターをスリープさせないでください。",
+    "ZxCode がチャットを実行している間は、コンピューターをスリープさせないでください。",
   "modelSelection.invalidated.fallback":
     "以前に選択したモデルは利用できなくなりました。現在のデフォルトに切り替えたので、続行する前に確認してください。",
   "modelSelection.invalidated.reselect":
@@ -7660,10 +6962,6 @@ const jaJP: Record<string, string> = {
   "automations.runs.delete": "実行を削除",
   "automations.runs.prevPage": "前へ",
   "automations.runs.nextPage": "次へ",
-  "chat.cuaReadiness.toolsNotLoaded":
-    "ZCode Computer Use はまだ準備中です。ツールはまだ読み込まれていません（{count} 個読み込み済み）。以下の権限を許可してください。ヘルパーの準備ができるとツールが表示されます。",
-  "chat.cuaReadiness.toolsPreparing":
-    "ZCode Computer Use はまだ準備中です。ツールはまだ読み込まれていません。以下の権限を許可してください。ヘルパーの準備ができるとツールが表示されます。",
   "chat.toolCall.cua.requestAccess": "Computer Use のアクセス権を確認",
   "chat.toolCall.cua.appName": "Computer Use",
   "chat.toolCall.cua.listApps": "実行中のアプリを一覧表示",
@@ -7786,9 +7084,9 @@ const jaJP: Record<string, string> = {
   "cuaPermission.modal.restartButton": "Helper を再起動",
   "cuaPermission.modal.restarting": "Helper を再起動中…",
   "cuaPermission.modal.restartFailed": "Helper を再起動できませんでした: {error}",
-  "cuaPermission.modal.relaunchAppButton": "ZCode を再起動",
+  "cuaPermission.modal.relaunchAppButton": "ZxCode を再起動",
   "cuaPermission.modal.relaunchAppHint":
-    "Helper を再起動しても解決しない場合は、ZCode を再起動して Helper プロセスを完全に再読み込みしてください。",
+    "Helper を再起動しても解決しない場合は、ZxCode を再起動して Helper プロセスを完全に再読み込みしてください。",
   "cuaPermission.status.granted": "許可済み",
   "cuaPermission.status.missing": "不足",
   "cuaPermission.status.unknown": "不明",
@@ -7801,8 +7099,6 @@ const jaJP: Record<string, string> = {
   "cuaPermission.grantAlreadySatisfied": "この権限はすでに許可されています。",
   "cuaPermission.tools.agentUpdateRequired":
     "接続中のエージェントが古いため、安全な準備状況の確認ができません。更新または再起動してから、もう一度確認してください。",
-  "cuaPermission.tools.untrustedRuntime":
-    "Computer Use ツールが見つかりましたが、検証済みの ZCode プラグインから提供されたものではありません。プラグインのインストールを確認してから、もう一度確認してください。",
   "cuaPermission.perm.accessibility": "アクセシビリティ",
   "cuaPermission.perm.accessibility.purpose": "UI 要素の読み取り/操作 + 入力の合成",
   "cuaPermission.perm.screenRecording": "画面収録",
@@ -7812,8 +7108,6 @@ const jaJP: Record<string, string> = {
   "cuaPermission.osFloorDescription":
     "使用する前に macOS をアップグレードしてください。古いバージョンでは権限の設定を完了できません。",
   "cuaPermission.ready": "権限の準備ができました",
-  "cuaPermission.ready.sessionValidationHint":
-    "最初のセッションの開始時に、ZCode はそのセッションに対して Computer Use ツールを検証します。",
   "settings.computerUse.title": "Computer Use",
   "settings.computerUse.toggleLabel": "Computer Use を有効にする",
   "settings.computerUse.toggleDescription":
@@ -7844,10 +7138,7 @@ const jaJP: Record<string, string> = {
   "chat.highspeed.originalModel": "元のモデル: {model}",
   "chat.highspeed.remainingTime": "残り時間: {time}",
   "chat.highspeed.generatedBy": "Highspeed で生成",
-  "chat.highspeed.shareAction": "共有",
   "chat.highspeed.viewAction": "表示",
-  "chat.highspeed.share": "この高速化された実行を共有",
-  "chat.highspeed.shareFailed": "共有できませんでした。しばらくしてからもう一度お試しください。",
   "chat.highspeed.savedDuration": "約 {duration} 短縮",
   "chat.highspeed.statusTag": "HighSpeed",
   "chat.highspeed.cardExpiredFallback":
@@ -7861,8 +7152,6 @@ const jaJP: Record<string, string> = {
     "項目の追加または更新のみを行います。リモートにのみ存在する内容は保持されます。",
   "remoteSync.device.status.online": "接続済み",
   "remoteSync.empty.title": "接続済みのデバイスはありません",
-  "remoteSync.empty.description":
-    "SSH、WSL、Docker のデバイスを接続すると、このデバイスの構成をその ~/.zcode ディレクトリにプッシュできます。",
   "remoteSync.empty.connect": "リモートデバイスを接続",
   "remoteSync.device.neverSynced": "まだ同期されていません",
   "remoteSync.device.lastSynced.today": "今日 {time}に同期",
@@ -7926,8 +7215,6 @@ const jaJP: Record<string, string> = {
   "remoteSync.blocked.targetSymlink": "リモートの項目はシンボリックリンクのため上書きできません",
   "remoteSync.blocked.compatDirectory":
     "リモートの項目は ~/.agents 互換ディレクトリにあるため上書きできません",
-  "remoteSync.blocked.externalDirectory":
-    "リモートにある同名のプラグインは ~/.zcode/plugins の外（開発用のチェックアウトなど）にあるため更新できません",
   "remoteSync.blocked.targetCompatConfig":
     "リモートデバイスは ~/.agents 互換構成を使用しています。プッシュするとその構成が無効になります",
   "remoteSync.blocked.sourceRemoved": "ソースが削除されたため同期できません",

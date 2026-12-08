@@ -8365,9 +8365,9 @@ describe("AgentRuntime tool loop", () => {
             type: "file",
             mime: "video/mp4",
             filename: "clip.mp4",
-            url: "zcode-artifact://test/artifact-1",
+            url: "zxcode-artifact://test/artifact-1",
             metadata: {
-              artifactUri: "zcode-artifact://test/artifact-1",
+              artifactUri: "zxcode-artifact://test/artifact-1",
               recoverability: "provider_ready",
               sizeBytes: 10,
               storageKind: "artifact",
@@ -12792,10 +12792,10 @@ describe("AgentRuntime tool loop", () => {
       scope: RewindScope.Workspace,
     });
     expect(checkpointEvents[0]?.payload).toMatchObject({
-      diffRef: "zcode-artifact://test/artifact-1",
+      diffRef: "zxcode-artifact://test/artifact-1",
       fileCount: 1,
       scope: RewindScope.Workspace,
-      snapshotRef: "zcode-artifact://test/artifact-1",
+      snapshotRef: "zxcode-artifact://test/artifact-1",
     });
     const checkpointPayload = checkpointEvents[0]!.payload as {
       messageId?: string;
@@ -12803,7 +12803,7 @@ describe("AgentRuntime tool loop", () => {
     expect(checkpointPayload.messageId).toMatch(/^msg_/);
     expect(artifactStore.requests).toHaveLength(1);
     expect(artifactStore.requests[0]).toMatchObject({
-      contentType: "application/vnd.zcode.workspace-checkpoint+json",
+      contentType: "application/vnd.zxcode.workspace-checkpoint+json",
       toolCallId: "write-like",
       toolName: "WriteLike",
     });
@@ -14111,7 +14111,7 @@ describe("AgentRuntime tool loop", () => {
             data: expect.objectContaining({
               payload: expect.objectContaining({
                 scope: RewindScope.Workspace,
-                snapshotRef: "zcode-artifact://test/artifact-1",
+                snapshotRef: "zxcode-artifact://test/artifact-1",
               }),
             }),
           }),
@@ -15051,7 +15051,7 @@ describe("AgentRuntime tool loop", () => {
     ]);
 
     const laterCheckpointUri = fixture.artifactStore.requests
-      .map((_, index) => `zcode-artifact://test/artifact-${index + 1}`)
+      .map((_, index) => `zxcode-artifact://test/artifact-${index + 1}`)
       .at(-1)!;
     fixture.artifactStore.contents.delete(laterCheckpointUri);
     const sessionCountBefore = fixture.sessionStore.sessions.size;
@@ -16761,7 +16761,7 @@ class RecordingArtifactStore implements ToolArtifactStorePort {
   async writeToolResultArtifact(request: ToolArtifactWriteRequest) {
     this.requests.push(request);
     const id = `artifact-${this.requests.length}`;
-    const uri = `zcode-artifact://test/${id}`;
+    const uri = `zxcode-artifact://test/${id}`;
     this.contents.set(uri, {
       content: request.content,
       contentType: request.contentType ?? "application/json",

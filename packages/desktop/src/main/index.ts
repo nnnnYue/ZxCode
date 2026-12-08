@@ -88,6 +88,7 @@ import {
   resolveWebRemoteControlRelayWsUrl,
   resolveZCodeEndpointOrigin,
   HostMessageTypes,
+  InternalChannels,
 } from "@zcode/shared";
 import { logger, webRemoteControlRelayLogger } from "./logger.js";
 import { markMainLaunchAppReady } from "./desktopLaunchMarks.js";
@@ -711,6 +712,8 @@ const windowWorkspaceMap = new Map<number, Set<string>>();
 const windowTaskRealtimeHostIdMap = new Map<number, string>();
 const windowUnreadCountMap = new Map<number, number>();
 const windowHostProcessMap = new Map<number, ElectronUtilityProcess>();
+const closingWindows = new WeakSet<BrowserWindow>();
+let quitConfirmationOpen = false;
 // UpdateDataBaseDir 数据目录迁移（上游 v4.2.0 采纳域）：Main 负责准入与恢复确认弹窗，
 // 迁移本体由发起窗口的 Host 执行；同一时刻只允许一次迁移，归属由 requestId + host 双重核对。
 let activeDataBaseDirMigration: {
@@ -720,11 +723,11 @@ let activeDataBaseDirMigration: {
 } | null = null;
 
 function updateDataBaseDirForWindow(win: BrowserWindow, dataBaseDir: string | undefined) {
-  if (forceQuitRef.current || activeDataBaseDirMigration) {
+  if (forceQuitRef.current || quitConfirmationOpen || activeDataBaseDirMigration) {
     throw new Error("Data directory migration or shutdown is already in progress");
   }
   const host = windowHostProcessMap.get(win.webContents.id);
-  if (!host?.pid || listDisposingHostProcesses().includes(host)) {
+  if (!host?.pid || closingWindows.has(win) || listDisposingHostProcesses().includes(host)) {
     throw new Error("Data directory migration requires a live window Host");
   }
 
@@ -742,8 +745,10 @@ function updateDataBaseDirForWindow(win: BrowserWindow, dataBaseDir: string | un
       activeDataBaseDirMigration.host === host &&
       windowHostProcessMap.get(windowId) === host &&
       !win.isDestroyed() &&
+      !closingWindows.has(win) &&
       !promptAbort.signal.aborted &&
-      !forceQuitRef.current;
+      !forceQuitRef.current &&
+      !quitConfirmationOpen;
     const onExit = () => settle(new Error("Window Host exited during data directory migration"));
     const settle = (error?: Error) => {
       if (activeDataBaseDirMigration?.requestId !== requestId) return;
@@ -1347,53 +1352,117 @@ function logWindowsBundledRuntimeIntegrityDiagnostic() {
 // fork：Windows 更新前的进程清理（prepareWindowsProcessesForUpdateInstall）随自动更新域剔除；
 // 受管 worktree 的退出确认（quit blocker）采纳。
 
-/** 正在新 worktree 中启动的任务数；hosts 缺省为全部 Host（docs/git/worktree.md §6.4）。 */
-function getCreatingWorktreeCount(
+type WorktreeQuitBlockerCounts = Record<HostQuitBlocker["kind"], number>;
+
+/** 正在新 worktree 中启动的任务数与正在删除的 worktree 数；hosts 缺省为全部 Host（docs/git/worktree.md §6.4）。 */
+function getWorktreeQuitBlockerCounts(
   hosts: Iterable<ElectronUtilityProcess> = hostQuitBlockersMap.keys(),
-) {
-  let count = 0;
+): WorktreeQuitBlockerCounts {
+  const counts: WorktreeQuitBlockerCounts = { "worktree-creating": 0, "worktree-removing": 0 };
   for (const host of hosts)
     for (const blocker of hostQuitBlockersMap.get(host) ?? [])
-      if (blocker.kind === "worktree-creating") count += blocker.count;
-  return count;
+      counts[blocker.kind] += blocker.count;
+  return counts;
+}
+
+function hasWorktreeQuitBlockers(counts: WorktreeQuitBlockerCounts): boolean {
+  return counts["worktree-creating"] > 0 || counts["worktree-removing"] > 0;
 }
 
 function shouldConfirmAppQuit() {
   // 开发环境里的普通会话经常需要重启 Electron，只在 production 下拦截，避免打断调试。
-  // 正在创建的 worktree 关闭后无法恢复，任何环境都要确认。
+  // 数据目录迁移与正在创建或删除的 worktree 中断后无法恢复，任何环境都要确认。
   return (
+    activeDataBaseDirMigration !== null ||
     (ZXCODE_ENV === "production" && getRunningAgentSessionCount() > 0) ||
-    getCreatingWorktreeCount() > 0
+    hasWorktreeQuitBlockers(getWorktreeQuitBlockerCounts())
   );
 }
 
-function worktreeCreatingDetailLine(count: number, isZh: boolean): string | null {
-  if (count <= 0) return null;
-  return isZh
-    ? `正在新 worktree 中启动的任务：${count} 个，关闭后会丢失。`
-    : `Tasks starting in new worktrees: ${count}. They will be lost after closing.`;
+function worktreeQuitBlockerDetailLines(
+  counts: WorktreeQuitBlockerCounts,
+  isZh: boolean,
+): string[] {
+  const creating = counts["worktree-creating"];
+  const removing = counts["worktree-removing"];
+  return [
+    creating > 0
+      ? isZh
+        ? `正在新 worktree 中启动的任务：${creating} 个，关闭后会丢失。`
+        : `Tasks starting in new worktrees: ${creating}. They will be lost after closing.`
+      : null,
+    removing > 0
+      ? isZh
+        ? `正在删除的 worktree：${removing} 个，关闭后删除会中断。`
+        : `Worktrees being deleted: ${removing}. Deletion will be interrupted after closing.`
+      : null,
+  ].filter((line): line is string => line !== null);
 }
 
-/** 只关闭一个窗口时：仅当该窗口的 Host 有正在创建的 worktree 才确认，否则直接放行。 */
+function dataBaseDirMigrationQuitDetail(isZh: boolean): string {
+  return isZh
+    ? "正在迁移数据目录。继续关闭会中断迁移。"
+    : "Data directory migration is in progress. Closing will interrupt it.";
+}
+
+function showQuitConfirmation(
+  targetWindow: BrowserWindow | null,
+  options: Pick<Electron.MessageBoxSyncOptions, "buttons" | "title" | "message" | "detail">,
+): boolean {
+  if (quitConfirmationOpen) return false;
+  quitConfirmationOpen = true;
+  try {
+    const dialogOptions = {
+      type: "question" as const,
+      defaultId: 1,
+      cancelId: 1,
+      icon: nativeImage.createFromPath(iconPath),
+      ...options,
+    };
+    // 托盘退出时主窗口可能都已隐藏，不能把确认框绑在不可见窗口上。
+    const result =
+      targetWindow && !targetWindow.isDestroyed() && targetWindow.isVisible()
+        ? dialog.showMessageBoxSync(targetWindow, dialogOptions)
+        : dialog.showMessageBoxSync(dialogOptions);
+    return result === 0;
+  } finally {
+    quitConfirmationOpen = false;
+  }
+}
+
+/** 只关闭一个窗口时，只确认会在该窗口的 Host 中断的事项。 */
 function confirmWindowCloseWithQuitBlockers(win: BrowserWindow): boolean {
-  const host = windowHostProcessMap.get(win.id);
-  const count = host ? getCreatingWorktreeCount([host]) : 0;
-  if (count === 0) return true;
+  if (quitConfirmationOpen) return false;
+  // Host map 以 webContents.id 为键，不是 BrowserWindow.id；混用会漏掉本窗口的退出保护。
+  const host = windowHostProcessMap.get(win.webContents.id);
   const isZh = currentApplicationLocale === "zh-CN";
-  const result = dialog.showMessageBoxSync(win, {
-    type: "question",
-    buttons: isZh ? ["关闭", "取消"] : ["Close", "Cancel"],
-    defaultId: 1,
-    cancelId: 1,
-    title: isZh ? "关闭确认" : "Confirm Close",
-    message: isZh ? "确认关闭这个窗口？" : "Close this window?",
-    detail: worktreeCreatingDetailLine(count, isZh) ?? "",
-    icon: nativeImage.createFromPath(iconPath),
-  });
-  return result === 0;
+  const details = host
+    ? worktreeQuitBlockerDetailLines(getWorktreeQuitBlockerCounts([host]), isZh)
+    : [];
+  if (host && activeDataBaseDirMigration?.host === host) {
+    details.push(dataBaseDirMigrationQuitDetail(isZh));
+  }
+  if (
+    details.length > 0 &&
+    !showQuitConfirmation(win, {
+      buttons: isZh ? ["关闭", "取消"] : ["Close", "Cancel"],
+      title: isZh ? "关闭确认" : "Confirm Close",
+      message: isZh ? "确认关闭这个窗口？" : "Close this window?",
+      detail: details.join("\n"),
+    })
+  ) {
+    return false;
+  }
+  // close 已获准，但 closed 尚未清理 Host：不能让此间隙内的旧 renderer 再发起迁移。
+  if (!closingWindows.has(win) && !win.isDestroyed()) {
+    closingWindows.add(win);
+    win.webContents.once("will-prevent-unload", () => closingWindows.delete(win));
+  }
+  return true;
 }
 
 function confirmAppQuit(originWindow?: BrowserWindow | null) {
+  if (quitConfirmationOpen) return false;
   if (!shouldConfirmAppQuit()) {
     logger.info(`[app-quit] quit confirmation skipped in ${ZXCODE_ENV}`);
     return true;
@@ -1407,7 +1476,8 @@ function confirmAppQuit(originWindow?: BrowserWindow | null) {
         ? `正在进行的会话：${runningAgentSessionCount} 个，退出后会被中断。`
         : `In-progress sessions: ${runningAgentSessionCount}. They will be interrupted after quitting.`
       : null,
-    worktreeCreatingDetailLine(getCreatingWorktreeCount(), isZh),
+    ...worktreeQuitBlockerDetailLines(getWorktreeQuitBlockerCounts(), isZh),
+    activeDataBaseDirMigration ? dataBaseDirMigrationQuitDetail(isZh) : null,
   ].filter((line): line is string => line !== null);
   const targetWindow =
     originWindow && !originWindow.isDestroyed()
@@ -1415,21 +1485,12 @@ function confirmAppQuit(originWindow?: BrowserWindow | null) {
       : (BrowserWindow.getFocusedWindow() ??
         getApplicationWindowsExcludingCuaIndicator()[0] ??
         null);
-  const dialogOptions = {
-    type: "question" as const,
+  return showQuitConfirmation(targetWindow, {
     buttons: isZh ? ["退出", "取消"] : ["Quit", "Cancel"],
-    defaultId: 1,
-    cancelId: 1,
     title: isZh ? "退出确认" : "Confirm Quit",
     message: isZh ? "确认退出 ZxCode?" : "Quit ZxCode?",
     detail: detailLines.join("\n"),
-    icon: nativeImage.createFromPath(iconPath),
-  };
-
-  const result = targetWindow
-    ? dialog.showMessageBoxSync(targetWindow, dialogOptions)
-    : dialog.showMessageBoxSync(dialogOptions);
-  return result === 0;
+  });
 }
 
 async function executeDesktopCommandForApp(
@@ -1449,11 +1510,19 @@ async function executeDesktopCommandForApp(
     onZCodeEndpointChanged: handleZCodeEndpointChanged,
     zcodeEndpointEnvBaseOrigin: resolveZCodeEndpointEnvBaseOrigin(hostProcessLocalEnv),
     onRelaunchApp: async () => {
+      if (quitConfirmationOpen || (activeDataBaseDirMigration && !confirmAppQuit(senderWindow))) {
+        return;
+      }
       await prepareAppQuit("desktop-command-relaunch");
       app.relaunch();
       app.quit();
     },
-    beforeClearAllData: () => prepareAppQuit("desktop-command-clear-all-data"),
+    beforeClearAllData: () => {
+      if (activeDataBaseDirMigration || quitConfirmationOpen || forceQuitRef.current) {
+        throw new Error("Cannot clear data during data directory migration or shutdown");
+      }
+      return prepareAppQuit("desktop-command-clear-all-data");
+    },
     credentialsDir: getCredentialsDir(),
     currentApplicationLocale,
   });
@@ -1575,7 +1644,7 @@ function createWindowInstance(startupBootstrap: StartupWindowBootstrap = {}) {
         isLastWindow: getMainApplicationWindows().length === 1,
         label,
         logger,
-        shouldConfirmQuit: shouldConfirmAppQuit(),
+        shouldConfirmQuit: quitConfirmationOpen || shouldConfirmAppQuit(),
         confirmQuit: () => confirmAppQuit(win),
         confirmWindowClose: () => confirmWindowCloseWithQuitBlockers(win),
         requestQuit: () => {
@@ -1789,10 +1858,20 @@ app.on("open-url", (event, url) => {
   });
 });
 
+// 系统「用 ZxCode 打开」文件（docs/desktop/open-file-with-zcode.md）：文件放进当前会话输入框作为附件。
+// 从微信等外部应用打开时 ZxCode 不在前台，getFocusedWindow() 为空；记下最近一次聚焦的主窗口，
+// 多窗口时附件进用户最后在用的那个窗口，而不是窗口列表里的第一个（评审 CR-01）。
+let lastFocusedMainWindow: BrowserWindow | null = null;
+app.on("browser-window-focus", (_event, win) => {
+  if (getMainApplicationWindows().includes(win)) lastFocusedMainWindow = win;
+});
 function resolveOpenAttachmentTargetWindow(): BrowserWindow | null {
   const windows = getMainApplicationWindows();
   const focused = BrowserWindow.getFocusedWindow();
   if (focused && windows.includes(focused)) return focused;
+  if (lastFocusedMainWindow && windows.includes(lastFocusedMainWindow)) {
+    return lastFocusedMainWindow;
+  }
   return windows[0] ?? null;
 }
 
@@ -2244,6 +2323,28 @@ app.whenReady().then(async () => {
       remoteSessionManager.cancelPendingRemoteWorkspaceSessionsForWindow,
     bindRemoteWorkspaceSessionContext: remoteSessionManager.bindRemoteWorkspaceSessionContext,
     confirmRendererAttachmentReady: remoteSessionManager.confirmRendererAttachmentReady,
+    attachSourceSettings: (sender, sourceServerId) => {
+      const child = windowHostProcessMap.get(sender.id);
+      if (!child) throw new Error("Desktop Window Host is unavailable");
+      const { port1, port2 } = new MessageChannelMain();
+      const attachmentId = `source-settings-${randomUUID()}`;
+      child.postMessage(
+        {
+          type: HostMessageTypes.AttachServicePort,
+          requestId: randomUUID(),
+          attachmentId,
+          clientMode: "desktop-continuous",
+          scope: { kind: "source-settings", sourceServerId },
+        },
+        [port2],
+      );
+      sender.postMessage(
+        InternalChannels.SourceSettingsServicePort,
+        { attachmentId, sourceServerId },
+        [port1],
+      );
+      return { attachmentId };
+    },
     isDockerDaemonAvailable,
     listAvailableWSLDistros,
     listAvailableDockerContainers,
@@ -2327,7 +2428,11 @@ app.on("window-all-closed", () => {
 app.on("before-quit", (event) => {
   // Windows 最后窗口关闭会在 close 阶段提前确认并标记 forceQuit；
   // macOS 的 Cmd+Q / 菜单退出不会走该窗口关闭确认，必须在 before-quit 保留应用级确认兜底。
-  if (!forceQuitRef.current && shouldConfirmAppQuit() && !confirmAppQuit()) {
+  if (
+    !forceQuitRef.current &&
+    (quitConfirmationOpen || shouldConfirmAppQuit()) &&
+    !confirmAppQuit()
+  ) {
     event.preventDefault();
     // 托盘退出等显式退出如果被确认框取消，不能继续保留 explicitQuit。
     // 否则用户下一次点 Windows 关闭按钮会绕过“隐藏到托盘”设置，误触发完整退出路径。

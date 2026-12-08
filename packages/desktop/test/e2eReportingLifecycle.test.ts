@@ -229,8 +229,8 @@ describe("desktop e2e reporting lifecycle", () => {
   // 采样写出只有 specs/workerId 的半条记录，汇总对它 .reduce 崩溃，整次运行的 summary.json 没有写出。
   it("records a sampling error instead of a sample without metrics", async () => {
     const artifactsDir = await createArtifactsDir();
-    const previous = process.env.ZCODE_E2E_ARTIFACT_DIR;
-    process.env.ZCODE_E2E_ARTIFACT_DIR = artifactsDir;
+    const previous = process.env.ZXCODE_E2E_ARTIFACT_DIR;
+    process.env.ZXCODE_E2E_ARTIFACT_DIR = artifactsDir;
     try {
       const reporter = createE2EReporter({
         containerE2E: false,
@@ -253,8 +253,8 @@ describe("desktop e2e reporting lifecycle", () => {
       expect(errors).toContain("no metrics");
       expect(() => reporter.writeSummary(0)).not.toThrow();
     } finally {
-      if (previous === undefined) delete process.env.ZCODE_E2E_ARTIFACT_DIR;
-      else process.env.ZCODE_E2E_ARTIFACT_DIR = previous;
+      if (previous === undefined) delete process.env.ZXCODE_E2E_ARTIFACT_DIR;
+      else process.env.ZXCODE_E2E_ARTIFACT_DIR = previous;
     }
   });
 });

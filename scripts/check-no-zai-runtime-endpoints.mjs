@@ -12,7 +12,9 @@ import path from "node:path";
 import process from "node:process";
 
 const SCAN_ROOTS = ["packages", "apps", "scripts", "config"];
-const SCAN_EXTENSIONS = new Set([".ts", ".tsx", ".mjs", ".js", ".cjs"]);
+// fork：补上 .json（§八 provider 配置回潜通道）与 packages/android 的 .kt/.kts/.xml
+// （远控壳基线休眠目录，上游演进 Android 时曾带 zcode.z.ai 平台端点）。
+const SCAN_EXTENSIONS = new Set([".ts", ".tsx", ".mjs", ".js", ".cjs", ".json", ".kt", ".kts", ".xml"]);
 const SKIP_DIR_NAMES = new Set([
   "node_modules",
   "dist",
@@ -34,6 +36,21 @@ const SKIP_DIR_NAMES = new Set([
 // 测试文件断言 URL 字面量但不发起网络调用，统一排除（fork+上游 3.16 测试量大增）。
 const TEST_FILE_RE = /(?:\.test\.tsx?|\.test\.mjs|\.spec\.tsx?)$/u;
 
+// JSON 文件按文件名豁免：依赖清单由依赖合规（licenses/inventory）另行把关，
+// 不在端点哨兵的扫描范围。
+const JSON_BASENAME_EXCLUSIONS = new Set([
+  "package.json",
+  "package-lock.json",
+  "pnpm-lock.yaml",
+  "pnpm-lock.json",
+]);
+
+// 记录性数据文件：内容是对上游文件路径/哈希的快照，含已删符号的名字属正常记录，
+// 不参与哨兵判断（与 TEST_FILE_RE 同级的豁免机制）。
+const RECORD_ONLY_FILES = new Set([
+  "scripts/architecture/upstream-snapshot.json",
+]);
+
 // zcode.z.ai 平台 origin 的合法落点（相对仓库根）。新增合法落点必须先更新本清单与 spec。
 const ZCODE_ORIGIN_ALLOWED_FILES = new Set([
   "packages/shared/src/zcodeEndpoint.ts", // 默认 origin 常量，仅用于身份标识与 URL 重写
@@ -48,6 +65,15 @@ const ZCODE_ORIGIN_ALLOWED_FILES = new Set([
   "scripts/fetch-official-marketplace.mjs", // 插件市场 CDN 保留项（cdn-zcode.z.ai）
   "packages/desktop/electron-builder.config.js", // 打包 homepage 元数据
   "scripts/check-no-zai-runtime-endpoints.mjs", // 本脚本自身的模式与注释
+  // fork：JSON / Android 扫描面扩展后的基线存量豁免（只防新增，见 REMOVALS.md 保留说明）。
+  "packages/desktop/resources/official-marketplace/manifest.json", // 插件市场 CDN（cdn-zcode.z.ai）保留项的离线清单
+  "scripts/architecture/upstream-snapshot.json", // 上游文件哈希快照（记录性数据，非代码）
+  "config/provider/zcode-builtin.test.json", // 基线既有 provider 合同测试 fixture（zcode.z.ai 计划网关 URL，仅测试解析）
+  "packages/android/app/build.gradle.kts", // 远控壳默认 URL（基线休眠目录存量）
+  "packages/android/app/src/main/AndroidManifest.xml", // deep link host（基线存量）
+  "packages/android/app/src/main/res/values/strings.xml", // 远控 URL placeholder（基线存量）
+  "packages/android/app/src/main/res/values-zh-rCN/strings.xml", // 同上（中文资源）
+  "packages/android/app/src/main/java/com/example/zcode_mobile/remote/RemoteControlUrlPolicy.kt", // URL policy 白名单（基线存量）
 ]);
 
 // REMOVALS.md 已剔除链路的哨兵符号：任何回潜都应直接失败。
@@ -99,6 +125,12 @@ for (const root of SCAN_ROOTS) {
   for await (const filePath of walk(rootDir)) {
     const relativePath = path.relative(repoRoot, filePath).split(path.sep).join("/");
     if (relativePath === "scripts/check-no-zai-runtime-endpoints.mjs") continue;
+    if (
+      path.extname(relativePath) === ".json" &&
+      JSON_BASENAME_EXCLUSIONS.has(path.basename(relativePath))
+    ) {
+      continue;
+    }
     let content;
     try {
       content = await readFile(filePath, "utf8");
@@ -114,6 +146,7 @@ for (const root of SCAN_ROOTS) {
       }
     };
     for (let lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
+      if (RECORD_ONLY_FILES.has(relativePath)) continue;
       if (ZCODE_ORIGIN_PATTERN.test(lines[lineIndex])) {
         if (TEST_FILE_RE.test(relativePath)) continue;
         if (!ZCODE_ORIGIN_ALLOWED_FILES.has(relativePath)) {

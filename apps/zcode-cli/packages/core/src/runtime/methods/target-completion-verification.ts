@@ -33,6 +33,10 @@ export interface TargetCompletionVerificationResult {
 }
 
 const TARGET_VERIFIER_START_PLAN_BUSY_RETRY_DELAYS_MS = [1_000, 2_000] as const;
+const START_PLAN_TARGET_VERIFIER_RETRY_PROVIDER_IDS = new Set([
+  "account:bigmodel-start-plan",
+  "account:zai-start-plan",
+]);
 
 export async function verifyActiveTargetCompletionForContinuation(
   this: AgentRuntimeInternal,
@@ -342,7 +346,7 @@ async function generateTargetCompletionVerificationText(
       if (
         input.abortSignal?.aborted ||
         retryDelayMs === undefined ||
-        !isStartPlanBusyStreamRecoveryFailure(error)
+        !isTargetVerifierStartPlanBusyFailure(error, input.model.providerId)
       ) {
         throw error;
       }
@@ -364,6 +368,13 @@ async function generateTargetCompletionVerificationText(
   }
 
   throw new Error("Goal completion verification retry loop exhausted unexpectedly.");
+}
+
+function isTargetVerifierStartPlanBusyFailure(error: unknown, providerId: string): boolean {
+  return (
+    START_PLAN_TARGET_VERIFIER_RETRY_PROVIDER_IDS.has(providerId) &&
+    isStartPlanBusyStreamRecoveryFailure(error)
+  );
 }
 
 async function getNextTargetCompletionVerificationIteration(

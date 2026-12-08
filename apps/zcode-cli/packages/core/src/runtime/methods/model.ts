@@ -29,12 +29,12 @@ import type { RunModelTextRequestOptions, RuntimeModelTextResult } from "../type
 import type { AgentRuntimeInternal } from "../internal.js";
 import { modelRequestTokenLimitLogContext } from "./model-token-limits.js";
 import { createModelStreamingEventQueue } from "./model-streaming-event-queue.js";
-// fork：model-runtime-headers 属 request-security 剔除域，保持 stub 不在此接线。
 import {
   createTextBlock,
   getOrCreateReasoningBlock,
   getOrCreateTextBlock,
 } from "./reasoning-stream.js";
+import { createRefreshRuntimeHeadersBeforeModelAttempt } from "./model-runtime-headers.js";
 import { isOutputTokenLimitFinishReason } from "./turn-output-token-continuation.js";
 import {
   recordRequestContextComposition,
@@ -139,6 +139,11 @@ export async function runModelTextRequest(
     },
     statusSink,
     traceContext: projectedOptions.traceContext,
+    refreshRuntimeHeadersBeforeAttempt: createRefreshRuntimeHeadersBeforeModelAttempt(this, {
+      abortSignal: projectedOptions.abortSignal,
+      model,
+      traceContext: projectedOptions.traceContext,
+    }),
     // SSE 已经输出后由 core recovery 重发新请求；这些请求在 adapter 看起来都是 attempt=1，
     // 必须把 recovery 次数带过去，才能把 idle timeout 从首请求窗口逐次递增。
     streamIdleTimeoutRetryNumber: projectedOptions.streamRecovery?.retryNumber,

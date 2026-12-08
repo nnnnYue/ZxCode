@@ -5,8 +5,8 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ProviderConfigMap, createAccountProviderConfigSnapshot } from "@zcode/provider";
 import {
-  ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV,
-  ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV,
+  ZXCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV,
+  ZXCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV,
 } from "@zcode/provider-node";
 import { zcodeProtocolMethods } from "@zcode/shared";
 import {
@@ -25,20 +25,21 @@ async function startRuntime() {
   const directory = await mkdtemp(join(tmpdir(), "account-delivery-"));
   cleanups.push(() => rm(directory, { recursive: true, force: true }));
   const started = await startProcessProviderRegistryRuntime({
-    [ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: fileURLToPath(
+    [ZXCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: fileURLToPath(
       new URL("../../../../../config/provider/zxcode-builtin.json", import.meta.url),
     ),
-    [ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: join(directory, "personal.json"),
+    [ZXCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: join(directory, "personal.json"),
   });
   cleanups.unshift(async () => started.dispose());
   return started;
 }
 
-describe("托管 Worker 账号交付", () => {
-  it("Account B 先到时接收 B、仍使用 A；配套配置到后才整体应用 B", async () => {
+describe("账号交付域剔除后的协议合同", () => {
+  it("provider/updateAccountConfig 无交付回执，也不落 Account Overlay", async () => {
     const started = await startRuntime();
     const registry = started.runtime.registryService;
     const previous = registry.getSnapshot();
+    const previousAccount = await started.accountSource.read();
     const next = createAccountProviderConfigSnapshot("builtin-B", ProviderConfigMap.empty(), {});
     const server = new ZCodeProtocolAgentServer({
       createZCodeApp() {
@@ -46,6 +47,12 @@ describe("托管 Worker 账号交付", () => {
       },
       syncAccountProviderConfig: started.syncAccountProviderConfig,
     });
+    // fork（REMOVALS §一/§八/§十六）：zhipu-account 账号域剔除后，宿主发送端
+    // （zcodeAgentService 的 provider/updateAccountConfig 交付）已删除，bootstrap 只保留
+    // 编译 stub（src/zcode-protocol/account-provider-config.ts「域已剔除；stub 满足导入合同」）。
+    // 协议应答不得再出现 receivedRevision 交付回执，交付也不得写入 Account Source、
+    // 不得改变 Registry 快照；上游 v4.2.0 回潜的旧交付断言（status: "received"）按
+    // 剔除规则改写为断言不存在。
     expect(
       await server.handleMessage({
         id: 1,
@@ -57,21 +64,9 @@ describe("托管 Worker 账号交付", () => {
           ),
         },
       }),
-    ).toMatchObject({
-      result: { receivedRevision: next.revision, providerCount: 0, status: "received" },
-    });
-    expect((await started.accountSource.read()).revision).toBe(next.revision);
+    ).toEqual({ id: 1, result: undefined });
+    expect(await started.accountSource.read()).toBe(previousAccount);
     expect(registry.getSnapshot()).toBe(previous);
-
-    const config = await started.runtime.configService.read();
-    vi.spyOn(started.runtime.configService, "read").mockResolvedValue({
-      ...config,
-      revision: "config-B",
-      zcodeBuiltinRevision: "builtin-B",
-    });
-    await registry.refresh("配套配置到达");
-    expect(registry.getSnapshot()?.account.revision).toBe(next.revision);
-    expect(registry.getSnapshot()?.config.zcodeBuiltinRevision).toBe("builtin-B");
   });
 
   it("刷新失败后同一份快照重交仍刷新，不能因 Source 已收过而跳过", async () => {

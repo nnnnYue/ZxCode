@@ -400,22 +400,23 @@ describe("desktop E2E environment-gated formal spec admission", () => {
     expect(resolveEnvironmentGatedFormalSpecExcludes({ env, targeted: true })).toEqual([]);
   });
 
-  it.each([
-    "configuration/conversation-session-r3-live-zapi.test.ts",
-    "configuration/conversation-session-r3-live-bigmodel-team.test.ts",
-    "installation/conversation-session-r3-install-environment.test.ts",
-  ])("requires explicit specialized setup for %s", (suffix) => {
-    const env = {
-      ZCODE_E2E_SSH_HOST: "ssh.example.test",
-      ZCODE_E2E_SSH_USERNAME: "dev",
-      ZCODE_E2E_SSH_PASSWORD: "test-password",
-      ZCODE_E2E_SSH_CONTAINER: "ordinary-ssh-target",
-    };
-    const formal = `./test/e2e/conversation-session/remote/${suffix}`;
-    expect(isFormalSpecAdmittedByEnvironment(formal, env)).toBe(false);
-    expect(resolveEnvironmentGatedFormalSpecExcludes({ env, targeted: false })).toContain(formal);
-    expect(resolveEnvironmentGatedFormalSpecExcludes({ env, targeted: true })).toEqual([]);
-  });
+  // fork：live-zapi / live-bigmodel-team 随登录域剔除已移出 QUEUED_SPECIAL_ENVIRONMENT_SPECS，
+  // 只保留仍需逐例专门环境的 install-environment 用例。
+  it.each(["installation/conversation-session-r3-install-environment.test.ts"])(
+    "requires explicit specialized setup for %s",
+    (suffix) => {
+      const env = {
+        ZCODE_E2E_SSH_HOST: "ssh.example.test",
+        ZCODE_E2E_SSH_USERNAME: "dev",
+        ZCODE_E2E_SSH_PASSWORD: "test-password",
+        ZCODE_E2E_SSH_CONTAINER: "ordinary-ssh-target",
+      };
+      const formal = `./test/e2e/conversation-session/remote/${suffix}`;
+      expect(isFormalSpecAdmittedByEnvironment(formal, env)).toBe(false);
+      expect(resolveEnvironmentGatedFormalSpecExcludes({ env, targeted: false })).toContain(formal);
+      expect(resolveEnvironmentGatedFormalSpecExcludes({ env, targeted: true })).toEqual([]);
+    },
+  );
 
   it("requires the harness container for queued remote targets", () => {
     // 远程队列按 case 准备干净目标；只有共享 SSH 凭据的 runner 不能运行这些用例。
@@ -465,8 +466,9 @@ describe("desktop E2E environment-gated formal spec admission", () => {
     expect(formal).toContain(
       "test/e2e/conversation-session/composer/conversation-session-first-send.test.ts",
     );
+    // fork：banner-reconnect 随 r3 导航域裁剪移除；改用仍在树的 P0 连接用例核对嵌套发现。
     expect(formal).toContain(
-      "test/e2e/conversation-session/remote/connection/conversation-session-ssh-remote-banner-reconnect.test.ts",
+      "test/e2e/conversation-session/remote/connection/conversation-session-ssh-remote-development-p0.test.ts",
     );
     expect(formal.some((spec) => spec.includes("/manual-review/"))).toBe(false);
     expect(

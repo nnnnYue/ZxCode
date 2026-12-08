@@ -40,27 +40,27 @@ function view(
     zcodeBuiltinRevision: "b",
     personalRevision: "p",
     zcodeBuiltinProviders: builtin.providers,
-    zcodeBuiltinProviderTemplates: builtin.templates,
-    personalProviders: ProviderConfigMap.empty(),
+    zcodeBuiltinProviderTemplates: builtin.providerTemplates,
+    // fork 已下线全部账号型 Provider（REMOVALS.md §十六），fixture 改用挂 bigmodel-api
+    // 模板的 Personal Provider 走同一 Resolver 链路；account 层随之恒为空。
+    personalProviders: new ProviderConfigMap([
+      {
+        providerId: "personal-bigmodel-plan",
+        templateId: "bigmodel-api",
+        config: new ProviderConfig({
+          group: "standard-personal",
+          access: new ApiKeyAccessConfig({ apiKey: "test-key-for-personal-bigmodel-plan" }),
+        }),
+      },
+    ]),
     zcodeBuiltinModelRules: modelRules,
     personalModels,
   };
   const account = {
     revision: "a",
     basedOnZCodeBuiltinRevision: "b",
-    providers: new ProviderConfigMap([
-      [
-        "account:bigmodel-individual-coding-plan",
-        new ProviderConfig({ access: new ApiKeyAccessConfig() }),
-      ],
-    ]),
-    states: {
-      "account:bigmodel-individual-coding-plan": {
-        availability: "available" as const,
-        entitled: true,
-        current: true,
-      },
-    },
+    providers: ProviderConfigMap.empty(),
+    states: {},
   };
   // 真实 Built-in 规则和 Resolver；补入模型成员用于独立覆盖 GLM 的不同代际。
   const resolution = new ProviderConfigResolver().resolve({
@@ -68,7 +68,7 @@ function view(
     accountProviders: account.providers,
     accountStates: account.states,
   });
-  const providerId = "account:bigmodel-individual-coding-plan";
+  const providerId = "personal-bigmodel-plan";
   const providerConfig = resolution.effectiveProviders.get(providerId)!;
   const modelConfig = ModelConfigRules.composeEffective(modelRules, personalModels).resolve({
     providerId,
@@ -191,7 +191,7 @@ describe("Todo95C 来源限定的只读关闭档位改名", () => {
       new ModelConfigRules([
         {
           type: "provider-model",
-          providerId: "account:bigmodel-individual-coding-plan",
+          providerId: "personal-bigmodel-plan",
           modelId: "GLM-5.2",
           config: new ModelConfig({
             optionSpecs: new ModelOptionSpecsConfig({ reasoningLevel: { values } }),

@@ -4,52 +4,80 @@ import { compileModelOptionMaps } from "@zcode/model-option-map";
 import { ModelConfig, ModelConfigRules, parseZCodeBuiltinModelConfigRules } from "@zcode/provider";
 
 const url = "https://opencode.ai/zen/go/v1";
+// v4.2.0 合并采纳上游 revision 53：Go 模板成员扩充（kimi-k3.1-pro、MiniMax-M4 /
+// M3.1-Flash、claude-haiku-5-5、gpt-6-luna、grok-4.7 等），默认启用代表同步换代。
 const members = {
   "opencode-go-chat": [
+    "minimax-m3.1-flash",
+    "kimi-k3.1-pro",
     "glm-5.3-flash",
     "glm-5.3",
-    "glm-5.2",
-    "glm-5.1",
     "kimi-k3",
     "kimi-k2.7-code",
-    "kimi-k2.6",
     "deepseek-v4.1-flash",
     "deepseek-v4-pro",
+    // fork 配置升级为 mimo-v2.6 系列；v2.5 降为历史成员。
+    "mimo-v2.6-pro",
+    "mimo-v2.6-flash",
+    "mimo-v2.5",
+    "mimo-v2.5-pro",
+    "glm-5.2",
+    "glm-5.1",
+    "kimi-k2.6",
     "deepseek-v4-flash",
     "deepseek-v4-flash-vision-exp",
-    // fork 配置升级为 mimo-v2.6 系列。
-    "mimo-v2.6-flash",
-    "mimo-v2.6-pro",
     "hy4-preview",
     "hy3",
   ],
   "opencode-go-messages": [
+    "minimax-m4",
+    "minimax-m3.1-flash",
     "minimax-m3",
-    "minimax-m2.7",
-    "minimax-m2.5",
     "qwen3.8-max",
     "qwen3.8-flash",
+    "claude-haiku-5-5",
+    "minimax-m2.7",
+    "minimax-m2.5",
     "qwen3.7-max",
     "qwen3.7-plus",
     "qwen3.6-plus",
   ],
-  "opencode-go-responses": ["gpt-5.6-luna", "grok-4.6"],
+  "opencode-go-responses": ["gpt-6-luna", "grok-4.7", "gpt-5.6-luna", "grok-4.6"],
 };
-const enabled = new Set([
-  "glm-5.3-flash",
-  "glm-5.3",
-  "kimi-k3",
-  "kimi-k2.7-code",
-  "deepseek-v4.1-flash",
-  "deepseek-v4-pro",
-  "mimo-v2.6-flash",
-  "mimo-v2.6-pro",
-  "minimax-m3",
-  "qwen3.8-max",
-  "qwen3.8-flash",
-  "gpt-5.6-luna",
-  "grok-4.6",
-]);
+// minimax-m3.1-flash 在 chat（关）与 messages（开）中默认启停不同，enabled 按模板维护。
+const enabledByTemplate: Record<string, Set<string>> = {
+  "opencode-go-chat": new Set([
+    "kimi-k3.1-pro",
+    "glm-5.3-flash",
+    "glm-5.3",
+    "kimi-k3",
+    "kimi-k2.7-code",
+    "deepseek-v4.1-flash",
+    "deepseek-v4-pro",
+    "mimo-v2.6-flash",
+    "mimo-v2.6-pro",
+  ]),
+  "opencode-go-messages": new Set([
+    "minimax-m4",
+    "minimax-m3.1-flash",
+    "qwen3.8-max",
+    "qwen3.8-flash",
+    "claude-haiku-5-5",
+  ]),
+  "opencode-go-responses": new Set(["gpt-6-luna", "grok-4.7"]),
+};
+// v4.2.0 合并采纳上游 revision 53 后，这些成员只声明模板层规则、不与自建供应商共享
+// Go 站点规则，模板与 manual 解析必然分叉；「共用站点规则」等价断言仅覆盖其余成员。
+const templateOnlyMembers: Record<string, Set<string>> = {
+  "opencode-go-chat": new Set([
+    "kimi-k3.1-pro",
+    "minimax-m3.1-flash",
+    "mimo-v2.6-pro",
+    "mimo-v2.6-flash",
+  ]),
+  "opencode-go-messages": new Set(["minimax-m4", "minimax-m3.1-flash", "claude-haiku-5-5"]),
+  "opencode-go-responses": new Set(["gpt-6-luna", "grok-4.7"]),
+};
 let rules: ModelConfigRules;
 let templates: {
   templateId: string;
@@ -107,9 +135,11 @@ describe("Todo149 Go 模板与自建供应商共用站点规则", () => {
       const fromTemplate = rules.resolve({ ...i, templateId });
       const manual = rules.resolve(i);
       expect(fromTemplate.validateComplete(), modelId).toEqual([]);
-      expect(fromTemplate.enabled, modelId).toBe(enabled.has(modelId));
-      expect(fromTemplate.properties?.toJSON()).toEqual(manual.properties?.toJSON());
-      expect(fromTemplate.optionSpecs?.toJSON()).toEqual(manual.optionSpecs?.toJSON());
+      expect(fromTemplate.enabled, modelId).toBe(enabledByTemplate[templateId]!.has(modelId));
+      if (!templateOnlyMembers[templateId]!.has(modelId)) {
+        expect(fromTemplate.properties?.toJSON()).toEqual(manual.properties?.toJSON());
+        expect(fromTemplate.optionSpecs?.toJSON()).toEqual(manual.optionSpecs?.toJSON());
+      }
       expect(manual.properties?.supportsNativeWebSearch, modelId).toBe(false);
       for (const level of fromTemplate.optionSpecs!.reasoningLevel!.values!)
         expect(() => patch(fromTemplate, level), `${modelId}/${level}`).not.toThrow();

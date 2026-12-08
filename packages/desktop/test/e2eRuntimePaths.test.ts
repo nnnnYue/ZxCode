@@ -41,6 +41,10 @@ const REMOTE_TMP_ASSERTION_SOURCES = new Set([
   // 本机 Unix socket 需要短绝对路径（sun_path 约 104 字符上限），放进隔离 HOME 会超长；
   // 文件只是监听地址，不承载 E2E runtime 状态，用例结束即删除。
   "conversation-session/remote/installation/conversation-session-r3-docker-daemon-unavailable.test.ts",
+  // 4.2.0 同步（REMOVALS.md §十六）：扩展桥设置用例 stub 的 GetChromeExtensionBridgeStatus
+  // 返回值里的 /tmp/zcode-e2e/browser-extension 只是 ipcMain mock 的罐头字符串，
+  // 不落本地 E2E runtime 状态，也非被测断言对象。
+  "browser/settings/manual-review/pending/browser-default-browser-setting.test.ts",
 ]);
 // 只匹配作为绝对路径起点的系统 /tmp：前面不能紧跟路径字符，后面不能继续是单词字符。
 // 缺陷原因：此前用 includes("/tmp") 子串匹配，把远端 Source 的私有 staging 目录
@@ -72,17 +76,19 @@ describe("Desktop E2E runtime paths", () => {
   });
 
   it("uses the existing E2E HOME precedence", () => {
+    // 4.2.0 同步品牌回写：ZCODE_DATA_BASE_DIR 是上游拼写，fork 读写的是 ZXCODE_DATA_BASE_DIR
+    // （shared/env.ts、adapters/auth 同侧），测试 env 必须用 fork 键名才能命中同一优先级链。
     expect(
       resolveE2EHomeDir({
         cwd: resolve("root", "desktop"),
-        env: { ZCODE_DATA_BASE_DIR: resolve("root", "data-base") },
+        env: { ZXCODE_DATA_BASE_DIR: resolve("root", "data-base") },
       }),
     ).toBe(resolve("root", "data-base"));
     expect(
       resolveE2EHomeDir({
         cwd: resolve("root", "desktop"),
         env: {
-          ZCODE_DATA_BASE_DIR: resolve("root", "data-base"),
+          ZXCODE_DATA_BASE_DIR: resolve("root", "data-base"),
           ZCODE_E2E_HOME_DIR: resolve("root", "explicit-home"),
         },
       }),

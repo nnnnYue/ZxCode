@@ -238,7 +238,9 @@ function snapshotFromRelease(
   sourceKey: string,
 ): ProviderConfigLayerSnapshot {
   return Object.freeze({
-    revision: `zcode-builtin:${release.revision}:${sourceKey}`,
+    // revision 前缀是系统可见身份，按 fork 品牌规则回写 zxcode 拼写（REMOVALS.md §十六）。
+    // 23aa0480 恢复上游刷新三文件时把 b8ea19cf 的改名一并带回了上游拼写，此处修正。
+    revision: `zxcode-builtin:${release.revision}:${sourceKey}`,
     providers: release.config.providers,
     providerTemplates: release.config.providerTemplates,
     models: release.config.modelConfigRules,

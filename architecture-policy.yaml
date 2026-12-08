@@ -2356,3 +2356,11 @@ exceptions:
     rule: unmanaged-new-file
     paths: [packages/desktop/src/main/desktopWindowTransform.ts]
     reason: v4.2.0 已合入的 Linux 窗口缩放/拖动状态跟踪器（commit 3f367f4680），位于既有的 desktopWindowChrome.ts 同目录并仅由其调用以在非拖动期间移除外壳 clip-path；原提交漏登架构例外，不新增模块边界，接管整个 desktop 主进程目录不在本次开源同步范围内。
+  - id: window-host-attachment-rpc-policy-unmanaged-new-file
+    rule: unmanaged-new-file
+    paths: [packages/desktop/src/host/windowHostAttachmentRpcPolicy.ts]
+    reason: v4.2.0 同步的 desktop 修复轮把已准入 windowHostAttachmentRegistry 的 RPC 频道白名单拆出为同目录纯策略表（fork 剔除域频道项随 ServiceCollection 裁剪同步移除，见 REMOVALS.md §十六）；只被该 registry 消费，不新增 owner、协议或模块边界，接管整个 desktop host 目录不在本次开源同步范围内。
+  - id: official-mcp-auth-port-unmanaged-new-file
+    rule: unmanaged-new-file
+    paths: [apps/zcode-cli/packages/bootstrap/src/zcode-protocol/official-mcp-auth-port.ts]
+    reason: v4.2.0 收尾缝合轮重建的官方 MCP 身份头端口桥接（上游同名模块，本仓库 v4.0 起缺失导致入口文件无法编译，见 REMOVALS.md §十六）：把已保留的 shared 协议方法、contracts 端口接口与 server 反向请求能力接成 OfficialMcpAuthHeadersPort，host 未登录时结构化降级；无新增 owner、协议或模块边界，接管整个 bootstrap 未受管模块不在本次范围内。

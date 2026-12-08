@@ -4684,6 +4684,9 @@ function resolveMochaTimeout(specs: string[]): number {
                 "conversation-session-remote-workspace-folder-unresponsive-ssh.test.ts",
               ) ||
               spec.endsWith("conversation-session-ssh-unsupported-target-errors.test.ts") ||
+              // Bug 原因：拆出的 openssh spec 未登记，单文件运行时外层退回 120 秒，
+              // before 的浏览器准备和两个真实 SSH 场景都可能被截断。与用例内 15 分钟预算一致。
+              spec.endsWith("conversation-session-ssh-unsupported-target-errors-openssh.test.ts") ||
               spec.endsWith("conversation-session-remote-shared-root-peer-host-ssh.test.ts") ||
               spec.endsWith("conversation-session-remote-server-root-replaced-ssh.test.ts") ||
               spec.endsWith("conversation-session-web-remote-terminal.test.ts") ||

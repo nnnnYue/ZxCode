@@ -1,5 +1,33 @@
 /** Spanish translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const esES: Record<string, string> = {
+  "archives.reason.identity-mismatch": "No se pudo verificar que la sesión pertenezca a este dispositivo y proyecto. Su historial no se eliminó.",
+  "bots.storageRecovery.action": "Copia de seguridad y restauración",
+  "bots.storageRecovery.backupDescription": "Los archivos dañados se copian primero en su directorio original. Si la copia falla, no se realiza la recuperación. Las credenciales y el historial de tareas se conservan.",
+  "bots.storageRecovery.configImpact": "El archivo de configuración está dañado. Tras la recuperación, tendrás que añadir de nuevo los bots existentes.",
+  "bots.storageRecovery.confirm": "Confirmar recuperación",
+  "bots.storageRecovery.confirmTitle": "¿Hacer copia de seguridad y restaurar los datos del bot?",
+  "bots.storageRecovery.description": "{files} está dañado. Haz una copia de seguridad y reconstrúyelo para seguir añadiendo bots.",
+  "bots.storageRecovery.failed": "La recuperación no se completó. Comprueba los permisos del directorio y el espacio libre en disco, e inténtalo de nuevo. Si los datos han cambiado, revisa la recuperación otra vez.",
+  "bots.storageRecovery.stateImpact": "El archivo de estado está dañado. La configuración de los bots se conserva, pero las asociaciones de sesión actuales, las autorizaciones de grupo y los cursores de mensajes se restablecen. Deberás iniciar nuevas sesiones o autorizar los grupos de nuevo.",
+  "bots.storageRecovery.success": "Copia de seguridad y restauración completadas. Ya puedes añadir bots de nuevo. Las copias están en el directorio original del archivo.",
+  "bots.storageRecovery.title": "Los datos del bot necesitan recuperación",
+  "git.managedWorktree.creation.initialize": "Crear un commit vacío y continuar",
+  "git.managedWorktree.error.unborn-head": "Este repositorio aún no tiene commits. Crea un commit inicial vacío para continuar; los archivos en staging no se confirmarán.",
+  "newTab.filesPlaceholder": "Buscar archivos",
+  "newTab.loading": "Buscando archivos…",
+  "newTab.noRecent": "No hay sitios web abiertos recientemente",
+  "newTab.noResults": "Sin resultados",
+  "newTab.open": "Abrir",
+  "newTab.openWebsite": "Abrir sitio web",
+  "newTab.recent": "Abiertos recientemente",
+  "newTab.remove": "Quitar de recientes",
+  "newTab.results": "Resultados de la búsqueda",
+  "newTab.retry": "Reintentar",
+  "newTab.searchError": "No se pudieron buscar los archivos",
+  "newTab.searchPlaceholder": "Buscar archivos o introducir una URL",
+  "newTab.showLess": "Mostrar menos",
+  "newTab.showMore": "Mostrar más",
+  "newTab.unavailable": "No disponible en este entorno",
   "preinstalledTools.purpose.python":
     "Ejecuta los scripts de los plugins de documentos y proporciona bibliotecas para hojas de cálculo, Word y PDF",
   "preinstalledTools.purpose.qpdf": "Divide, combina, cifra y repara archivos PDF",
@@ -17,7 +45,7 @@ const esES: Record<string, string> = {
   "preinstalledTools.deleteNotice.python":
     "También se eliminarán los paquetes de Python añadidos por el agente.",
   "preinstalledTools.deleteAutoNotice":
-    "Con la preinstalación automática activada, ZCode volverá a descargarla la próxima vez que se inicie.",
+    "Con la preinstalación automática activada, ZxCode volverá a descargarla la próxima vez que se inicie.",
   "preinstalledTools.deleteCancel": "Cancelar",
   "preinstalledTools.deletionBlocked":
     "El agente está usando {name}. Inténtalo de nuevo más tarde.",
@@ -31,7 +59,7 @@ const esES: Record<string, string> = {
   "preinstalledTools.agentEnabledDescription":
     "Desactívalo para que el agente use la instalación de {name} que ya existe en este equipo.",
   "preinstalledTools.autoInstallDescription":
-    "Prepara las herramientas en segundo plano al iniciar ZCode. Si lo desactivas, no habrá más descargas automáticas. Las herramientas instaladas seguirán disponibles.",
+    "Prepara las herramientas en segundo plano al iniciar ZxCode. Si lo desactivas, no habrá más descargas automáticas. Las herramientas instaladas seguirán disponibles.",
   "preinstalledTools.remoteNotice":
     "Hay un espacio de trabajo remoto abierto. Este cuadro de diálogo gestiona este equipo y no instala herramientas en el dispositivo remoto.",
   "preinstalledTools.download": "Descargar",
@@ -45,7 +73,7 @@ const esES: Record<string, string> = {
     "Para convertir documentos a PDF, convertir presentaciones y recalcular fórmulas de hojas de cálculo",
   "preinstalledTools.loading": "Cargando…",
   "preinstalledTools.loadFailed":
-    "No se pudieron iniciar las herramientas preinstaladas. Reinicia ZCode e inténtalo de nuevo. Si el problema continúa, infórmalo desde Ayuda → Exportar registros.",
+    "No se pudieron iniciar las herramientas preinstaladas. Reinicia ZxCode e inténtalo de nuevo. Si el problema continúa, infórmalo desde Ayuda → Exportar registros.",
   "preinstalledTools.unavailable": "Esta versión aún no ofrece esta herramienta.",
   "preinstalledTools.readyInfo": "Versión {version} · {size} GB ocupados",
   "preinstalledTools.downloadInfo": "Descargando {loaded} / {total} MB",
@@ -73,6 +101,7 @@ const esES: Record<string, string> = {
   "chat.capsule.todo.pending": "Pendiente",
   "chat.capsule.files.one": "{count} archivo modificado",
   "chat.capsule.files": "{count} archivos modificados",
+  "chat.attachments.inlineTextTruncated": "[Contenido demasiado largo, truncado]",
   "chat.capsule.activity.completed": "Completado",
   "chat.capsule.activity.stopped": "Detenido",
   "chat.capsule.activity.failed": "Error",
@@ -243,8 +272,8 @@ const esES: Record<string, string> = {
     "Los proyectos de este equipo se pueden restaurar más tarde desde Proyectos quitados en esta página.",
   "projectManagement.confirm.restoreRemote":
     "Para recuperar un proyecto remoto más tarde, vuelve a añadirlo desde su dispositivo.",
-  "projectManagement.confirm.data.option": "Eliminar también sus datos de ZCode",
-  "projectManagement.confirm.data.optionOne": "Eliminar también sus datos de ZCode",
+  "projectManagement.confirm.data.option": "Eliminar también sus datos de ZxCode",
+  "projectManagement.confirm.data.optionOne": "Eliminar también sus datos de ZxCode",
   "projectManagement.confirm.data.note":
     "Sesiones, archivos de sesión, puntos de control y memoria de los {count} proyectos de este equipo.",
   "projectManagement.confirm.data.noteOne":
@@ -333,8 +362,8 @@ const esES: Record<string, string> = {
   "project.hasUnread": "El proyecto tiene tareas no leídas",
   "project.projectOrder": "Orden de proyectos",
   "project.taskOrder": "Orden de tareas",
-  "project.browseHint": "ZCode puede leer y editar estas carpetas",
-  "project.connectAndBrowseHint": "Estado del dispositivo: {status}. ZCode se conectará primero.",
+  "project.browseHint": "ZxCode puede leer y editar estas carpetas",
+  "project.connectAndBrowseHint": "Estado del dispositivo: {status}. ZxCode se conectará primero.",
   "project.selectHost": "Elige una conexión remota",
   "project.back": "Atrás",
   "project.next": "Siguiente",
@@ -347,7 +376,7 @@ const esES: Record<string, string> = {
   "project.trustFolderTitle": "¿Confiar en esta carpeta?",
   "project.trustFoldersTitle": "¿Confiar en estas carpetas?",
   "project.trustFoldersDescription":
-    "ZCode puede leer y editar archivos en estas carpetas y ejecutar comandos dentro de tu configuración de permisos actual. Continúa solo si confías en todas las carpetas de la lista.",
+    "ZxCode puede leer y editar archivos en estas carpetas y ejecutar comandos dentro de tu configuración de permisos actual. Continúa solo si confías en todas las carpetas de la lista.",
   "project.trustFoldersAndCreate": "Confiar en las carpetas y crear",
   "project.trustFoldersAndRestore": "Confiar en las carpetas y restaurar",
   "project.existingOnDeviceHint": "¿Ya tienes proyectos en este dispositivo?",
@@ -367,6 +396,9 @@ const esES: Record<string, string> = {
   "project.projects": "Proyectos",
   "project.timeline": "Cronología",
   "project.view": "Filtrar vista",
+  "settings.dataBaseDirMigrationCorrupt": "La base de datos no superó la comprobación de integridad. La ruta y los archivos originales no se modificaron.",
+  "settings.dataBaseDirMigrationSymlink": "El directorio de datos de origen contiene un enlace simbólico. La ruta no se modificó. Sustituye los enlaces que quieras migrar por archivos o carpetas reales e inténtalo de nuevo.",
+  "settings.dataBaseDirMigrationUnverified": "No se pudo verificar la migración. La ruta no se modificó. Conserva los archivos originales, revísalos e inténtalo de nuevo, o elige otra carpeta.",
   "taskGroup.newGroup": "Nuevo grupo",
   "taskGroup.emptyDropZoneAction": "Crea una tarea o arrastra una aquí.",
   "taskGroup.renameAction": "Cambiar nombre",
@@ -430,7 +462,7 @@ const esES: Record<string, string> = {
   "git.managedWorktree.error.bucket-exhausted": "No se pudo asignar una carpeta para el worktree",
   "git.managedWorktree.error.worktree-dirty": "El worktree tiene cambios sin confirmar",
   "git.managedWorktree.error.worktree-in-use": "Una tarea está usando este worktree",
-  "git.managedWorktree.error.not-managed": "Esta carpeta no es un worktree gestionado por ZCode",
+  "git.managedWorktree.error.not-managed": "Esta carpeta no es un worktree gestionado por ZxCode",
   "git.managedWorktree.error.source-offline":
     "El dispositivo que aloja este proyecto no está conectado. Conéctalo e inténtalo de nuevo.",
   "git.managedWorktree.error.git-failed": "Falló la operación de Git",
@@ -473,7 +505,7 @@ const esES: Record<string, string> = {
     "No se pudo confirmar si la tarea se inició. No se eliminó nada. Inténtalo más tarde.",
   "git.managedWorktree.error.removing": "Este worktree se está eliminando. Inténtalo más tarde.",
   "git.managedWorktree.manage.unsupportedDevice":
-    "La versión de ZCode de este dispositivo no puede gestionar worktrees. Actualiza primero el servicio remoto.",
+    "La versión de ZxCode de este dispositivo no puede gestionar worktrees. Actualiza primero el servicio remoto.",
   "git.managedWorktree.manage.summary.one": "{count} worktree · unos {size}",
   "git.managedWorktree.manage.summaryCount.one": "{count} worktree",
   "git.managedWorktree.manage.nav": "Worktrees",
@@ -515,7 +547,7 @@ const esES: Record<string, string> = {
   "git.managedWorktree.manage.confirm.tasks":
     "Las tareas que lo usan se conservan, pero pasarán a ser de solo lectura.",
   "git.managedWorktree.manage.confirm.discardChanges":
-    "Los cambios sin confirmar y los archivos sin seguimiento se eliminarán permanentemente. ZCode no podrá recuperarlos.",
+    "Los cambios sin confirmar y los archivos sin seguimiento se eliminarán permanentemente. ZxCode no podrá recuperarlos.",
   "git.managedWorktree.manage.confirm.sourceMissing":
     "El repositorio de origen ya no existe, así que no se pueden comprobar los cambios sin confirmar. Esta acción no se puede deshacer.",
   "git.managedWorktree.manage.confirm.removalLeftover":
@@ -598,8 +630,6 @@ const esES: Record<string, string> = {
   "remote.action.update-desktop": "Actualizar app de escritorio",
   "remote.action.downgrade-server": "Cambiar el remoto a {version}",
   "remote.downgradeConfirmTitle": "¿Cambiar el remoto a {version}?",
-  "remote.downgradeConfirmDescription":
-    "El servicio remoto de ZCode cambiará de {current} a {version}, la misma versión que esta app de escritorio. Los dispositivos que aún usen la app de escritorio más reciente deberán volver a actualizar el remoto al conectarse. Es posible que la versión anterior no muestre por completo el contenido escrito por la versión más reciente.",
   "remote.downgradeConfirm": "Cambiar",
   "remote.downgradedHint":
     "Una app de escritorio anterior cambió este remoto de {from} a la versión actual. El remoto solo se actualizará cuando lo confirmes.",
@@ -628,8 +658,6 @@ const esES: Record<string, string> = {
     "La identidad del dispositivo no coincide con el registro guardado. Verifícala con tu administrador antes de actualizar tus hosts conocidos.",
   "remote.error.sourceServerReleaseDnsFailed":
     "No se puede resolver la dirección de descarga del servicio remoto",
-  "remote.error.sourceServerReleaseDnsFailed.reason":
-    "Comprueba la red de este dispositivo o la configuración del proxy de ZCode.",
   "remote.error.downloadFailed.reason":
     "No se pudo descargar el paquete de instalación. Comprueba tu conexión y vuelve a intentarlo.",
   "remote.error.uploadFailed.reason":
@@ -763,7 +791,7 @@ const esES: Record<string, string> = {
   "remote.phase.channel.docker": "Conectando al contenedor",
   "occupationOnboarding.stepMode": "Modo de interfaz",
   "occupationOnboarding.modeTitle": "Elige tu modo de interfaz",
-  "occupationOnboarding.modeDescription": "¿Cómo quieres que ZCode muestre su trabajo?",
+  "occupationOnboarding.modeDescription": "¿Cómo quieres que ZxCode muestre su trabajo?",
   "occupationOnboarding.coding": "Modo programación",
   "occupationOnboarding.codingDescription":
     "Quiero ver el código, la salida de los comandos y los detalles de los cambios durante todo el proceso de desarrollo.",
@@ -818,14 +846,12 @@ const esES: Record<string, string> = {
   "occupationOnboarding.migrationDescription":
     "Migra el historial de conversaciones desde Claude Code",
   "occupationOnboarding.memory": "Activar la memoria del espacio de trabajo",
-  "occupationOnboarding.memoryDescription":
-    "Permite que ZCode recuerde tus preferencias y el contexto de tu trabajo.",
   "occupationOnboarding.suggestions": "Activar sugerencias proactivas de tareas",
   "occupationOnboarding.suggestionsDescription":
     "Muestra sugerencias en las conversaciones nuevas. Haz clic para rellenar el cuadro de mensaje.",
   "occupationOnboarding.close": "Salir de la introducción",
   "plugin.discovery.confirmTitle": "Plugin oficial recomendado",
-  "plugin.discovery.official": "Marketplace oficial de ZCode",
+  "plugin.discovery.official": "Marketplace oficial de ZxCode",
   "plugin.discovery.workspaceEnable": "Activa este plugin en el espacio de trabajo actual.",
   "plugin.discovery.userInstall":
     "Los plugins instalados se guardan para este usuario. Es posible que aún se requiera configuración o autorización.",
@@ -833,22 +859,21 @@ const esES: Record<string, string> = {
   "plugin.discovery.skip": "Omitir",
   "plugin.discovery.install": "Instalar",
   "plugin.discovery.enable": "Activar",
-  "startup.global.silent": "Iniciando ZCode",
+  "startup.global.silent": "Iniciando ZxCode",
   "startup.global.upgrading": "Actualizando los datos locales",
   "startup.global.initializing": "Inicializando los datos locales",
   "startup.global.waiting": "Esperando a que se prepare la base de datos",
   "startup.global.saving": "Guardando las actualizaciones",
   "startup.global.finishing": "Finalizando el inicio",
   "startup.global.servicesFailed":
-    "Los datos locales están listos, pero no se pudieron iniciar los servicios de la aplicación. Copia la información de diagnóstico, luego cierra y vuelve a abrir ZCode.",
+    "Los datos locales están listos, pero no se pudieron iniciar los servicios de la aplicación. Copia la información de diagnóstico, luego cierra y vuelve a abrir ZxCode.",
   "startup.global.starting": "Preparando los datos locales",
   "startup.global.preparing_host_storage": "Preparando el índice de tareas",
   "startup.global.preparing_session_storage": "Preparando el historial de chat",
-  "startup.global.starting_services": "Iniciando ZCode",
   "startup.global.ready": "Los datos locales están listos",
   "startup.global.failed": "Error en la preparación del inicio",
   "startup.global.help":
-    "ZCode se abrirá cuando termine la preparación. Si el historial es extenso, puede tardar más. Mantén la aplicación abierta.",
+    "ZxCode se abrirá cuando termine la preparación. Si el historial es extenso, puede tardar más. Mantén la aplicación abierta.",
   "startup.global.diagnostic": "ID de diagnóstico",
   "startup.global.copy": "Copiar diagnóstico",
   "startup.global.exportLogs": "Exportar registros",
@@ -873,15 +898,15 @@ const esES: Record<string, string> = {
   "startup.global.error.open_failed":
     "No se pudo abrir la base de datos. Comprueba que el directorio de datos exista y sea accesible, y vuelve a intentarlo.",
   "startup.global.error.lock_timeout":
-    "Se agotó el tiempo de espera del bloqueo de escritura de la base de datos. Es posible que otro proceso de ZCode o de la CLI esté actualizando los datos. Vuelve a intentarlo cuando termine.",
+    "Se agotó el tiempo de espera del bloqueo de escritura de la base de datos. Es posible que otro proceso de ZxCode o de la CLI esté actualizando los datos. Vuelve a intentarlo cuando termine.",
   "startup.global.error.sql_failed":
     "La preparación no finalizó. Copia los diagnósticos y revisa los registros. Resuelve el problema y vuelve a intentarlo manualmente. La aplicación no lo reintentará automáticamente.",
   "startup.global.error.startup_status_timeout":
-    "No se recibió el estado de inicio. Sal y vuelve a abrir ZCode. Si vuelve a fallar, proporciona los diagnósticos a soporte.",
+    "No se recibió el estado de inicio. Sal y vuelve a abrir ZxCode. Si vuelve a fallar, proporciona los diagnósticos a soporte.",
   "startup.global.error.transport_closed":
-    "El proceso de preparación se cerró o se desconectó. Sal y vuelve a abrir ZCode para comprobar de nuevo los registros de migración.",
+    "El proceso de preparación se cerró o se desconectó. Sal y vuelve a abrir ZxCode para comprobar de nuevo los registros de migración.",
   "startup.global.error.unsupported_runtime":
-    "El agente configurado no admite la preparación del almacenamiento. Restaura el agente incluido y vuelve a abrir ZCode.",
+    "El agente configurado no admite la preparación del almacenamiento. Restaura el agente incluido y vuelve a abrir ZxCode.",
   "startup.database.checking": "Comprobando el historial",
   "startup.database.waiting_for_lock": "Esperando a que otra ventana prepare los datos",
   "startup.database.migrating": "Actualizando el historial",
@@ -916,7 +941,6 @@ const esES: Record<string, string> = {
   "chat.selections.file": "{name} · Selección",
   "chat.selections.mixedCount": "{count} selecciones",
   "chat.previewCards.openExternalFailed": "No se pudo abrir este archivo en el navegador",
-  "settings.modelProvider.connectionMode.switchToStartPlan": "Cambiar a Start Plan",
   "chat.composer.contextSearchHint": "Escribe para buscar plugins, archivos y chats",
   "chat.composer.contextShortcut": "Añadir contexto",
   "chat.composer.capabilityShortcut": "Elegir capacidades",
@@ -927,7 +951,7 @@ const esES: Record<string, string> = {
   "chat.permission.feedback.ariaLabel": "Comentario opcional para el modelo al denegar",
   "chat.permission.feedback.placeholder": "Dile al modelo qué hacer en su lugar...",
   "settings.computerUse.disabledToast":
-    "Computer Use está desactivado. Las conversaciones existentes requieren reiniciar ZCode para aplicar el cambio.",
+    "Computer Use está desactivado. Las conversaciones existentes requieren reiniciar ZxCode para aplicar el cambio.",
   "settings.modelProvider.connectionUnavailableNotice": "El plan actual no está disponible.",
   "settings.modelProvider.switchConnection": "Cambiar a «{connection}»",
   "settings.modelProvider.connectionSuggestionStale":
@@ -977,7 +1001,6 @@ const esES: Record<string, string> = {
     "Envía las correcciones como una nueva solicitud. Se conservan los registros originales.",
   "bots.group.syncing": "Las respuestas se sincronizan con el grupo de Feishu/Lark",
   "bots.group.paused": "Sincronización del grupo en pausa",
-  "bots.group.sharedWorkspace": "Los miembros comparten los archivos del espacio de trabajo.",
   "bots.group.deliveryUnknown": "Entrega en Feishu sin confirmar",
   "bots.group.deliveryFailed": "Error en la entrega en Feishu",
   "bots.group.confirmReceived": "Comprobado: recibido",
@@ -1001,7 +1024,7 @@ const esES: Record<string, string> = {
   "common.saveChanges": "Guardar cambios",
   "common.saving": "Guardando...",
   "common.delete": "Eliminar",
-  "conversation.row.unreadable": "Este mensaje requiere una versión más reciente de ZCode",
+  "conversation.row.unreadable": "Este mensaje requiere una versión más reciente de ZxCode",
   "settings.resourceGroup.item.one": "{count} elemento",
   "settings.resourceGroup.item.other": "{count} elementos",
   "pluginCreator.add": "Añadir",
@@ -1223,7 +1246,7 @@ const esES: Record<string, string> = {
     "Falló la operación o la actualización de la lista. Actualiza la lista para ver qué tareas quedan.",
   "taskList.noArchivedTasks": "No hay tareas archivadas",
   "bots.title": "Bots",
-  "bots.description": "Conecta chats externos y webhooks a los bots de ZCode.",
+  "bots.description": "Conecta chats externos y webhooks a los bots de ZxCode.",
   "bots.listTitle": "Bots",
   "bots.addBot": "Nuevo bot",
   "bots.addBinding": "Añadir vinculación",
@@ -1278,10 +1301,6 @@ const esES: Record<string, string> = {
     "Vuelve aquí cuando Telegram confirme que la vinculación se ha completado.",
   "bots.setup.guide.weixin.create.1":
     "Inicia el inicio de sesión de Weixin con QR, escanea el código QR con Weixin y confirma en tu teléfono.",
-  "bots.setup.guide.weixin.create.2":
-    "ZCode guarda automáticamente el bot_token devuelto por iLink; después de escanear, envía cualquier mensaje al bot en Weixin para activar el chat.",
-  "bots.setup.guide.weixin.create.3":
-    "ZCode usa un cliente iLink integrado: `/ilink/bot/getupdates` para el long polling y `/ilink/bot/sendmessage` para las respuestas.",
   "bots.setup.guide.weixin.bind.1": "Abre el chat directo de Weixin que quieres vincular.",
   "bots.setup.guide.weixin.bind.2": "Envía {command}.",
   "bots.setup.guide.weixin.bind.3":
@@ -1297,14 +1316,10 @@ const esES: Record<string, string> = {
   "bots.setup.guide.feishu.bind.2": "Envía {command} en ese chat directo.",
   "bots.setup.guide.feishu.bind.3":
     "Vuelve aquí cuando la vinculación se complete para terminar de configurar el espacio de trabajo y la CLI predeterminados.",
-  "bots.setup.guide.webhook.create.1":
-    "El modo webhook no requiere un bot nativo en el producto de terceros; tu integración solo necesita enviar mensajes mediante POST a ZCode.",
   "bots.setup.guide.webhook.create.2":
     "Define primero un secreto compartido; añade también una URL de webhook saliente si quieres recibir respuestas asíncronas.",
   "bots.setup.guide.webhook.create.3":
     "Mantén un userId estable para cada usuario externo, de modo que la vinculación y el contexto futuro correspondan a la misma persona.",
-  "bots.setup.guide.webhook.bind.1":
-    "Envía mediante POST un callback de mensaje privado al endpoint `/api/bots/webhook` de ZCode.",
   "bots.setup.guide.webhook.bind.2":
     'El payload debe incluir al menos este botId, un userId estable y `chatType: "private"`, y el campo text debe ser {command}.',
   "bots.setup.guide.webhook.bind.3":
@@ -1447,7 +1462,7 @@ const esES: Record<string, string> = {
   "bots.runtime.telegramLongPollingStarting": "El long polling de Telegram se está iniciando.",
   "bots.runtime.telegramLongPollingStopped": "El long polling de Telegram está detenido.",
   "bots.runtime.telegramLongPollingHandledElsewhere":
-    "Otra ventana de ZCode está gestionando el long polling de Telegram.",
+    "Otra ventana de ZxCode está gestionando el long polling de Telegram.",
   "bots.runtime.telegramTokenMissing": "Falta la credencial del bot de Telegram.",
   "bots.runtime.telegramPollingFailedRetrying": "Error en el polling de Telegram; reintentando.",
   "bots.runtime.feishuWebSocketStarting": "El WebSocket de Feishu se está iniciando.",
@@ -1535,57 +1550,14 @@ const esES: Record<string, string> = {
   "bots.unbindSuccess": "Bot desvinculado",
   "bots.unbindFailed": "Error al desvincular el bot: {error}",
   "bots.deleteFailed": "Error al eliminar el bot: {error}",
-  "welcome.title": "Te damos la bienvenida a ZCode",
+  "welcome.title": "Te damos la bienvenida a ZxCode",
   "welcome.username": "Nombre de usuario",
   "welcome.password": "Contraseña",
   "welcome.login": "Iniciar sesión",
   "welcome.loggingIn": "Iniciando sesión...",
   "welcome.loginFailed": "Error al iniciar sesión",
-  "login.title": "Te damos la bienvenida a ZCode",
-  "login.description": "Inicia sesión en Z.AI para empezar a usar ZCode",
-  "login.copyright": "© 2026 ZCode. Todos los derechos reservados.",
-  "login.agreement.prefix": "Al iniciar sesión, aceptas nuestros",
-  "login.agreement.conjunction": "y",
-  "login.agreement.terms": "Términos del servicio",
-  "login.agreement.privacy": "Política de privacidad",
-  "login.singleLogin.browserButton": "Iniciar sesión con el navegador",
-  "login.singleLogin.switchToGlobal": "Cambiar a Global",
-  "login.singleLogin.switchToDomestic": "切换到中国",
-  "login.singleLogin.waiting": "Esperando la autenticación en el navegador...",
-  "login.credentialStore.title": "Es necesario recuperar el almacén de credenciales",
-  "login.credentialStore.description":
-    "El archivo de credenciales está dañado. Puedes hacer una copia de seguridad y crear un almacén de credenciales vacío.",
-  "login.credentialStore.restore": "Hacer copia de seguridad y restablecer credenciales",
-  "login.credentialStore.confirm":
-    "Esto restablece todas las credenciales almacenadas. Tendrás que volver a iniciar sesión y reconfigurar las claves de API, los bots, los servicios MCP y el acceso remoto. El archivo original se conservará en una copia de seguridad verificada. Cancela para dejar el archivo original sin cambios.",
-  "login.credentialStore.done":
-    "Se hizo una copia de seguridad del archivo original y el almacén de credenciales vacío está listo. Recarga para volver a iniciar sesión.",
-  "login.credentialStore.changed":
-    "El archivo de credenciales ha cambiado. No se restableció nada. Recarga para usar su estado actual.",
-  "login.credentialStore.failed":
-    "No se pudo completar ni confirmar la recuperación. Comprueba la conexión, el espacio disponible en disco y los permisos de archivo, y vuelve a intentarlo.",
-  "login.credentialStore.reload": "Recargar",
   "login.oauth.regionTag.zai": "Global",
   "login.oauth.regionTag.bigmodel": "CN",
-  "login.expired.title": "Tu sesión ha caducado",
-  "login.expired.description": "Para mantener tu cuenta segura, vuelve a iniciar sesión.",
-  "login.expired.action": "Volver a iniciar sesión",
-  "login.expired.restart": "Confirmar y reiniciar",
-  "login.useApiKey": "Usar clave de API",
-  "login.apiKey.title": "Clave de API",
-  "login.apiKey.placeholder": "Introduce la clave de API",
-  "login.apiKey.providerLabel": "Proveedor de la clave de API",
-  "login.apiKey.provider.zai": "Z.ai",
-  "login.apiKey.provider.bigmodel": "BigModel",
-  "login.apiKey.getApiKey": "Obtener clave de API",
-  "login.apiKey.cancel": "Cancelar",
-  "login.apiKey.continue": "Continuar",
-  "login.apiKey.emptyError": "Introduce una clave de API.",
-  "login.apiKey.providerMissingError":
-    "No se encontró la configuración del proveedor integrado para {provider}. Inténtalo de nuevo más tarde.",
-  "login.apiKey.saveError": "No se pudo guardar la clave de API: {error}",
-  "login.apiKey.skipError": "No se pudo omitir la configuración de la clave de API: {error}",
-  "login.skip": "Omitir por ahora",
   "settings.onboarding": "Introducción",
   "settings.onboardingDescription":
     "Vuelve a elegir tu rol, el modo de interfaz y tus preferencias. Para importar datos, usa la configuración de Migración.",
@@ -1593,7 +1565,6 @@ const esES: Record<string, string> = {
   "app.currentTheme": "Actual: {theme}",
   "app.login": "Conectar",
   "app.logout": "Desconectar",
-  "logout.confirm.title": "¿Desconectar y reiniciar ZCode?",
   "logout.confirm.descriptionWithRunningSessions":
     "Hay {count} sesión(es) en ejecución. Al desconectar, se interrumpirán y la app se reiniciará.",
   "logout.confirm.descriptionDefault":
@@ -1959,7 +1930,7 @@ const esES: Record<string, string> = {
   "modelTrajectory.close": "Cerrar",
   "modelTrajectory.loading": "Cargando trayectoria…",
   "modelTrajectory.empty":
-    "No hay llamadas al modelo registradas (solo ZCode Agent escribe model-io)",
+    "No hay llamadas al modelo registradas (solo ZxCode Agent escribe model-io)",
   "modelTrajectory.error": "No se pudo cargar la trayectoria",
   "modelTrajectory.truncatedNotice": "Demasiados registros; se muestran las llamadas más recientes",
   "modelTrajectory.summaryCalls": "{count} llamadas",
@@ -2495,7 +2466,7 @@ const esES: Record<string, string> = {
   "titleBar.menu.view.actualSize": "Tamaño real",
   "titleBar.menu.view.zoomIn": "Acercar",
   "titleBar.menu.view.zoomOut": "Alejar",
-  "titleBar.menu.help.about": "Acerca de ZCode",
+  "titleBar.menu.help.about": "Acerca de ZxCode",
   "titleBar.menu.help.checkForUpdates": "Buscar actualizaciones",
   "titleBar.menu.help.feedback": "Enviar comentarios",
   "sidebar.menu.community": "Comunidad",
@@ -2559,14 +2530,6 @@ const esES: Record<string, string> = {
   "update.toast.devSkipped":
     "Las actualizaciones están desactivadas en las compilaciones de desarrollo",
   "update.toast.error": "Error al buscar actualizaciones: {error}",
-  "forceUpdate.title": "Actualiza ZCode para continuar",
-  "forceUpdate.description":
-    "Tu versión actual v{currentVersion} es inferior a la versión mínima compatible v{minimalVersion}. Actualiza antes de seguir usando este cliente.",
-  "forceUpdate.currentVersion": "Versión actual",
-  "forceUpdate.minimalVersion": "Versión mínima",
-  "forceUpdate.action.check": "Buscar y descargar actualización",
-  "forceUpdate.action.restart": "Reiniciar para instalar la actualización",
-  "forceUpdate.action.reload": "Recargar página",
   "desktopMenu.help.checkingForUpdates": "Buscando actualizaciones...",
   "desktopMenu.help.updateAvailableVersion": "Actualización disponible: {version}",
   "desktopMenu.help.downloadingUpdateVersion": "Descargando actualización {version}...",
@@ -2646,13 +2609,13 @@ const esES: Record<string, string> = {
   "workspaceSidebar.reconnectingManual": "Reconectando manualmente",
   "workspaceSidebar.notConnected": "No conectado",
   "remote.error.sourceServerInstallRequired":
-    "ZCode Server no está instalado en el dispositivo remoto. Confirma la instalación para continuar.",
+    "ZxCode Server no está instalado en el dispositivo remoto. Confirma la instalación para continuar.",
   "remote.error.sourceServerIdentityChangePending":
     "La identidad del destino de conexión ha cambiado. Confirma si quieres usarlo como un dispositivo nuevo.",
   "remote.error.credentialsRequired":
     "No hay ninguna contraseña SSH ni clave privada utilizable. Vuelve a la configuración para añadir una.",
   "remote.error.sourceServerUpgradeRequired":
-    "El dispositivo remoto no es compatible con esta versión de ZCode Desktop y debe actualizarse.",
+    "El dispositivo remoto no es compatible con esta versión de ZxCode Desktop y debe actualizarse.",
   "remote.error.sourceServerRunningTasks":
     "El dispositivo remoto aún tiene tareas en ejecución. Espera a que terminen o confirma una actualización forzada.",
   "remote.error.sourceServerDowngradeUnconfirmed":
@@ -2695,7 +2658,7 @@ const esES: Record<string, string> = {
   "remote.error.retryableHint": "Puedes volver a intentarlo más tarde.",
   "remote.error.connectionClosed": "Se cerró la conexión remota",
   "workspaceSidebar.unavailableLocalDirectory":
-    "El directorio del espacio de trabajo no existe o no es accesible. Por ahora solo puedes ver el historial. Restaura el directorio y reinicia ZCode para continuar.",
+    "El directorio del espacio de trabajo no existe o no es accesible. Por ahora solo puedes ver el historial. Restaura el directorio y reinicia ZxCode para continuar.",
   "workspaceSidebar.toggleSidebar": "Mostrar u ocultar barra lateral",
   "workspaceSidebar.resizeSidebar": "Cambiar tamaño de la barra lateral",
   "workspaceSidebar.showFileTree": "Mostrar archivos",
@@ -2730,7 +2693,7 @@ const esES: Record<string, string> = {
   "ssh.assetInstallMode.local-download-upload": "Descargar localmente y luego subir",
   "ssh.assetInstallMode.remote-download": "Descargar en el servidor remoto",
   "ssh.assetInstallModeDescription":
-    "La descarga en el servidor remoto reduce la espera de subida, pero el servidor debe poder acceder a la CDN de ZCode y disponer de herramientas de descarga, extracción y verificación de checksum.",
+    "La descarga en el servidor remoto reduce la espera de subida, pero el servidor debe poder acceder a la CDN de ZxCode y disponer de herramientas de descarga, extracción y verificación de checksum.",
   "ssh.password": "Contraseña",
   "ssh.passwordPlaceholder": "Introduce tu contraseña SSH",
   "ssh.privateKey": "Clave privada",
@@ -2822,7 +2785,7 @@ const esES: Record<string, string> = {
     "Error de conexión · reintenta o ajusta la configuración y vuelve a intentarlo",
   "remote.phase.channel": "Conectar al dispositivo",
   "remote.phase.identify": "Identificar dispositivo",
-  "remote.phase.deploy": "Instalar ZCode Server",
+  "remote.phase.deploy": "Instalar ZxCode Server",
   "remote.phase.handshake": "Iniciar y comprobar compatibilidad",
   "remote.phase.workspace": "Abrir carpeta del proyecto",
   "remote.phaseSub.workspaceReading": "Leyendo {path}",
@@ -2832,7 +2795,6 @@ const esES: Record<string, string> = {
   "remote.progress.copyError": "Copiar detalles del error",
   "remote.progress.copied": "Copiado",
   "remote.link.local": "Este dispositivo",
-  "remote.link.localVersion": "ZCode v{version}",
   "remote.link.deviceHint": "Los detalles del dispositivo aparecerán tras conectar",
   "remote.link.devicePending": "Dispositivo remoto",
   "remote.recognizedDevice": "Conectado al dispositivo {device}",
@@ -2865,7 +2827,7 @@ const esES: Record<string, string> = {
   "remote.phaseSub.channelEstablished.docker": "Conectado al contenedor",
   "remote.phaseSub.channelEstablished": "Conectado al dispositivo",
   "remote.phaseSub.identifyExisting": "Conectado al dispositivo {device}",
-  "remote.phaseSub.identifyNew": "Dispositivo nuevo · ZCode Server no instalado",
+  "remote.phaseSub.identifyNew": "Dispositivo nuevo · ZxCode Server no instalado",
   "remote.phaseSub.deploySkipped": "El remoto ya está en v{version} · despliegue omitido",
   "remote.phaseSub.deployWaitingConfirm": "Esperando confirmación de instalación…",
   "remote.phaseSub.deployUploading": "Subiendo {file} · {sent} / {total}",
@@ -2994,8 +2956,6 @@ const esES: Record<string, string> = {
   "remote.kind.server": "Servidor",
   "remote.kind.wsl": "WSL",
   "remote.kind.docker": "Docker",
-  "remote.kind.server.note":
-    "Servidor (conexión directa a un servicio de ZCode en ejecución) solo se muestra en compilaciones de desarrollo.",
   "remote.addAndConnect": "Añadir y conectar",
   "remote.connect": "Conectar",
   "remote.connecting": "Conectando...",
@@ -3006,16 +2966,12 @@ const esES: Record<string, string> = {
   "remote.connectionLog": "Registro de conexión",
   "remote.connectionLogEmpty": "esperando la salida de la conexión...",
   "remote.connectingConfirmTitle": "¿Detener la conexión actual?",
-  "remote.sourceServerInstallTitle": "Es necesario instalar ZCode Server",
-  "remote.sourceServerInstallDescription":
-    "ZCode subirá la versión correspondiente, la instalará en ~/.zcode/server e iniciará el servicio remoto. Se conservarán los archivos remotos heredados existentes.",
+  "remote.sourceServerInstallTitle": "Es necesario instalar ZxCode Server",
   "remote.sourceServerInstallConfirm": "Instalar y continuar",
   "remote.installTarget": "Cuenta de destino",
   "remote.installVersion": "Versión a instalar",
   "remote.installLocation": "Ubicación de instalación",
   "remote.sourceServerBoundaryTitle": "Local sin conexión, las tareas siguen en ejecución",
-  "remote.sourceServerBoundaryDescription":
-    "Las tareas remotas siguen ejecutándose aunque cierres ZCode o suspendas tu ordenador.",
   "remote.sourceServerBoundaryEyebrow": "Nueva conexión remota",
   "remote.sourceServerBoundaryLocalDevice": "Este equipo",
   "remote.sourceServerBoundaryLocalStatus": "Suspendido / cerrado",
@@ -3038,8 +2994,6 @@ const esES: Record<string, string> = {
     "Archivado tras cambiar la identidad del destino de conexión; se conserva como registro",
   "settings.source.retiredEntryNote": "El destino de conexión cambió; nueva identidad confirmada",
   "settings.source.retiredNameSuffix": " (antiguo)",
-  "settings.source.reinstallRequired":
-    "ZCode Server se desinstaló en el equipo remoto; los registros de conexión y de tareas se conservan en este dispositivo.",
   "settings.source.reinstallAndConnect": "Reinstalar y conectar",
   "settings.source.copyDeviceId": "Copiar ID del dispositivo",
   "common.justNow": "ahora mismo",
@@ -3060,8 +3014,6 @@ const esES: Record<string, string> = {
   "settings.source.reinstallRemoteServiceHint":
     "Usa la versión de este ordenador. Se conservan los proyectos y las tareas.",
   "settings.source.reinstallRemoteServiceTitle": "¿Reinstalar el servicio remoto?",
-  "settings.source.reinstallRemoteServiceDescription":
-    "Se reinstalará ZCode Server {version} en {source}. Se reemplazarán los archivos de programa dañados. Se conservarán los proyectos, las tareas, la configuración y la información de inicio de sesión.",
   "settings.source.reinstallRemoteServiceConfirm": "Reinstalar",
   "settings.source.stopRemoteService": "Detener servicio remoto",
   "settings.source.stopRemoteServiceTitle": "¿Detener el servicio remoto?",
@@ -3071,10 +3023,6 @@ const esES: Record<string, string> = {
     "El dispositivo no proporcionó una lista de tareas.",
   "settings.source.remoteServiceNoRunningTasks":
     "No hay tareas en ejecución en este dispositivo en este momento.",
-  "settings.source.remoteServiceOtherClientsNotice":
-    "Si ZCode en otro ordenador está conectado a este dispositivo, podría volver a iniciar el servicio remoto.",
-  "settings.source.stopRemoteServiceStartupReconnectNotice":
-    "«Reconectar automáticamente al iniciar» está activado, por lo que el servicio remoto se volverá a iniciar la próxima vez que abras ZCode.",
   "settings.source.remoteServiceUpdateRequired": "Disponible tras actualizar el servicio remoto",
   "settings.source.removeOpenProjects": "Se desconectarán estos proyectos abiertos:\n{projects}",
   "settings.source.noOpenProjects": "Este dispositivo no tiene proyectos abiertos.",
@@ -3083,7 +3031,6 @@ const esES: Record<string, string> = {
   "settings.machine.unknownRemote": "Dispositivo remoto",
   "settings.source.connectionName": "Nombre de la conexión",
   "settings.source.connectionAddress": "Dirección",
-  "settings.source.connectionNameHint": "Solo se usa para identificar esta conexión en ZCode.",
   "settings.source.deviceNameRequired": "El nombre del dispositivo es obligatorio.",
   "settings.source.error.connection-profile-unavailable":
     "Esta conexión ya no está disponible. Actualiza e inténtalo de nuevo.",
@@ -3121,16 +3068,11 @@ const esES: Record<string, string> = {
   "settings.source.hideMigrationReport": "Ocultar informe de migración",
   "settings.source.online": "Conectado",
   "settings.source.unknownDevice": "Dispositivo remoto",
-  "settings.source.updateAvailable": "Hay una actualización disponible del componente remoto.",
-  "settings.source.updateRequired": "Actualiza el componente remoto antes de conectarte.",
-  "settings.source.updateInProgress": "Actualizando el componente remoto…",
-  "settings.source.updateProgress": "Progreso de la actualización del componente remoto",
   "settings.source.updatePhase.preparing": "Preparando la actualización",
   "settings.source.updatePhase.checking":
     "Comprobando el dispositivo y los archivos de actualización",
   "settings.source.updatePhase.downloading": "Descargando archivos de actualización",
   "settings.source.updatePhase.uploading": "Subiendo archivos de actualización",
-  "settings.source.updatePhase.installing": "Instalando ZCode Server",
   "settings.source.updatePhase.reconnecting": "Iniciando el servicio y reconectando",
   "settings.source.updatePhase.completed": "Actualización completada",
   "settings.source.updateLog": "Registro de actualización ({count})",
@@ -3199,14 +3141,10 @@ const esES: Record<string, string> = {
     "Se reinició el servicio remoto en {source} y se reconectó.",
   "sourceServer.restartFailedToast":
     "No se pudo reiniciar el servicio remoto en {source}. Ver detalles.",
-  "sourceServer.controllerUpdateAvailableToast":
-    "ZCode tiene una actualización para {source}\nEscritorio {current} → {available}; actualiza ZCode para que coincida con este dispositivo.",
   "settings.source.forceUpdate": "Forzar actualización",
   "settings.source.forceUpdateTitle": "¿Forzar la actualización de este dispositivo?",
   "settings.source.forceUpdateDescription":
     "Una actualización forzada detiene las tareas que aún se están ejecutando en este dispositivo. Confirma que esas tareas pueden interrumpirse.",
-  "settings.source.controllerUpdateRequired":
-    "Primero actualiza este ZCode Desktop; ZCode Server no se puede actualizar desde aquí.",
   "settings.source.neverConnected": "No conectado",
   "settings.source.unidentifiedProfiles": "No conectado",
   "settings.source.unidentifiedProfilesDescription":
@@ -3270,7 +3208,7 @@ const esES: Record<string, string> = {
   "remote.log.requestingSession": "Solicitando al proceso anfitrión que cree una sesión remota...",
   "remote.log.sessionReady":
     "Sesión remota creada correctamente. Ahora puedes elegir un directorio.",
-  "server.description": "Conéctate a un servidor de ZCode que ya esté en ejecución.",
+  "server.description": "Conéctate a un servidor de ZxCode que ya esté en ejecución.",
   "server.url": "URL del servidor",
   "server.urlPlaceholder": "p. ej., https://studio.example.com:3030",
   "server.name": "Nombre visible",
@@ -3428,7 +3366,7 @@ const esES: Record<string, string> = {
   "chat.changeSummary.reverted": "Deshecho",
   "chat.changeSummary.rewindDialog.title": "Deshacer cambios en archivos",
   "chat.changeSummary.rewindDialog.description":
-    "ZCode vuelve a comprobar el contenido actual de los archivos antes de escribir. Si otro proceso modificó algún archivo, no se escribirá ninguno.",
+    "ZxCode vuelve a comprobar el contenido actual de los archivos antes de escribir. Si otro proceso modificó algún archivo, no se escribirá ninguno.",
   "chat.changeSummary.rewindDialog.loading": "Comprobando archivos reversibles…",
   "chat.changeSummary.rewindDialog.safeTitle": "Se pueden deshacer de forma segura: {count}",
   "chat.changeSummary.rewindDialog.unsafeTitle": "No se pueden deshacer de forma segura: {count}",
@@ -3478,7 +3416,7 @@ const esES: Record<string, string> = {
   "chat.previewCards.video": "Vídeo",
   "chat.previewCards.audio": "Audio",
   "chat.previewCards.openExternal": "Abrir en el navegador",
-  "chat.message.link.openInZCode": "Abrir en ZCode",
+  "chat.message.link.openInZCode": "Abrir en ZxCode",
   "chat.previewCards.previewInSidePane": "Vista previa",
   "chat.previewCards.openDefaultApp": "Abrir con la app predeterminada",
   "chat.previewCards.openWith": "Abrir con",
@@ -3623,7 +3561,7 @@ const esES: Record<string, string> = {
     "Al iniciar la terminal integrada, hereda cuando sea posible el entorno del shell de inicio de sesión, el proxy, las variables de Kubernetes y la fuente de la terminal local.",
   "settings.terminalFontFamily": "Fuente de la terminal",
   "settings.terminalFontFamilyDescription":
-    "Déjalo en blanco para detectar automáticamente la configuración de la terminal del sistema; indica un valor para reemplazar la fuente de la terminal de ZCode.",
+    "Déjalo en blanco para detectar automáticamente la configuración de la terminal del sistema; indica un valor para reemplazar la fuente de la terminal de ZxCode.",
   "settings.terminalFontFamilyPlaceholder":
     "Déjalo en blanco para heredar, p. ej. MesloLGS NF, monospace",
   "settings.integratedTerminalShell": "Shell de la terminal integrada",
@@ -3780,7 +3718,7 @@ const esES: Record<string, string> = {
     "Muestra las tarjetas de la herramienta Todo en el flujo de mensajes. ",
   "settings.zcodeInteractionBehavior": "Comportamiento de interacción",
   "settings.zcodeInteractionBehaviorDescription":
-    "Mientras ZCode se ejecuta, añade las acciones posteriores a la cola o indícales que se ejecuten tras la siguiente llamada a herramienta.",
+    "Mientras ZxCode se ejecuta, añade las acciones posteriores a la cola o indícales que se ejecuten tras la siguiente llamada a herramienta.",
   "settings.zcodeInteractionBehavior.option.queue": "Cola",
   "settings.zcodeInteractionBehavior.option.guide": "Guiar",
   "settings.pluginAutoRecommendation": "Recomendaciones automáticas de plugins",
@@ -3830,7 +3768,7 @@ const esES: Record<string, string> = {
   "settings.dataBaseDirCopying": "Copiando datos, no cierres la app...",
   "settings.dataBaseDirCopyFailed": "Error al copiar los datos. No se cambió la ruta.",
   "settings.dataBaseDirForbiddenInstallDir":
-    "En Windows, el directorio de datos no puede ser la carpeta de instalación de ZCode. Elige una carpeta fuera de la ubicación de instalación de la app.",
+    "En Windows, el directorio de datos no puede ser la carpeta de instalación de ZxCode. Elige una carpeta fuera de la ubicación de instalación de la app.",
   "settings.dataBaseDirRestartRequired":
     "Datos guardados. Reinicia la app para aplicar los cambios.",
   "settings.locale.system": "Predeterminado del sistema",
@@ -3846,8 +3784,6 @@ const esES: Record<string, string> = {
   "sidebar.settings.theme.dark": "Tema oscuro",
   "settings.migration.title": "Migración",
   "settings.migration.sectionTitle": "Migración del historial de Claude",
-  "settings.migration.sectionDescription":
-    "Analiza el historial nativo de Claude Code en este equipo, filtra opcionalmente por espacio de trabajo y período de actividad, y luego importa las sesiones seleccionadas a sus listas de tareas correspondientes en ZCode.",
   "settings.migration.badge.localOnly": "Registros locales de Claude",
   "settings.migration.badge.manualOnly": "Solo manual",
   "settings.migration.currentWorkspace": "Espacio de trabajo actual",
@@ -3904,14 +3840,14 @@ const esES: Record<string, string> = {
   "settings.usageTitle": "Estadísticas de uso",
   "settings.usageDescription":
     "Consulta estadísticas aproximadas de actividad y uso de modelos agregadas a partir de las sesiones locales.",
-  "resourceManager.storage.summaryTotal": "Espacio total usado por ZCode",
+  "resourceManager.storage.summaryTotal": "Espacio total usado por ZxCode",
   "resourceManager.storage.scanning": "Calculando…",
   "resourceManager.storage.lastScanned": "Último cálculo: {time}",
   "resourceManager.storage.idle": "Aún no calculado",
   "resourceManager.storage.failed": "Error en el cálculo",
   "resourceManager.storage.rescan": "Volver a calcular",
   "resourceManager.storage.disk": "Disco",
-  "resourceManager.storage.diskUsage": "ZCode usa {used}",
+  "resourceManager.storage.diskUsage": "ZxCode usa {used}",
   "resourceManager.storage.diskFree": "{free} libres de {total}",
   "resourceManager.storage.diskUnknown": "Capacidad del disco no disponible",
   "resourceManager.storage.roots": "Directorios de datos",
@@ -3989,7 +3925,7 @@ const esES: Record<string, string> = {
     "Configuración de certificados guardada. Reinicia la aplicación para aplicar el cambio.",
   "settings.browser.data.section": "Datos del navegador",
   "settings.browser.desktopOnly":
-    "Los datos del navegador solo se pueden administrar en la aplicación de escritorio de ZCode.",
+    "Los datos del navegador solo se pueden administrar en la aplicación de escritorio de ZxCode.",
   "settings.browser.otherBrowser.defaultBrowser": "Navegador predeterminado",
   "settings.browser.otherBrowser.defaultBrowserDescription":
     "Elige el navegador integrado o un navegador externo, como Google Chrome.",
@@ -4002,7 +3938,7 @@ const esES: Record<string, string> = {
   "settings.browser.otherBrowser.control.edge": "Controlar mi Microsoft Edge",
   "settings.browser.otherBrowser.connected": "Conectado",
   "settings.browser.otherBrowser.notInstalled":
-    "No se detectó la extensión. Instala la extensión ZCode Browser Bridge en {browser}.",
+    "No se detectó la extensión. Instala la extensión ZxCode Browser Bridge en {browser}.",
   "settings.browser.otherBrowser.steps.chrome":
     "Para instalarla: abre {url} en tu navegador, activa el «Modo de desarrollador» en la esquina superior derecha, haz clic en «Cargar descomprimida» en la esquina superior izquierda y selecciona la carpeta de abajo.",
   "settings.browser.otherBrowser.steps.edge":
@@ -4014,7 +3950,7 @@ const esES: Record<string, string> = {
   "settings.browser.otherBrowser.openFolder": "Abrir la carpeta de la extensión",
   "settings.browser.otherBrowser.openFailed": "No se pudo abrir la carpeta de la extensión.",
   "settings.browser.otherBrowser.unavailable":
-    "El puerto de conexión está ocupado. Cierra las ventanas o instancias adicionales de ZCode y reinicia ZCode.",
+    "El puerto de conexión está ocupado. Cierra las ventanas o instancias adicionales de ZxCode y reinicia ZxCode.",
   "settings.browser.import.title": "Importar el estado de inicio de sesión de Chrome",
   "settings.browser.import.description":
     "Trae una sola vez tu estado de inicio de sesión de Chrome al navegador integrado para que la IA pueda abrir los sitios en los que ya has iniciado sesión y trabajar con más fluidez.",
@@ -4032,13 +3968,13 @@ const esES: Record<string, string> = {
   "settings.browser.import.elevationCancelled":
     "Se canceló el acceso de administrador de Windows. No se importó ninguna cookie.",
   "settings.browser.import.helperVerificationFailed":
-    "ZCode no pudo verificar su componente de importación segura de Windows. Reinstala o actualiza ZCode antes de importar cookies.",
+    "ZxCode no pudo verificar su componente de importación segura de Windows. Reinstala o actualiza ZxCode antes de importar cookies.",
   "settings.browser.import.appBoundFailed":
     "Windows no pudo desbloquear las cookies App-Bound de Chrome. No se importó ninguna cookie.",
   "settings.browser.import.adminConfirmTitle":
     "¿Permitir el acceso de administrador para importar las cookies de Chrome?",
   "settings.browser.import.adminConfirmDescription":
-    "En Windows, Chrome protege las cookies con el cifrado App-Bound. Solo para esta importación, ZCode solicitará acceso de administrador, iniciará un servicio temporal del sistema y lo eliminará inmediatamente después. Las contraseñas de Chrome nunca se leen ni se importan.",
+    "En Windows, Chrome protege las cookies con el cifrado App-Bound. Solo para esta importación, ZxCode solicitará acceso de administrador, iniciará un servicio temporal del sistema y lo eliminará inmediatamente después. Las contraseñas de Chrome nunca se leen ni se importan.",
   "settings.browser.import.adminConsent":
     "Confirmo el acceso de administrador solo para esta importación de cookies",
   "settings.browser.import.adminConfirmAction": "Continuar y solicitar acceso",
@@ -4106,7 +4042,6 @@ const esES: Record<string, string> = {
   "settings.mcp.trust.trusted": "Se confía en la declaración actual",
   "settings.mcp.trust.failed":
     "La declaración cambió o la confianza no está disponible. Actualiza e inténtalo de nuevo.",
-  "settings.mcp.description": "Gestiona las configuraciones de servidores MCP que usa ZCode Agent.",
   "settings.mcp.create.open": "Añadir servidor MCP",
   "settings.mcp.import.open": "Importar servidores MCP de agentes externos",
   "settings.mcp.import.action": "Importar",
@@ -4143,7 +4078,7 @@ const esES: Record<string, string> = {
     "Abre la autorización para terminar de conectar este servidor MCP del plugin.",
   "settings.mcp.oauth.openAuthorization": "Abrir autorización",
   "settings.mcp.statusOnlyUnsupported":
-    "Este ZCode Agent no puede actualizar el estado de OAuth. Actualiza o reinicia ZCode y vuelve a abrir la configuración de MCP para realizar una actualización completa.",
+    "Este ZxCode Agent no puede actualizar el estado de OAuth. Actualiza o reinicia ZxCode y vuelve a abrir la configuración de MCP para realizar una actualización completa.",
   "settings.mcp.refreshFailed": "No se pudo actualizar el estado de MCP: {error}",
   "settings.mcp.status.toolCount": "{count} herramientas",
   "settings.mcp.status.connectedReason": "Conectado y disponible.",
@@ -4170,7 +4105,7 @@ const esES: Record<string, string> = {
   "settings.mcp.failure.official_origin_untrusted":
     "La URL del servidor MCP no superó la comprobación de seguridad. Se bloqueó la conexión.",
   "settings.mcp.failure.not_authenticated":
-    "No has iniciado sesión. Inicia sesión en ZCode para usar este servidor MCP.",
+    "No has iniciado sesión. Inicia sesión en ZxCode para usar este servidor MCP.",
   "settings.mcp.failure.coding_plan_required":
     "Esta cuenta no tiene un Coding Plan. Compra o configura un Coding Plan para usar este servidor MCP.",
   "settings.mcp.failure.server_not_found":
@@ -4189,7 +4124,7 @@ const esES: Record<string, string> = {
   "settings.mcp.failureAdvice.config_invalid":
     "Revisa el comando, los argumentos, la dirección del servidor y las variables de entorno de MCP. Corrige la configuración y luego actualiza el estado.",
   "settings.mcp.failureAdvice.runtime_unavailable":
-    "En el dispositivo que ejecuta este MCP, instala o configura el entorno de ejecución necesario y asegúrate de que ZCode pueda encontrar el comando de inicio.",
+    "En el dispositivo que ejecuta este MCP, instala o configura el entorno de ejecución necesario y asegúrate de que ZxCode pueda encontrar el comando de inicio.",
   "settings.mcp.failureAdvice.process_start_failed":
     "En el dispositivo que ejecuta este MCP, revisa el comando de inicio, el directorio de trabajo, las rutas de los scripts y los permisos de ejecución. Instala las dependencias de Python desde el archivo de requisitos del plugin (como requirements.txt) con el intérprete o el entorno virtual de ese comando. Para los MCP de Node, revisa Node.js y las dependencias de paquetes. Actualiza el estado después de corregir el entorno.",
   "settings.mcp.failureAdvice.network_unreachable":
@@ -4203,11 +4138,11 @@ const esES: Record<string, string> = {
   "settings.mcp.failureAdvice.unexpected_disconnect":
     "Revisa el error que aparece abajo y los registros del servidor. Comprueba si el proceso terminó, si falta una dependencia o si se interrumpió la conexión; luego actualiza el estado.",
   "settings.mcp.failureAdvice.oauth_authorization_failed":
-    "Vuelve a abrir el enlace de autorización de este servidor MCP. Completa la autorización en el navegador, vuelve a ZCode y actualiza el estado.",
+    "Vuelve a abrir el enlace de autorización de este servidor MCP. Completa la autorización en el navegador, vuelve a ZxCode y actualiza el estado.",
   "settings.mcp.failureAdvice.official_origin_untrusted":
     "Comprueba que el plugin y la dirección del servidor procedan de una configuración de confianza. No desactives las comprobaciones de seguridad ni introduzcas credenciales de inicio de sesión en una dirección desconocida.",
   "settings.mcp.failureAdvice.not_authenticated":
-    "Inicia sesión en ZCode y luego actualiza el estado de MCP. Si la cuenta sigue apareciendo con la sesión iniciada, vuelve a iniciar sesión e inténtalo de nuevo.",
+    "Inicia sesión en ZxCode y luego actualiza el estado de MCP. Si la cuenta sigue apareciendo con la sesión iniciada, vuelve a iniciar sesión e inténtalo de nuevo.",
   "settings.mcp.failureAdvice.coding_plan_required":
     "En la configuración del modelo, revisa el Coding Plan de la cuenta y el equipo o proyecto seleccionado. Actualiza el estado tras confirmar que el acceso está activo.",
   "settings.mcp.failureAdvice.server_not_found":
@@ -4290,7 +4225,7 @@ const esES: Record<string, string> = {
   "settings.mcpServers.import.targetLabel": "Destino de importación",
   "settings.mcpServers.import.target.global": "Importar al ámbito global",
   "settings.mcpServers.import.target.project": "Importar al proyecto",
-  "settings.mcpServers.import.importing": "Importando servidores MCP en ZCode",
+  "settings.mcpServers.import.importing": "Importando servidores MCP en ZxCode",
   "settings.mcpServers.import.imported": "Importado",
   "settings.mcpServers.import.skipped": "Omitido",
   "settings.mcpServers.import.failed": "Error",
@@ -4395,15 +4330,9 @@ const esES: Record<string, string> = {
   "settings.modelProvider.or": "o",
   "settings.modelProvider.connectionMode": "Modo de conexión",
   "settings.modelProvider.connectionMode.oauth": "OAuth",
-  "settings.modelProvider.connectionMode.codingPlan": "Plan individual",
-  "settings.modelProvider.connectionMode.startPlan": "Start Plan",
-  "settings.modelProvider.connectionMode.startPlanCount": "Start Plan × {count}",
-  "settings.modelProvider.connectionMode.switchToStartPlanPrefix": "Cambiar a",
   "settings.modelProvider.connectionMode.teamPlan": "Plan de equipo",
   "settings.modelProvider.connectionMode.apiKeyBadge": "API",
   "settings.modelProvider.connectionMode.usageBasedApi": "API de pago por uso",
-  "settings.modelProvider.connectionMode.codingPlanBadge": "Individual",
-  "settings.modelProvider.connectionMode.startPlanBadge": "Gratis",
   "settings.modelProvider.connectionMode.teamPlanBadge": "Equipo",
   "settings.modelProvider.connectionMode.loadFailed":
     "Error al cargar la configuración de conexión",
@@ -4434,7 +4363,7 @@ const esES: Record<string, string> = {
   "settings.modelProvider.startPlan.highlight.trial.label": "Periodo de prueba",
   "settings.modelProvider.startPlan.highlight.trial.value": "5 días naturales",
   "settings.modelProvider.startPlan.highlight.trial.description":
-    "El tiempo empieza a contar tras iniciar sesión en ZCode 3.x.",
+    "El tiempo empieza a contar tras iniciar sesión en ZxCode 3.x.",
   "settings.modelProvider.startPlan.highlight.quota.label": "Cuota diaria",
   "settings.modelProvider.startPlan.highlight.quota.value": "3M tokens al día",
   "settings.modelProvider.startPlan.highlight.quota.description":
@@ -4444,533 +4373,15 @@ const esES: Record<string, string> = {
   "settings.modelProvider.startPlan.highlight.metering.description":
     "Solo se mide tras usar los modelos insignia GLM de la plataforma.",
   "settings.modelProvider.startPlan.compatibility":
-    "Compatible con BYOK y BYOA. ZCode gestiona automáticamente la URL base, el formato de API y la clave de API.",
-  "settings.modelProvider.codingPlan.title": "{provider} - Coding Plan",
-  "settings.modelProvider.codingPlan.webview.title": "Mejorar plan",
-  "settings.modelProvider.codingPlan.webview.authInjectFailed":
-    "No se pudo iniciar tu sesión en la página del plan. Inténtalo de nuevo.",
-  "settings.modelProvider.codingPlan.webview.retry": "Reintentar",
-  "settings.modelProvider.codingPlan.webview.loadFailed": "No se pudo cargar la página del plan.",
-  "settings.modelProvider.codingPlan.webview.openWebsite": "Comprar en el sitio web oficial",
-  "settings.modelProvider.codingPlan.status.loginRequired": "Sesión no iniciada",
-  "settings.modelProvider.codingPlan.status.disconnected": "No conectado",
-  "settings.modelProvider.codingPlan.status.checking": "Comprobando",
-  "settings.modelProvider.codingPlan.status.notPurchased":
-    "Sin suscripción; se activará al suscribirte",
-  "settings.modelProvider.codingPlan.status.purchased": "Suscrito",
-  "settings.modelProvider.codingPlan.status.unavailable": "Error al obtener",
+    "Compatible con BYOK y BYOA. ZxCode gestiona automáticamente la URL base, el formato de API y la clave de API.",
   "settings.modelProvider.remoteOAuthNotReady":
     "No se puede iniciar sesión con OAuth directamente en un Source remoto. Configura una clave de API o sincroniza la cuenta con sesión iniciada desde el Source local.",
-  "settings.modelProvider.codingPlan.status.teamExpired":
-    "El plan de equipo ha caducado. Contacta con el administrador de tu equipo.",
-  "settings.modelProvider.codingPlan.status.teamUnavailable":
-    "No tienes asignado un plan de equipo. Contacta con el administrador de tu equipo.",
-  "settings.modelProvider.codingPlan.status.unsupported": "Aún no compatible",
-  "settings.modelProvider.codingPlan.bigmodel.unregisteredHint":
-    "Esta cuenta de BigModel aún no está registrada. Regístrate primero.",
-  "settings.modelProvider.codingPlan.bigmodel.registerAction": "Registrarse",
-  "settings.modelProvider.codingPlan.description.disconnected":
-    "Conéctate para ver las ventajas del Coding Plan.",
-  "settings.modelProvider.codingPlan.description.checking":
-    "Comprobando las ventajas del Coding Plan con la clave de API del proveedor actual.",
-  "settings.modelProvider.codingPlan.description.notPurchased":
-    "No se encontró ningún Coding Plan activo para la clave de API o la cuenta actual.",
-  "settings.modelProvider.codingPlan.description.purchased":
-    "El Coding Plan está activo y este proveedor puede usarlo.",
-  "settings.modelProvider.codingPlan.description.credentialFailed":
-    "No se pudo obtener tu plan. Vuelve a iniciar sesión e inténtalo de nuevo.",
-  "settings.modelProvider.codingPlan.description.unavailable":
-    "No se pudieron verificar las ventajas del Coding Plan. Vuelve a conectarte e inténtalo de nuevo.",
-  "settings.modelProvider.codingPlan.description.unsupported":
-    "Este proveedor aún no admite la comprobación del estado del Coding Plan.",
-  "settings.modelProvider.codingPlan.login": "Iniciar sesión en {provider}",
-  "settings.modelProvider.codingPlan.connect": "Conectar con {provider}",
-  "settings.modelProvider.codingPlan.purchaseLoginRequiredShort": "Inicia sesión para comprar",
-  "settings.modelProvider.codingPlan.purchaseConnectRequiredShort": "Conéctate para comprar",
-  "settings.modelProvider.codingPlan.disconnect": "Desvincular",
-  "settings.modelProvider.codingPlan.subscribe": "Suscribirse",
-  "settings.modelProvider.codingPlan.upgrade": "Mejorar",
-  "settings.modelProvider.codingPlan.renew": "Renovar",
-  "settings.modelProvider.codingPlan.currentPlan": "Actual",
-  "settings.modelProvider.codingPlan.purchased": "Comprado",
-  "settings.modelProvider.codingPlan.startPlan.expiredBadge": "Caducado",
-  "settings.modelProvider.codingPlan.startPlan.expiredAction": "Finalizado",
-  "settings.modelProvider.codingPlan.cancelUpgrade": "Volver",
-  "settings.modelProvider.codingPlan.purchase.title": "Mejorar Coding Plan",
-  "settings.modelProvider.codingPlan.purchase.pricingTitle": "Precios",
-  "settings.modelProvider.codingPlan.purchase.pricingDescription":
-    "Encuentra el plan perfecto para ti y da el primer paso en tu experiencia de programación con IA.",
-  "settings.modelProvider.codingPlan.purchase.moreInfo": "Más información",
-  "settings.modelProvider.codingPlan.purchase.billingCycleTitle": "Elegir ciclo de facturación",
-  "settings.modelProvider.codingPlan.purchase.paymentConfirmTitle": "Confirmar pago",
-  "settings.modelProvider.codingPlan.purchase.paymentTitle": "Pago",
-  "settings.modelProvider.codingPlan.purchase.personal": "Particulares",
-  "settings.modelProvider.codingPlan.purchase.team": "Equipos",
-  "settings.modelProvider.codingPlan.purchase.individualsSectionTitle": "Para particulares",
-  "settings.modelProvider.codingPlan.purchase.teamsSectionTitle": "Para equipos",
-  "settings.modelProvider.codingPlan.purchaseBanner.startPlanTitle": "Start Plan",
-  "settings.modelProvider.codingPlan.purchaseBanner.startPlanDescription":
-    "Prueba gratis la cuota del modelo insignia GLM de la plataforma.",
-  "settings.modelProvider.codingPlan.purchaseBanner.personalTitle": "Para particulares",
-  "settings.modelProvider.codingPlan.purchaseBanner.personalDescription":
-    "Para desarrolladores individuales, con cuota de Coding Plan exclusiva.",
-  "settings.modelProvider.codingPlan.purchaseBanner.temporarilySoldOut": "Agotado temporalmente",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamTitle": "Para equipos",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamDescription":
-    "Para la colaboración en equipo, con puestos y facturación centralizada.",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamStandardDescription":
-    "Para equipos pequeños que necesitan cuota compartida y gestión de puestos.",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamAdvancedDescription":
-    "Para equipos de ingeniería de alto rendimiento que necesitan más cuota y puestos flexibles.",
-  "settings.modelProvider.codingPlan.purchase.choosePlan": "Elige un plan",
-  "settings.modelProvider.codingPlan.purchase.choosePlanDescription":
-    "Compara primero la capacidad de los planes. El ciclo de facturación y el pago final se confirman a continuación.",
-  "settings.modelProvider.codingPlan.purchase.selectPlan": "Seleccionar",
-  "settings.modelProvider.codingPlan.purchase.select": "Seleccionar",
-  "settings.modelProvider.codingPlan.purchase.selected": "Seleccionado",
-  "settings.modelProvider.codingPlan.purchase.fromPrice": "Desde {price}",
-  "settings.modelProvider.codingPlan.purchase.fromPriceSuffix": "",
-  "settings.modelProvider.codingPlan.purchase.previewLoading": "Calculando el importe del pago",
-  "settings.modelProvider.codingPlan.purchase.previewLoadingDescription":
-    "Espera un momento. La confirmación y el pago usan los mismos datos de pago.",
-  "settings.modelProvider.codingPlan.purchase.previewUnavailableDescription":
-    "El importe del pago no está disponible. Vuelve atrás y elige de nuevo el ciclo de facturación.",
-  "settings.modelProvider.codingPlan.purchase.teamTitle": "Planes de equipo",
-  "settings.modelProvider.codingPlan.purchase.teamDescription":
-    "Los puestos, la cuota compartida y la facturación centralizada llegarán más adelante.",
-  "settings.modelProvider.codingPlan.purchase.teamCardDescription":
-    "Cuota compartida, gestión de puestos y facturación centralizada.",
-  "settings.modelProvider.codingPlan.purchase.comingSoon": "Próximamente",
-  "settings.modelProvider.codingPlan.purchase.chooseBillingCycle":
-    "Elige el ciclo de facturación para {plan}",
-  "settings.modelProvider.codingPlan.purchase.billingCycleDescription":
-    "Los precios y descuentos se actualizan antes del pago. El importe final se confirma en el paso de pago.",
-  "settings.modelProvider.codingPlan.purchase.continueToPayment": "Continuar al pago",
-  "settings.modelProvider.codingPlan.purchase.summaryPlan": "Plan",
-  "settings.modelProvider.codingPlan.purchase.summaryBillingCycle": "Ciclo de facturación",
-  "settings.modelProvider.codingPlan.purchase.summaryDueToday": "A pagar hoy",
-  "settings.modelProvider.codingPlan.purchase.summaryStatus": "Estado",
-  "settings.modelProvider.codingPlan.purchase.servicePeriod": "Periodo de servicio",
-  "settings.modelProvider.codingPlan.purchase.durationValue": "{duration} {unit}",
-  "settings.modelProvider.codingPlan.purchase.autoRenewPeriod":
-    "Se renueva automáticamente cada {period}",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyTitle": "Política de renovación",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyCharge":
-    "Tu suscripción se renueva automáticamente a {price}{unit} salvo que la canceles.",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyPreview":
-    "Los descuentos, créditos e importe final se confirman en la siguiente vista previa del pago.",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyCancel":
-    "Puedes desactivar la renovación automática desde la gestión del plan antes de la próxima renovación.",
-  "settings.modelProvider.codingPlan.purchase.termsAccepted":
-    "Entiendo y acepto la política de renovación y las condiciones de la suscripción.",
-  "settings.modelProvider.codingPlan.purchase.paymentPreparing": "Preparando el pago",
-  "settings.modelProvider.codingPlan.purchase.securityChecking":
-    "Esperando la verificación de seguridad",
-  "settings.modelProvider.codingPlan.purchase.paymentPolling": "Esperando la confirmación del pago",
-  "settings.modelProvider.codingPlan.purchase.paymentStarted":
-    "Completa el pago en esta página de pago",
-  "settings.modelProvider.codingPlan.purchase.paymentStartedDescription":
-    "Mantén este panel abierto mientras finaliza el canal de pago. Puedes volver a la página de confirmación del pago antes de que el pago se complete.",
-  "settings.modelProvider.codingPlan.purchase.paymentInProgress": "Pago en curso",
-  "settings.modelProvider.codingPlan.purchase.successTitle": "Pago realizado",
-  "settings.modelProvider.codingPlan.purchase.successDescription":
-    "El pago de tu Coding Plan se ha realizado correctamente. El estado del proveedor se actualizará al cerrar este panel.",
-  "settings.modelProvider.codingPlan.purchase.successRefreshingDescription":
-    "Tu pago se ha realizado correctamente. Estamos actualizando el estado del plan; puedes cerrar este panel y la página del proveedor seguirá actualizándose.",
-  "settings.modelProvider.codingPlan.purchase.statusSyncing": "Sincronizando",
-  "settings.modelProvider.codingPlan.purchase.statusActive": "Activo",
-  "settings.modelProvider.codingPlan.purchase.refreshNow": "Actualizar ahora",
-  "settings.modelProvider.codingPlan.purchase.done": "Listo",
-  "settings.modelProvider.codingPlan.purchase.teamMemberNoticeTitle":
-    "Asigna miembros a tu plan de equipo",
-  "settings.modelProvider.codingPlan.purchase.teamMemberNoticeDescription":
-    "Añádete a ti mismo o a otros miembros en la página de gestión del plan de equipo de BigModel. Una vez asignados, la cuota del equipo estará disponible en ZCode.",
-  "settings.modelProvider.codingPlan.purchase.manageTeamPlan": "Gestionar plan de equipo",
-  "settings.modelProvider.codingPlan.manage": "Gestionar",
-  "settings.modelProvider.planCard.codingPlan": "Coding Plan",
-  "settings.modelProvider.planCard.startPlan": "Start Plan",
   "settings.modelProvider.planCard.usage.fiveHour": "Uso en 5 h",
   "settings.modelProvider.planCard.usage.week": "Uso en 1 sem",
   "settings.modelProvider.planCard.usage.totalTokens": "Tokens totales",
-  "settings.modelProvider.codingPlan.recheck": "Volver a comprobar",
-  "settings.modelProvider.codingPlan.checkingPlans": "Comprobando...",
-  "settings.modelProvider.codingPlan.switchAccount": "Cambiar de cuenta",
-  "settings.modelProvider.codingPlan.useApiKeyProvider": "Usar clave de API",
-  "settings.modelProvider.codingPlan.nextResetAt": "La cuota se restablece el {date}",
-  "settings.modelProvider.codingPlan.renewsAt": "Se renueva el {date}",
-  "settings.modelProvider.codingPlan.expiresAt": "Caduca el {date}",
   "settings.modelProvider.startPlan.pendingUntil": "Se activa el {date}",
   "settings.modelProvider.startPlan.refreshEntitlement": "Actualizar acceso",
   "settings.modelProvider.startPlan.expiresAt": "Caduca el {date}",
-  "settings.modelProvider.codingPlan.openApiKeyProvider": "Abrir BigModel - Clave de API",
-  "settings.modelProvider.codingPlan.plansTitle": "Coding Plan",
-  "settings.modelProvider.codingPlan.billingDiscountInfo.open":
-    "Ver detalles de la campaña de cuota del 150 %",
-  "settings.modelProvider.codingPlan.audience.personal": "Particulares",
-  "settings.modelProvider.codingPlan.audience.enterprise": "Empresa",
-  "settings.modelProvider.codingPlan.period.monthly": "Mensual",
-  "settings.modelProvider.codingPlan.period.quarterly": "Trimestral",
-  "settings.modelProvider.codingPlan.period.yearly": "Anual",
-  "settings.modelProvider.codingPlan.unit.usd.month": "/mes",
-  "settings.modelProvider.codingPlan.unit.usd.quarter": "/trimestre",
-  "settings.modelProvider.codingPlan.unit.usd.year": "/año",
-  "settings.modelProvider.codingPlan.unit.cny.month": "/mes",
-  "settings.modelProvider.codingPlan.unit.cny.quarter": "/trimestre",
-  "settings.modelProvider.codingPlan.unit.cny.year": "/año",
-  "settings.modelProvider.codingPlan.monthlyEquivalent": "Equivale a {price}/mes",
-  "settings.modelProvider.codingPlan.monthlyFlexibleBilling": "Facturación mensual flexible",
-  "settings.modelProvider.codingPlan.providerFormDescription":
-    "Esta configuración la mantiene el Coding Plan. Usa la opción de clave de API para introducir claves manualmente.",
-  "settings.modelProvider.codingPlan.retry": "Reintentar",
-  "settings.modelProvider.codingPlan.viewPrices": "Ver precios",
-  "settings.modelProvider.codingPlan.productsLoading": "Cargando Coding Plan",
-  "settings.modelProvider.codingPlan.productsLoadingDescription":
-    "Obteniendo los planes y precios más recientes de {provider}.",
-  "settings.modelProvider.codingPlan.purchase.authStateError":
-    "No se pudo leer tu estado de inicio de sesión. Inténtalo de nuevo.",
-  "settings.modelProvider.codingPlan.purchase.authStateRetry":
-    "Reintentar estado de inicio de sesión",
-  "settings.modelProvider.codingPlan.productsError": "No se pudieron cargar los planes",
-  "settings.modelProvider.codingPlan.productsReconnectTitle": "Conéctate para ver los planes",
-  "settings.modelProvider.codingPlan.reconnectToViewPlans": "Volver a conectar",
-  "settings.modelProvider.codingPlan.productsLoginRequired":
-    "Vuelve a conectar tu cuenta de {provider} para actualizar los precios y los productos de Coding Plan disponibles.",
-  "settings.modelProvider.codingPlan.purchaseLoginRequired":
-    "Vuelve a conectar tu cuenta e inténtalo de nuevo.",
-  "settings.modelProvider.codingPlan.productsEmpty": "No hay planes disponibles",
-  "settings.modelProvider.codingPlan.productsEmptyDescription":
-    "{provider} no devolvió ningún producto de Coding Plan disponible para comprar con esta cuenta.",
-  "settings.modelProvider.codingPlan.dynamicUnsupportedTitle":
-    "Los planes dinámicos no están disponibles",
-  "settings.modelProvider.codingPlan.dynamicUnsupportedDescription":
-    "Por ahora, la suscripción desde la aplicación solo está disponible para el Coding Plan de Z.ai / BigModel.",
-  "settings.modelProvider.codingPlan.priceUnavailable": "Precio no disponible",
-  "settings.modelProvider.codingPlan.systemBusy":
-    "El sistema está ocupado. Inténtalo de nuevo más tarde.",
-  "settings.modelProvider.codingPlan.subscriptionBusy": "Servicio de suscripción ocupado",
-  "settings.modelProvider.codingPlan.subscriptionBusyButton": "Sistema ocupado",
-  "settings.modelProvider.codingPlan.pendingOrder":
-    "Hay un pedido sin completar. Complétalo o cancélalo antes de iniciar otra compra.",
-  "settings.modelProvider.codingPlan.paymentTimeout":
-    "El pago sigue pendiente. Vuelve a comprobar el estado de tu Coding Plan cuando termine la página de pago.",
-  "settings.modelProvider.codingPlan.zaiOverseasPaymentRequired":
-    "Los planes globales de Z.ai deben pagarse mediante PayPal o la página de pago oficial de Z.ai, no mediante el proceso de firma de contrato de Alipay.",
-  "settings.modelProvider.codingPlan.paypalSetupRequired":
-    "Autoriza PayPal antes de continuar con el pago.",
-  "settings.modelProvider.codingPlan.paypalApproveUrlMissing":
-    "PayPal no devolvió un enlace de aprobación. Inténtalo de nuevo más tarde.",
-  "settings.modelProvider.codingPlan.paypalUnsupported":
-    "PayPal no es compatible con esta cuenta o región.",
-  "settings.modelProvider.codingPlan.paypalCancelled":
-    "Se canceló la autorización de PayPal. Vuelve a elegir PayPal para reintentarlo.",
-  "settings.modelProvider.codingPlan.paypalSubscribeFailed":
-    "No se pudo crear la suscripción de PayPal. Confirma que la autorización de PayPal haya finalizado y vuelve a intentarlo o paga con tarjeta.",
-  "settings.modelProvider.codingPlan.securityVerificationRequired":
-    "Completa la verificación de seguridad antes de continuar con la compra.",
-  "settings.modelProvider.codingPlan.securityVerificationCancelled":
-    "Se canceló la verificación de seguridad.",
-  "settings.modelProvider.codingPlan.securityVerificationFailed":
-    "La verificación de seguridad falló. Vuelve a intentarlo en un momento.",
-  "settings.modelProvider.codingPlan.start.loginEnable": "Conectar para activar",
-  "settings.modelProvider.codingPlan.start.loginTrial": "Conectar con Z.ai",
-  "settings.modelProvider.codingPlan.start.enabled": "Activado",
-  "settings.modelProvider.codingPlan.start.freeBadge": "Gratis",
-  "settings.modelProvider.codingPlan.start.freeEquityTitle": "Iniciar plan gratuito",
-  "settings.modelProvider.codingPlan.start.freeEquityDetails":
-    "La capacidad básica de programación está disponible después de iniciar sesión.",
-  "settings.modelProvider.codingPlan.paymentDialog.title":
-    "Plan de renovación automática de {product}",
-  "settings.modelProvider.codingPlan.paymentDialog.close": "Cerrar diálogo de pago",
-  "settings.modelProvider.codingPlan.paymentDialog.originalAmount": "Precio del plan",
-  "settings.modelProvider.codingPlan.paymentDialog.discountActivity": "Descuento",
-  "settings.modelProvider.codingPlan.paymentDialog.currentPlanCredit":
-    "Valor restante del plan actual",
-  "settings.modelProvider.codingPlan.paymentDialog.payAmount": "Importe a pagar",
-  "settings.modelProvider.codingPlan.paymentDialog.deductions": "Deducciones",
-  "settings.modelProvider.codingPlan.paymentDialog.alipayScan": "Escanea con Alipay para pagar",
-  "settings.modelProvider.codingPlan.paymentDialog.polling": "Esperando la confirmación del pago",
-  "settings.modelProvider.codingPlan.paymentDialog.qrAlt": "Código QR de pago",
-  "settings.modelProvider.codingPlan.paymentDialog.qrLoading": "Generando código QR",
-  "settings.modelProvider.codingPlan.paymentDialog.qrError":
-    "No se pudo generar el código QR. Vuelve a intentarlo.",
-  "settings.modelProvider.codingPlan.paymentDialog.qrExpired": "El código QR ha caducado",
-  "settings.modelProvider.codingPlan.paymentDialog.refreshQr": "Actualizar código QR",
-  "settings.modelProvider.codingPlan.paymentDialog.tipAutoRenew":
-    "La suscripción se renovará automáticamente a {price}/mes.",
-  "settings.modelProvider.codingPlan.paymentDialog.tipDeduction":
-    "Prioridad de deducción: primero los créditos, luego el saldo y, por último, Alipay.",
-  "settings.modelProvider.codingPlan.paymentDialog.tipPeriodic":
-    "El plan se renueva mensualmente hasta que lo canceles según los términos del servicio.",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancel":
-    "Puedes desactivar la renovación automática al menos 3 días antes de la fecha de renovación desde el resumen de tu plan.",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancelPrefix":
-    "Puedes desactivar la renovación automática al menos 3 días antes de la fecha de renovación desde el ",
-  "settings.modelProvider.codingPlan.paymentDialog.planOverviewLink": "resumen de tu plan",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancelSuffix": ".",
-  "settings.modelProvider.codingPlan.paymentDialog.ruleTitle": "Política de uso de la cuenta",
-  "settings.modelProvider.codingPlan.paymentDialog.ruleDescription":
-    "Usa la cuenta suscrita solo dentro del ámbito de productos autorizado oficialmente. No la prestes, transfieras ni proporciones a terceros, y no la utilices para conductas indebidas o que infrinjan las normas. Si se detectan infracciones, la plataforma podrá restringir o bloquear la cuenta sin reembolso.",
-  "settings.modelProvider.codingPlan.paymentDialog.agreement":
-    "Al pagar, aceptas los términos del servicio y de suscripción con renovación automática. Los productos virtuales no son reembolsables una vez pagados.",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethod": "Modalidad de servicio",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodTooltipTitle":
-    "Detalles de la modalidad de servicio",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodTooltipDescription":
-    "1. La compra mensual única solo admite 1, 3, 6 o 12 meses. 12 meses tienen un 10 % de descuento.\n2. Suscripción continua: la renovación automática deduce en este orden: saldo de regalo > saldo > Alipay.",
-  "settings.modelProvider.codingPlan.enterprise.tier.lite": "Lite",
-  "settings.modelProvider.codingPlan.enterprise.tier.pro": "Pro",
-  "settings.modelProvider.codingPlan.enterprise.tier.max": "Max",
-  "settings.modelProvider.codingPlan.enterprise.configTitle": "Configuración del plan de equipo",
-  "settings.modelProvider.codingPlan.enterprise.packageType": "Tipo de plan",
-  "settings.modelProvider.codingPlan.enterprise.packageSeats": "Puestos del plan",
-  "settings.modelProvider.codingPlan.enterprise.autoRenewAuthorization":
-    "Nos autorizas a activar la renovación automática por ti",
-  "settings.modelProvider.codingPlan.enterprise.seatMonthlyPrice": "{price} / puesto / mes",
-  "settings.modelProvider.codingPlan.enterprise.refresh": "Actualizar",
-  "settings.modelProvider.codingPlan.enterprise.singleSeatPrice": "precio por puesto",
-  "settings.modelProvider.codingPlan.enterprise.singleSeatFrom": "Precio por puesto",
-  "settings.modelProvider.codingPlan.enterprise.unitPrice": "Precio por puesto",
-  "settings.modelProvider.codingPlan.enterprise.seats": "Puestos",
-  "settings.modelProvider.codingPlan.enterprise.seatInputUnit": "puestos",
-  "settings.modelProvider.codingPlan.enterprise.seatsUnit": "puestos",
-  "settings.modelProvider.codingPlan.enterprise.duration": "Duración",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.month": "mes",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.quarter": "trim.",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.year": "año",
-  "settings.modelProvider.codingPlan.enterprise.durationInputUnit.month": "meses",
-  "settings.modelProvider.codingPlan.enterprise.durationInputUnit.year": "años",
-  "settings.modelProvider.codingPlan.enterprise.durationDiscountOption": "10 % de descuento",
-  "settings.modelProvider.codingPlan.enterprise.calculating": "Calculando",
-  "settings.modelProvider.codingPlan.enterprise.productsLoadingDescription":
-    "Cargando los precios del plan de equipo desde BigModel.",
-  "settings.modelProvider.codingPlan.enterprise.productsEmptyDescription":
-    "No hay planes de equipo disponibles en este momento.",
-  "settings.modelProvider.codingPlan.enterprise.productsError":
-    "No se pudieron cargar los planes de equipo",
-  "settings.modelProvider.codingPlan.enterprise.choosePurchaseMethod": "Modalidad de servicio",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodDescription":
-    "Nos autorizas a activar la renovación automática por ti. Selecciona la modalidad de servicio, los puestos y la duración de la compra única antes de confirmar el pago.",
-  "settings.modelProvider.codingPlan.enterprise.continuousDescription":
-    "Se renueva automáticamente según el periodo de facturación seleccionado.",
-  "settings.modelProvider.codingPlan.enterprise.oneTimeDescription":
-    "Compra única por la duración seleccionada.",
-  "settings.modelProvider.codingPlan.enterprise.unit.monthly": "/ puesto / mes",
-  "settings.modelProvider.codingPlan.enterprise.unit.quarterly": "/ puesto / trimestre",
-  "settings.modelProvider.codingPlan.enterprise.unit.yearly": "/ puesto / año",
-  "settings.modelProvider.codingPlan.enterprise.benefitSeats": "Acceso de equipo por puestos",
-  "settings.modelProvider.codingPlan.enterprise.benefitBilling": "Facturación y pago centralizados",
-  "settings.modelProvider.codingPlan.enterprise.benefitQuota": "Cuota de programación del equipo",
-  "settings.modelProvider.codingPlan.enterprise.balanceTitle": "Deducción del saldo",
-  "settings.modelProvider.codingPlan.enterprise.useGiftBalance": "Usar saldo de regalo",
-  "settings.modelProvider.codingPlan.enterprise.useCashBalance": "Usar saldo",
-  "settings.modelProvider.codingPlan.enterprise.currentGiftBalance":
-    "Saldo de regalo actual: {amount}",
-  "settings.modelProvider.codingPlan.enterprise.currentCashBalance":
-    "Saldo actual de la cuenta: {amount}",
-  "settings.modelProvider.codingPlan.enterprise.recharge": "Recargar",
-  "settings.modelProvider.codingPlan.enterprise.giftBalance": "Saldo de regalo",
-  "settings.modelProvider.codingPlan.enterprise.cashBalance": "Saldo en efectivo",
-  "settings.modelProvider.codingPlan.enterprise.balanceAvailable": "Disponible: {amount}",
-  "settings.modelProvider.codingPlan.enterprise.giftBalanceDeduction":
-    "Deducción del saldo de regalo",
-  "settings.modelProvider.codingPlan.enterprise.cashBalanceDeduction":
-    "Deducción del saldo en efectivo",
-  "settings.modelProvider.codingPlan.enterprise.calculateDescription":
-    "El importe a pagar se actualizará cuando el cálculo del pedido esté listo.",
-  "settings.modelProvider.codingPlan.enterprise.paymentNotesTitle": "Notas de pago",
-  "settings.modelProvider.codingPlan.enterprise.paymentNotesDescription":
-    "BigModel calcula las deducciones del saldo y del saldo de regalo. Las suscripciones continuas deben mantener al menos el importe de pago a terceros requerido.",
-  "settings.modelProvider.codingPlan.enterprise.amountDetails": "Detalle del importe",
-  "settings.modelProvider.codingPlan.enterprise.seatQuantity": "Puestos",
-  "settings.modelProvider.codingPlan.enterprise.seatCountValue": "{count} puestos",
-  "settings.modelProvider.codingPlan.enterprise.orderOriginalAmount": "Importe original del pedido",
-  "settings.modelProvider.codingPlan.enterprise.orderDiscount": "Descuento de {discount}",
-  "settings.modelProvider.codingPlan.enterprise.teamAgreementPrefix": "Acepto el ",
-  "settings.modelProvider.codingPlan.enterprise.teamAgreementLink":
-    "Acuerdo de compra del plan de equipo",
-  "settings.modelProvider.codingPlan.enterprise.cancel": "Cancelar",
-  "settings.modelProvider.codingPlan.enterprise.confirmPay": "Confirmar y pagar",
-  "settings.modelProvider.codingPlan.enterprise.confirmTitle":
-    "Comprar el plan empresarial de {product}",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.title":
-    "Pago del plan empresarial de {product}",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipTotal":
-    "El importe del QR es el total calculado según los puestos y la duración de la compra.",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipDeduction":
-    "Las deducciones del saldo y del saldo de regalo se basan en el cálculo confirmado en la página de confirmación de pago.",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipComplete":
-    "Una vez completado el pago, los precios empresariales y las ventajas del Coding Plan se actualizarán automáticamente.",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderTitle": "Tienes un pedido sin pagar",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderDescription":
-    "¿Quieres continuar? Puedes cancelar este pedido y elegir un nuevo plan, o seguir pagando el pedido original.",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderCancel": "Cancelar pedido",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderContinue": "Continuar con el pago",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderProductMissing":
-    "No se encontró el plan de este pedido sin pagar. Actualiza los planes y vuelve a intentarlo.",
-  "settings.modelProvider.codingPlan.overseasPayment.title": "Pago global de {product}",
-  "settings.modelProvider.codingPlan.overseasPayment.description":
-    "Importe a pagar: {price}. Elige PayPal o continúa en la página de pago oficial de Z.ai.",
-  "settings.modelProvider.codingPlan.overseasPayment.paypal": "PayPal",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalDescription":
-    "Abre la autorización de PayPal y luego vuelve aquí para continuar.",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalAuthorize": "Continuar a PayPal",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalContinue":
-    "Ya autoricé PayPal, continuar con el pago",
-  "settings.modelProvider.codingPlan.overseasPayment.selectPaymentMethod": "Método de pago",
-  "settings.modelProvider.codingPlan.overseasPayment.cardPayment": "Tarjeta de crédito / débito",
-  "settings.modelProvider.codingPlan.overseasPayment.savedCards": "Tarjetas guardadas",
-  "settings.modelProvider.codingPlan.overseasPayment.refreshCards": "Actualizar tarjetas",
-  "settings.modelProvider.codingPlan.overseasPayment.deleteCard": "Eliminar tarjeta",
-  "settings.modelProvider.codingPlan.overseasPayment.cardsLoading":
-    "Cargando tarjetas guardadas...",
-  "settings.modelProvider.codingPlan.overseasPayment.noSavedCards":
-    "Aún no hay tarjetas guardadas.",
-  "settings.modelProvider.codingPlan.overseasPayment.addCard": "Añadir tarjeta",
-  "settings.modelProvider.codingPlan.overseasPayment.changeCard": "Cambiar tarjeta",
-  "settings.modelProvider.codingPlan.overseasPayment.cardExpires": "Vence {month}/{year}",
-  "settings.modelProvider.codingPlan.overseasPayment.cardInformation": "Información de la tarjeta",
-  "settings.modelProvider.codingPlan.overseasPayment.nameOnCard": "Nombre en la tarjeta",
-  "settings.modelProvider.codingPlan.overseasPayment.billingAddress": "Dirección de facturación",
-  "settings.modelProvider.codingPlan.overseasPayment.country": "País",
-  "settings.modelProvider.codingPlan.overseasPayment.countryRequired":
-    "Selecciona un país o región de facturación.",
-  "settings.modelProvider.codingPlan.overseasPayment.addressLine1": "Línea de dirección 1",
-  "settings.modelProvider.codingPlan.overseasPayment.city": "Ciudad",
-  "settings.modelProvider.codingPlan.overseasPayment.postalCode": "Código postal",
-  "settings.modelProvider.codingPlan.overseasPayment.payWithCard": "Pagar con tarjeta",
-  "settings.modelProvider.codingPlan.overseasPayment.saveCard": "Guardar tarjeta",
-  "settings.modelProvider.codingPlan.overseasPayment.confirm": "Confirmar",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.originalAmount": "Precio original",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.discountActivity": "Descuento",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.currentPlanCredit":
-    "Crédito del plan actual",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.payAmount": "Importe a pagar",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.deductions": "Deducciones",
-  "settings.modelProvider.codingPlan.overseasPayment.addCardBeforeConfirm":
-    "Añade una tarjeta antes de confirmar.",
-  "settings.modelProvider.codingPlan.overseasPayment.stripeNotReady":
-    "Stripe todavía se está cargando. Vuelve a intentarlo en un momento.",
-  "settings.modelProvider.codingPlan.overseasPayment.cardElementMissing":
-    "El campo de la tarjeta no está listo. Actualiza y vuelve a intentarlo.",
-  "settings.modelProvider.codingPlan.overseasPayment.stripe3dsFailed":
-    "La verificación 3DS de Stripe falló.",
-  "settings.modelProvider.codingPlan.overseasPayment.stripePaymentMethodFailed":
-    "El método de pago de Stripe falló.",
-  "settings.modelProvider.codingPlan.overseasPayment.stripePublishableKeyMissing":
-    "La introducción de tarjetas con Stripe no está configurada en esta compilación.",
-  "settings.modelProvider.codingPlan.overseasPayment.close": "Quizás más tarde",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalPolicyTitle": "Política de renovación",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyTitle":
-    "Política de uso de la cuenta",
-  "settings.modelProvider.codingPlan.overseasPayment.period.month": "mes",
-  "settings.modelProvider.codingPlan.overseasPayment.period.quarter": "trimestre",
-  "settings.modelProvider.codingPlan.overseasPayment.period.year": "año",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.month": "Mensual",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.quarter": "Trimestral",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.year": "Anual",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCharge":
-    "Se cobrará automáticamente {price} por {period}.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalChargeFallback":
-    "Las próximas renovaciones seguirán el ciclo de suscripción que hayas seleccionado. El importe real de la renovación será el que figure en tu factura de renovación.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalDeduction":
-    "Los pagos se descontarán primero de los créditos de bonificación, luego del saldo de tu cuenta y, por último, de tu tarjeta de crédito.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalMinimum":
-    "Ten en cuenta que se aplica un pequeño importe mínimo al cobrar en tu tarjeta de crédito. Si el importe restante es inferior, redondearemos el cargo al alza para alcanzar ese mínimo.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalRecurring":
-    "Los cargos ({period}) continuarán de forma recurrente hasta que canceles de acuerdo con nuestros Términos del servicio.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCancelPrefix":
-    "Puedes desactivar la renovación automática al menos 1 día antes de la fecha de renovación en tu ",
-  "settings.modelProvider.codingPlan.overseasPayment.subscriptionSettingLink":
-    "configuración de suscripción",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCancelSuffix": ".",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyPrefix":
-    "El GLM Coding Plan está estrictamente limitado al uso por parte del suscriptor dentro de ",
-  "settings.modelProvider.codingPlan.overseasPayment.supportedProductsLink":
-    "productos con soporte oficial",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyAfterSupportedProducts":
-    ". Queda estrictamente prohibido compartirlo, revenderlo, transferirlo o permitir el acceso a terceros. Cualquier uso indebido, no autorizado o que infrinja las políticas puede dar lugar a la restricción o suspensión inmediata de la cuenta sin reembolso. Cumple con nuestros ",
-  "settings.modelProvider.codingPlan.overseasPayment.termsLink": "Términos",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyBetween": " y ",
-  "settings.modelProvider.codingPlan.overseasPayment.policyLink": "Política",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicySuffix": ".",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationPrefix":
-    "Aceptas que Z.ai cargue en tu tarjeta el importe anterior ahora y de forma recurrente según tu plan de suscripción hasta que canceles de acuerdo con nuestros ",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationTermsLink": "términos",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationSuffix": ".",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementPrefix": "Al pagar, aceptas el ",
-  "settings.modelProvider.codingPlan.paymentDialog.serviceAgreementLink": "Acuerdo de servicio",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementBetween": " y el ",
-  "settings.modelProvider.codingPlan.paymentDialog.subscriptionAgreementLink":
-    "Acuerdo de suscripción y renovación automática",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementSuffix":
-    ". Los productos virtuales no son reembolsables una vez pagados.",
-  "settings.modelProvider.codingPlan.product.soldOut": "Agotado",
-  "settings.modelProvider.codingPlan.product.forbidden": "No disponible para esta cuenta",
-  "settings.modelProvider.codingPlan.product.unavailable": "No disponible",
-  "settings.modelProvider.codingPlan.product.subscribeNow": "Suscribirse ahora",
-  "settings.modelProvider.codingPlan.product.unavailableTooltipPrefix":
-    "Este plan no está disponible para su compra. ",
-  "settings.modelProvider.codingPlan.product.unavailableTooltipLink": "ver detalles",
-  "settings.modelProvider.codingPlan.product.included": "Incluido",
-  "settings.modelProvider.codingPlan.product.firstPromo": "Descuento en la primera suscripción",
-  "settings.modelProvider.codingPlan.product.delay": "Vigente a partir de {time}",
-  "settings.modelProvider.codingPlan.zai.plan.lite.name": "Lite",
-  "settings.modelProvider.codingPlan.zai.plan.lite.summary": "Límites de uso básicos",
-  "settings.modelProvider.codingPlan.zai.plan.pro.name": "Pro",
-  "settings.modelProvider.codingPlan.zai.plan.pro.summary":
-    "Todo lo de Lite, más 5 veces el uso de Lite",
-  "settings.modelProvider.codingPlan.zai.plan.max.name": "Max",
-  "settings.modelProvider.codingPlan.zai.plan.max.summary":
-    "Todo lo de Pro, más 20 veces el uso de Lite",
-  "settings.modelProvider.codingPlan.bigmodel.plan.lite.name": "Lite",
-  "settings.modelProvider.codingPlan.bigmodel.plan.lite.summary": "Cuota de uso básica",
-  "settings.modelProvider.codingPlan.bigmodel.plan.pro.name": "Pro",
-  "settings.modelProvider.codingPlan.bigmodel.plan.pro.summary":
-    "5 veces la cuota de uso de Lite + todas las ventajas de Lite",
-  "settings.modelProvider.codingPlan.bigmodel.plan.max.name": "Max",
-  "settings.modelProvider.codingPlan.bigmodel.plan.max.summary":
-    "20 veces la cuota de uso de Lite + todas las ventajas de Pro",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail0": "Cuota de uso básica",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail1":
-    "Iteración ligera en repositorios pequeños",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail2":
-    "Acceso progresivo a los modelos más recientes",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail3":
-    "Más de 20 herramientas de programación",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail0":
-    "5 veces la cuota de uso de Lite",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail1":
-    "Desarrollo diario en repositorios medianos",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail2":
-    "Acceso prioritario a los modelos más recientes",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail3":
-    "Herramientas MCP seleccionadas",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail0":
-    "20 veces la cuota de uso de Lite",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail1":
-    "Trabajo a fondo en repositorios medianos y grandes",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail2":
-    "Acceso anticipado a los modelos más recientes",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail3":
-    "Prioridad de recursos en horas punta",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail0": "Uso básico incluido",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail1":
-    "Iteración en repositorios pequeños",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail2":
-    "Modelos más recientes de forma progresiva",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail3":
-    "Más de 20 herramientas de programación",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail0": "5 veces el uso de Lite",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail1":
-    "Desarrollo en repositorios medianos",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail2": "Acceso prioritario a modelos",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail3":
-    "Herramientas MCP seleccionadas",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail0": "20 veces el uso de Lite",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail1":
-    "Trabajo en repositorios medianos y grandes",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail2": "Acceso anticipado a modelos",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail3": "Prioridad en horas punta",
   "settings.modelProvider.enabledStatus": "Activado",
   "settings.modelProvider.enableModel": "Activar",
   "settings.modelProvider.disabledStatus": "Desactivado",
@@ -4988,7 +4399,7 @@ const esES: Record<string, string> = {
   "settings.modelProvider.resetForm": "Restablecer formulario",
   "settings.modelProvider.fieldHelp": "Acerca de {field}",
   "settings.modelProvider.help.contextWindow":
-    "La capacidad de contexto que el modelo puede procesar de una vez, en tokens. ZCode la usa para gestionar el contexto.\nNo superes el límite real del modelo.",
+    "La capacidad de contexto que el modelo puede procesar de una vez, en tokens. ZxCode la usa para gestionar el contexto.\nNo superes el límite real del modelo.",
   "settings.modelProvider.help.maxOutputTokens":
     "El número máximo de tokens que puede generar una sola solicitud al modelo.\nNo superes el límite real del modelo.",
   "settings.modelProvider.help.inputModalities":
@@ -5004,7 +4415,7 @@ const esES: Record<string, string> = {
   "settings.modelProvider.help.advanced":
     "**Esquema de herramientas MFJS**: activa la compatibilidad con Moonshot Flavored JSON Schema, que suele usar la API del modelo Kimi de Moonshot. Actívalo solo cuando la API del modelo requiera este formato.",
   "settings.modelProvider.help.followRecommendedConfig":
-    "Busca la configuración recomendada según el ID del modelo, la URL base y el formato de API. ZCode actualiza continuamente las recomendaciones y las sincroniza contigo automáticamente.\nSi cambias un ajuste manualmente, ese ajuste pasa a gestionarse de forma manual y deja de seguir las actualizaciones recomendadas; los demás ajustes siguen gestionados por la configuración inteligente.",
+    "Busca la configuración recomendada según el ID del modelo, la URL base y el formato de API. ZxCode actualiza continuamente las recomendaciones y las sincroniza contigo automáticamente.\nSi cambias un ajuste manualmente, ese ajuste pasa a gestionarse de forma manual y deja de seguir las actualizaciones recomendadas; los demás ajustes siguen gestionados por la configuración inteligente.",
   "settings.modelProvider.modelDefaultsLoaded":
     "Se encontró una configuración inteligente para este modelo",
   "settings.modelProvider.modelConfigIncomplete": "La configuración del modelo está incompleta",
@@ -5073,7 +4484,6 @@ const esES: Record<string, string> = {
   "settings.usage.sectionTitle": "Estadísticas de uso",
   "settings.usage.sectionDescription": "Basado en el historial local de sesiones de la app.",
   "settings.usage.tab.appUsage": "Uso de la app",
-  "settings.usage.tab.codingPlan": "Plan individual",
   "settings.usage.sectionDescriptionRemote":
     "Sincronizado desde la API de monitorización del proveedor seleccionado para mostrar el uso real de tokens y herramientas.",
   "settings.usage.remoteTokenHint": "Desde la API de uso de modelos del proveedor seleccionado",
@@ -5086,99 +4496,21 @@ const esES: Record<string, string> = {
     "Desde la API de uso de herramientas del proveedor seleccionado: número de llamadas a Network Search / Web Reader / Zread.",
   "settings.usage.sourceProvider": "Fuente: {provider}",
   "settings.usage.billingBanner.title": "Coding Plan de {provider}",
-  "settings.usage.billingBanner.description":
-    "Conecta tu cuenta de {provider} para consultar los derechos de tu Coding Plan y sigue programando en ZCode tras comprarlo o configurarlo.",
   "settings.usage.billingBanner.compactDescription":
     "Conecta tu cuenta de {provider} para sincronizar el uso.",
   "settings.usage.billingBanner.buy": "Comprar Coding Plan",
   "settings.usage.billingBanner.apiKeys": "Claves de API",
   "settings.usage.billingBanner.usageDetails": "Detalles de uso",
-  "settings.usage.entitlementTitle": "Derechos del Coding Plan",
-  "settings.usage.entitlementDescription":
-    "Sincroniza el nivel exacto del plan, la bolsa de prompts de 5 horas, la cuota semanal y la cuota mensual de herramientas desde la cuenta de Coding Plan conectada.",
-  "settings.usage.entitlementError":
-    "No se pudieron cargar los derechos del Coding Plan. Inténtalo más tarde o revisa la configuración del proveedor.",
   "usage.error.entitlement.credential":
     "No se encontraron derechos de Coding Plan. Vuelve a conectar la cuenta de Coding Plan o confirma que la cuenta tiene un plan activo.",
   "usage.error.entitlement.generic":
     "No se pudieron cargar los derechos del Coding Plan. Inténtalo más tarde o revisa la configuración del proveedor.",
-  "settings.usage.entitlementRemaining": "Uso de herramientas",
-  "settings.usage.entitlementRealtime": "Sincronizado desde la API de cuotas del proveedor",
-  "settings.usage.entitlementHidden": "El proveedor marcó este saldo como oculto",
-  "settings.usage.entitlementPlan": "Plan activo",
-  "settings.usage.entitlementPlanLevel": "Nivel del plan",
-  "settings.usage.entitlementNoPlan": "No hay ningún Coding Plan activo",
-  "settings.usage.entitlementExpires": "Vence el {date}",
-  "settings.usage.entitlementResetTime": "Próximo restablecimiento",
-  "settings.usage.entitlementTokenUsage": "Bolsa de prompts de 5 horas usada: {percent}",
   "settings.usage.quotaTitle": "Cuota restante",
-  "codingPlan.quotaReset.openDialog": "Obtener {count} restablecimientos de cuota",
-  "codingPlan.quotaReset.countdown.daysHours": "{days} d {hours} h",
-  "codingPlan.quotaReset.countdown.daysOnly": "{days} d",
-  "codingPlan.quotaReset.countdown.hoursMinutes": "{hours} h {minutes} min",
-  "codingPlan.quotaReset.countdown.hoursOnly": "{hours} h",
-  "codingPlan.quotaReset.countdown.minutesSeconds": "{minutes} min {seconds} s",
-  "codingPlan.quotaReset.dialog.title": "Cuota restablecible",
-  "codingPlan.quotaReset.dialog.remaining": "Cuota restante",
-  "codingPlan.quotaReset.dialog.resettable": "Restablecimientos disponibles",
-  "codingPlan.quotaReset.dialog.fiveHour": "Restablecimiento de la cuota de 5 horas",
-  "codingPlan.quotaReset.dialog.week": "Restablecimiento de la cuota semanal",
-  "codingPlan.quotaReset.dialog.expiresIn": "Vence en {time}",
-  "codingPlan.quotaReset.dialog.expiresInSoonest": "El primero vence en {time}",
-  "codingPlan.quotaReset.dialog.itemCount": "×{count}",
-  "codingPlan.quotaReset.dialog.back": "Atrás",
-  "codingPlan.quotaReset.dialog.confirmHint":
-    "Se usará 1 restablecimiento (vence el {date}) y no se puede deshacer.",
-  "codingPlan.quotaReset.opportunity": "{count} restablecimiento disponible",
-  "codingPlan.quotaReset.expiresIn": "Vence en {time}",
-  "codingPlan.quotaReset.contextReminder.available": "{count} restablecimiento disponible",
-  "codingPlan.quotaReset.contextReminder.expiresIn": "El restablecimiento vence en",
-  "codingPlan.quotaReset.contextReminder.dismiss": "Descartar recordatorio",
-  "codingPlan.quotaReset.reset": "Restablecer",
-  "codingPlan.quotaReset.resetAria": "Restablecer cuota de 5 horas",
-  "codingPlan.quotaReset.resetAriaWeek": "Restablecer cuota semanal",
-  "codingPlan.quotaReset.confirm": "Restablecer",
-  "codingPlan.quotaReset.confirmTitle": "¿Restablecer tu cuota de 5 horas?",
-  "codingPlan.quotaReset.confirmTitleWeek": "¿Restablecer la cuota de esta semana?",
-  "codingPlan.quotaReset.confirmAria": "Confirmar restablecimiento de la cuota de 5 horas",
-  "codingPlan.quotaReset.confirmAriaWeek": "Confirmar restablecimiento de la cuota semanal",
-  "codingPlan.quotaReset.success": "Restablecimiento completado",
-  "codingPlan.quotaReset.failed": "No se pudo restablecer. Inténtalo de nuevo.",
-  "codingPlan.quotaReset.processing": "Restableciendo cuota de 5 horas…",
-  "codingPlan.quotaReset.processingWeek": "Restableciendo cuota semanal…",
-  "codingPlan.quotaReset.done": "Cuota de 5 horas restablecida",
-  "codingPlan.quotaReset.doneWeek": "Cuota semanal restablecida",
-  "codingPlan.quotaReset.completed": "Restablecida",
-  "codingPlan.quotaReset.completedAt": "Restablecida a las {time}",
   "settings.usage.trendsTitle": "Tendencias de uso",
-  "settings.usage.entitlementFiveHourUsage": "Restante en 5 horas",
-  "settings.usage.entitlementWeeklyUsage": "Restante semanal",
-  "settings.usage.entitlementMonthlyMcpUsage": "Llamadas a herramientas",
-  "settings.usage.entitlementServerMcpUsage": "ZCode MCP",
-  "settings.usage.entitlementResetAt": "Se restablece {time}",
-  "settings.usage.entitlementUsageDetails": "Detalle de uso de herramientas",
-  "settings.usage.entitlementPromptCap": "Bolsa de prompts de 5 horas",
-  "settings.usage.entitlementPromptCapValue": "{value} prompts",
-  "settings.usage.entitlementToolCap": "Cuota mensual de MCP/herramientas",
-  "settings.usage.entitlementToolCapValue": "{value}/mes",
-  "settings.usage.entitlementConcurrency": "Prioridad de concurrencia",
-  "settings.usage.entitlementConcurrencyValue": "{value}",
-  "settings.usage.entitlementPolicyHint":
-    "Los valores de cuota siguen la guía de uso actual y pueden cambiar según la política de la plataforma.",
-  "settings.usage.entitlementLoginRequired": "Inicio de sesión requerido",
-  "settings.usage.entitlementNotConfigured":
-    "No hay ninguna cuenta de Coding Plan de Z.ai o BigModel conectada para consultar la cuota. Conecta primero una cuenta de Coding Plan.",
-  "settings.usage.entitlementStatusActive": "Activo",
-  "settings.usage.entitlementStatusError": "Error",
-  "settings.usage.entitlementStatusLoading": "Cargando",
-  "settings.usage.entitlementStatusLoginRequired": "Inicio de sesión requerido",
-  "settings.usage.entitlementStatusNoPlan": "Sin suscripción",
-  "settings.usage.entitlementStatusNotConfigured": "Sin configurar",
   "sidebar.usage.summaryTitle": "Últimos 30 días",
   "sidebar.usage.plan.title": "Uso restante",
   "sidebar.usage.plan.upgrade": "Mejorar plan",
   "sidebar.usage.plan.renew": "Renovar",
-  "sidebar.usage.plan.codingPlanTitle": "Coding Plan",
   "sidebar.usage.plan.audienceIndividual": "Individual",
   "sidebar.usage.plan.audienceTeam": "Equipo",
   "sidebar.usage.plan.open": "Más",
@@ -5212,10 +4544,6 @@ const esES: Record<string, string> = {
   "sidebar.usage.plan.fiveHour": "5 horas",
   "sidebar.usage.plan.weekly": "Semanal",
   "sidebar.usage.plan.toolCalls": "Llamadas a herramientas",
-  "sidebar.usage.plan.mcp": "ZCode MCP",
-  "sidebar.usage.plan.zcodeMcp": "ZCode MCP",
-  "sidebar.usage.plan.zcodeMcpDescription":
-    "Cuota diaria total de los MCP de plugins integrados en ZCode",
   "chat.planUsage.title": "Uso del plan",
   "chat.planUsage.titleWithPlan": "Uso del plan {plan}",
   "chat.planUsage.providerFallback": "Proveedor actual",
@@ -5241,15 +4569,6 @@ const esES: Record<string, string> = {
   "settings.usage.range.7d": "Últimos 7 días",
   "settings.usage.range.30d": "Últimos 30 días",
   "settings.usage.appUsageRangeTitle": "Intervalo de tiempo",
-  "settings.usage.codingPlanRange.today": "Hoy",
-  "settings.usage.codingPlanRange.7d": "7 días",
-  "settings.usage.codingPlanRange.30d": "30 días",
-  "settings.usage.codingPlanRange.custom": "Personalizado",
-  "settings.usage.codingPlanMetric.credits": "Créditos",
-  "settings.usage.codingPlanMetric.usage": "Uso",
-  "settings.usage.codingPlanSubject.model": "Modelos",
-  "settings.usage.codingPlanSubject.tool": "Herramientas",
-  "settings.usage.codingPlanLegendTotal": "Total",
   "settings.usage.healthTitle": "Estado del sistema",
   "settings.usage.healthRange.7d": "Últimos 7 días",
   "settings.usage.healthProMaxDecode": "Velocidad media de decodificación en horas punta (Max&Pro)",
@@ -5258,8 +4577,6 @@ const esES: Record<string, string> = {
   "settings.usage.loadingTitle": "Calculando el uso",
   "settings.usage.appUsageLoadingDescription":
     "Leyendo el historial local de sesiones de la app; puede tardar un momento.",
-  "settings.usage.codingPlanLoadingDescription":
-    "Leyendo la API de monitorización del proveedor seleccionado; puede tardar un momento.",
   "settings.usage.lastRefreshTime": "Última actualización: {time}",
   "settings.usage.error":
     "No se pueden cargar las estadísticas de uso. Inténtalo de nuevo más tarde o revisa la red y la configuración del proveedor.",
@@ -5278,7 +4595,6 @@ const esES: Record<string, string> = {
   "settings.usage.messages": "Mensajes",
   "settings.usage.activeDays": "Días activos",
   "settings.usage.favoriteModel": "Modelo favorito",
-  "settings.usage.favoriteModelShare": "{share} del total",
   "settings.usage.longestSession": "Sesión más larga",
   "settings.usage.totalUsageDuration": "Tiempo de uso total",
   "settings.usage.activityTitle": "Actividad",
@@ -5287,8 +4603,6 @@ const esES: Record<string, string> = {
   "settings.usage.currentStreak": "Racha actual",
   "settings.usage.longestStreak": "Racha más larga",
   "settings.usage.cacheHitRate": "Tasa de aciertos de caché",
-  "settings.usage.creditsTotal": "Total de créditos",
-  "settings.usage.averageDailyCredits": "Media diaria de créditos",
   "settings.usage.peakHour": "Hora punta",
   "settings.usage.peakHourTokens": "{tokens} tokens",
   "settings.usage.unknownModel": "Modelo desconocido",
@@ -5320,12 +4634,6 @@ const esES: Record<string, string> = {
   "settings.usage.toolUsageTitle": "Uso de herramientas",
   "settings.usage.tokenTotal": "Uso total de tokens",
   "settings.usage.timesUnit": " veces",
-  "settings.usage.codingPlanNotConfiguredTitle": "El Coding Plan no está conectado",
-  "settings.usage.codingPlanNotConfiguredDescription":
-    "Conecta un proveedor de Coding Plan de Z.ai o BigModel en la configuración de modelos para ver la cuota del plan, el uso por modelo y el uso de herramientas.",
-  "settings.usage.codingPlanCurrentConnectionTitle": "La conexión actual no usa el Coding Plan",
-  "settings.usage.codingPlanCurrentConnectionDescription":
-    "Cambia la conexión de modelos del espacio de trabajo a un plan individual o de equipo para ver aquí su cuota y su uso.",
   "settings.usage.modelChartDescription":
     "{model} tiene actualmente la mayor proporción, con aproximadamente {share}.",
   "settings.usage.modelChart.other": "Otros modelos",
@@ -5404,7 +4712,6 @@ const esES: Record<string, string> = {
   "settings.skills.delete.title": "Eliminar habilidad",
   "settings.skills.delete.description":
     "¿Eliminar «{name}»? Se borrará la carpeta de la habilidad del disco y no se podrá deshacer.",
-  "settings.skills.agent.glm": "ZCode Agent",
   "settings.skills.agent.unknown": "Origen desconocido",
   "settings.skills.create.open": "Nueva habilidad",
   "settings.skills.create.taskCreateFailed":
@@ -5445,10 +4752,10 @@ const esES: Record<string, string> = {
   "settings.skills.import.mode.copy": "Copiar",
   "settings.skills.import.mode.symlink": "Enlace simbólico",
   "settings.skills.import.mode.copy.description":
-    "Copia el directorio completo de la habilidad en ZCode. Los cambios posteriores en el directorio del agente externo no se sincronizarán automáticamente.",
+    "Copia el directorio completo de la habilidad en ZxCode. Los cambios posteriores en el directorio del agente externo no se sincronizarán automáticamente.",
   "settings.skills.import.mode.symlink.description":
-    "Crea un enlace de directorio a la habilidad del agente externo. ZCode seguirá los cambios posteriores en el origen, pero la habilidad depende de que esa ruta de origen siga disponible.",
-  "settings.skills.import.importing": "Importando habilidades en ZCode",
+    "Crea un enlace de directorio a la habilidad del agente externo. ZxCode seguirá los cambios posteriores en el origen, pero la habilidad depende de que esa ruta de origen siga disponible.",
+  "settings.skills.import.importing": "Importando habilidades en ZxCode",
   "settings.skills.import.imported": "Importadas",
   "settings.skills.import.skipped": "Omitidas",
   "settings.skills.import.failed": "Fallidas",
@@ -5500,8 +4807,6 @@ const esES: Record<string, string> = {
     "SKILL.md es demasiado grande; contenido truncado",
   "settings.skills.diagnostics.code.skill_not_found": "Habilidad no encontrada",
   "settings.subagents.title": "Subagentes",
-  "settings.subagents.description":
-    "Administra los archivos Markdown de subagentes de usuario que utiliza ZCode Agent.",
   "settings.subagents.workspaceScopeUnsupported":
     "No se admite crear ni editar a nivel de espacio de trabajo",
   "settings.subagents.searchPlaceholder": "Buscar subagentes...",
@@ -5693,12 +4998,12 @@ const esES: Record<string, string> = {
   "settings.plugins.store.viewMoreFew": "Ver {names}",
   "settings.plugins.store.showLess": "Mostrar menos",
   "settings.plugins.store.install": "Instalar",
-  "settings.plugins.store.extension.requiresUpdate": "Requiere una versión más reciente de ZCode",
+  "settings.plugins.store.extension.requiresUpdate": "Requiere una versión más reciente de ZxCode",
   "settings.plugins.store.extension.incompatibleHint":
-    "Este plugin necesita una versión más reciente de ZCode. Actualiza ZCode y luego instálalo.",
+    "Este plugin necesita una versión más reciente de ZxCode. Actualiza ZxCode y luego instálalo.",
   "settings.plugins.store.extension.title": "Incluye código residente",
   "settings.plugins.store.extension.description":
-    "Cuando está activado, el código de extensión del plugin se ejecuta de forma continua dentro de ZCode.",
+    "Cuando está activado, el código de extensión del plugin se ejecuta de forma continua dentro de ZxCode.",
   "settings.plugins.store.extension.grantsTitle": "Permisos solicitados",
   "settings.plugins.store.extension.noGrants": "No solicita permisos",
   "settings.plugins.store.extension.consentNote":
@@ -5911,10 +5216,10 @@ const esES: Record<string, string> = {
   "settings.plugins.import.mode.copy": "Copiar",
   "settings.plugins.import.mode.symlink": "Enlace simbólico",
   "settings.plugins.import.mode.copy.description":
-    "Copia el directorio completo del plugin en ZCode y lo registra en plugins.dirs. Los cambios posteriores en el directorio del agente externo no se sincronizarán automáticamente.",
+    "Copia el directorio completo del plugin en ZxCode y lo registra en plugins.dirs. Los cambios posteriores en el directorio del agente externo no se sincronizarán automáticamente.",
   "settings.plugins.import.mode.symlink.description":
-    "Crea un enlace de directorio al plugin del agente externo y lo registra en plugins.dirs. ZCode seguirá los cambios posteriores del origen, pero el plugin depende de que esa ruta de origen siga disponible.",
-  "settings.plugins.import.importing": "Importando plugins en ZCode",
+    "Crea un enlace de directorio al plugin del agente externo y lo registra en plugins.dirs. ZxCode seguirá los cambios posteriores del origen, pero el plugin depende de que esa ruta de origen siga disponible.",
+  "settings.plugins.import.importing": "Importando plugins en ZxCode",
   "settings.plugins.import.imported": "Importados",
   "settings.plugins.import.skipped": "Omitidos",
   "settings.plugins.import.failed": "Fallidos",
@@ -5922,10 +5227,8 @@ const esES: Record<string, string> = {
   "settings.plugins.import.resultEmpty": "No se devolvieron resultados de plugins.",
   "settings.plugins.import.finish": "Listo",
   "settings.commands.title": "Comandos",
-  "settings.commands.description":
-    "Administra los archivos de comandos .md de ZCode Agent. Los comandos se pueden invocar con /command-name en el chat.",
   "settings.commands.sourceFilterLabel": "Filtro de origen",
-  "settings.commands.source.zcodeAgent": "ZCode Agent",
+  "settings.commands.source.zcodeAgent": "ZxCode Agent",
   "settings.commands.add": "Nuevo",
   "settings.commands.addNew": "Nuevo comando",
   "settings.commands.addDescription":
@@ -5986,10 +5289,10 @@ const esES: Record<string, string> = {
   "settings.commands.import.mode.copy": "Copiar",
   "settings.commands.import.mode.symlink": "Enlace simbólico",
   "settings.commands.import.mode.copy.description":
-    "Copia el archivo del comando en ZCode. Los cambios posteriores en el archivo del agente externo no se sincronizarán automáticamente.",
+    "Copia el archivo del comando en ZxCode. Los cambios posteriores en el archivo del agente externo no se sincronizarán automáticamente.",
   "settings.commands.import.mode.symlink.description":
-    "Crea un enlace al archivo del comando del agente externo. ZCode seguirá los cambios posteriores del origen, pero el comando depende de que la ruta de origen siga disponible.",
-  "settings.commands.import.importing": "Importando comandos en ZCode",
+    "Crea un enlace al archivo del comando del agente externo. ZxCode seguirá los cambios posteriores del origen, pero el comando depende de que la ruta de origen siga disponible.",
+  "settings.commands.import.importing": "Importando comandos en ZxCode",
   "settings.commands.import.imported": "Importado",
   "settings.commands.import.skipped": "Omitido",
   "settings.commands.import.failed": "Error",
@@ -6091,7 +5394,6 @@ const esES: Record<string, string> = {
   "settings.hooks.customJson": "JSON de campos personalizados",
   "settings.hooks.customJsonObjectError": "Los campos personalizados deben ser un objeto JSON.",
   "settings.hooks.customJsonParseError": "No se pudo analizar el JSON de campos personalizados.",
-  "settings.plugins.zcodeOnly": "Solo ZCode Agent",
   "settingsSync.dialog.title": "Importar configuración",
   "settingsSync.dialog.description":
     "Solo se importarán los elementos que falten. La configuración existente se omitirá automáticamente.",
@@ -6100,8 +5402,7 @@ const esES: Record<string, string> = {
   "settingsSync.action.rescanning": "Buscando...",
   "settingsSync.action.importSelected": "Importar selección",
   "settingsSync.action.importing": "Importando...",
-  "settingsSync.action.finish": "Empezar a usar ZCode",
-  "settingsSync.agent.zcode": "ZCode Agent",
+  "settingsSync.action.finish": "Empezar a usar ZxCode",
   "settingsSync.agent.claudeCode": "Claude Code",
   "settingsSync.agent.codexCli": "Codex CLI",
   "settingsSync.agent.openCode": "OpenCode",
@@ -6119,6 +5420,7 @@ const esES: Record<string, string> = {
   "settingsSync.agent.roo": "Roo Code",
   "settingsSync.agent.codeBuddy": "CodeBuddy",
   "settingsSync.agent.agents": ".agents compartido",
+  "settingsSync.agent.zxcode": "ZxCode Agent",
   "settingsSync.category.providers": "Proveedores",
   "settingsSync.category.providers.description": "Modelos y credenciales",
   "settingsSync.category.skills": "Habilidades",
@@ -6150,8 +5452,6 @@ const esES: Record<string, string> = {
   "settingsSync.discovery.title": "Se encontró configuración importable",
   "settingsSync.discovery.description":
     "La configuración importable de agentes ya no se busca automáticamente.",
-  "settingsSync.discovery.helper":
-    "Solo se importarán los elementos que falten y no se sobrescribirá tu configuración actual de ZCode.",
   "settingsSync.discovery.agentCount": "Agentes encontrados: {count}",
   "settingsSync.discovery.categoryCount": "Categorías encontradas: {count}",
   "settingsSync.discovery.error": "Error en el análisis: {error}",
@@ -6178,7 +5478,7 @@ const esES: Record<string, string> = {
   "onboarding.stepDescription.agentSettings":
     "Elige de qué agentes quieres importar los proveedores.",
   "onboarding.stepDescription.migration":
-    "Inicia la migración y espera mientras ZCode importa tu selección.",
+    "Inicia la migración y espera mientras ZxCode importa tu selección.",
   "onboarding.sessions.empty":
     "Aún no hay espacios de trabajo. Analiza el historial local y luego elige los espacios de trabajo que quieres migrar.",
   "onboarding.sessions.count": "{count} sesiones",
@@ -6200,7 +5500,7 @@ const esES: Record<string, string> = {
     "No se pudo comprobar el estado de migración de AGENTS.md: {error}",
   "onboarding.agentsFile.confirmTitle": "¿Sobrescribir el AGENTS.md predeterminado?",
   "onboarding.agentsFile.confirmDescription":
-    "ZCode copiará {source} a {target}.\nSi el archivo de destino ya existe, se sobrescribirá la configuración de AGENTS predeterminada de ZCode.",
+    "ZxCode copiará {source} a {target}.\nSi el archivo de destino ya existe, se sobrescribirá la configuración de AGENTS predeterminada de ZxCode.",
   "onboarding.agentsFile.confirmAction": "Sobrescribir y migrar",
   "onboarding.finish.summary.label.imported": "Importados",
   "onboarding.finish.summary.label.skipped": "Omitidos",
@@ -6291,8 +5591,8 @@ const esES: Record<string, string> = {
   "chat.emptyResult.description":
     "Esta tarea finalizó sin contenido en el chat. Puede que se detuviera antes de que el modelo generara una respuesta.",
   "chat.placeholder.newTask":
-    "Pregunta lo que quieras a ZCode, usa @ para añadir contexto y / para comandos o capacidades",
-  "chat.placeholder.newTaskMobile": "Pregunta lo que quieras a ZCode…",
+    "Pregunta lo que quieras a ZxCode, usa @ para añadir contexto y / para comandos o capacidades",
+  "chat.placeholder.newTaskMobile": "Pregunta lo que quieras a ZxCode…",
   "chat.placeholder.followUpAsk": "Pide cambios adicionales",
   "chat.placeholder.followUpQueue": "Sigue escribiendo para poner en cola cambios adicionales",
   "chat.placeholder.loading": "Inicializando tarea...",
@@ -6596,8 +5896,6 @@ const esES: Record<string, string> = {
   "chat.compact.queued": "Compresión en cola; se ejecutará en orden.",
   "chat.compact.duplicateBlocked": "Ya hay una compresión en ejecución o en cola.",
   "chat.modelSwitch.contextWindowGuard.title": "Comprime el contexto antes de cambiar de modelo",
-  "chat.modelSwitch.contextWindowGuard.description":
-    "Esta conversación ha usado {used} tokens, lo que supera el contexto disponible de {modelName}, que es de {target} tokens tras reservar la salida máxima.\nPrimero comprime la conversación actual con el modelo actual. Si el contexto comprimido cabe, ZCode continuará con el cambio de modelo.",
   "chat.modelSwitch.contextWindowGuard.compress": "Comprimir",
   "chat.modelSwitch.contextWindowGuard.runningBlocked":
     "Esta conversación ha usado más contexto del disponible en el modelo de destino tras reservar la salida máxima. Hay que comprimir la conversación antes de cambiar de modelo, pero la tarea actual sigue en ejecución y no se puede comprimir el contexto ahora. Espera a que termine la tarea y vuelve a cambiar de modelo.",
@@ -6609,11 +5907,11 @@ const esES: Record<string, string> = {
     "Computer Use está inactivo: se iniciará automáticamente la primera vez que lo uses",
   "chat.toolbar.computerUse.tooltip.starting": "Activando el plugin de Computer Use…",
   "chat.toolbar.computerUse.tooltip.ready":
-    "Computer Use está listo: describe lo que quieres que haga ZCode",
+    "Computer Use está listo: describe lo que quieres que haga ZxCode",
   "chat.toolbar.computerUse.tooltip.permissionRequired":
     "Faltan permisos de macOS: haz clic para concederlos",
   "chat.toolbar.computerUse.tooltip.error":
-    "No se pudo activar Computer Use. Reinicia la app ZCode y vuelve a intentarlo, o pide a ZCode que revise los registros",
+    "No se pudo activar Computer Use. Reinicia la app ZxCode y vuelve a intentarlo, o pide a ZxCode que revise los registros",
   "chat.toolbar.computerUse.tooltip.sessionBusy":
     "Hay una conversación en curso. No se puede activar o desactivar Computer Use ahora; inténtalo de nuevo cuando termine.",
   "chat.toolbar.mode.description":
@@ -6993,7 +6291,7 @@ const esES: Record<string, string> = {
     "No se pudo conectar con el agente local; los flujos de trabajo globales no están disponibles.",
   "workflows.hub.empty.title": "Aún no hay flujos de trabajo guardados en tus proyectos abiertos",
   "workflows.hub.empty.hint":
-    "Diseña un flujo de trabajo con ZCode en el chat y, cuando funcione, pídele que lo guarde en un proyecto. Los proyectos que no están abiertos no aparecen aquí.",
+    "Diseña un flujo de trabajo con ZxCode en el chat y, cuando funcione, pídele que lo guarde en un proyecto. Los proyectos que no están abiertos no aparecen aquí.",
   "workflows.hub.noWorkspace": "Abre un espacio de trabajo para ver sus flujos de trabajo.",
   "workflows.hub.loadError": "No se pudieron leer los flujos de trabajo: {error}",
   "workflows.hub.invalid": "No se pudieron leer {count} archivos",
@@ -7058,7 +6356,7 @@ const esES: Record<string, string> = {
   "workflows.hub.detail.description": "Descripción",
   "workflows.hub.detail.whenToUse": "Cuándo usarlo",
   "workflows.hub.detail.whenToUse.help":
-    "Una pista de enrutamiento para ZCode: cuándo este flujo de trabajo es la opción adecuada.",
+    "Una pista de enrutamiento para ZxCode: cuándo este flujo de trabajo es la opción adecuada.",
   "workflows.hub.detail.args": "Argumentos",
   "workflows.hub.detail.args.name": "Nombre",
   "workflows.hub.detail.args.type": "Tipo",
@@ -7080,7 +6378,7 @@ const esES: Record<string, string> = {
   "workflows.hub.detail.meta.descriptionRequired": "La descripción es obligatoria",
   "workflows.hub.detail.script": "Script",
   "workflows.hub.detail.script.note":
-    "El script es de solo lectura. Para cambiarlo, revísalo con ZCode en el chat y guarda una nueva versión.",
+    "El script es de solo lectura. Para cambiarlo, revísalo con ZxCode en el chat y guarda una nueva versión.",
   "workflows.hub.detail.script.copy": "Copiar script",
   "workflows.hub.detail.loadError": "No se pudo leer este flujo de trabajo: {reason}",
   "workflows.hub.detail.notFound": "Este flujo de trabajo ya no está en el proyecto.",
@@ -7271,10 +6569,10 @@ const esES: Record<string, string> = {
   "chat.toolCall.workflow.saveRun.announce.project": "Guardado en el proyecto",
   "chat.toolCall.workflow.saveRun.announce.global": "Guardado como flujo de trabajo global",
   "chat.toolCall.workflow.saveRun.title": "Guardar flujo de trabajo",
-  "chat.toolCall.workflow.saveRun.lead": "Deja que ZCode lo refine y lo guarde",
+  "chat.toolCall.workflow.saveRun.lead": "Deja que ZxCode lo refine y lo guarde",
   "chat.toolCall.workflow.saveRun.lead.hint":
-    "ZCode extrae un flujo de trabajo reutilizable y luego te pide que lo confirmes.",
-  "chat.toolCall.workflow.saveRun.lead.sending": "Enviado a ZCode…",
+    "ZxCode extrae un flujo de trabajo reutilizable y luego te pide que lo confirmes.",
+  "chat.toolCall.workflow.saveRun.lead.sending": "Enviado a ZxCode…",
   "chat.toolCall.workflow.saveRun.lead.unsupported": "Este agente no puede guardar directamente.",
   "chat.toolCall.workflow.saveRun.or": "o guárdalo tal cual",
   "chat.toolCall.workflow.saveRun.name": "Nombre",
@@ -7658,11 +6956,11 @@ const esES: Record<string, string> = {
   "chat.slash.subagents.title": "Agentes",
   "chat.slash.subagents.empty": "No hay agentes que coincidan",
   "chat.slash.emptyUnavailable":
-    "No se ha publicado ningún comando de barra para la sesión actual de ZCode Agent",
+    "No se ha publicado ningún comando de barra para la sesión actual de ZxCode Agent",
   "chat.slash.emptyResults": "No hay comandos de barra que coincidan",
   "chat.error.connectionLost": "Se perdió la conexión con el agente",
   "chat.error.runtimeRecycledReconnectFailed":
-    "El entorno de ejecución del agente de ZCode se liberó y no se pudo volver a conectar",
+    "El entorno de ejecución del agente de ZxCode se liberó y no se pudo volver a conectar",
   "chat.error.processExited": "El proceso del agente se cerró inesperadamente",
   "chat.error.dismiss": "Descartar error",
   "chat.error.retry": "Reintentar",
@@ -7704,9 +7002,9 @@ const esES: Record<string, string> = {
   "chat.quota.startPlan.concurrentLimit.switchModel":
     "Se alcanzó el límite de solicitudes simultáneas del modelo actual. Cambia de modelo para continuar con la tarea actual.",
   "chat.quota.mcp.quotaExhausted":
-    "ZCode MCP «{server}» agotó la cuota de hoy. Se restablecerá mañana.",
+    "ZxCode MCP «{server}» agotó la cuota de hoy. Se restablecerá mañana.",
   "chat.quota.mcp.codingPlanRequired":
-    "No tienes cuota de ZCode MCP «{server}». Inicia sesión o consigue un Coding Plan para usarlo.",
+    "No tienes cuota de ZxCode MCP «{server}». Inicia sesión o consigue un Coding Plan para usarlo.",
   "chat.quota.providerLimited":
     "Se alcanzó el límite de cuota o del plan de la cuenta actual. Mejora o ajusta el plan para continuar.",
   "chat.quota.action.upgrade": "Mejorar",
@@ -7903,6 +7201,7 @@ const esES: Record<string, string> = {
   "planTool.panel.syncing": "Sincronizando plan…",
   "planTool.guidance.enterMode": "Has entrado en modo Plan",
   "chat.permission.switchMode.placeholder": "Plan de implementación",
+  "zcode.error.modelSuspiciousEmpty": "El modelo no devolvió ningún contenido.",
   "zcode.unavailable": "Agente de IA no disponible",
   "zcode.initFailed": "No se pudo iniciar el agente de IA",
   "zcode.error.TASK_OWNED_BY_OTHER_HOST":
@@ -7975,7 +7274,7 @@ const esES: Record<string, string> = {
   "resourceManager.network.empty": "Esperando nuevas solicitudes de red…",
   "resourceManager.network.noMatches": "No hay solicitudes coincidentes",
   "resourceManager.storage": "Almacenamiento",
-  "resourceManager.appUsage": "ZCode",
+  "resourceManager.appUsage": "ZxCode",
   "resourceManager.systemUsage": "Sistema",
   "resourceManager.category.base": "Servicios base",
   "resourceManager.category.task": "Procesos de tareas",
@@ -7985,34 +7284,10 @@ const esES: Record<string, string> = {
   "resourceManager.sampling": "Recopilando métricas",
   "resourceManager.column.process": "Proceso",
   "resourceManager.column.pid": "PID",
-  "feedback.submit.template.section.errorHeading":
-    "Encontré un error durante el uso. Ayúdame a investigarlo.",
   "feedback.submit.template.section.errorSummary": "Resumen del error",
-  "feedback.submit.template.section.errorSummaryLine": "Resumen del error: {message}",
   "feedback.submit.template.section.errorDetail": "Detalles del error",
   "feedback.submit.template.section.errorTraceId": "TraceID: {traceId}",
-  "feedback.submit.template.section.copyErrorHeading": "Información del error de ZCode",
-  "feedback.submit.template.section.notProvided": "No proporcionado",
-  "feedback.submit.template.section.remoteLogEmpty": "No se capturaron registros de conexión",
-  "feedback.submit.template.section.taskFeedbackTitle": "Comentarios sobre la tarea: {title}",
-  "feedback.submit.template.section.remoteConnectFailed": "Error en la conexión remota",
-  "feedback.submit.template.section.taskHeading":
-    "Encontré un problema con esta tarea. Ayúdame a investigarlo.",
-  "feedback.submit.template.section.taskInfo": "Información de la tarea",
-  "feedback.submit.template.section.taskTitle": "Título de la tarea: {title}",
-  "feedback.submit.template.section.taskId": "ID de la tarea: {id}",
-  "feedback.submit.template.section.taskWorkspace": "Espacio de trabajo: {path}",
-  "feedback.submit.template.section.taskSessionPath": "Sesión de la tarea: {path}",
-  "feedback.submit.template.section.taskLogPath": "Registro de la tarea: {path}",
-  "feedback.submit.template.section.problem": "Problema",
-  "feedback.submit.template.section.whatDoing": "Lo que estaba haciendo",
-  "feedback.submit.template.section.expectedResult": "Resultado esperado",
-  "feedback.submit.template.section.supplement": "Describe:",
-  "feedback.submit.template.section.remoteHeading":
-    "Se produjo un error durante la conexión remota. Ayúdame a investigarlo.",
-  "feedback.submit.template.section.remoteLog": "Registros de conexión (últimos 30)",
-  "feedback.submit.template.section.remoteEnvironment": "Entorno al que me estaba conectando",
-  "feedback.submit.template.section.featureSource": "Origen",
+  "feedback.submit.template.section.copyErrorHeading": "Información del error de ZxCode",
   "forms.labels.name": "Nombre",
   "forms.labels.description": "Descripción",
   "forms.labels.color": "Color",
@@ -8064,7 +7339,7 @@ const esES: Record<string, string> = {
   "automations.statusFilter.completed": "Completadas",
   "automations.statusFilter.failed": "Fallidas",
   "automations.statusFilter.empty": "Ninguna tarea coincide con este filtro",
-  "offPeak.keepAwakeBanner": "Mantén tu equipo activo mientras ZCode ejecuta un chat.",
+  "offPeak.keepAwakeBanner": "Mantén tu equipo activo mientras ZxCode ejecuta un chat.",
   "modelSelection.invalidated.fallback":
     "La selección de modelo anterior ya no está disponible. Se cambió al modelo predeterminado actual; revísalo antes de continuar.",
   "modelSelection.invalidated.reselect":
@@ -8232,10 +7507,6 @@ const esES: Record<string, string> = {
   "automations.runs.delete": "Eliminar ejecución",
   "automations.runs.prevPage": "Anterior",
   "automations.runs.nextPage": "Siguiente",
-  "chat.cuaReadiness.toolsNotLoaded":
-    "ZCode Computer Use aún se está preparando: sus herramientas todavía no se han cargado ({count} cargadas). Concede los permisos de abajo; las herramientas aparecerán cuando el proceso auxiliar esté listo.",
-  "chat.cuaReadiness.toolsPreparing":
-    "ZCode Computer Use aún se está preparando: sus herramientas todavía no se han cargado. Concede los permisos de abajo; las herramientas aparecerán cuando el proceso auxiliar esté listo.",
   "chat.toolCall.cua.requestAccess": "Comprobar el acceso de Computer Use",
   "chat.toolCall.cua.appName": "Computer Use",
   "chat.toolCall.cua.listApps": "Listar aplicaciones en ejecución",
@@ -8358,9 +7629,9 @@ const esES: Record<string, string> = {
   "cuaPermission.modal.restartButton": "Reiniciar Helper",
   "cuaPermission.modal.restarting": "Reiniciando Helper…",
   "cuaPermission.modal.restartFailed": "No se pudo reiniciar Helper: {error}",
-  "cuaPermission.modal.relaunchAppButton": "Reiniciar ZCode",
+  "cuaPermission.modal.relaunchAppButton": "Reiniciar ZxCode",
   "cuaPermission.modal.relaunchAppHint":
-    "¿Sigue sin funcionar tras reiniciar Helper? Reinicia ZCode para recargar por completo el proceso de Helper.",
+    "¿Sigue sin funcionar tras reiniciar Helper? Reinicia ZxCode para recargar por completo el proceso de Helper.",
   "cuaPermission.status.granted": "Concedido",
   "cuaPermission.status.missing": "No concedido",
   "cuaPermission.status.unknown": "Desconocido",
@@ -8373,8 +7644,6 @@ const esES: Record<string, string> = {
   "cuaPermission.grantAlreadySatisfied": "Este permiso ya se ha concedido.",
   "cuaPermission.tools.agentUpdateRequired":
     "El agente conectado es demasiado antiguo para una comprobación segura de disponibilidad. Actualízalo o reinícialo y vuelve a comprobarlo.",
-  "cuaPermission.tools.untrustedRuntime":
-    "Se encontraron herramientas de Computer Use, pero no proceden del plugin verificado de ZCode. Revisa la instalación del plugin y vuelve a comprobarlo.",
   "cuaPermission.perm.accessibility": "Accesibilidad",
   "cuaPermission.perm.accessibility.purpose": "Leer/controlar elementos de la UI + simular entrada",
   "cuaPermission.perm.screenRecording": "Grabación de pantalla",
@@ -8384,8 +7653,6 @@ const esES: Record<string, string> = {
   "cuaPermission.osFloorDescription":
     "Actualiza macOS antes de usarlo. La configuración de permisos no se puede completar en versiones anteriores.",
   "cuaPermission.ready": "Permisos listos",
-  "cuaPermission.ready.sessionValidationHint":
-    "ZCode verificará las herramientas de Computer Use con la sesión exacta cuando se inicie tu primera sesión.",
   "settings.computerUse.title": "Computer Use",
   "settings.computerUse.toggleLabel": "Activar Computer Use",
   "settings.computerUse.toggleDescription":
@@ -8417,10 +7684,7 @@ const esES: Record<string, string> = {
   "chat.highspeed.originalModel": "Modelo original: {model}",
   "chat.highspeed.remainingTime": "Tiempo restante: {time}",
   "chat.highspeed.generatedBy": "Generado por Highspeed",
-  "chat.highspeed.shareAction": "Compartir",
   "chat.highspeed.viewAction": "Ver",
-  "chat.highspeed.share": "Compartir esta ejecución acelerada",
-  "chat.highspeed.shareFailed": "No se pudo compartir. Inténtalo de nuevo más tarde.",
   "chat.highspeed.savedDuration": "Ahorro de aprox. {duration}",
   "chat.highspeed.statusTag": "HighSpeed",
   "chat.highspeed.cardExpiredFallback":
@@ -8434,8 +7698,6 @@ const esES: Record<string, string> = {
     "Solo añade o actualiza elementos. Se conserva el contenido que solo existe en el remoto.",
   "remoteSync.device.status.online": "Conectado",
   "remoteSync.empty.title": "No hay dispositivos conectados",
-  "remoteSync.empty.description":
-    "Conecta un dispositivo SSH, WSL o Docker para enviar la configuración de este dispositivo a su directorio ~/.zcode.",
   "remoteSync.empty.connect": "Conectar dispositivo remoto",
   "remoteSync.device.neverSynced": "Aún no sincronizado",
   "remoteSync.device.lastSynced.today": "Sincronizado hoy a las {time}",
@@ -8501,8 +7763,6 @@ const esES: Record<string, string> = {
     "El elemento remoto es un enlace simbólico y no se puede sobrescribir",
   "remoteSync.blocked.compatDirectory":
     "El elemento remoto está en el directorio de compatibilidad ~/.agents y no se puede sobrescribir",
-  "remoteSync.blocked.externalDirectory":
-    "El plugin remoto con el mismo nombre está fuera de ~/.zcode/plugins (por ejemplo, un checkout de desarrollo) y no se puede actualizar",
   "remoteSync.blocked.targetCompatConfig":
     "El dispositivo remoto usa la configuración de compatibilidad ~/.agents; el envío la desactivaría",
   "remoteSync.blocked.sourceRemoved": "El origen se eliminó y no se puede sincronizar",
@@ -8565,57 +7825,6 @@ const esES: Record<string, string> = {
   "remoteSync.providers.error.hostExecutionFailed":
     "No se pudo ejecutar la sincronización en este dispositivo",
   "remoteSync.providers.error.unknown": "Error desconocido",
-  "voiceInput.button.start": "Entrada de voz",
-  "voiceInput.button.connecting": "Conectando con el reconocimiento de voz…",
-  "voiceInput.button.stop": "Detener grabación",
-  "voiceInput.button.recognizing": "Reconociendo…",
-  "voiceInput.action.openPrivacySettings": "Abrir Ajustes del Sistema",
-  "voiceInput.action.openSoundSettings": "Abrir configuración de sonido",
-  "voiceInput.permission.title": "Se necesita acceso al micrófono",
-  "voiceInput.permission.description.mac":
-    "Haz clic en «Solicitar de nuevo» y elige «Permitir» en el cuadro de diálogo del sistema. También puedes activar ZCode en Ajustes del Sistema › Privacidad y seguridad › Micrófono.",
-  "voiceInput.permission.reauthorize": "Solicitar de nuevo",
-  "voiceInput.permission.restartTitle": "Reiniciar ZCode",
-  "voiceInput.permission.restartDescription":
-    "Se restableció el permiso del micrófono. Reinicia ZCode, haz clic en el micrófono y elige «Permitir» en el cuadro de diálogo del sistema.",
-  "voiceInput.permission.relaunch": "Reiniciar ZCode",
-  "voiceInput.permission.granted":
-    "El acceso al micrófono está activado. Haz clic en el micrófono para iniciar la entrada de voz.",
-  "voiceInput.permission.description.windows":
-    "En Configuración › Privacidad y seguridad › Micrófono, activa «Acceso al micrófono» y «Permitir que las aplicaciones de escritorio accedan al micrófono».",
-  "voiceInput.error.permissionDenied.linux":
-    "No se puede acceder al micrófono. Comprueba el permiso del micrófono del sistema y el dispositivo de entrada de PulseAudio / PipeWire.",
-  "voiceInput.error.silent":
-    "No se recibió sonido del micrófono. Normalmente se debe a que el permiso del micrófono del sistema está desactivado o a que se seleccionó un dispositivo de entrada incorrecto.",
-  "voiceInput.error.silent.linux":
-    "No se recibió sonido del micrófono. Comprueba el dispositivo de entrada y el volumen de PulseAudio / PipeWire.",
-  "voiceInput.error.noDevice":
-    "No se encontró ningún micrófono. Conecta un micrófono e inténtalo de nuevo.",
-  "voiceInput.error.noDevice.linux":
-    "No se encontró ningún micrófono. Conecta un micrófono y comprueba el dispositivo de entrada de PulseAudio / PipeWire.",
-  "voiceInput.error.deviceBusy":
-    "No se puede usar el micrófono. Es posible que otra aplicación lo esté usando.",
-  "voiceInput.error.deviceBusy.linux":
-    "No se puede usar el micrófono. Es posible que otra aplicación lo esté usando. Comprueba el dispositivo de entrada de PulseAudio / PipeWire.",
-  "voiceInput.error.device_ended": "El micrófono se desconectó. Se canceló la entrada de voz.",
-  "voiceInput.error.too_quiet":
-    "No se detectó sonido. Comprueba que el micrófono no esté silenciado ni demasiado lejos.",
-  "voiceInput.error.audio_too_short": "La grabación es demasiado corta. Inténtalo de nuevo.",
-  "voiceInput.error.no_speech":
-    "No se reconoció ninguna voz. Acércate al micrófono e inténtalo de nuevo.",
-  "voiceInput.error.network":
-    "No se puede conectar con el reconocimiento de voz. Comprueba tu conexión de red.",
-  "voiceInput.error.proxy":
-    "No se puede conectar con el reconocimiento de voz a través del proxy HTTP. Asegúrate de que el proxy admita WebSocket o añade la dirección del servicio a «Sin proxy» y reinicia la aplicación.",
-  "voiceInput.error.rate_limited":
-    "El reconocimiento de voz está ocupado. Inténtalo de nuevo más tarde.",
-  "voiceInput.error.unavailable":
-    "El reconocimiento de voz no está disponible. Inténtalo de nuevo más tarde.",
-  "voiceInput.error.upstream_timeout":
-    "Se agotó el tiempo del reconocimiento de voz. Inténtalo de nuevo.",
-  "voiceInput.error.audio_limit_exceeded":
-    "La grabación alcanzó la duración máxima. Se conservó el texto reconocido.",
-  "voiceInput.error.failed": "Error en el reconocimiento de voz. Inténtalo de nuevo.",
 
 };
 export default esES;

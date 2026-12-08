@@ -24,6 +24,7 @@ type DesktopBrowserPlatformBridge = Pick<
   | "onBrowserViewSuspend"
   | "onBrowserViewRestore"
   | "browserViewLoadUrl"
+  | "resolveBrowserPreviewSource"
   | "browserViewAttachGuest"
   | "browserViewDetachGuest"
   | "browserViewCloseTab"
@@ -35,6 +36,10 @@ type DesktopBrowserPlatformBridge = Pick<
   | "browserViewUpdateViewport"
   | "importChromeBrowserData"
   | "clearEmbeddedBrowserData"
+  | "getChromeExtensionBridgeStatus"
+  | "onChromeExtensionBridgeStatusChanged"
+  | "openChromeExtensionDirectory"
+  | "openBrowserExtensionsPage"
   | "getPathForFile"
   | "saveFile"
   | "printPageToPdf"
@@ -70,6 +75,9 @@ export const desktopBrowserPlatformBridge = {
   onBrowserViewSuspend: (handler) => window.zxcode.onBrowserViewSuspend?.(handler) ?? (() => {}),
   onBrowserViewRestore: (handler) => window.zxcode.onBrowserViewRestore?.(handler) ?? (() => {}),
   browserViewLoadUrl: (payload) => preloadBrowserBridge!.browserViewLoadUrl!(payload),
+  // 旧 preload 没有该通道时按「还原不了」处理：特权动作不执行，不退回到按页面地址解码。
+  resolveBrowserPreviewSource: (url) =>
+    window.zxcode.resolveBrowserPreviewSource?.(url) ?? Promise.resolve(null),
   browserViewAttachGuest: (payload) =>
     window.zxcode.browserViewAttachGuest?.(payload) ??
     Promise.resolve({
@@ -112,4 +120,17 @@ export const desktopBrowserPlatformBridge = {
   clearEmbeddedBrowserData: (mode) =>
     window.zxcode.clearEmbeddedBrowserData?.(mode) ??
     Promise.resolve({ success: false, error: "unsupported" }),
+  // 与 printPageToPdf 相同：按 preload 是否提供决定能力是否存在，设置页据此决定是否渲染 Chrome 扩展分区。
+  getChromeExtensionBridgeStatus: window.zxcode.getChromeExtensionBridgeStatus
+    ? () => window.zxcode.getChromeExtensionBridgeStatus!()
+    : undefined,
+  onChromeExtensionBridgeStatusChanged: window.zxcode.onChromeExtensionBridgeStatusChanged
+    ? (callback) => window.zxcode.onChromeExtensionBridgeStatusChanged!(callback)
+    : undefined,
+  openChromeExtensionDirectory: window.zxcode.openChromeExtensionDirectory
+    ? () => window.zxcode.openChromeExtensionDirectory!()
+    : undefined,
+  openBrowserExtensionsPage: window.zxcode.openBrowserExtensionsPage
+    ? (browser) => window.zxcode.openBrowserExtensionsPage!(browser)
+    : undefined,
 } satisfies DesktopBrowserPlatformBridge;

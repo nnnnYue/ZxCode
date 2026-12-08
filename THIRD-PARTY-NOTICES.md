@@ -2488,7 +2488,7 @@ Electron/Chromium target-specific notices are shipped separately under Resources
 
 - @radix-ui/react-menu@2.1.16: modified by ZxCode; the changes are recorded in patches/@radix-ui__react-menu@2.1.16.patch in the source repository.
 
-- chokidar@4.0.3: modified by ZCode; the changes are recorded in patches/chokidar@4.0.3.patch in the source repository.
+- chokidar@4.0.3: modified by ZxCode; the changes are recorded in patches/chokidar@4.0.3.patch in the source repository.
 
 ## License and NOTICE texts
 

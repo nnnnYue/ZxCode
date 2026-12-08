@@ -12,11 +12,6 @@ import {
   WORKFLOW_RUN_STOP_REASONS,
 } from "@zcode/shared/conversation-telemetry";
 import { resetMessageTelemetryForTest } from "@zcode/shared/conversation-telemetry/messageTelemetry";
-import {
-  normalizeToolErrorCode,
-  sanitizeTelemetryEventDetail,
-  sanitizeToolErrorCode,
-} from "@zcode/shared";
 import type { ConversationTelemetryInput } from "@zcode/shared/zcode-protocol-v4";
 
 describe("message 首响时序与独立通知", () => {
@@ -599,81 +594,6 @@ describe("工具失败原因码 agent_step.error_code", () => {
     resetMessageTelemetryForTest();
   });
 
-  it("白名单归一：命名 code 转小写，1–4 位数字写成 h<数字>，其余 other，缺失 unknown", () => {
-    expect(normalizeToolErrorCode("TOOL_TIMEOUT")).toBe("tool_timeout");
-    expect(normalizeToolErrorCode("tool_timeout")).toBe("tool_timeout");
-    expect(normalizeToolErrorCode(" INVALID_INPUT ")).toBe("invalid_input");
-    expect(normalizeToolErrorCode("TOOL_EXECUTION_FAILED")).toBe("tool_execution_failed");
-    expect(normalizeToolErrorCode("agent_child_runtime_failed")).toBe("agent_child_runtime_failed");
-    expect(normalizeToolErrorCode("8")).toBe("h8");
-    expect(normalizeToolErrorCode("1302")).toBe("h1302");
-    expect(normalizeToolErrorCode("12345")).toBe("other");
-    expect(normalizeToolErrorCode("-32001")).toBe("other");
-    expect(normalizeToolErrorCode("webfetch_fetch_failed")).toBe("other");
-    expect(normalizeToolErrorCode("Error")).toBe("other");
-    expect(normalizeToolErrorCode("ENOENT: no such file '/home/u/secret.txt'")).toBe("other");
-    expect(normalizeToolErrorCode("")).toBe("unknown");
-    expect(normalizeToolErrorCode(undefined)).toBe("unknown");
-  });
-
-  it("白名单与 CLI 的 CoreErrorType、AgentErrorCode 和 fact 里写死的 code 同步", () => {
-    const cliSource = (path: string) =>
-      readFileSync(new URL(`../../../apps/zcode-cli/packages/${path}`, import.meta.url), "utf8");
-    const constValues = (source: string, name: string) => {
-      const body = new RegExp(`export const ${name} = \\{([\\s\\S]*?)\\} as const;`, "u").exec(
-        source,
-      )?.[1];
-      return [...(body ?? "").matchAll(/:\s*"([a-z_]+)"/gu)].map((m) => m[1]!);
-    };
-    const agentCodes = constValues(cliSource("contracts/src/tools/agent.ts"), "AgentErrorCode");
-    expect(agentCodes).toHaveLength(4);
-    for (const code of agentCodes) {
-      expect(normalizeToolErrorCode(code)).toBe(code);
-      expect(sanitizeToolErrorCode(code)).toBe(code);
-    }
-    // fact 归一器里写死的 errorCode（如被用户停止的 turn 的 USER_INTERRUPT）同样要能识别。
-    const factCodes = [
-      ...cliSource("bootstrap/src/zcode-protocol-v4/conversation-telemetry-facts.ts").matchAll(
-        /errorCode: "([A-Z_]+)"/gu,
-      ),
-    ].map((m) => m[1]!);
-    expect(factCodes.length).toBeGreaterThan(0);
-    for (const code of factCodes) {
-      expect(normalizeToolErrorCode(code)).toBe(code.toLowerCase());
-    }
-    const source = cliSource("contracts/src/errors/index.ts");
-    const block = /export const CoreErrorType = \{([\s\S]*?)\} as const;/u.exec(source)?.[1] ?? "";
-    const types = [...block.matchAll(/:\s*"([a-z_]+)"/gu)].map((m) => m[1]!);
-    expect(types).toHaveLength(27);
-    for (const type of types) {
-      expect(normalizeToolErrorCode(type.toUpperCase())).toBe(type);
-      expect(sanitizeToolErrorCode(type)).toBe(type);
-    }
-  });
-
-  it("出网兜底只放行归一后的取值，且幂等", () => {
-    for (const raw of ["TOOL_TIMEOUT", "8", "x", undefined, "agent_unknown_type"]) {
-      const normalized = normalizeToolErrorCode(raw);
-      expect(sanitizeToolErrorCode(normalized)).toBe(normalized);
-    }
-    expect(sanitizeToolErrorCode("")).toBe("");
-    expect(sanitizeToolErrorCode("TOOL_TIMEOUT")).toBe("other");
-    expect(sanitizeToolErrorCode("8")).toBe("other");
-    expect(sanitizeToolErrorCode("h12345")).toBe("other");
-    expect(sanitizeToolErrorCode("/Users/me/.ssh/id_rsa")).toBe("other");
-    expect(
-      sanitizeTelemetryEventDetail("agent_step", {
-        error_code: "ENOENT /home/u/a.txt",
-        error_msg: "ENOENT /home/u/a.txt",
-      }),
-    ).toMatchObject({ error_code: "other", error_msg: "[redacted]" });
-    expect(sanitizeTelemetryEventDetail("agent_step", { error_code: "h8" }).error_code).toBe("h8");
-    // 其他事件同名字段（自动化创建结果）不受影响。
-    expect(
-      sanitizeTelemetryEventDetail("automation_create_result", { error_code: "limit" }).error_code,
-    ).toBe("limit");
-  });
-
   function setup() {
     const reports: Array<{ elementName: string; eventExtraDetail: Record<string, string> }> = [];
     let seq = 0;
@@ -1180,49 +1100,6 @@ describe("message_completion 失败轮归因（turn.failure）", () => {
     ).toMatchObject({ error_reason: "invalid_request", error_status_code: "400" });
   });
 
-  it("出网兜底只放行低基数形状，其余写 other，空串原样", () => {
-    expect(
-      sanitizeTelemetryEventDetail("message_completion", {
-        error_reason: "network_error",
-        error_status_code: "502",
-        error_provider_code: "1302",
-      }),
-    ).toMatchObject({
-      error_reason: "network_error",
-      error_status_code: "502",
-      error_provider_code: "1302",
-    });
-    expect(
-      sanitizeTelemetryEventDetail("message_completion", {
-        error_reason: "Bad Reason",
-        error_status_code: "6000",
-        error_provider_code: "sk-live key/with space",
-      }),
-    ).toMatchObject({
-      error_reason: "other",
-      error_status_code: "other",
-      error_provider_code: "other",
-    });
-    expect(
-      sanitizeTelemetryEventDetail("message_completion", {
-        error_reason: "",
-        error_status_code: "",
-        error_provider_code: "",
-      }),
-    ).toMatchObject({ error_reason: "", error_status_code: "", error_provider_code: "" });
-    // 形状合规但命中凭据规则的供应商码只靠脱敏比较拦下（CLI 侧形状正则会放行）。
-    for (const credentialLike of ["sk-abcdefghijklmnop", `ghp_${"a1".repeat(10)}`]) {
-      expect(
-        sanitizeTelemetryEventDetail("message_completion", { error_provider_code: credentialLike }),
-      ).toMatchObject({ error_provider_code: "other" });
-    }
-    // 其他事件的同名字段不受影响。
-    expect(
-      sanitizeTelemetryEventDetail("agent_step", { error_reason: "Bad Reason" }),
-    ).toMatchObject({
-      error_reason: "Bad Reason",
-    });
-  });
 });
 
 describe("message_completion 中断来源 interrupt_source", () => {

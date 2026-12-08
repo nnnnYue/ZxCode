@@ -7,7 +7,7 @@ import {
   createFixtureWorkspace,
   createRuntimeModelConfig,
   loadFixture,
-  resolveModelSelection,
+  resolveModelTarget,
   resolveUpstreamBaseURL,
   type PromptTrajectoryAttachment,
   type PromptTrajectoryFixture,
@@ -63,16 +63,19 @@ interface RuntimeEventObserver {
 }
 
 export async function recordPromptTrajectory(input: {
+  ccRequestPath?: string;
   fixturePath: string;
   outDir: string;
 }): Promise<void> {
   await recordPromptTrajectoryFromFixture({
+    ccRequestPath: input.ccRequestPath,
     fixture: await loadFixture(input.fixturePath),
     outDir: input.outDir,
   });
 }
 
 export async function recordPromptTrajectoryFromFixture(input: {
+  ccRequestPath?: string;
   fixture: PromptTrajectoryFixture;
   outDir: string;
 }): Promise<void> {
@@ -103,8 +106,12 @@ export async function recordPromptTrajectoryFromFixture(input: {
       proxyBaseURL: proxy.baseURL,
     });
     const workspace = await createFixtureWorkspace(fixture);
+    // 修复原因：原写法对 resolveModelSelection 返回的 "provider/model" 字符串做对象展开，
+    // 既过不了 tsc（TS2698），运行时也会产出下标键垃圾；改为标准 ModelSelection 结构。
+    const modelTarget = resolveModelTarget(fixture);
     const modelSelection = {
-      ...resolveModelSelection(fixture),
+      providerId: modelTarget.provider,
+      modelId: modelTarget.model,
       options: { reasoningLevel: RECORDER_REASONING_LEVEL },
     };
     const eventObserver = createRuntimeEventObserver();
@@ -133,6 +140,7 @@ export async function recordPromptTrajectoryFromFixture(input: {
   }
 
   await writeDerivedTrajectories({
+    ccRequestPath: input.ccRequestPath,
     inputPath: jsonlPath,
     outDir: input.outDir,
   });

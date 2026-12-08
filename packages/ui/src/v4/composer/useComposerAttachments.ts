@@ -462,7 +462,12 @@ export function useComposerAttachments(
           return;
         }
 
-        const serialized = await serializeChatComposerAttachment(item);
+        const serialized = await serializeChatComposerAttachment(item, {
+          // 截断标记进正文，必须按当前 locale 取词；底层 lib 不再硬编码中文。
+          inlineTextTruncationMarker: intl.formatMessage({
+            id: "chat.attachments.inlineTextTruncated",
+          }),
+        });
         const ref = await uploadComposerAttachment(
           target.attachmentPut,
           target.sessionId,

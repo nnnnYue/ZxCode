@@ -48,7 +48,8 @@ describe("Zhipu four manual API templates", () => {
               : undefined,
           );
           if (!standard) {
-            expect(config.builtinModelIds).toEqual(["GLM-5.3", "GLM-5.3-Flash"]);
+            // v4.2.0 合并采纳上游 revision 53：Coding Plan 模板头部新增 GLM-5.4。
+            expect(config.builtinModelIds).toEqual(["GLM-5.4", "GLM-5.3", "GLM-5.3-Flash"]);
           }
           for (const modelId of ["GLM-5.3", "GLM-5.3-Flash"]) {
             const resolved = rules.resolve({

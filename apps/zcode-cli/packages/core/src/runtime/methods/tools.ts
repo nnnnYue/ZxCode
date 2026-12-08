@@ -82,6 +82,7 @@ export async function executeTools(
     onFileMutation: options?.onFileMutation,
     pluginDiscoveryUi: options?.pluginDiscoveryUi,
     automationTurn: options?.automationTurn,
+    automationId: options?.automationId,
     offPeakTurn: options?.offPeakTurn,
     signal: options?.signal,
     traceContext,

@@ -487,8 +487,6 @@ export const PlatformChannels = {
   ApplicationLocaleChanged: "zxcode:application-locale-changed",
   /** Renderer → Main：读取宿主系统语言 */
   GetSystemLocale: "zxcode:get-system-locale",
-  /** Renderer → Main：读取操作系统首选语言的原始标签（如 zh-Hans-CN、zh-TW），不映射成界面语言 */
-  GetSystemLanguageTag: "zxcode:get-system-language-tag",
   // fork：PostUpdateReleaseNotes / Acknowledge / SkipUpdateVersion / QuitAndInstallUpdate 通道不引入（自动更新链路整体剔除）。
   /** Renderer → Main：获取系统中已安装的编辑器/终端列表（含图标） */
   GetInstalledEditors: "zxcode:get-installed-editors",
@@ -1275,10 +1273,6 @@ export interface PlatformChannelMap {
   [PlatformChannels.GetSystemLocale]: {
     request: void;
     response: Locale;
-  };
-  [PlatformChannels.GetSystemLanguageTag]: {
-    request: void;
-    response: string | null;
   };
   [PlatformChannels.GetDesktopSessionActivity]: {
     request: void;

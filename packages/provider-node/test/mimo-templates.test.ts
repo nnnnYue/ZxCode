@@ -58,7 +58,9 @@ describe("MiMo API 与 Token Plan 官方模板", () => {
               baseUrl,
             });
             expect(model.validateComplete()).toEqual([]);
-            expect(model.enabled).toBe(true);
+            // v4.2.0 合并采纳上游 revision 53：MiMo API 模板默认启用代表切换为 v2.6 系列，
+            // v2.5 成员降为历史成员默认关闭。
+            expect(model.enabled).toBe(modelId.startsWith("mimo-v2.6"));
             expect(model.properties?.contextWindow).toBe(1000000);
             expect(model.properties?.inputFormat.toJSON()).toMatchObject({
               supportsImage: modelId !== "mimo-v2.5-pro",
@@ -134,9 +136,8 @@ describe("MiMo API 与 Token Plan 官方模板", () => {
             (p) => p.providerId === `new-${templateId}`,
           );
           expect(provider?.config.api?.baseUrl).toBe(baseUrl);
-          expect(provider?.models.map((m) => m.modelId)).toEqual(
-            templateId === "xiaomi-mimo" ? apiModelIds : currentModelIds,
-          );
+          // v4.2.0 合并采纳上游 revision 53：v2.5 成员默认关闭，Registry 只含启用的 v2.6 成员。
+          expect(provider?.models.map((m) => m.modelId)).toEqual(currentModelIds);
           expect(provider?.config.access?.toJSON()).toMatchObject({
             apiKey: `test-${templateId}`,
           });

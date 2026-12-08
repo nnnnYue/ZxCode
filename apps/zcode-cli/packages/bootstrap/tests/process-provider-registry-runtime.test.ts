@@ -1,7 +1,6 @@
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import {
   ProviderConfig,
   ProviderConfigMap,
@@ -10,25 +9,16 @@ import {
 } from "@zcode/provider";
 import { zcodeProviderUpdateAccountConfigParamsSchema } from "@zcode/shared";
 import {
-  ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV,
-  ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV,
-  ZCODE_BUILTIN_RELEASE_SCHEMA_VERSION,
+  ZXCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV,
+  ZXCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV,
+  ZXCODE_BUILTIN_RELEASE_SCHEMA_VERSION,
   createNodeModelSelectionFacade,
 } from "@zcode/provider-node";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import {
-  createSharedZCodeCredentialStore,
-  type SharedZCodeCredentialStore,
-} from "@zcode/adapters/auth";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   parseProcessAccountProviderConfigSnapshot,
   startProcessProviderRegistryRuntime,
 } from "../src/app/process-provider-registry-runtime.js";
-import {
-  standaloneAccountAuthSourceCredentialKey,
-  standaloneAccountIdentityCredentialKey,
-  standaloneAccountProviderCredentialKey,
-} from "../src/app/standalone-account-provider-runtime.js";
 
 const temporaryDirectories: string[] = [];
 
@@ -41,121 +31,40 @@ afterEach(async () => {
 });
 
 describe("process provider registry runtime", () => {
-  it("Standalone 长生命周期下载 URL Release 后跟进 Registry；Managed Worker 不下载", async () => {
+  it("完整状态跨协议往返；仅切 current 即更新 Worker 的有效选择", async () => {
     const root = await temporaryDirectory();
-    const builtin = JSON.parse(
-      await readFile(
-        new URL("../../../../../config/provider/zcode-builtin.json", import.meta.url),
-        "utf8",
+    const zcodeBuiltinFilePath = join(root, "zxcode-builtin.json");
+    const personalFilePath = join(root, "personal.json");
+    // 真实 zxcode-builtin.json 的 providerRules 已随剔除域清扫清空，协议往返合同改用
+    // 合成 Built-in 夹具锁定 Account Overlay 与有效选择的联动。
+    await writeFile(
+      zcodeBuiltinFilePath,
+      JSON.stringify(
+        zcodeBuiltinRelease({
+          providers: {
+            "account:bigmodel-individual-coding-plan": {
+              group: "zai-family",
+              access: { type: "zhipu-account", accountType: "zai", mode: "individual-coding-plan" },
+              api: { type: "anthropic-messages", baseUrl: "https://account.example.com" },
+              builtinModelIds: ["GLM-5.3"],
+            },
+            "account:bigmodel-team-coding-plan": {
+              group: "zai-family",
+              access: { type: "zhipu-account", accountType: "zai", mode: "individual-coding-plan" },
+              api: { type: "anthropic-messages", baseUrl: "https://account.example.com" },
+              builtinModelIds: ["GLM-5.3"],
+            },
+          },
+          templates: {},
+          models: [completeZCodeBuiltinModelRule()],
+        }),
       ),
+      "utf8",
     );
-    const bundled = join(root, "bundled.json");
-    const active = join(root, "active.json");
-    await writeFile(bundled, JSON.stringify(builtin));
-    await writeFile(active, JSON.stringify(builtin));
-    builtin.revision += 1;
-    let releaseDownload!: () => void;
-    const wait = new Promise<void>((resolve) => {
-      releaseDownload = resolve;
-    });
-    const request = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
-      expect(new Headers(init?.headers).get("authorization")).toBe(
-        String(url).includes("/api/v1/client/configs?") ? "Bearer fixture-cli-config" : null,
-      );
-      if (String(url).includes("/api/v1/client/configs?"))
-        return new Response(
-          JSON.stringify({
-            code: 0,
-            data: { configs: { builtin_provider_config_json: "https://cdn.example.com/new.json" } },
-          }),
-        );
-      await wait;
-      return new Response(JSON.stringify(builtin));
-    });
-    const credentialStore = createSharedZCodeCredentialStore({
-      env: { ZCODE_DATA_BASE_DIR: root, ZCODE_CREDENTIAL_SECRET: "process-registry-test" },
-    });
-    await credentialStore.save("zcodejwttoken", "fixture-cli-config");
-    const env = {
-      [ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: active,
-      [ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: join(root, "personal.json"),
-      ZCODE_BUILTIN_PROVIDER_BUNDLED_CONFIG_FILE: bundled,
-    };
-    const runtime = await startProcessProviderRegistryRuntime(env, {
-      standalone: {
-        credentialStore,
-        request,
-        legacyCliUserConfigFilePath: join(root, "absent.json"),
-      },
-    });
-    const old = runtime.runtime.registryService.getSnapshot()!;
-    try {
-      await vi.waitFor(() => expect(request).toHaveBeenCalledTimes(2));
-      expect(runtime.runtime.registryService.getSnapshot()).toBe(old);
-      releaseDownload();
-      await vi.waitFor(() =>
-        expect(runtime.runtime.registryService.getSnapshot()!.config.zcodeBuiltinRevision).toMatch(
-          `zcode-builtin:${builtin.revision}:`,
-        ),
-      );
-      const next = runtime.runtime.registryService.getSnapshot()!;
-      expect(next.account.basedOnZCodeBuiltinRevision).toBe(next.config.zcodeBuiltinRevision);
-      expect(JSON.parse(await readFile(active, "utf8")).revision).toBe(builtin.revision);
-      expect(JSON.parse(await readFile(bundled, "utf8")).revision).toBe(builtin.revision - 1);
-      const worker = await startProcessProviderRegistryRuntime(env);
-      try {
-        expect(worker.snapshot.config.zcodeBuiltinRevision).toBe(next.config.zcodeBuiltinRevision);
-        expect(request).toHaveBeenCalledTimes(2);
-      } finally {
-        worker.dispose();
-      }
-    } finally {
-      releaseDownload();
-      runtime.dispose();
-    }
-  });
-  it("Standalone 无凭据时 Built-in 文件更新仍重新解析 Account 并整体发布 Registry", async () => {
-    const root = await temporaryDirectory();
-    const builtin = JSON.parse(
-      await readFile(
-        new URL("../../../../../config/provider/zcode-builtin.json", import.meta.url),
-        "utf8",
-      ),
-    );
-    const filePath = join(root, "builtin.json");
-    await writeFile(filePath, JSON.stringify(builtin));
-    const credentialStore = createSharedZCodeCredentialStore({
-      env: { ZCODE_DATA_BASE_DIR: root },
-    });
-    const runtime = await startProcessProviderRegistryRuntime(
-      {
-        [ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: filePath,
-        [ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: join(root, "personal.json"),
-      },
-      { standalone: { credentialStore, legacyCliUserConfigFilePath: join(root, "absent.json") } },
-    );
-    try {
-      builtin.revision += 1;
-      await writeFile(filePath, JSON.stringify(builtin));
-      await vi.waitFor(() => {
-        const next = runtime.runtime.registryService.getSnapshot()!;
-        expect(next.config.zcodeBuiltinRevision).toMatch(`zcode-builtin:${builtin.revision}:`);
-        expect(next.account.basedOnZCodeBuiltinRevision).toBe(next.config.zcodeBuiltinRevision);
-      });
-      expect(
-        runtime.runtime.registryService.getProvider("account:bigmodel-individual-coding-plan"),
-      ).toBeUndefined();
-    } finally {
-      runtime.dispose();
-    }
-  });
-  it("真实 Built-in 下完整状态跨协议往返；仅切 current 即更新 Worker 的有效选择", async () => {
-    const root = await temporaryDirectory();
+    await writeFile(personalFilePath, JSON.stringify(personalRelease([])), "utf8");
     const runtime = await startProcessProviderRegistryRuntime({
-      [ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: fileURLToPath(
-        new URL("../../../../../config/provider/zcode-builtin.json", import.meta.url),
-      ),
-      [ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: join(root, "personal.json"),
+      [ZXCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: zcodeBuiltinFilePath,
+      [ZXCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: personalFilePath,
     });
     const personal = "account:bigmodel-individual-coding-plan";
     const team = "account:bigmodel-team-coding-plan";
@@ -283,7 +192,7 @@ describe("process provider registry runtime", () => {
 
   it("Personal 文件损坏时保留原文件并以内存空配置启动", async () => {
     const root = await temporaryDirectory();
-    const zcodeBuiltinFilePath = join(root, "zcode-builtin.json");
+    const zcodeBuiltinFilePath = join(root, "zxcode-builtin.json");
     const personalFilePath = join(root, "personal.json");
     await writeFile(
       zcodeBuiltinFilePath,
@@ -291,8 +200,8 @@ describe("process provider registry runtime", () => {
     );
     await writeFile(personalFilePath, "{not-json");
     const started = await startProcessProviderRegistryRuntime({
-      [ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: zcodeBuiltinFilePath,
-      [ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: personalFilePath,
+      [ZXCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: zcodeBuiltinFilePath,
+      [ZXCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: personalFilePath,
     });
     try {
       expect(started.configuredDefaultModelSelection).toBeUndefined();
@@ -309,7 +218,7 @@ describe("process provider registry runtime", () => {
 
   it("从进程环境启动一份 Registry，并由调用方持有生命周期", async () => {
     const root = await temporaryDirectory();
-    const zcodeBuiltinFilePath = join(root, "zcode-builtin.json");
+    const zcodeBuiltinFilePath = join(root, "zxcode-builtin.json");
     const personalFilePath = join(root, "personal.json");
     await writeFile(
       zcodeBuiltinFilePath,
@@ -394,8 +303,8 @@ describe("process provider registry runtime", () => {
     );
 
     const started = await startProcessProviderRegistryRuntime({
-      [ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: zcodeBuiltinFilePath,
-      [ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: personalFilePath,
+      [ZXCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: zcodeBuiltinFilePath,
+      [ZXCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: personalFilePath,
     });
 
     expect(started?.snapshot.registry.providers).toHaveLength(1);
@@ -438,205 +347,9 @@ describe("process provider registry runtime", () => {
     started?.dispose();
   });
 
-  it("Standalone 从账号凭据生成 Account Overlay，并在请求前返回当前 API Key", async () => {
-    const root = await temporaryDirectory();
-    const zcodeBuiltinFilePath = join(root, "zcode-builtin.json");
-    const personalFilePath = join(root, "personal.json");
-    const credentialStore = createSharedZCodeCredentialStore({
-      baseDir: join(root, "home"),
-      env: { ZCODE_CREDENTIAL_SECRET: "process-registry-test" },
-    });
-    const providerId = "configured-standalone-provider";
-    const accountIdentity = "account-1";
-    const accountProviderCredentialKey = standaloneAccountProviderCredentialKey({
-      providerId,
-      accountIdentity,
-    });
-    await writeFile(
-      zcodeBuiltinFilePath,
-      JSON.stringify(
-        zcodeBuiltinRelease({
-          providers: {
-            [providerId]: {
-              group: "zai-family",
-              access: {
-                type: "zhipu-account",
-                accountType: "zai",
-                mode: "individual-coding-plan",
-              },
-              api: {
-                type: "anthropic-messages",
-                baseUrl: "https://account.example.com",
-              },
-              builtinModelIds: ["model-a"],
-            },
-          },
-          templates: {},
-          models: [
-            {
-              modelMatch: "model-a",
-              config: {
-                enabled: true,
-
-                properties: {
-                  requiresMfjsToolSchema: false,
-                  contextWindow: 200000,
-                  inputFormat: {
-                    supportsText: true,
-                    supportsImage: false,
-                    supportsVideo: false,
-                    supportsAudio: false,
-                    supportsPdf: false,
-                  },
-                  outputFormat: { supportsText: true },
-                  supportsToolCall: true,
-                  supportsJsonSchemaOutput: true,
-                  supportsNativeWebSearch: false,
-                  supportsMidConversationSystem: false,
-                },
-                optionSpecs: {
-                  reasoningLevel: { values: ["disabled"], map: "{}" },
-                  maxOutputTokens: {
-                    max: 32000,
-                    map: '{"max_completion_tokens":maxOutputTokens}',
-                  },
-                },
-              },
-            },
-          ],
-        }),
-      ),
-      "utf8",
-    );
-    await writeFile(personalFilePath, JSON.stringify(personalRelease([])), "utf8");
-    await credentialStore.saveMany({
-      [standaloneAccountIdentityCredentialKey(providerId)]: accountIdentity,
-      [accountProviderCredentialKey]: "runtime-api-key",
-      [standaloneAccountAuthSourceCredentialKey(providerId)]: "manual",
-    });
-
-    const started = await startProcessProviderRegistryRuntime(
-      {
-        [ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: zcodeBuiltinFilePath,
-        [ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: personalFilePath,
-      },
-      { standalone: { credentialStore } },
-    );
-
-    expect(started?.runtime.registryService.getProvider(providerId)?.config.access).toMatchObject({
-      type: "zhipu-account",
-      accountType: "zai",
-      mode: "individual-coding-plan",
-    });
-    await expect(
-      started?.providerRuntimeHeadersPort.refreshBeforeModelRequest({
-        accountAccess: {
-          type: "zhipu-account",
-          accountType: "zai",
-          entitled: true,
-          mode: "individual-coding-plan",
-        },
-        modelId: "model-a",
-        providerId,
-        reason: "model-request",
-        sessionId: "session-1" as never,
-        traceContext: { traceId: "trace-1" } as never,
-      }),
-    ).resolves.toMatchObject({
-      headersApplied: true,
-      requestAuth: { apiKey: "runtime-api-key" },
-    });
-
-    await credentialStore.save(accountProviderCredentialKey, "rotated-runtime-api-key");
-    await expect(
-      started?.providerRuntimeHeadersPort.refreshBeforeModelRequest({
-        accountAccess: {
-          type: "zhipu-account",
-          accountType: "zai",
-          entitled: true,
-          mode: "individual-coding-plan",
-        },
-        modelId: "model-a",
-        providerId,
-        reason: "model-request",
-        sessionId: "session-1" as never,
-        traceContext: { traceId: "trace-2" } as never,
-      }),
-    ).resolves.toMatchObject({
-      requestAuth: { apiKey: "rotated-runtime-api-key" },
-    });
-
-    await credentialStore.deleteIfValues({
-      [standaloneAccountIdentityCredentialKey(providerId)]: accountIdentity,
-      [accountProviderCredentialKey]: "rotated-runtime-api-key",
-    });
-    await vi.waitFor(() => {
-      expect(started?.runtime.registryService.getProvider(providerId)).toBeUndefined();
-    });
-    started?.dispose();
-  });
-
-  it("Standalone 首次账号凭据读取失败时仍以 fail-closed Account 启动 Personal API Provider", async () => {
-    const root = await temporaryDirectory();
-    const zcodeBuiltinFilePath = join(root, "zcode-builtin.json");
-    const personalFilePath = join(root, "personal.json");
-    await writeFile(
-      zcodeBuiltinFilePath,
-      JSON.stringify(
-        zcodeBuiltinRelease({
-          providers: {},
-          templates: {
-            api: {
-              access: { type: "api-key" },
-              api: { type: "anthropic-messages", baseUrl: "https://api.example.com" },
-              builtinModelIds: ["model-a"],
-            },
-          },
-          models: [completeZCodeBuiltinModelRule()],
-        }),
-      ),
-      "utf8",
-    );
-    await writeFile(
-      personalFilePath,
-      JSON.stringify(
-        personalRelease([
-          {
-            providerId: "api",
-            templateId: "api",
-            config: {
-              group: "standard-personal",
-              access: { type: "api-key", apiKey: "secret" },
-            },
-          },
-        ]),
-      ),
-      "utf8",
-    );
-    const accountError = new Error("credential store unavailable");
-    const onAccountInitializationError = vi.fn();
-    const credentialStore = {
-      loadMany: vi.fn(async () => {
-        throw accountError;
-      }),
-    } as unknown as SharedZCodeCredentialStore;
-
-    const started = await startProcessProviderRegistryRuntime(
-      {
-        [ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: zcodeBuiltinFilePath,
-        [ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: personalFilePath,
-      },
-      { standalone: { credentialStore, onAccountInitializationError } },
-    );
-
-    expect(started.runtime.registryService.getProvider("api")).toBeDefined();
-    expect(onAccountInitializationError).toHaveBeenCalledWith(accountError);
-    started.dispose();
-  });
-
   it("只有显式开启 Standalone 导入时才迁移旧 CLI 用户 Provider", async () => {
     const root = await temporaryDirectory();
-    const zcodeBuiltinFilePath = join(root, "zcode-builtin.json");
+    const zcodeBuiltinFilePath = join(root, "zxcode-builtin.json");
     const personalFilePath = join(root, "personal.json");
     const legacyFilePath = join(root, "legacy-cli.json");
     await writeFile(
@@ -673,15 +386,15 @@ describe("process provider registry runtime", () => {
       "utf8",
     );
     const env = {
-      [ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: zcodeBuiltinFilePath,
-      [ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: personalFilePath,
+      [ZXCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: zcodeBuiltinFilePath,
+      [ZXCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: personalFilePath,
     };
 
     // Protocol 启动会创建自己的空目标文件；若与 Standalone 共用目标，就会提前消费
     // “仅目标不存在时导入”的机会，无法再证明 Standalone importer 的独立边界。
     const protocolRuntime = await startProcessProviderRegistryRuntime({
       ...env,
-      [ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: join(root, "protocol-personal.json"),
+      [ZXCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: join(root, "protocol-personal.json"),
     });
     expect(protocolRuntime?.snapshot.registry.providers).toEqual([]);
     expect(protocolRuntime?.configuredDefaultModelSelection).toBeUndefined();
@@ -783,7 +496,7 @@ function completeZCodeBuiltinModelRule() {
         supportsMidConversationSystem: false,
       },
       optionSpecs: {
-        reasoningLevel: { values: ["disabled"], map: "{}" },
+        reasoningLevel: { values: ["disabled", "high"], map: "{}" },
         maxOutputTokens: {
           max: 32_000,
           map: '{"max_completion_tokens":maxOutputTokens}',
@@ -799,7 +512,7 @@ function zcodeBuiltinRelease(input: {
   readonly models: readonly unknown[];
 }): object {
   return {
-    schemaVersion: ZCODE_BUILTIN_RELEASE_SCHEMA_VERSION,
+    schemaVersion: ZXCODE_BUILTIN_RELEASE_SCHEMA_VERSION,
     revision: 1,
     config: {
       providerConfigRules: {

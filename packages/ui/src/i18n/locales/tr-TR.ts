@@ -1,5 +1,33 @@
 /** Turkish translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const trTR: Record<string, string> = {
+  "archives.reason.identity-mismatch": "Oturumun bu cihaza ve projeye ait olduğu doğrulanamadı. Geçmişi silinmedi.",
+  "bots.storageRecovery.action": "Yedekle ve geri yükle",
+  "bots.storageRecovery.backupDescription": "Bozuk dosyalar önce özgün dizinlerine yedeklenir. Yedekleme başarısız olursa kurtarma durur. Kimlik bilgileri ve görev geçmişi korunur.",
+  "bots.storageRecovery.configImpact": "Yapılandırma dosyası bozuk. Kurtarmadan sonra mevcut botları yeniden eklemeniz gerekecek.",
+  "bots.storageRecovery.confirm": "Kurtarmayı onayla",
+  "bots.storageRecovery.confirmTitle": "Bot verileri yedeklenip geri yüklensin mi?",
+  "bots.storageRecovery.description": "{files} bozuk. Bot eklemeye devam etmek için yedekleyip yeniden oluşturun.",
+  "bots.storageRecovery.failed": "Kurtarma tamamlanmadı. Dizin izinlerini ve boş disk alanını kontrol edip tekrar deneyin. Veriler değiştiyse kurtarmayı yeniden gözden geçirin.",
+  "bots.storageRecovery.stateImpact": "Durum dosyası bozuk. Bot yapılandırması korunur, ancak geçerli oturum ilişkileri, grup yetkilendirmeleri ve mesaj imleçleri sıfırlanır. Yeni oturumlar başlatın veya grupları yeniden yetkilendirin.",
+  "bots.storageRecovery.success": "Yedeklendi ve geri yüklendi. Artık bot ekleyebilirsiniz. Yedekler dosyanın özgün dizinindedir.",
+  "bots.storageRecovery.title": "Bot verilerinin kurtarılması gerekiyor",
+  "git.managedWorktree.creation.initialize": "Boş bir commit oluştur ve devam et",
+  "git.managedWorktree.error.unborn-head": "Bu depoda henüz commit yok. Devam etmek için boş bir ilk commit oluşturun; staging'deki dosyalar commit'lenmez.",
+  "newTab.filesPlaceholder": "Dosya ara",
+  "newTab.loading": "Dosyalar aranıyor…",
+  "newTab.noRecent": "Son açılan web sitesi yok",
+  "newTab.noResults": "Sonuç yok",
+  "newTab.open": "Aç",
+  "newTab.openWebsite": "Web sitesi aç",
+  "newTab.recent": "Son açılanlar",
+  "newTab.remove": "Son açılanlardan kaldır",
+  "newTab.results": "Arama sonuçları",
+  "newTab.retry": "Tekrar dene",
+  "newTab.searchError": "Dosyalar aranamadı",
+  "newTab.searchPlaceholder": "Dosya ara veya URL gir",
+  "newTab.showLess": "Daha az göster",
+  "newTab.showMore": "Daha fazla göster",
+  "newTab.unavailable": "Bu ortamda kullanılamaz",
   "preinstalledTools.purpose.python":
     "Belge eklentilerinin betiklerini çalıştırır ve elektronik tablo, Word ve PDF işlemleri için kitaplıklar sağlar",
   "preinstalledTools.purpose.qpdf": "PDF dosyalarını böler, birleştirir, şifreler ve onarır",
@@ -16,7 +44,7 @@ const trTR: Record<string, string> = {
   "preinstalledTools.deleteDescription": "Yaklaşık {size} GB disk alanı boşalacak.",
   "preinstalledTools.deleteNotice.python": "Ajanın eklediği Python paketleri de silinecek.",
   "preinstalledTools.deleteAutoNotice":
-    "Otomatik ön kurulum açıksa ZCode bir sonraki başlatılışında bu aracı yeniden indirir.",
+    "Otomatik ön kurulum açıksa ZxCode bir sonraki başlatılışında bu aracı yeniden indirir.",
   "preinstalledTools.deleteCancel": "İptal",
   "preinstalledTools.deletionBlocked":
     "Ajan şu anda {name} aracını kullanıyor. Daha sonra tekrar deneyin.",
@@ -30,7 +58,7 @@ const trTR: Record<string, string> = {
   "preinstalledTools.agentEnabledDescription":
     "Ajanın {name} aracının bu bilgisayarda zaten yüklü olan sürümünü kullanması için bu ayarı kapatın.",
   "preinstalledTools.autoInstallDescription":
-    "ZCode başlatıldığında araçlar arka planda hazırlanır. Bu ayarı kapatırsanız bundan sonraki otomatik indirmeler durur. Yüklü araçları kullanmaya devam edebilirsiniz.",
+    "ZxCode başlatıldığında araçlar arka planda hazırlanır. Bu ayarı kapatırsanız bundan sonraki otomatik indirmeler durur. Yüklü araçları kullanmaya devam edebilirsiniz.",
   "preinstalledTools.remoteNotice":
     "Uzak bir çalışma alanı açık. Bu pencere bu bilgisayardaki araçları yönetir. Uzak cihaza araç yüklemez.",
   "preinstalledTools.download": "İndir",
@@ -43,7 +71,7 @@ const trTR: Record<string, string> = {
     "Belgeleri PDF biçimine dönüştürür, sunumları dönüştürür ve elektronik tablo formüllerini yeniden hesaplar",
   "preinstalledTools.loading": "Yükleniyor...",
   "preinstalledTools.loadFailed":
-    "Önceden yüklenmiş araçlar başlatılamadı. ZCode’u yeniden başlatıp tekrar deneyin. Sorun sürerse Yardım → Günlükleri dışa aktar seçeneğini kullanarak sorunu bildirin.",
+    "Önceden yüklenmiş araçlar başlatılamadı. ZxCode’u yeniden başlatıp tekrar deneyin. Sorun sürerse Yardım → Günlükleri dışa aktar seçeneğini kullanarak sorunu bildirin.",
   "preinstalledTools.unavailable": "Bu araç henüz bu sürümde sunulmuyor.",
   "preinstalledTools.readyInfo": "Sürüm {version} · Kullanılan alan: {size} GB",
   "preinstalledTools.downloadInfo": "İndiriliyor: {loaded} / {total} MB",
@@ -71,6 +99,7 @@ const trTR: Record<string, string> = {
   "chat.capsule.todo.pending": "Bekliyor",
   "chat.capsule.files.one": "{count} dosya değişti",
   "chat.capsule.files": "{count} dosya değişti",
+  "chat.attachments.inlineTextTruncated": "[İçerik çok uzun, kısaltıldı]",
   "chat.capsule.activity.completed": "Tamamlandı",
   "chat.capsule.activity.stopped": "Durduruldu",
   "chat.capsule.activity.failed": "Başarısız",
@@ -237,8 +266,8 @@ const trTR: Record<string, string> = {
     "Bu bilgisayardaki projeleri daha sonra bu sayfadaki Kaldırılmış projeler bölümünden geri yükleyebilirsiniz.",
   "projectManagement.confirm.restoreRemote":
     "Uzak bir projeyi geri getirmek için daha sonra bulunduğu cihazdan yeniden ekleyin.",
-  "projectManagement.confirm.data.option": "Projelerin ZCode verilerini de sil",
-  "projectManagement.confirm.data.optionOne": "Projenin ZCode verilerini de sil",
+  "projectManagement.confirm.data.option": "Projelerin ZxCode verilerini de sil",
+  "projectManagement.confirm.data.optionOne": "Projenin ZxCode verilerini de sil",
   "projectManagement.confirm.data.note":
     "Bu bilgisayardaki {count} projeye ait oturumlar, oturum dosyaları, denetim noktaları ve bellek.",
   "projectManagement.confirm.data.noteOne":
@@ -319,8 +348,8 @@ const trTR: Record<string, string> = {
   "project.hasUnread": "Projede okunmamış görevler var",
   "project.projectOrder": "Proje sırası",
   "project.taskOrder": "Görev sırası",
-  "project.browseHint": "ZCode bu klasörleri okuyabilir ve düzenleyebilir",
-  "project.connectAndBrowseHint": "Cihaz durumu: {status}. ZCode önce cihaza bağlanır.",
+  "project.browseHint": "ZxCode bu klasörleri okuyabilir ve düzenleyebilir",
+  "project.connectAndBrowseHint": "Cihaz durumu: {status}. ZxCode önce cihaza bağlanır.",
   "project.selectHost": "Uzak bağlantı seç",
   "project.back": "Geri",
   "project.next": "İleri",
@@ -333,7 +362,7 @@ const trTR: Record<string, string> = {
   "project.trustFolderTitle": "Bu klasöre güveniyor musunuz?",
   "project.trustFoldersTitle": "Bu klasörlere güveniyor musunuz?",
   "project.trustFoldersDescription":
-    "ZCode, geçerli izin ayarlarınız kapsamında bu klasörlerdeki dosyaları okuyabilir, düzenleyebilir ve komut çalıştırabilir. Yalnızca listedeki tüm klasörlere güveniyorsanız devam edin.",
+    "ZxCode, geçerli izin ayarlarınız kapsamında bu klasörlerdeki dosyaları okuyabilir, düzenleyebilir ve komut çalıştırabilir. Yalnızca listedeki tüm klasörlere güveniyorsanız devam edin.",
   "project.trustFoldersAndCreate": "Klasörlere güven ve projeyi oluştur",
   "project.trustFoldersAndRestore": "Klasörlere güven ve projeyi geri yükle",
   "project.existingOnDeviceHint": "Bu cihazda zaten projeleriniz var mı?",
@@ -353,6 +382,9 @@ const trTR: Record<string, string> = {
   "project.projects": "Projeler",
   "project.timeline": "Zaman çizelgesi",
   "project.view": "Görünümü filtrele",
+  "settings.dataBaseDirMigrationCorrupt": "Veritabanı bütünlük denetimini geçemedi. Yol ve özgün dosyalar değiştirilmedi.",
+  "settings.dataBaseDirMigrationSymlink": "Kaynak veri dizini sembolik bir bağlantı içeriyor. Yol değiştirilmedi. Geçirmek istediğiniz bağlantıları gerçek dosya veya klasörlerle değiştirip tekrar deneyin.",
+  "settings.dataBaseDirMigrationUnverified": "Geçiş doğrulanamadı. Yol değiştirilmedi. Özgün dosyaları koruyun, inceledikten sonra tekrar deneyin veya başka bir klasör seçin.",
   "taskGroup.newGroup": "Yeni grup",
   "taskGroup.emptyDropZoneAction": "Yeni görev oluşturun veya bir görevi buraya sürükleyin.",
   "taskGroup.renameAction": "Yeniden adlandır",
@@ -417,7 +449,7 @@ const trTR: Record<string, string> = {
   "git.managedWorktree.error.worktree-dirty": "Çalışma ağacında henüz işlenmemiş değişiklikler var",
   "git.managedWorktree.error.worktree-in-use": "Bir görev bu çalışma ağacını kullanıyor",
   "git.managedWorktree.error.not-managed":
-    "Bu klasör ZCode tarafından yönetilen bir çalışma ağacı değil",
+    "Bu klasör ZxCode tarafından yönetilen bir çalışma ağacı değil",
   "git.managedWorktree.error.source-offline":
     "Projenin bulunduğu cihaz bağlı değil. Cihaza bağlanıp yeniden deneyin.",
   "git.managedWorktree.error.git-failed": "Git işlemi başarısız oldu",
@@ -458,7 +490,7 @@ const trTR: Record<string, string> = {
     "Görevin başlayıp başlamadığı doğrulanamadı. Hiçbir şey silinmedi. Daha sonra yeniden deneyin.",
   "git.managedWorktree.error.removing": "Bu çalışma ağacı siliniyor. Daha sonra yeniden deneyin.",
   "git.managedWorktree.manage.unsupportedDevice":
-    "Bu cihazdaki ZCode sürümü çalışma ağaçlarını yönetemiyor. Önce uzak hizmeti güncelleyin.",
+    "Bu cihazdaki ZxCode sürümü çalışma ağaçlarını yönetemiyor. Önce uzak hizmeti güncelleyin.",
   "git.managedWorktree.manage.summary.one": "{count} çalışma ağacı · yaklaşık {size}",
   "git.managedWorktree.manage.summaryCount.one": "{count} çalışma ağacı",
   "git.managedWorktree.manage.nav": "Çalışma ağaçları",
@@ -500,7 +532,7 @@ const trTR: Record<string, string> = {
   "git.managedWorktree.manage.confirm.tasks":
     "Bu çalışma ağacını kullanan görevler korunacak ancak salt okunur hâle gelecek.",
   "git.managedWorktree.manage.confirm.discardChanges":
-    "Commit edilmemiş değişiklikler ve izlenmeyen dosyalar kalıcı olarak silinecek. ZCode bunları geri yükleyemez.",
+    "Commit edilmemiş değişiklikler ve izlenmeyen dosyalar kalıcı olarak silinecek. ZxCode bunları geri yükleyemez.",
   "git.managedWorktree.manage.confirm.sourceMissing":
     "Kaynak depo artık mevcut olmadığı için işlenmemiş değişiklikler denetlenemiyor. Bu işlemi geri alamazsınız.",
   "git.managedWorktree.manage.confirm.removalLeftover":
@@ -581,8 +613,6 @@ const trTR: Record<string, string> = {
   "remote.action.update-desktop": "Masaüstü uygulamasını güncelle",
   "remote.action.downgrade-server": "Uzak cihazı {version} sürümüne geçir",
   "remote.downgradeConfirmTitle": "Uzak cihaz {version} sürümüne geçirilsin mi?",
-  "remote.downgradeConfirmDescription":
-    "Uzak cihazdaki ZCode hizmeti, {current} sürümünden bu masaüstü uygulamasıyla aynı sürüme ({version}) geçecek. Masaüstü uygulamasının daha yeni sürümünü kullanmaya devam eden cihazların, bağlandıklarında uzak cihazı yeniden güncellemesi gerekecek. Eski sürüm, yeni sürümün yazdığı içeriği eksiksiz gösteremeyebilir.",
   "remote.downgradeConfirm": "Sürümü değiştir",
   "remote.downgradedHint":
     "Daha eski bir masaüstü uygulaması bu uzak cihazı {from} sürümünden geçerli sürüme geçirdi. Uzak cihaz ancak onayınızdan sonra güncellenir.",
@@ -610,8 +640,6 @@ const trTR: Record<string, string> = {
   "remote.error.hostKeyChanged.reason":
     "Cihazın kimliği kayıtlı kimlikle eşleşmiyor. Bilinen ana makine kayıtlarını güncellemeden önce cihaz kimliğini yöneticinizle doğrulayın.",
   "remote.error.sourceServerReleaseDnsFailed": "Uzak hizmetin indirme adresi çözümlenemedi",
-  "remote.error.sourceServerReleaseDnsFailed.reason":
-    "Bu cihazın ağını veya ZCode proxy ayarlarını kontrol edin.",
   "remote.error.downloadFailed.reason":
     "Kurulum paketi indirilemedi. Bağlantınızı kontrol edip yeniden deneyin.",
   "remote.error.uploadFailed.reason":
@@ -741,7 +769,7 @@ const trTR: Record<string, string> = {
   "remote.phase.channel.docker": "Konteynere bağlanılıyor",
   "occupationOnboarding.stepMode": "Arayüz modu",
   "occupationOnboarding.modeTitle": "Arayüz modunuzu seçin",
-  "occupationOnboarding.modeDescription": "ZCode yaptığı işleri nasıl göstersin?",
+  "occupationOnboarding.modeDescription": "ZxCode yaptığı işleri nasıl göstersin?",
   "occupationOnboarding.coding": "Kodlama modu",
   "occupationOnboarding.codingDescription":
     "Geliştirme süreci boyunca kodu, komut çıktılarını ve değişikliklerin ayrıntılarını görmek istiyorum.",
@@ -792,14 +820,12 @@ const trTR: Record<string, string> = {
   "occupationOnboarding.migration": "Sohbetleri taşı",
   "occupationOnboarding.migrationDescription": "Claude Code’daki sohbet geçmişini taşı",
   "occupationOnboarding.memory": "Çalışma alanı belleğini etkinleştir",
-  "occupationOnboarding.memoryDescription":
-    "ZCode tercihlerinizi ve çalışma bağlamınızı hatırlasın.",
   "occupationOnboarding.suggestions": "Proaktif görev önerilerini etkinleştir",
   "occupationOnboarding.suggestionsDescription":
     "Yeni sohbetlerde öneriler gösterilir. Bir öneriye tıklayarak mesaj alanını doldurabilirsiniz.",
   "occupationOnboarding.close": "Başlangıç rehberinden çık",
   "plugin.discovery.confirmTitle": "Resmî eklenti önerisi",
-  "plugin.discovery.official": "ZCode resmî eklenti mağazası",
+  "plugin.discovery.official": "ZxCode resmî eklenti mağazası",
   "plugin.discovery.workspaceEnable": "Bu eklentiyi geçerli çalışma alanında etkinleştirin.",
   "plugin.discovery.userInstall":
     "Kurulan eklentiler bu kullanıcı için kaydedilir. Yine de yapılandırma veya yetkilendirme gerekebilir.",
@@ -807,22 +833,21 @@ const trTR: Record<string, string> = {
   "plugin.discovery.skip": "Atla",
   "plugin.discovery.install": "Kur",
   "plugin.discovery.enable": "Etkinleştir",
-  "startup.global.silent": "ZCode başlatılıyor",
+  "startup.global.silent": "ZxCode başlatılıyor",
   "startup.global.upgrading": "Yerel veriler yeni sürüme geçiriliyor",
   "startup.global.initializing": "Yerel veriler ilk kullanıma hazırlanıyor",
   "startup.global.waiting": "Veritabanının hazırlanması bekleniyor",
   "startup.global.saving": "Güncellemeler kaydediliyor",
   "startup.global.finishing": "Başlatma tamamlanıyor",
   "startup.global.servicesFailed":
-    "Yerel veriler hazır ancak uygulama hizmetleri başlatılamadı. Tanılama bilgilerini kopyalayın, ardından ZCode’u kapatıp yeniden açın.",
+    "Yerel veriler hazır ancak uygulama hizmetleri başlatılamadı. Tanılama bilgilerini kopyalayın, ardından ZxCode’u kapatıp yeniden açın.",
   "startup.global.starting": "Yerel veriler hazırlanıyor",
   "startup.global.preparing_host_storage": "Görev dizini hazırlanıyor",
   "startup.global.preparing_session_storage": "Sohbet geçmişi hazırlanıyor",
-  "startup.global.starting_services": "ZCode başlatılıyor",
   "startup.global.ready": "Yerel veriler hazır",
   "startup.global.failed": "Başlatma hazırlığı başarısız oldu",
   "startup.global.help":
-    "Hazırlık tamamlandığında ZCode açılacak. Geçmişiniz kapsamlıysa hazırlık daha uzun sürebilir. Lütfen uygulamayı açık tutun.",
+    "Hazırlık tamamlandığında ZxCode açılacak. Geçmişiniz kapsamlıysa hazırlık daha uzun sürebilir. Lütfen uygulamayı açık tutun.",
   "startup.global.diagnostic": "Tanılama kimliği",
   "startup.global.copy": "Tanılama bilgilerini kopyala",
   "startup.global.exportLogs": "Günlükleri dışa aktar",
@@ -847,15 +872,15 @@ const trTR: Record<string, string> = {
   "startup.global.error.open_failed":
     "Veritabanı açılamadı. Veri dizininin mevcut ve erişilebilir olduğunu kontrol edip yeniden deneyin.",
   "startup.global.error.lock_timeout":
-    "Veritabanı yazma kilidi beklenirken zaman aşımına uğrandı. Başka bir ZCode veya CLI işlemi verileri güncelliyor olabilir. İşlem bitince yeniden deneyin.",
+    "Veritabanı yazma kilidi beklenirken zaman aşımına uğrandı. Başka bir ZxCode veya CLI işlemi verileri güncelliyor olabilir. İşlem bitince yeniden deneyin.",
   "startup.global.error.sql_failed":
     "Hazırlık tamamlanamadı. Tanılama bilgilerini kopyalayıp günlükleri kontrol edin. Sorunu giderdikten sonra elle yeniden deneyin. Uygulama otomatik olarak yeniden denemeyecek.",
   "startup.global.error.startup_status_timeout":
-    "Başlatma durumuna ilişkin bilgi alınamadı. ZCode'u kapatıp yeniden açın. Başlatma yine başarısız olursa tanılama bilgilerini destek ekibine iletin.",
+    "Başlatma durumuna ilişkin bilgi alınamadı. ZxCode'u kapatıp yeniden açın. Başlatma yine başarısız olursa tanılama bilgilerini destek ekibine iletin.",
   "startup.global.error.transport_closed":
-    "Hazırlık işlemi sonlandı veya bağlantısı kesildi. Geçiş kayıtlarının yeniden kontrol edilmesi için ZCode'u kapatıp yeniden açın.",
+    "Hazırlık işlemi sonlandı veya bağlantısı kesildi. Geçiş kayıtlarının yeniden kontrol edilmesi için ZxCode'u kapatıp yeniden açın.",
   "startup.global.error.unsupported_runtime":
-    "Yapılandırılan ajan, depolama alanının hazırlanmasını desteklemiyor. Uygulamayla birlikte gelen ajanı geri yükleyip ZCode'u yeniden açın.",
+    "Yapılandırılan ajan, depolama alanının hazırlanmasını desteklemiyor. Uygulamayla birlikte gelen ajanı geri yükleyip ZxCode'u yeniden açın.",
   "startup.database.checking": "Geçmiş verileri kontrol ediliyor",
   "startup.database.waiting_for_lock": "Başka bir pencerenin verileri hazırlaması bekleniyor",
   "startup.database.migrating": "Geçmiş verileri yükseltiliyor",
@@ -890,7 +915,6 @@ const trTR: Record<string, string> = {
   "chat.selections.file": "{name} · Seçim",
   "chat.selections.mixedCount": "{count} seçim",
   "chat.previewCards.openExternalFailed": "Bu dosya tarayıcıda açılamadı",
-  "settings.modelProvider.connectionMode.switchToStartPlan": "Başlangıç Planı'na geç",
   "chat.composer.contextSearchHint": "Eklenti, dosya ve sohbet aramak için yazın",
   "chat.composer.contextShortcut": "Bağlam ekle",
   "chat.composer.capabilityShortcut": "Yetenekleri seç",
@@ -902,7 +926,7 @@ const trTR: Record<string, string> = {
     "İsteği reddederken modele verilecek isteğe bağlı geri bildirim",
   "chat.permission.feedback.placeholder": "Modele bunun yerine ne yapacağını söyleyin...",
   "settings.computerUse.disabledToast":
-    "Computer Use devre dışı. Değişikliğin mevcut sohbetlerde geçerli olması için ZCode'u yeniden başlatın.",
+    "Computer Use devre dışı. Değişikliğin mevcut sohbetlerde geçerli olması için ZxCode'u yeniden başlatın.",
   "settings.modelProvider.connectionUnavailableNotice": "Mevcut plan kullanılamıyor.",
   "settings.modelProvider.switchConnection": "“{connection}” bağlantısına geç",
   "settings.modelProvider.connectionSuggestionStale":
@@ -949,7 +973,6 @@ const trTR: Record<string, string> = {
   "bots.topic.correction": "Düzeltmeleri yeni bir istek olarak gönderin. Özgün kayıtlar korunur.",
   "bots.group.syncing": "Yanıtlar Feishu/Lark grubuyla eşitlenir",
   "bots.group.paused": "Grup eşitlemesi duraklatıldı",
-  "bots.group.sharedWorkspace": "Üyeler çalışma alanındaki dosyaları paylaşır.",
   "bots.group.deliveryUnknown": "Feishu'ya teslim doğrulanmadı",
   "bots.group.deliveryFailed": "Feishu'ya iletilemedi",
   "bots.group.confirmReceived": "Kontrol edildi: alındı",
@@ -973,7 +996,7 @@ const trTR: Record<string, string> = {
   "common.saveChanges": "Değişiklikleri kaydet",
   "common.saving": "Kaydediliyor...",
   "common.delete": "Sil",
-  "conversation.row.unreadable": "Bu mesajı görüntülemek için daha yeni bir ZCode sürümü gerekiyor",
+  "conversation.row.unreadable": "Bu mesajı görüntülemek için daha yeni bir ZxCode sürümü gerekiyor",
   "settings.resourceGroup.item.one": "{count} öğe",
   "settings.resourceGroup.item.other": "{count} öğe",
   "pluginCreator.add": "Ekle",
@@ -1196,7 +1219,7 @@ const trTR: Record<string, string> = {
     "İşlem veya listeyi yenileme başarısız oldu. Kalan görevleri kontrol etmek için listeyi yenileyin.",
   "taskList.noArchivedTasks": "Arşivlenmiş görev yok",
   "bots.title": "Botlar",
-  "bots.description": "Harici sohbetleri ve webhook'ları ZCode botlarına bağlayın.",
+  "bots.description": "Harici sohbetleri ve webhook'ları ZxCode botlarına bağlayın.",
   "bots.listTitle": "Botlar",
   "bots.addBot": "Yeni bot",
   "bots.addBinding": "Eşleştirme ekle",
@@ -1251,10 +1274,6 @@ const trTR: Record<string, string> = {
     "Telegram eşleştirmenin başarılı olduğunu bildirdiğinde buraya dönün.",
   "bots.setup.guide.weixin.create.1":
     "Weixin'de QR koduyla girişi başlatın, kodu Weixin ile tarayın ve telefonunuzda girişi onaylayın.",
-  "bots.setup.guide.weixin.create.2":
-    "ZCode, iLink'in döndürdüğü bot_token değerini otomatik olarak kaydeder. Kodu taradıktan sonra sohbeti etkinleştirmek için Weixin'de bota herhangi bir mesaj gönderin.",
-  "bots.setup.guide.weixin.create.3":
-    "ZCode'un yerleşik iLink istemcisi, uzun yoklama için `/ilink/bot/getupdates`, yanıtlar için `/ilink/bot/sendmessage` uç noktasını kullanır.",
   "bots.setup.guide.weixin.bind.1": "Weixin'de eşleştirmek istediğiniz özel sohbeti açın.",
   "bots.setup.guide.weixin.bind.2": "{command} komutunu gönderin.",
   "bots.setup.guide.weixin.bind.3":
@@ -1270,14 +1289,10 @@ const trTR: Record<string, string> = {
   "bots.setup.guide.feishu.bind.2": "Bu özel sohbette {command} komutunu gönderin.",
   "bots.setup.guide.feishu.bind.3":
     "Eşleştirme başarılı olduğunda varsayılan çalışma alanı ve CLI ayarlarını tamamlamak için buraya dönün.",
-  "bots.setup.guide.webhook.create.1":
-    "Webhook modu, üçüncü taraf üründe yerleşik bir bot gerektirmez. Entegrasyonunuzun mesajları POST ile ZCode'a göndermesi yeterlidir.",
   "bots.setup.guide.webhook.create.2":
     "Önce paylaşılan bir gizli anahtar belirleyin. Asenkron yanıtların sisteminize iletilmesini istiyorsanız giden yanıtlar için bir webhook URL'si de ekleyin.",
   "bots.setup.guide.webhook.create.3":
     "Eşleştirmenin ve sonraki bağlamın aynı kişiyle ilişkilendirilmesi için her harici kullanıcıya ait userId değerini sabit tutun.",
-  "bots.setup.guide.webhook.bind.1":
-    "ZCode'un `/api/bots/webhook` uç noktasına POST ile bir özel mesaj geri çağrısı gönderin.",
   "bots.setup.guide.webhook.bind.2":
     'İstek gövdesine en azından bu botun botId değerini, sabit bir userId değerini ve `chatType: "private"` alanını ekleyin. text alanını {command} olarak ayarlayın.',
   "bots.setup.guide.webhook.bind.3":
@@ -1428,7 +1443,7 @@ const trTR: Record<string, string> = {
   "bots.runtime.telegramLongPollingStarting": "Telegram için uzun yoklama başlatılıyor.",
   "bots.runtime.telegramLongPollingStopped": "Telegram için uzun yoklama durdu.",
   "bots.runtime.telegramLongPollingHandledElsewhere":
-    "Telegram için uzun yoklamayı başka bir ZCode penceresi yürütüyor.",
+    "Telegram için uzun yoklamayı başka bir ZxCode penceresi yürütüyor.",
   "bots.runtime.telegramTokenMissing": "Telegram botunun kimlik bilgisi eksik.",
   "bots.runtime.telegramPollingFailedRetrying":
     "Telegram yoklaması başarısız oldu. Yeniden deneniyor.",
@@ -1518,57 +1533,14 @@ const trTR: Record<string, string> = {
   "bots.unbindSuccess": "Botun eşleştirmesi kaldırıldı",
   "bots.unbindFailed": "Botun eşleştirmesi kaldırılamadı: {error}",
   "bots.deleteFailed": "Bot silinemedi: {error}",
-  "welcome.title": "ZCode’a hoş geldiniz",
+  "welcome.title": "ZxCode’a hoş geldiniz",
   "welcome.username": "Kullanıcı adı",
   "welcome.password": "Parola",
   "welcome.login": "Oturum aç",
   "welcome.loggingIn": "Oturum açılıyor...",
   "welcome.loginFailed": "Oturum açılamadı",
-  "login.title": "ZCode’a hoş geldiniz",
-  "login.description": "ZCode’u kullanmaya başlamak için Z.AI hesabınızla oturum açın",
-  "login.copyright": "© 2026 ZCode. Tüm hakları saklıdır.",
-  "login.agreement.prefix": "Oturum açarak şu koşulları kabul etmiş olursunuz:",
-  "login.agreement.conjunction": "ve",
-  "login.agreement.terms": "Hizmet Koşullarımız",
-  "login.agreement.privacy": "Gizlilik Politikamız",
-  "login.singleLogin.browserButton": "Tarayıcıyla oturum aç",
-  "login.singleLogin.switchToGlobal": "Küresel bölgeye geç",
-  "login.singleLogin.switchToDomestic": "切换到中国",
-  "login.singleLogin.waiting": "Tarayıcıda kimlik doğrulaması bekleniyor...",
-  "login.credentialStore.title": "Kimlik bilgileri deposunun kurtarılması gerekiyor",
-  "login.credentialStore.description":
-    "Kimlik bilgileri dosyası bozulmuş. Dosyayı yedekleyip boş bir kimlik bilgileri deposu oluşturabilirsiniz.",
-  "login.credentialStore.restore": "Kimlik bilgilerini yedekle ve sıfırla",
-  "login.credentialStore.confirm":
-    "Bu işlem kayıtlı tüm kimlik bilgilerini sıfırlar. Yeniden oturum açmanız ve API anahtarlarını, botları, MCP hizmetlerini ve uzaktan erişimi yeniden yapılandırmanız gerekir. Özgün dosya, doğrulanmış bir yedekte saklanır. Özgün dosyayı olduğu gibi korumak için işlemi iptal edin.",
-  "login.credentialStore.done":
-    "Özgün dosya yedeklendi ve boş kimlik bilgileri deposu hazır. Yeniden oturum açmak için uygulamayı yeniden yükleyin.",
-  "login.credentialStore.changed":
-    "Kimlik bilgileri dosyası değişti. Hiçbir şey sıfırlanmadı. Dosyayı güncel haliyle kullanmak için uygulamayı yeniden yükleyin.",
-  "login.credentialStore.failed":
-    "Kurtarma işlemi tamamlanamadı veya sonucu doğrulanamadı. Bağlantıyı, kullanılabilir disk alanını ve dosya izinlerini kontrol edip yeniden deneyin.",
-  "login.credentialStore.reload": "Yeniden yükle",
   "login.oauth.regionTag.zai": "Küresel",
   "login.oauth.regionTag.bigmodel": "CN",
-  "login.expired.title": "Oturumunuzun süresi doldu",
-  "login.expired.description": "Hesabınızı güvende tutmak için yeniden oturum açın.",
-  "login.expired.action": "Yeniden oturum aç",
-  "login.expired.restart": "Onayla ve yeniden başlat",
-  "login.useApiKey": "API anahtarı kullan",
-  "login.apiKey.title": "API anahtarı",
-  "login.apiKey.placeholder": "API anahtarını girin",
-  "login.apiKey.providerLabel": "API anahtarı sağlayıcısı",
-  "login.apiKey.provider.zai": "Z.ai",
-  "login.apiKey.provider.bigmodel": "BigModel",
-  "login.apiKey.getApiKey": "API anahtarı al",
-  "login.apiKey.cancel": "İptal",
-  "login.apiKey.continue": "Devam et",
-  "login.apiKey.emptyError": "Bir API anahtarı girin.",
-  "login.apiKey.providerMissingError":
-    "{provider} için yerleşik sağlayıcı yapılandırması bulunamadı. Lütfen daha sonra tekrar deneyin.",
-  "login.apiKey.saveError": "API anahtarı kaydedilemedi: {error}",
-  "login.apiKey.skipError": "API anahtarı kurulumu atlanamadı: {error}",
-  "login.skip": "Şimdilik atla",
   "settings.onboarding": "Başlangıç sihirbazı",
   "settings.onboardingDescription":
     "Rolünüzü, arayüz modunu ve tercihlerinizi yeniden seçin. Verileri içe aktarmak için taşıma ayarlarını kullanın.",
@@ -1576,7 +1548,6 @@ const trTR: Record<string, string> = {
   "app.currentTheme": "Geçerli tema: {theme}",
   "app.login": "Bağlan",
   "app.logout": "Bağlantıyı kes",
-  "logout.confirm.title": "Bağlantı kesilsin ve ZCode yeniden başlatılsın mı?",
   "logout.confirm.descriptionWithRunningSessions":
     "Şu anda {count} oturum çalışıyor. Bağlantıyı kestiğinizde bu oturumlar kesintiye uğrayacak ve uygulama yeniden başlayacak.",
   "logout.confirm.descriptionDefault":
@@ -1936,7 +1907,7 @@ const trTR: Record<string, string> = {
   "modelTrajectory.close": "Kapat",
   "modelTrajectory.loading": "Çağrı geçmişi yükleniyor...",
   "modelTrajectory.empty":
-    "Kaydedilmiş model çağrısı yok (model-io verilerini yalnızca ZCode Agent yazar)",
+    "Kaydedilmiş model çağrısı yok (model-io verilerini yalnızca ZxCode Agent yazar)",
   "modelTrajectory.error": "Çağrı geçmişi yüklenemedi",
   "modelTrajectory.truncatedNotice": "Çok fazla kayıt var. En son çağrılar gösteriliyor",
   "modelTrajectory.summaryCalls": "{count} çağrı",
@@ -2461,7 +2432,7 @@ const trTR: Record<string, string> = {
   "titleBar.menu.view.actualSize": "Gerçek boyut",
   "titleBar.menu.view.zoomIn": "Yakınlaştır",
   "titleBar.menu.view.zoomOut": "Uzaklaştır",
-  "titleBar.menu.help.about": "ZCode hakkında",
+  "titleBar.menu.help.about": "ZxCode hakkında",
   "titleBar.menu.help.checkForUpdates": "Güncellemeleri denetle",
   "titleBar.menu.help.feedback": "Geri bildirim",
   "sidebar.menu.community": "Topluluk",
@@ -2521,14 +2492,6 @@ const trTR: Record<string, string> = {
   "update.toast.ready": "v{version} indirildi. Kurmak için yeniden başlatın.",
   "update.toast.devSkipped": "Geliştirme derlemelerinde güncellemeler devre dışı",
   "update.toast.error": "Güncellemeler denetlenemedi: {error}",
-  "forceUpdate.title": "Devam etmek için ZCode’u güncelleyin",
-  "forceUpdate.description":
-    "Mevcut sürümünüz (v{currentVersion}), desteklenen en düşük sürümden (v{minimalVersion}) daha eski. Bu istemciyi kullanmaya devam etmek için önce güncelleyin.",
-  "forceUpdate.currentVersion": "Mevcut sürüm",
-  "forceUpdate.minimalVersion": "En düşük sürüm",
-  "forceUpdate.action.check": "Güncellemeyi denetle ve indir",
-  "forceUpdate.action.restart": "Güncellemeyi kurmak için yeniden başlat",
-  "forceUpdate.action.reload": "Sayfayı yeniden yükle",
   "desktopMenu.help.checkingForUpdates": "Güncellemeler denetleniyor...",
   "desktopMenu.help.updateAvailableVersion": "{version} güncellemesi mevcut",
   "desktopMenu.help.downloadingUpdateVersion": "{version} güncellemesi indiriliyor...",
@@ -2607,13 +2570,13 @@ const trTR: Record<string, string> = {
   "workspaceSidebar.reconnectingManual": "Elle yeniden bağlanılıyor",
   "workspaceSidebar.notConnected": "Bağlı değil",
   "remote.error.sourceServerInstallRequired":
-    "Uzak cihazda ZCode Server kurulu değil. Devam etmek için kurulumu onaylayın.",
+    "Uzak cihazda ZxCode Server kurulu değil. Devam etmek için kurulumu onaylayın.",
   "remote.error.sourceServerIdentityChangePending":
     "Bağlanılan cihazın kimliği değişti. Yeni bir cihaz olarak kullanılıp kullanılmayacağını onaylayın.",
   "remote.error.credentialsRequired":
     "Kullanılabilir bir SSH parolası veya özel anahtar yok. Bunlardan birini eklemek için ayarlara dönün.",
   "remote.error.sourceServerUpgradeRequired":
-    "Uzak cihaz bu ZCode Desktop sürümüyle uyumlu değil. Cihazın daha yeni bir sürüme yükseltilmesi gerekiyor.",
+    "Uzak cihaz bu ZxCode Desktop sürümüyle uyumlu değil. Cihazın daha yeni bir sürüme yükseltilmesi gerekiyor.",
   "remote.error.sourceServerRunningTasks":
     "Uzak cihazda hâlâ çalışan görevler var. Tamamlanmalarını bekleyin veya zorla güncellemeyi onaylayın.",
   "remote.error.sourceServerDowngradeUnconfirmed":
@@ -2655,7 +2618,7 @@ const trTR: Record<string, string> = {
   "remote.error.retryableHint": "Daha sonra tekrar deneyebilirsiniz.",
   "remote.error.connectionClosed": "Uzak bağlantı kapatıldı",
   "workspaceSidebar.unavailableLocalDirectory":
-    "Çalışma alanı dizini mevcut değil veya dizine erişilemiyor. Şimdilik yalnızca geçmişi görüntüleyebilirsiniz. Devam etmek için dizini geri yükleyip ZCode’u yeniden başlatın.",
+    "Çalışma alanı dizini mevcut değil veya dizine erişilemiyor. Şimdilik yalnızca geçmişi görüntüleyebilirsiniz. Devam etmek için dizini geri yükleyip ZxCode’u yeniden başlatın.",
   "workspaceSidebar.toggleSidebar": "Kenar çubuğunu göster/gizle",
   "workspaceSidebar.resizeSidebar": "Kenar çubuğunun genişliğini ayarla",
   "workspaceSidebar.showFileTree": "Dosyaları göster",
@@ -2690,7 +2653,7 @@ const trTR: Record<string, string> = {
   "ssh.assetInstallMode.local-download-upload": "Yerel cihaza indir, ardından yükle",
   "ssh.assetInstallMode.remote-download": "Uzak sunucuda indir",
   "ssh.assetInstallModeDescription":
-    "Dosyaları uzak sunucuda indirmek yükleme için bekleme süresini kısaltır. Sunucunun ZCode CDN’e erişebilmesi ve dosya indirme, arşiv açma ve sağlama toplamı doğrulama araçlarına sahip olması gerekir.",
+    "Dosyaları uzak sunucuda indirmek yükleme için bekleme süresini kısaltır. Sunucunun ZxCode CDN’e erişebilmesi ve dosya indirme, arşiv açma ve sağlama toplamı doğrulama araçlarına sahip olması gerekir.",
   "ssh.password": "Parola",
   "ssh.passwordPlaceholder": "SSH parolanızı girin",
   "ssh.privateKey": "Özel anahtar",
@@ -2782,7 +2745,7 @@ const trTR: Record<string, string> = {
     "Bağlantı kurulamadı · yeniden deneyin veya yapılandırmayı değiştirip tekrar deneyin",
   "remote.phase.channel": "Cihaza bağlan",
   "remote.phase.identify": "Cihazı tanı",
-  "remote.phase.deploy": "ZCode Server’ı kur",
+  "remote.phase.deploy": "ZxCode Server’ı kur",
   "remote.phase.handshake": "Başlat ve uyumluluğu denetle",
   "remote.phase.workspace": "Proje klasörünü aç",
   "remote.phaseSub.workspaceReading": "{path} okunuyor",
@@ -2792,7 +2755,6 @@ const trTR: Record<string, string> = {
   "remote.progress.copyError": "Hata ayrıntılarını kopyala",
   "remote.progress.copied": "Kopyalandı",
   "remote.link.local": "Bu cihaz",
-  "remote.link.localVersion": "ZCode v{version}",
   "remote.link.deviceHint": "Cihaz ayrıntıları bağlantı kurulduğunda görünür",
   "remote.link.devicePending": "Uzak cihaz",
   "remote.recognizedDevice": "{device} cihazına bağlanıldı",
@@ -2824,7 +2786,7 @@ const trTR: Record<string, string> = {
   "remote.phaseSub.channelEstablished.docker": "Konteynere bağlanıldı",
   "remote.phaseSub.channelEstablished": "Cihaza bağlanıldı",
   "remote.phaseSub.identifyExisting": "{device} cihazına bağlanıldı",
-  "remote.phaseSub.identifyNew": "Yeni cihaz · ZCode Server kurulu değil",
+  "remote.phaseSub.identifyNew": "Yeni cihaz · ZxCode Server kurulu değil",
   "remote.phaseSub.deploySkipped": "Uzak cihazda v{version} zaten kurulu · dağıtım atlandı",
   "remote.phaseSub.deployWaitingConfirm": "Kurulum onayı bekleniyor...",
   "remote.phaseSub.deployUploading": "{file} yükleniyor · {sent} / {total}",
@@ -2954,8 +2916,6 @@ const trTR: Record<string, string> = {
   "remote.kind.server": "Sunucu",
   "remote.kind.wsl": "WSL",
   "remote.kind.docker": "Docker",
-  "remote.kind.server.note":
-    "Sunucu seçeneği (çalışan bir ZCode hizmetine doğrudan bağlantı) yalnızca geliştirme derlemelerinde gösterilir.",
   "remote.addAndConnect": "Ekle ve bağlan",
   "remote.connect": "Bağlan",
   "remote.connecting": "Bağlanılıyor...",
@@ -2966,16 +2926,12 @@ const trTR: Record<string, string> = {
   "remote.connectionLog": "Bağlantı günlüğü",
   "remote.connectionLogEmpty": "Bağlantı çıktısı bekleniyor...",
   "remote.connectingConfirmTitle": "Geçerli bağlantı durdurulsun mu?",
-  "remote.sourceServerInstallTitle": "ZCode Server kurulumu gerekiyor",
-  "remote.sourceServerInstallDescription":
-    "ZCode, eşleşen sürüm paketini yükleyecek, ~/.zcode/server dizinine kuracak ve uzak hizmeti başlatacak. Uzak cihazda önceki sürümden kalan dosyalar korunacak.",
+  "remote.sourceServerInstallTitle": "ZxCode Server kurulumu gerekiyor",
   "remote.sourceServerInstallConfirm": "Kur ve devam et",
   "remote.installTarget": "Hedef hesap",
   "remote.installVersion": "Kurulacak sürüm",
   "remote.installLocation": "Kurulum konumu",
   "remote.sourceServerBoundaryTitle": "Bu bilgisayar çevrimdışıyken görevler çalışmaya devam eder",
-  "remote.sourceServerBoundaryDescription":
-    "ZCode'u kapatsanız veya bilgisayarınızı uyku moduna alsanız bile uzak görevler çalışmaya devam eder.",
   "remote.sourceServerBoundaryEyebrow": "Yeni uzak bağlantı",
   "remote.sourceServerBoundaryLocalDevice": "Bu bilgisayar",
   "remote.sourceServerBoundaryLocalStatus": "Uyku modunda / kapalı",
@@ -2998,8 +2954,6 @@ const trTR: Record<string, string> = {
     "Bağlantı hedefinin kimliği değiştiği için arşivlendi. Kayıt amacıyla saklanıyor.",
   "settings.source.retiredEntryNote": "Bağlantı hedefi değişti. Yeni kimlik doğrulandı.",
   "settings.source.retiredNameSuffix": " (eski)",
-  "settings.source.reinstallRequired":
-    "ZCode Server uzak cihazdan kaldırıldı. Bağlantı ve görev kayıtları bu cihazda saklanmaya devam ediyor.",
   "settings.source.reinstallAndConnect": "Yeniden kur ve bağlan",
   "settings.source.copyDeviceId": "Cihaz kimliğini kopyala",
   "common.justNow": "az önce",
@@ -3020,8 +2974,6 @@ const trTR: Record<string, string> = {
   "settings.source.reinstallRemoteServiceHint":
     "Bu bilgisayardaki sürüm kullanılır. Proje ve görevler korunur.",
   "settings.source.reinstallRemoteServiceTitle": "Uzak hizmet yeniden kurulsun mu?",
-  "settings.source.reinstallRemoteServiceDescription":
-    "ZCode Server {version}, {source} üzerinde yeniden kurulacak. Hasarlı program dosyaları değiştirilecek. Projeler, görevler, ayarlar ve oturum açma bilgileri korunacak.",
   "settings.source.reinstallRemoteServiceConfirm": "Yeniden kur",
   "settings.source.stopRemoteService": "Uzak hizmeti durdur",
   "settings.source.stopRemoteServiceTitle": "Uzak hizmet durdurulsun mu?",
@@ -3029,10 +2981,6 @@ const trTR: Record<string, string> = {
     "Bu işlem, cihazda çalışan tüm görevleri kesintiye uğratır. Görevler otomatik olarak devam etmez.",
   "settings.source.remoteServiceRunningTasksUnavailable": "Cihaz görev listesini iletmedi.",
   "settings.source.remoteServiceNoRunningTasks": "Şu anda bu cihazda çalışan görev yok.",
-  "settings.source.remoteServiceOtherClientsNotice":
-    "Başka bir bilgisayardaki ZCode bu cihaza bağlıysa uzak hizmeti yeniden başlatabilir.",
-  "settings.source.stopRemoteServiceStartupReconnectNotice":
-    "“Başlangıçta otomatik olarak yeniden bağlan” seçeneği açık olduğu için ZCode'u bir sonraki açışınızda uzak hizmet yeniden başlatılacak.",
   "settings.source.remoteServiceUpdateRequired": "Uzak hizmet güncellendikten sonra kullanılabilir",
   "settings.source.removeOpenProjects": "Şu açık projelerin bağlantısı kesilecek:\n{projects}",
   "settings.source.noOpenProjects": "Bu cihazda açık proje yok.",
@@ -3041,8 +2989,6 @@ const trTR: Record<string, string> = {
   "settings.machine.unknownRemote": "Uzak cihaz",
   "settings.source.connectionName": "Bağlantı adı",
   "settings.source.connectionAddress": "Adres",
-  "settings.source.connectionNameHint":
-    "Yalnızca bu bağlantıyı ZCode'daki diğer bağlantılardan ayırt etmek için kullanılır.",
   "settings.source.deviceNameRequired": "Cihaz adı gerekli.",
   "settings.source.error.connection-profile-unavailable":
     "Bu bağlantı artık kullanılamıyor. Yenileyip tekrar deneyin.",
@@ -3080,15 +3026,10 @@ const trTR: Record<string, string> = {
   "settings.source.hideMigrationReport": "Geçiş raporunu gizle",
   "settings.source.online": "Bağlı",
   "settings.source.unknownDevice": "Uzak cihaz",
-  "settings.source.updateAvailable": "Uzak bileşen için bir güncelleme var.",
-  "settings.source.updateRequired": "Bağlanmadan önce uzak bileşeni güncelleyin.",
-  "settings.source.updateInProgress": "Uzak bileşen güncelleniyor...",
-  "settings.source.updateProgress": "Uzak bileşen güncellemesinin ilerleme durumu",
   "settings.source.updatePhase.preparing": "Güncelleme hazırlanıyor",
   "settings.source.updatePhase.checking": "Cihaz ve güncelleme dosyaları kontrol ediliyor",
   "settings.source.updatePhase.downloading": "Güncelleme dosyaları indiriliyor",
   "settings.source.updatePhase.uploading": "Güncelleme dosyaları yükleniyor",
-  "settings.source.updatePhase.installing": "ZCode Server kuruluyor",
   "settings.source.updatePhase.reconnecting": "Hizmet başlatılıyor ve yeniden bağlanılıyor",
   "settings.source.updatePhase.completed": "Güncelleme tamamlandı",
   "settings.source.updateLog": "Güncelleme günlüğü ({count})",
@@ -3156,14 +3097,10 @@ const trTR: Record<string, string> = {
     "{source} üzerindeki uzak hizmet yeniden başlatıldı ve bağlantı yeniden kuruldu.",
   "sourceServer.restartFailedToast":
     "{source} üzerindeki uzak hizmet yeniden başlatılamadı. Ayrıntıları görüntüleyin.",
-  "sourceServer.controllerUpdateAvailableToast":
-    "{source} için bir ZCode güncellemesi var\nMasaüstü sürümü: {current} → {available}. Bu kaynakla uyumlu olması için ZCode uygulamasını güncelleyin.",
   "settings.source.forceUpdate": "Güncellemeyi zorla",
   "settings.source.forceUpdateTitle": "Bu cihaz zorla güncellensin mi?",
   "settings.source.forceUpdateDescription":
     "Zorla güncelleme, bu cihazda hâlâ çalışan görevleri durdurur. Bu görevlerin kesintiye uğramasını onaylayın.",
-  "settings.source.controllerUpdateRequired":
-    "Önce bu ZCode Desktop kurulumunu güncelleyin. ZCode Server buradan güncellenemez.",
   "settings.source.neverConnected": "Bağlı değil",
   "settings.source.unidentifiedProfiles": "Bağlı değil",
   "settings.source.unidentifiedProfilesDescription":
@@ -3226,7 +3163,7 @@ const trTR: Record<string, string> = {
   "remote.log.dockerTarget": "Hedef Docker konteyneri: {container}",
   "remote.log.requestingSession": "Ana süreçten bir uzak oturum oluşturması isteniyor...",
   "remote.log.sessionReady": "Uzak oturum başarıyla oluşturuldu. Şimdi bir dizin seçebilirsiniz.",
-  "server.description": "Çalışmakta olan bir ZCode sunucusuna bağlanın.",
+  "server.description": "Çalışmakta olan bir ZxCode sunucusuna bağlanın.",
   "server.url": "Sunucu URL'si",
   "server.urlPlaceholder": "Örn. https://studio.example.com:3030",
   "server.name": "Görünen ad",
@@ -3382,7 +3319,7 @@ const trTR: Record<string, string> = {
   "chat.changeSummary.reverted": "Geri alındı",
   "chat.changeSummary.rewindDialog.title": "Dosya değişikliklerini geri al",
   "chat.changeSummary.rewindDialog.description":
-    "ZCode, yazmadan önce dosyaların güncel içeriğini tekrar kontrol eder. Başka bir süreç bir dosyayı değiştirmişse hiçbir dosyaya yazılmaz.",
+    "ZxCode, yazmadan önce dosyaların güncel içeriğini tekrar kontrol eder. Başka bir süreç bir dosyayı değiştirmişse hiçbir dosyaya yazılmaz.",
   "chat.changeSummary.rewindDialog.loading":
     "Değişiklikleri geri alınabilecek dosyalar kontrol ediliyor…",
   "chat.changeSummary.rewindDialog.safeTitle": "Güvenle geri alınabilir ({count})",
@@ -3431,7 +3368,7 @@ const trTR: Record<string, string> = {
   "chat.previewCards.video": "Video",
   "chat.previewCards.audio": "Ses",
   "chat.previewCards.openExternal": "Tarayıcıda aç",
-  "chat.message.link.openInZCode": "ZCode'da aç",
+  "chat.message.link.openInZCode": "ZxCode'da aç",
   "chat.previewCards.previewInSidePane": "Önizle",
   "chat.previewCards.openDefaultApp": "Varsayılan uygulamayla aç",
   "chat.previewCards.openWith": "Birlikte aç",
@@ -3570,7 +3507,7 @@ const trTR: Record<string, string> = {
     "Yerleşik terminal başlatılırken mümkünse oturum açma kabuğunun ortamı, proxy ayarları, Kubernetes değişkenleri ve yerel terminalin yazı tipi devralınır.",
   "settings.terminalFontFamily": "Terminal yazı tipi",
   "settings.terminalFontFamilyDescription":
-    "Sistem terminali ayarlarının otomatik algılanması için boş bırakın. ZCode terminalinde farklı bir yazı tipi kullanmak için bir değer girin.",
+    "Sistem terminali ayarlarının otomatik algılanması için boş bırakın. ZxCode terminalinde farklı bir yazı tipi kullanmak için bir değer girin.",
   "settings.terminalFontFamilyPlaceholder":
     "Devralmak için boş bırakın. Örnek: MesloLGS NF, monospace",
   "settings.integratedTerminalShell": "Tümleşik terminal kabuğu",
@@ -3723,7 +3660,7 @@ const trTR: Record<string, string> = {
   "settings.messageStreamShowTodosDescription": "Todo aracının kartlarını mesaj akışında gösterir.",
   "settings.zcodeInteractionBehavior": "Etkileşim biçimi",
   "settings.zcodeInteractionBehaviorDescription":
-    "ZCode çalışırken sonraki işlemleri sıraya ekleyin veya bir sonraki araç çağrısından sonra çalışacak şekilde yönlendirin.",
+    "ZxCode çalışırken sonraki işlemleri sıraya ekleyin veya bir sonraki araç çağrısından sonra çalışacak şekilde yönlendirin.",
   "settings.zcodeInteractionBehavior.option.queue": "Sıraya ekle",
   "settings.zcodeInteractionBehavior.option.guide": "Yönlendir",
   "settings.pluginAutoRecommendation": "Otomatik eklenti önerileri",
@@ -3772,7 +3709,7 @@ const trTR: Record<string, string> = {
   "settings.dataBaseDirCopying": "Veriler kopyalanıyor, lütfen uygulamayı kapatmayın...",
   "settings.dataBaseDirCopyFailed": "Veriler kopyalanamadı. Yol değiştirilmedi.",
   "settings.dataBaseDirForbiddenInstallDir":
-    "Windows'ta ZCode kurulum klasörü veri dizini olarak kullanılamaz. Uygulamanın kurulum dizini dışında bir klasör seçin.",
+    "Windows'ta ZxCode kurulum klasörü veri dizini olarak kullanılamaz. Uygulamanın kurulum dizini dışında bir klasör seçin.",
   "settings.dataBaseDirRestartRequired":
     "Veriler kaydedildi. Değişikliği uygulamak için uygulamayı yeniden başlatın.",
   "settings.locale.system": "Sistem varsayılanı",
@@ -3788,8 +3725,6 @@ const trTR: Record<string, string> = {
   "sidebar.settings.theme.dark": "Koyu tema",
   "settings.migration.title": "Aktarım",
   "settings.migration.sectionTitle": "Claude geçmişini aktar",
-  "settings.migration.sectionDescription":
-    "Bu bilgisayardaki özgün Claude Code geçmişini tarayın. İsterseniz çalışma alanına ve etkinlik zaman aralığına göre filtreleyin, ardından seçtiğiniz oturumları ilgili ZCode görev listelerine aktarın.",
   "settings.migration.badge.localOnly": "Yerel Claude kayıtları",
   "settings.migration.badge.manualOnly": "Yalnızca elle",
   "settings.migration.currentWorkspace": "Geçerli çalışma alanı",
@@ -3845,14 +3780,14 @@ const trTR: Record<string, string> = {
   "settings.usageTitle": "Kullanım istatistikleri",
   "settings.usageDescription":
     "Yerel oturumlardan derlenen yaklaşık etkinlik ve model kullanım istatistiklerini inceleyin.",
-  "resourceManager.storage.summaryTotal": "ZCode'un kullandığı toplam alan",
+  "resourceManager.storage.summaryTotal": "ZxCode'un kullandığı toplam alan",
   "resourceManager.storage.scanning": "Hesaplanıyor...",
   "resourceManager.storage.lastScanned": "Son hesaplama: {time}",
   "resourceManager.storage.idle": "Henüz hesaplanmadı",
   "resourceManager.storage.failed": "Hesaplama başarısız oldu",
   "resourceManager.storage.rescan": "Yeniden hesapla",
   "resourceManager.storage.disk": "Disk",
-  "resourceManager.storage.diskUsage": "ZCode {used} alan kullanıyor",
+  "resourceManager.storage.diskUsage": "ZxCode {used} alan kullanıyor",
   "resourceManager.storage.diskFree": "Boş alan: {free} / Toplam: {total}",
   "resourceManager.storage.diskUnknown": "Disk kapasitesi bilgisi alınamadı",
   "resourceManager.storage.roots": "Veri dizinleri",
@@ -3927,7 +3862,7 @@ const trTR: Record<string, string> = {
     "Sertifika ayarı kaydedildi. Değişikliğin uygulanması için uygulamayı yeniden başlatın.",
   "settings.browser.data.section": "Tarayıcı verileri",
   "settings.browser.desktopOnly":
-    "Tarayıcı verileri yalnızca ZCode masaüstü uygulamasında yönetilebilir.",
+    "Tarayıcı verileri yalnızca ZxCode masaüstü uygulamasında yönetilebilir.",
   "settings.browser.otherBrowser.defaultBrowser": "Varsayılan tarayıcı",
   "settings.browser.otherBrowser.defaultBrowserDescription":
     "Yerleşik tarayıcıyı veya Google Chrome gibi harici bir tarayıcıyı seçin.",
@@ -3939,7 +3874,7 @@ const trTR: Record<string, string> = {
   "settings.browser.otherBrowser.control.edge": "Microsoft Edge tarayıcımı denetle",
   "settings.browser.otherBrowser.connected": "Bağlı",
   "settings.browser.otherBrowser.notInstalled":
-    "Uzantı algılanmadı. ZCode Browser Bridge uzantısını {browser} tarayıcısına yükleyin.",
+    "Uzantı algılanmadı. ZxCode Browser Bridge uzantısını {browser} tarayıcısına yükleyin.",
   "settings.browser.otherBrowser.steps.chrome":
     "Yüklemek için tarayıcınızda {url} adresini açın. Sağ üst köşede “Geliştirici modu”nu açın, ardından sol üst köşede “Paketlenmemiş öğe yükle”ye tıklayıp aşağıdaki klasörü seçin.",
   "settings.browser.otherBrowser.steps.edge":
@@ -3951,7 +3886,7 @@ const trTR: Record<string, string> = {
   "settings.browser.otherBrowser.openFolder": "Uzantı klasörünü aç",
   "settings.browser.otherBrowser.openFailed": "Uzantı klasörü açılamadı.",
   "settings.browser.otherBrowser.unavailable":
-    "Bağlantı noktası kullanımda. Fazladan açık olan ZCode pencerelerini veya örneklerini kapatıp ZCode'u yeniden başlatın.",
+    "Bağlantı noktası kullanımda. Fazladan açık olan ZxCode pencerelerini veya örneklerini kapatıp ZxCode'u yeniden başlatın.",
   "settings.browser.import.title": "Chrome oturum durumunu içe aktar",
   "settings.browser.import.description":
     "Chrome oturum durumunuzu yerleşik tarayıcıya bir kez aktarın. Böylece yapay zekâ, zaten oturum açtığınız siteleri açabilir ve daha sorunsuz çalışabilir.",
@@ -3969,13 +3904,13 @@ const trTR: Record<string, string> = {
   "settings.browser.import.elevationCancelled":
     "Windows yönetici erişimi isteği iptal edildi. Hiçbir çerez içe aktarılmadı.",
   "settings.browser.import.helperVerificationFailed":
-    "ZCode, Windows için güvenli içe aktarma bileşenini doğrulayamadı. Çerezleri içe aktarmadan önce ZCode'u yeniden yükleyin veya güncelleyin.",
+    "ZxCode, Windows için güvenli içe aktarma bileşenini doğrulayamadı. Çerezleri içe aktarmadan önce ZxCode'u yeniden yükleyin veya güncelleyin.",
   "settings.browser.import.appBoundFailed":
     "Windows, Chrome'un App-Bound şifrelemesiyle korunan çerezlerinin şifresini çözemedi. Hiçbir çerez içe aktarılmadı.",
   "settings.browser.import.adminConfirmTitle":
     "Chrome çerezlerini içe aktarmak için yönetici erişimine izin verilsin mi?",
   "settings.browser.import.adminConfirmDescription":
-    "Chrome, Windows'ta çerezleri App-Bound şifrelemesiyle korur. ZCode yalnızca bu içe aktarma işlemi için yönetici erişimi isteyecek, geçici bir sistem hizmeti başlatacak ve işlem biter bitmez hizmeti silecektir. Chrome parolaları hiçbir zaman okunmaz veya içe aktarılmaz.",
+    "Chrome, Windows'ta çerezleri App-Bound şifrelemesiyle korur. ZxCode yalnızca bu içe aktarma işlemi için yönetici erişimi isteyecek, geçici bir sistem hizmeti başlatacak ve işlem biter bitmez hizmeti silecektir. Chrome parolaları hiçbir zaman okunmaz veya içe aktarılmaz.",
   "settings.browser.import.adminConsent":
     "Yönetici erişimine yalnızca bu çerezleri içe aktarmak için izin veriyorum",
   "settings.browser.import.adminConfirmAction": "Devam et ve erişim iste",
@@ -4043,8 +3978,6 @@ const trTR: Record<string, string> = {
   "settings.mcp.trust.trusted": "Mevcut tanıma güveniliyor",
   "settings.mcp.trust.failed":
     "Tanım değişti veya güven hizmeti kullanılamıyor. Yenileyip tekrar deneyin.",
-  "settings.mcp.description":
-    "ZCode Agent tarafından kullanılan MCP sunucu yapılandırmalarını yönetin.",
   "settings.mcp.create.open": "MCP sunucusu ekle",
   "settings.mcp.import.open": "Harici ajanlardan MCP sunucularını içe aktar",
   "settings.mcp.import.action": "İçe aktar",
@@ -4078,7 +4011,7 @@ const trTR: Record<string, string> = {
     "Eklentinin MCP sunucusuyla bağlantıyı tamamlamak için yetkilendirme ekranını açın.",
   "settings.mcp.oauth.openAuthorization": "Yetkilendirme ekranını aç",
   "settings.mcp.statusOnlyUnsupported":
-    "Bu ZCode Agent, OAuth durumunu yenileyemiyor. ZCode'u yükseltin veya yeniden başlatın, ardından tam yenileme için MCP ayarlarını yeniden açın.",
+    "Bu ZxCode Agent, OAuth durumunu yenileyemiyor. ZxCode'u yükseltin veya yeniden başlatın, ardından tam yenileme için MCP ayarlarını yeniden açın.",
   "settings.mcp.refreshFailed": "MCP durumu yenilenemedi: {error}",
   "settings.mcp.status.toolCount": "{count} araç",
   "settings.mcp.status.connectedReason": "Bağlı ve kullanıma hazır.",
@@ -4105,7 +4038,7 @@ const trTR: Record<string, string> = {
   "settings.mcp.failure.official_origin_untrusted":
     "MCP sunucusunun URL'si güvenlik denetiminden geçemedi. Bağlantı engellendi.",
   "settings.mcp.failure.not_authenticated":
-    "Oturum açmadınız. Bu MCP sunucusunu kullanmak için ZCode'da oturum açın.",
+    "Oturum açmadınız. Bu MCP sunucusunu kullanmak için ZxCode'da oturum açın.",
   "settings.mcp.failure.coding_plan_required":
     "Bu hesapta Coding Plan yok. Bu MCP sunucusunu kullanmak için bir Coding Plan satın alın veya yapılandırın.",
   "settings.mcp.failure.server_not_found":
@@ -4125,7 +4058,7 @@ const trTR: Record<string, string> = {
   "settings.mcp.failureAdvice.config_invalid":
     "MCP komutunu, argümanları, sunucu adresini ve ortam değişkenlerini kontrol edin. Yapılandırmayı düzeltip durumu yenileyin.",
   "settings.mcp.failureAdvice.runtime_unavailable":
-    "Bu MCP sunucusunu çalıştıran cihazda gerekli çalışma zamanı ortamını kurun veya yapılandırın. ZCode'un başlatma komutunu bulabildiğinden emin olun.",
+    "Bu MCP sunucusunu çalıştıran cihazda gerekli çalışma zamanı ortamını kurun veya yapılandırın. ZxCode'un başlatma komutunu bulabildiğinden emin olun.",
   "settings.mcp.failureAdvice.process_start_failed":
     "Bu MCP sunucusunu çalıştıran cihazda başlatma komutunu, çalışma dizinini, betik yollarını ve çalıştırma izinlerini kontrol edin. Eklentinin bağımlılık dosyasında (örneğin requirements.txt) belirtilen Python bağımlılıklarını, komutun kullandığı yorumlayıcı veya sanal ortamla kurun. Node tabanlı MCP sunucuları için Node.js'i ve paket bağımlılıklarını kontrol edin. Ortamı düzelttikten sonra durumu yenileyin.",
   "settings.mcp.failureAdvice.network_unreachable":
@@ -4139,11 +4072,11 @@ const trTR: Record<string, string> = {
   "settings.mcp.failureAdvice.unexpected_disconnect":
     "Aşağıdaki hatayı ve sunucu günlüklerini inceleyin. İşlemin sonlanıp sonlanmadığını, eksik bağımlılık olup olmadığını ve bağlantının kesilip kesilmediğini kontrol edip durumu yenileyin.",
   "settings.mcp.failureAdvice.oauth_authorization_failed":
-    "Bu MCP sunucusunun yetkilendirme bağlantısını yeniden açın. Tarayıcıda yetkilendirmeyi tamamlayıp ZCode'a dönün ve durumu yenileyin.",
+    "Bu MCP sunucusunun yetkilendirme bağlantısını yeniden açın. Tarayıcıda yetkilendirmeyi tamamlayıp ZxCode'a dönün ve durumu yenileyin.",
   "settings.mcp.failureAdvice.official_origin_untrusted":
     "Eklentinin ve sunucu adresinin güvenilir bir yapılandırmadan geldiğini doğrulayın. Güvenlik denetimlerini devre dışı bırakmayın ve bilinmeyen bir adrese oturum açma bilgilerinizi girmeyin.",
   "settings.mcp.failureAdvice.not_authenticated":
-    "ZCode'da oturum açıp MCP durumunu yenileyin. Hesapta hâlâ oturum açık görünüyorsa yeniden oturum açıp tekrar deneyin.",
+    "ZxCode'da oturum açıp MCP durumunu yenileyin. Hesapta hâlâ oturum açık görünüyorsa yeniden oturum açıp tekrar deneyin.",
   "settings.mcp.failureAdvice.coding_plan_required":
     "Model ayarlarında hesabın Coding Plan bilgilerini ve seçili ekibi veya projeyi kontrol edin. Erişimin etkin olduğunu doğruladıktan sonra durumu yenileyin.",
   "settings.mcp.failureAdvice.server_not_found":
@@ -4226,7 +4159,7 @@ const trTR: Record<string, string> = {
   "settings.mcpServers.import.targetLabel": "İçe aktarma hedefi",
   "settings.mcpServers.import.target.global": "Genel kapsama içe aktar",
   "settings.mcpServers.import.target.project": "Projeye içe aktar",
-  "settings.mcpServers.import.importing": "MCP sunucuları ZCode'a aktarılıyor...",
+  "settings.mcpServers.import.importing": "MCP sunucuları ZxCode'a aktarılıyor...",
   "settings.mcpServers.import.imported": "İçe aktarıldı",
   "settings.mcpServers.import.skipped": "Atlandı",
   "settings.mcpServers.import.failed": "Başarısız",
@@ -4332,15 +4265,9 @@ const trTR: Record<string, string> = {
   "settings.modelProvider.or": "veya",
   "settings.modelProvider.connectionMode": "Bağlantı modu",
   "settings.modelProvider.connectionMode.oauth": "OAuth",
-  "settings.modelProvider.connectionMode.codingPlan": "Bireysel Plan",
-  "settings.modelProvider.connectionMode.startPlan": "Başlangıç Planı",
-  "settings.modelProvider.connectionMode.startPlanCount": "Başlangıç Planı × {count}",
-  "settings.modelProvider.connectionMode.switchToStartPlanPrefix": "Şu plana geç:",
   "settings.modelProvider.connectionMode.teamPlan": "Ekip Planı",
   "settings.modelProvider.connectionMode.apiKeyBadge": "API",
   "settings.modelProvider.connectionMode.usageBasedApi": "Kullanıma dayalı API",
-  "settings.modelProvider.connectionMode.codingPlanBadge": "Bireysel",
-  "settings.modelProvider.connectionMode.startPlanBadge": "Ücretsiz",
   "settings.modelProvider.connectionMode.teamPlanBadge": "Ekip",
   "settings.modelProvider.connectionMode.loadFailed": "Bağlantı ayarları yüklenemedi",
   "settings.modelProvider.connectionMode.noAvailablePlan": "Kullanılabilir plan yok",
@@ -4371,7 +4298,7 @@ const trTR: Record<string, string> = {
   "settings.modelProvider.startPlan.highlight.trial.label": "Deneme süresi",
   "settings.modelProvider.startPlan.highlight.trial.value": "5 takvim günü",
   "settings.modelProvider.startPlan.highlight.trial.description":
-    "Deneme süresi ZCode 3.x'te oturum açtıktan sonra başlar.",
+    "Deneme süresi ZxCode 3.x'te oturum açtıktan sonra başlar.",
   "settings.modelProvider.startPlan.highlight.quota.label": "Günlük kota",
   "settings.modelProvider.startPlan.highlight.quota.value": "Günde 3 milyon token",
   "settings.modelProvider.startPlan.highlight.quota.description":
@@ -4382,530 +4309,15 @@ const trTR: Record<string, string> = {
   "settings.modelProvider.startPlan.highlight.metering.description":
     "Kullanım ölçümü yalnızca platformdaki amiral gemisi GLM modelleri kullanıldıktan sonra başlar.",
   "settings.modelProvider.startPlan.compatibility":
-    "BYOK ve BYOA desteklenir. ZCode temel URL'yi, API biçimini ve API anahtarını otomatik olarak yönetir.",
-  "settings.modelProvider.codingPlan.title": "{provider} - Coding Plan",
-  "settings.modelProvider.codingPlan.webview.title": "Planı yükselt",
-  "settings.modelProvider.codingPlan.webview.authInjectFailed":
-    "Plan sayfasında oturum açılamadı. Lütfen tekrar deneyin.",
-  "settings.modelProvider.codingPlan.webview.retry": "Tekrar dene",
-  "settings.modelProvider.codingPlan.webview.loadFailed": "Plan sayfası yüklenemedi.",
-  "settings.modelProvider.codingPlan.webview.openWebsite": "Resmî web sitesinden satın al",
-  "settings.modelProvider.codingPlan.status.loginRequired": "Oturum açık değil",
-  "settings.modelProvider.codingPlan.status.disconnected": "Bağlı değil",
-  "settings.modelProvider.codingPlan.status.checking": "Kontrol ediliyor...",
-  "settings.modelProvider.codingPlan.status.notPurchased":
-    "Abonelik yok. Abone olduğunuzda etkinleştirilir.",
-  "settings.modelProvider.codingPlan.status.purchased": "Abonelik etkin",
-  "settings.modelProvider.codingPlan.status.unavailable": "Veriler alınamadı",
+    "BYOK ve BYOA desteklenir. ZxCode temel URL'yi, API biçimini ve API anahtarını otomatik olarak yönetir.",
   "settings.modelProvider.remoteOAuthNotReady":
     "Uzak Source üzerinde doğrudan OAuth oturumu başlatılamaz. Bir API anahtarı yapılandırın veya yerel Source üzerinde oturum açtığınız hesabı eşitleyin.",
-  "settings.modelProvider.codingPlan.status.teamExpired":
-    "Ekip planının süresi doldu. Ekip yöneticinizle iletişime geçin.",
-  "settings.modelProvider.codingPlan.status.teamUnavailable":
-    "Size bir ekip planı atanmamış. Ekip yöneticinizle iletişime geçin.",
-  "settings.modelProvider.codingPlan.status.unsupported": "Henüz desteklenmiyor",
-  "settings.modelProvider.codingPlan.bigmodel.unregisteredHint":
-    "Bu BigModel hesabı henüz kayıtlı değil. Önce kaydolun.",
-  "settings.modelProvider.codingPlan.bigmodel.registerAction": "Kaydol",
-  "settings.modelProvider.codingPlan.description.disconnected":
-    "Coding Plan kapsamındaki haklarınızı görmek için bağlanın.",
-  "settings.modelProvider.codingPlan.description.checking":
-    "Coding Plan erişiminiz, geçerli sağlayıcı API anahtarıyla kontrol ediliyor.",
-  "settings.modelProvider.codingPlan.description.notPurchased":
-    "Geçerli API anahtarı veya hesap için etkin bir Coding Plan bulunamadı.",
-  "settings.modelProvider.codingPlan.description.purchased":
-    "Coding Plan etkin ve bu sağlayıcıyla kullanılabilir.",
-  "settings.modelProvider.codingPlan.description.credentialFailed":
-    "Plan bilgileriniz alınamadı. Yeniden oturum açıp tekrar deneyin.",
-  "settings.modelProvider.codingPlan.description.unavailable":
-    "Coding Plan erişiminiz doğrulanamadı. Yeniden bağlanıp tekrar deneyin.",
-  "settings.modelProvider.codingPlan.description.unsupported":
-    "Bu sağlayıcı henüz Coding Plan durumunu kontrol etmeyi desteklemiyor.",
-  "settings.modelProvider.codingPlan.login": "{provider} hesabında oturum aç",
-  "settings.modelProvider.codingPlan.connect": "{provider} sağlayıcısına bağlan",
-  "settings.modelProvider.codingPlan.purchaseLoginRequiredShort": "Satın almak için oturum aç",
-  "settings.modelProvider.codingPlan.purchaseConnectRequiredShort": "Satın almak için bağlan",
-  "settings.modelProvider.codingPlan.disconnect": "Bağlantıyı kaldır",
-  "settings.modelProvider.codingPlan.subscribe": "Abone ol",
-  "settings.modelProvider.codingPlan.upgrade": "Yükselt",
-  "settings.modelProvider.codingPlan.renew": "Yenile",
-  "settings.modelProvider.codingPlan.currentPlan": "Mevcut plan",
-  "settings.modelProvider.codingPlan.purchased": "Satın alındı",
-  "settings.modelProvider.codingPlan.startPlan.expiredBadge": "Süresi doldu",
-  "settings.modelProvider.codingPlan.startPlan.expiredAction": "Sona erdi",
-  "settings.modelProvider.codingPlan.cancelUpgrade": "Geri",
-  "settings.modelProvider.codingPlan.purchase.title": "Coding Plan’ı yükselt",
-  "settings.modelProvider.codingPlan.purchase.pricingTitle": "Fiyatlandırma",
-  "settings.modelProvider.codingPlan.purchase.pricingDescription":
-    "Size en uygun planı bulun ve yapay zekâyla kodlamaya başlayın.",
-  "settings.modelProvider.codingPlan.purchase.moreInfo": "Daha fazla bilgi",
-  "settings.modelProvider.codingPlan.purchase.billingCycleTitle": "Faturalandırma dönemini seçin",
-  "settings.modelProvider.codingPlan.purchase.paymentConfirmTitle": "Ödemeyi onayla",
-  "settings.modelProvider.codingPlan.purchase.paymentTitle": "Ödeme",
-  "settings.modelProvider.codingPlan.purchase.personal": "Bireysel",
-  "settings.modelProvider.codingPlan.purchase.team": "Ekipler",
-  "settings.modelProvider.codingPlan.purchase.individualsSectionTitle":
-    "Bireysel kullanıcılar için",
-  "settings.modelProvider.codingPlan.purchase.teamsSectionTitle": "Ekipler için",
-  "settings.modelProvider.codingPlan.purchaseBanner.startPlanTitle": "Başlangıç Planı",
-  "settings.modelProvider.codingPlan.purchaseBanner.startPlanDescription":
-    "Platformun amiral gemisi GLM modeline ayrılan kotayı ücretsiz deneyin.",
-  "settings.modelProvider.codingPlan.purchaseBanner.personalTitle": "Bireysel kullanıcılar için",
-  "settings.modelProvider.codingPlan.purchaseBanner.personalDescription":
-    "Bireysel geliştiriciler için kişiye özel Coding Plan kotası.",
-  "settings.modelProvider.codingPlan.purchaseBanner.temporarilySoldOut": "Geçici olarak tükendi",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamTitle": "Ekipler için",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamDescription":
-    "Ekiplerin birlikte çalışması için kullanıcı lisansları ve merkezi faturalandırma.",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamStandardDescription":
-    "Ortak kota ve kullanıcı lisansı yönetimine ihtiyaç duyan küçük ekipler için.",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamAdvancedDescription":
-    "Yoğun iş yükü için daha yüksek kotaya ve esnek kullanıcı lisanslarına ihtiyaç duyan mühendislik ekipleri için.",
-  "settings.modelProvider.codingPlan.purchase.choosePlan": "Bir plan seçin",
-  "settings.modelProvider.codingPlan.purchase.choosePlanDescription":
-    "Önce planların kapasitesini karşılaştırın. Sonraki adımlarda faturalandırma dönemini ve nihai ödeme tutarını onaylayacaksınız.",
-  "settings.modelProvider.codingPlan.purchase.selectPlan": "Seç",
-  "settings.modelProvider.codingPlan.purchase.select": "Seç",
-  "settings.modelProvider.codingPlan.purchase.selected": "Seçili",
-  "settings.modelProvider.codingPlan.purchase.fromPrice": "{price}+",
-  "settings.modelProvider.codingPlan.purchase.fromPriceSuffix": "",
-  "settings.modelProvider.codingPlan.purchase.previewLoading": "Ödeme tutarı hesaplanıyor",
-  "settings.modelProvider.codingPlan.purchase.previewLoadingDescription":
-    "Lütfen bekleyin. Onay ve ödeme adımlarında aynı ödeme bilgileri kullanılır.",
-  "settings.modelProvider.codingPlan.purchase.previewUnavailableDescription":
-    "Ödeme tutarı alınamadı. Geri dönüp faturalandırma dönemini yeniden seçin.",
-  "settings.modelProvider.codingPlan.purchase.teamTitle": "Ekip planları",
-  "settings.modelProvider.codingPlan.purchase.teamDescription":
-    "Kullanıcı lisansları, ortak kota ve merkezi faturalandırma daha sonra sunulacak.",
-  "settings.modelProvider.codingPlan.purchase.teamCardDescription":
-    "Ortak kota, kullanıcı lisansı yönetimi ve merkezi faturalandırma.",
-  "settings.modelProvider.codingPlan.purchase.comingSoon": "Yakında",
-  "settings.modelProvider.codingPlan.purchase.chooseBillingCycle":
-    "{plan} için faturalandırma dönemini seçin",
-  "settings.modelProvider.codingPlan.purchase.billingCycleDescription":
-    "Fiyatlar ve indirimler ödemeden önce güncellenir. Nihai tutar ödeme adımında onaylanır.",
-  "settings.modelProvider.codingPlan.purchase.continueToPayment": "Ödemeye geç",
-  "settings.modelProvider.codingPlan.purchase.summaryPlan": "Plan",
-  "settings.modelProvider.codingPlan.purchase.summaryBillingCycle": "Faturalandırma dönemi",
-  "settings.modelProvider.codingPlan.purchase.summaryDueToday": "Bugün ödenecek tutar",
-  "settings.modelProvider.codingPlan.purchase.summaryStatus": "Durum",
-  "settings.modelProvider.codingPlan.purchase.servicePeriod": "Hizmet dönemi",
-  "settings.modelProvider.codingPlan.purchase.durationValue": "{duration} {unit}",
-  "settings.modelProvider.codingPlan.purchase.autoRenewPeriod":
-    "Her {period} sonunda otomatik yenilenir",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyTitle": "Yenileme politikası",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyCharge":
-    "İptal etmediğiniz sürece aboneliğiniz {price}{unit} üzerinden otomatik olarak yenilenir.",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyPreview":
-    "Nihai indirimler, mahsup edilecek tutarlar ve ödeme tutarı sonraki adımda ödeme önizlemesinde onaylanır.",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyCancel":
-    "Bir sonraki yenilemeden önce plan yönetiminden otomatik yenilemeyi kapatabilirsiniz.",
-  "settings.modelProvider.codingPlan.purchase.termsAccepted":
-    "Yenileme politikasını ve abonelik koşullarını anladım ve kabul ediyorum.",
-  "settings.modelProvider.codingPlan.purchase.paymentPreparing": "Ödeme hazırlanıyor",
-  "settings.modelProvider.codingPlan.purchase.securityChecking": "Güvenlik doğrulaması bekleniyor",
-  "settings.modelProvider.codingPlan.purchase.paymentPolling": "Ödeme onayı bekleniyor",
-  "settings.modelProvider.codingPlan.purchase.paymentStarted":
-    "Ödemeyi bu ödeme sayfasında tamamlayın",
-  "settings.modelProvider.codingPlan.purchase.paymentStartedDescription":
-    "Ödeme sağlayıcısı işlemi tamamlayana kadar bu paneli açık tutun. Ödeme başarıyla tamamlanmadan önce ödeme onay sayfasına dönebilirsiniz.",
-  "settings.modelProvider.codingPlan.purchase.paymentInProgress": "Ödeme işleniyor",
-  "settings.modelProvider.codingPlan.purchase.successTitle": "Ödeme başarılı",
-  "settings.modelProvider.codingPlan.purchase.successDescription":
-    "Coding Plan ödemeniz başarıyla tamamlandı. Bu paneli kapattığınızda sağlayıcı durumu güncellenecek.",
-  "settings.modelProvider.codingPlan.purchase.successRefreshingDescription":
-    "Ödemeniz başarıyla tamamlandı. Plan durumu güncelleniyor. Bu paneli kapatabilirsiniz. Güncelleme sağlayıcı sayfasında devam edecek.",
-  "settings.modelProvider.codingPlan.purchase.statusSyncing": "Eşitleniyor",
-  "settings.modelProvider.codingPlan.purchase.statusActive": "Etkin",
-  "settings.modelProvider.codingPlan.purchase.refreshNow": "Şimdi yenile",
-  "settings.modelProvider.codingPlan.purchase.done": "Tamam",
-  "settings.modelProvider.codingPlan.purchase.teamMemberNoticeTitle": "Ekip planınıza üye atayın",
-  "settings.modelProvider.codingPlan.purchase.teamMemberNoticeDescription":
-    "BigModel ekip planı yönetim sayfasından kendinizi veya diğer üyeleri ekleyin. Atama tamamlandığında ekip kotası ZCode’da kullanılabilir.",
-  "settings.modelProvider.codingPlan.purchase.manageTeamPlan": "Ekip planını yönet",
-  "settings.modelProvider.codingPlan.manage": "Yönet",
-  "settings.modelProvider.planCard.codingPlan": "Coding Plan",
-  "settings.modelProvider.planCard.startPlan": "Başlangıç Planı",
   "settings.modelProvider.planCard.usage.fiveHour": "5 saatlik kullanım",
   "settings.modelProvider.planCard.usage.week": "1 haftalık kullanım",
   "settings.modelProvider.planCard.usage.totalTokens": "Toplam token sayısı",
-  "settings.modelProvider.codingPlan.recheck": "Yeniden kontrol et",
-  "settings.modelProvider.codingPlan.checkingPlans": "Kontrol ediliyor...",
-  "settings.modelProvider.codingPlan.switchAccount": "Hesap değiştir",
-  "settings.modelProvider.codingPlan.useApiKeyProvider": "API anahtarı kullan",
-  "settings.modelProvider.codingPlan.nextResetAt": "Kota sıfırlama tarihi: {date}",
-  "settings.modelProvider.codingPlan.renewsAt": "Yenileme tarihi: {date}",
-  "settings.modelProvider.codingPlan.expiresAt": "Bitiş tarihi: {date}",
   "settings.modelProvider.startPlan.pendingUntil": "{date} tarihine kadar beklemede",
   "settings.modelProvider.startPlan.refreshEntitlement": "Erişim haklarını yenile",
   "settings.modelProvider.startPlan.expiresAt": "Bitiş tarihi: {date}",
-  "settings.modelProvider.codingPlan.openApiKeyProvider": "BigModel - API anahtarı bölümünü aç",
-  "settings.modelProvider.codingPlan.plansTitle": "Coding Plan",
-  "settings.modelProvider.codingPlan.billingDiscountInfo.open":
-    "%150 kota kampanyasının ayrıntılarını görüntüle",
-  "settings.modelProvider.codingPlan.audience.personal": "Bireysel",
-  "settings.modelProvider.codingPlan.audience.enterprise": "Kurumsal",
-  "settings.modelProvider.codingPlan.period.monthly": "Aylık",
-  "settings.modelProvider.codingPlan.period.quarterly": "Üç aylık",
-  "settings.modelProvider.codingPlan.period.yearly": "Yıllık",
-  "settings.modelProvider.codingPlan.unit.usd.month": "/ay",
-  "settings.modelProvider.codingPlan.unit.usd.quarter": "/3 ay",
-  "settings.modelProvider.codingPlan.unit.usd.year": "/yıl",
-  "settings.modelProvider.codingPlan.unit.cny.month": "/ay",
-  "settings.modelProvider.codingPlan.unit.cny.quarter": "/3 ay",
-  "settings.modelProvider.codingPlan.unit.cny.year": "/yıl",
-  "settings.modelProvider.codingPlan.monthlyEquivalent": "Aylık karşılığı: {price}",
-  "settings.modelProvider.codingPlan.monthlyFlexibleBilling": "Esnek aylık faturalandırma",
-  "settings.modelProvider.codingPlan.providerFormDescription":
-    "Bu ayarları Coding Plan yönetir. Anahtarı elle girmek için API anahtarı bölümünü kullanın.",
-  "settings.modelProvider.codingPlan.retry": "Tekrar dene",
-  "settings.modelProvider.codingPlan.viewPrices": "Fiyatları görüntüle",
-  "settings.modelProvider.codingPlan.productsLoading": "Coding Plan yükleniyor",
-  "settings.modelProvider.codingPlan.productsLoadingDescription":
-    "{provider} sağlayıcısından güncel planlar ve fiyatlar alınıyor.",
-  "settings.modelProvider.codingPlan.purchase.authStateError":
-    "Oturum durumunuz okunamadı. Lütfen tekrar deneyin.",
-  "settings.modelProvider.codingPlan.purchase.authStateRetry": "Oturum durumunu yeniden kontrol et",
-  "settings.modelProvider.codingPlan.productsError": "Planlar yüklenemedi",
-  "settings.modelProvider.codingPlan.productsReconnectTitle": "Planları görmek için bağlanın",
-  "settings.modelProvider.codingPlan.reconnectToViewPlans": "Yeniden bağlan",
-  "settings.modelProvider.codingPlan.productsLoginRequired":
-    "Fiyatları ve satın alınabilir Coding Plan seçeneklerini güncellemek için {provider} hesabınızı yeniden bağlayın.",
-  "settings.modelProvider.codingPlan.purchaseLoginRequired":
-    "Hesabınızı yeniden bağlayıp tekrar deneyin.",
-  "settings.modelProvider.codingPlan.productsEmpty": "Kullanılabilir plan yok",
-  "settings.modelProvider.codingPlan.productsEmptyDescription":
-    "{provider} bu hesap için satın alınabilir herhangi bir Coding Plan seçeneği döndürmedi.",
-  "settings.modelProvider.codingPlan.dynamicUnsupportedTitle": "Dinamik planlar kullanılamıyor",
-  "settings.modelProvider.codingPlan.dynamicUnsupportedDescription":
-    "Uygulama içi abonelik şu anda yalnızca Z.ai / BigModel Coding Plan için kullanılabilir.",
-  "settings.modelProvider.codingPlan.priceUnavailable": "Fiyat bilgisi alınamıyor",
-  "settings.modelProvider.codingPlan.systemBusy":
-    "Sistem meşgul. Lütfen daha sonra tekrar deneyin.",
-  "settings.modelProvider.codingPlan.subscriptionBusy": "Abonelik hizmeti meşgul",
-  "settings.modelProvider.codingPlan.subscriptionBusyButton": "Sistem meşgul",
-  "settings.modelProvider.codingPlan.pendingOrder":
-    "Tamamlanmamış bir siparişiniz var. Yeni bir satın alma işlemi başlatmadan önce bu siparişi tamamlayın veya iptal edin.",
-  "settings.modelProvider.codingPlan.paymentTimeout":
-    "Ödeme hâlâ beklemede. Ödeme sayfasındaki işlem tamamlandığında Coding Plan durumunuzu yeniden kontrol edin.",
-  "settings.modelProvider.codingPlan.zaiOverseasPaymentRequired":
-    "Z.ai küresel planları için ödemeyi PayPal veya resmi Z.ai ödeme sayfası üzerinden tamamlamanız gerekir. Alipay sözleşme onay süreci bu planlarda kullanılamaz.",
-  "settings.modelProvider.codingPlan.paypalSetupRequired":
-    "Ödemeye devam etmeden önce PayPal’ı yetkilendirin.",
-  "settings.modelProvider.codingPlan.paypalApproveUrlMissing":
-    "PayPal bir onay bağlantısı sağlamadı. Daha sonra tekrar deneyin.",
-  "settings.modelProvider.codingPlan.paypalUnsupported":
-    "Bu hesap veya bölge için PayPal desteklenmiyor.",
-  "settings.modelProvider.codingPlan.paypalCancelled":
-    "PayPal yetkilendirmesi iptal edildi. Tekrar denemek için PayPal'ı yeniden seçin.",
-  "settings.modelProvider.codingPlan.paypalSubscribeFailed":
-    "PayPal aboneliği oluşturulamadı. PayPal yetkilendirmesinin tamamlandığından emin olun, ardından tekrar deneyin veya kartla ödeyin.",
-  "settings.modelProvider.codingPlan.securityVerificationRequired":
-    "Satın alma işlemine devam etmeden önce güvenlik doğrulamasını tamamlayın.",
-  "settings.modelProvider.codingPlan.securityVerificationCancelled":
-    "Güvenlik doğrulaması iptal edildi.",
-  "settings.modelProvider.codingPlan.securityVerificationFailed":
-    "Güvenlik doğrulaması başarısız oldu. Biraz sonra tekrar deneyin.",
-  "settings.modelProvider.codingPlan.start.loginEnable": "Etkinleştirmek için bağlan",
-  "settings.modelProvider.codingPlan.start.loginTrial": "Z.ai'ye bağlan",
-  "settings.modelProvider.codingPlan.start.enabled": "Etkin",
-  "settings.modelProvider.codingPlan.start.freeBadge": "Ücretsiz",
-  "settings.modelProvider.codingPlan.start.freeEquityTitle": "Ücretsiz Başlangıç Planı",
-  "settings.modelProvider.codingPlan.start.freeEquityDetails":
-    "Oturum açtıktan sonra temel kodlama yeteneklerini kullanabilirsiniz.",
-  "settings.modelProvider.codingPlan.paymentDialog.title": "Otomatik yenilenen {product} planı",
-  "settings.modelProvider.codingPlan.paymentDialog.close": "Ödeme penceresini kapat",
-  "settings.modelProvider.codingPlan.paymentDialog.originalAmount": "Plan fiyatı",
-  "settings.modelProvider.codingPlan.paymentDialog.discountActivity": "İndirim",
-  "settings.modelProvider.codingPlan.paymentDialog.currentPlanCredit": "Mevcut planın kalan değeri",
-  "settings.modelProvider.codingPlan.paymentDialog.payAmount": "Ödenecek tutar",
-  "settings.modelProvider.codingPlan.paymentDialog.deductions": "Düşülen tutarlar",
-  "settings.modelProvider.codingPlan.paymentDialog.alipayScan":
-    "Ödemek için kodu Alipay ile tarayın",
-  "settings.modelProvider.codingPlan.paymentDialog.polling": "Ödeme onayı bekleniyor",
-  "settings.modelProvider.codingPlan.paymentDialog.qrAlt": "Ödeme için QR kodu",
-  "settings.modelProvider.codingPlan.paymentDialog.qrLoading": "QR kodu oluşturuluyor",
-  "settings.modelProvider.codingPlan.paymentDialog.qrError":
-    "QR kodu oluşturulamadı. Tekrar deneyin.",
-  "settings.modelProvider.codingPlan.paymentDialog.qrExpired": "QR kodunun süresi doldu",
-  "settings.modelProvider.codingPlan.paymentDialog.refreshQr": "QR kodunu yenile",
-  "settings.modelProvider.codingPlan.paymentDialog.tipAutoRenew":
-    "Aboneliğiniz aylık {price} karşılığında otomatik olarak yenilenecek.",
-  "settings.modelProvider.codingPlan.paymentDialog.tipDeduction":
-    "Ödeme için önce krediler, ardından bakiye, son olarak da Alipay kullanılır.",
-  "settings.modelProvider.codingPlan.paymentDialog.tipPeriodic":
-    "Planı hizmet koşullarına uygun şekilde iptal edene kadar plan her ay yenilenir.",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancel":
-    "Otomatik yenilemeyi yenileme tarihinden en az 3 gün önce plan özeti sayfanızdan kapatabilirsiniz.",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancelPrefix":
-    "Otomatik yenilemeyi yenileme tarihinden en az 3 gün önce ",
-  "settings.modelProvider.codingPlan.paymentDialog.planOverviewLink": "plan özeti",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancelSuffix":
-    " sayfanızdan kapatabilirsiniz.",
-  "settings.modelProvider.codingPlan.paymentDialog.ruleTitle": "Hesap kullanım politikası",
-  "settings.modelProvider.codingPlan.paymentDialog.ruleDescription":
-    "Aboneliğinizin bağlı olduğu hesabı yalnızca ürünler için resmen izin verilen kapsamda kullanın. Hesabı üçüncü taraflara ödünç vermeyin, devretmeyin veya kullandırmayın. Hesabı uygunsuz ya da kurallara aykırı amaçlarla kullanmayın. İhlal tespit edilirse platform, ücret iadesi yapmadan hesabı kısıtlayabilir veya yasaklayabilir.",
-  "settings.modelProvider.codingPlan.paymentDialog.agreement":
-    "Ödeme yaptığınızda hizmet koşullarını ve aboneliğin otomatik yenilenmesine ilişkin koşulları kabul etmiş olursunuz. Ödeme yapıldıktan sonra sanal ürünler için ücret iadesi yapılmaz.",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethod": "Hizmet türü",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodTooltipTitle":
-    "Hizmet türü ayrıntıları",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodTooltipDescription":
-    "1. Tek seferlik alımlarda yalnızca 1, 3, 6 veya 12 aylık süre seçilebilir. 12 aylık alımlarda %10 indirim uygulanır.\n2. Sürekli abonelikte otomatik yenileme ücreti sırasıyla hediye bakiyesinden, hesap bakiyesinden ve Alipay üzerinden tahsil edilir.",
-  "settings.modelProvider.codingPlan.enterprise.tier.lite": "Lite",
-  "settings.modelProvider.codingPlan.enterprise.tier.pro": "Pro",
-  "settings.modelProvider.codingPlan.enterprise.tier.max": "Max",
-  "settings.modelProvider.codingPlan.enterprise.configTitle": "Ekip planı ayarları",
-  "settings.modelProvider.codingPlan.enterprise.packageType": "Plan türü",
-  "settings.modelProvider.codingPlan.enterprise.packageSeats": "Plandaki kullanıcı lisansı sayısı",
-  "settings.modelProvider.codingPlan.enterprise.autoRenewAuthorization":
-    "Otomatik yenilemeyi sizin adınıza etkinleştirmemize izin veriyorsunuz",
-  "settings.modelProvider.codingPlan.enterprise.seatMonthlyPrice": "{price} / kullanıcı / ay",
-  "settings.modelProvider.codingPlan.enterprise.refresh": "Yenile",
-  "settings.modelProvider.codingPlan.enterprise.singleSeatPrice": "kullanıcı başına fiyat",
-  "settings.modelProvider.codingPlan.enterprise.singleSeatFrom": "Kullanıcı başına fiyatlandırma",
-  "settings.modelProvider.codingPlan.enterprise.unitPrice": "Kullanıcı başına fiyat",
-  "settings.modelProvider.codingPlan.enterprise.seats": "Kullanıcı lisansı sayısı",
-  "settings.modelProvider.codingPlan.enterprise.seatInputUnit": "kullanıcı lisansı",
-  "settings.modelProvider.codingPlan.enterprise.seatsUnit": "kullanıcı lisansı",
-  "settings.modelProvider.codingPlan.enterprise.duration": "Süre",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.month": "ay",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.quarter": "çeyrek",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.year": "yıl",
-  "settings.modelProvider.codingPlan.enterprise.durationInputUnit.month": "ay",
-  "settings.modelProvider.codingPlan.enterprise.durationInputUnit.year": "yıl",
-  "settings.modelProvider.codingPlan.enterprise.durationDiscountOption": "%10 indirim",
-  "settings.modelProvider.codingPlan.enterprise.calculating": "Hesaplanıyor",
-  "settings.modelProvider.codingPlan.enterprise.productsLoadingDescription":
-    "Ekip planı fiyatları BigModel'den yükleniyor.",
-  "settings.modelProvider.codingPlan.enterprise.productsEmptyDescription":
-    "Şu anda satın alınabilecek ekip planı yok.",
-  "settings.modelProvider.codingPlan.enterprise.productsError": "Ekip planları yüklenemedi",
-  "settings.modelProvider.codingPlan.enterprise.choosePurchaseMethod": "Hizmet türü",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodDescription":
-    "Otomatik yenilemeyi sizin adınıza etkinleştirmemize izin veriyorsunuz. Ödemeyi onaylamadan önce hizmet türünü, kullanıcı lisansı sayısını ve tek seferlik alım süresini seçin.",
-  "settings.modelProvider.codingPlan.enterprise.continuousDescription":
-    "Seçilen fatura dönemine göre otomatik olarak yenilenir.",
-  "settings.modelProvider.codingPlan.enterprise.oneTimeDescription":
-    "Seçilen süre için tek seferlik alım.",
-  "settings.modelProvider.codingPlan.enterprise.unit.monthly": "/ kullanıcı / ay",
-  "settings.modelProvider.codingPlan.enterprise.unit.quarterly": "/ kullanıcı / çeyrek",
-  "settings.modelProvider.codingPlan.enterprise.unit.yearly": "/ kullanıcı / yıl",
-  "settings.modelProvider.codingPlan.enterprise.benefitSeats":
-    "Kullanıcı lisansına dayalı ekip erişimi",
-  "settings.modelProvider.codingPlan.enterprise.benefitBilling": "Merkezi faturalandırma ve ödeme",
-  "settings.modelProvider.codingPlan.enterprise.benefitQuota": "Ekip kodlama kotası",
-  "settings.modelProvider.codingPlan.enterprise.balanceTitle": "Bakiyeden düşülecek tutar",
-  "settings.modelProvider.codingPlan.enterprise.useGiftBalance": "Hediye bakiyesini kullan",
-  "settings.modelProvider.codingPlan.enterprise.useCashBalance": "Bakiyeyi kullan",
-  "settings.modelProvider.codingPlan.enterprise.currentGiftBalance":
-    "Güncel hediye bakiyesi: {amount}",
-  "settings.modelProvider.codingPlan.enterprise.currentCashBalance":
-    "Güncel hesap bakiyesi: {amount}",
-  "settings.modelProvider.codingPlan.enterprise.recharge": "Bakiye yükle",
-  "settings.modelProvider.codingPlan.enterprise.giftBalance": "Hediye bakiyesi",
-  "settings.modelProvider.codingPlan.enterprise.cashBalance": "Nakit bakiyesi",
-  "settings.modelProvider.codingPlan.enterprise.balanceAvailable": "Kullanılabilir tutar: {amount}",
-  "settings.modelProvider.codingPlan.enterprise.giftBalanceDeduction":
-    "Hediye bakiyesinden düşülecek tutar",
-  "settings.modelProvider.codingPlan.enterprise.cashBalanceDeduction":
-    "Nakit bakiyesinden düşülecek tutar",
-  "settings.modelProvider.codingPlan.enterprise.calculateDescription":
-    "Tahmini sipariş tutarı hesaplandığında ödenecek tutar güncellenir.",
-  "settings.modelProvider.codingPlan.enterprise.paymentNotesTitle": "Ödeme notları",
-  "settings.modelProvider.codingPlan.enterprise.paymentNotesDescription":
-    "Hesap bakiyesinden ve hediye bakiyesinden düşülecek tahmini tutarları BigModel hesaplar. Sürekli aboneliklerde üçüncü taraf üzerinden ödenecek tutar, gereken asgari tutarın altına düşmemelidir.",
-  "settings.modelProvider.codingPlan.enterprise.amountDetails": "Tutar dökümü",
-  "settings.modelProvider.codingPlan.enterprise.seatQuantity": "Kullanıcı lisansı sayısı",
-  "settings.modelProvider.codingPlan.enterprise.seatCountValue": "{count} kullanıcı lisansı",
-  "settings.modelProvider.codingPlan.enterprise.orderOriginalAmount":
-    "İndirim öncesi sipariş tutarı",
-  "settings.modelProvider.codingPlan.enterprise.orderDiscount": "{discount} indirim",
-  "settings.modelProvider.codingPlan.enterprise.teamAgreementPrefix":
-    "Şu sözleşmeyi kabul ediyorum: ",
-  "settings.modelProvider.codingPlan.enterprise.teamAgreementLink":
-    "Ekip planı satın alma sözleşmesi",
-  "settings.modelProvider.codingPlan.enterprise.cancel": "İptal",
-  "settings.modelProvider.codingPlan.enterprise.confirmPay": "Onayla ve öde",
-  "settings.modelProvider.codingPlan.enterprise.confirmTitle":
-    "{product} kurumsal planını satın al",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.title":
-    "{product} kurumsal planı için ödeme",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipTotal":
-    "QR koduyla ödenecek tutar, kullanıcı lisansı sayısına ve satın alınan süreye göre hesaplanan toplam tutardır.",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipDeduction":
-    "Hesap bakiyesinden ve hediye bakiyesinden düşülecek tutarlar, ödeme onay sayfasında onaylanan tahmini hesaba göre belirlenir.",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipComplete":
-    "Ödeme tamamlandığında kurumsal plan fiyatları ve Coding Plan kullanım hakları otomatik olarak güncellenir.",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderTitle": "Ödenmemiş bir siparişiniz var",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderDescription":
-    "Bu siparişle devam etmek istiyor musunuz? Siparişi iptal edip yeni bir plan seçebilir veya mevcut siparişin ödemesine devam edebilirsiniz.",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderCancel": "Siparişi iptal et",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderContinue": "Ödemeye devam et",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderProductMissing":
-    "Ödenmemiş siparişe ait plan bulunamadı. Planları yenileyip tekrar deneyin.",
-  "settings.modelProvider.codingPlan.overseasPayment.title": "{product} için uluslararası ödeme",
-  "settings.modelProvider.codingPlan.overseasPayment.description":
-    "Ödenecek tutar: {price}. PayPal'ı seçin veya resmi Z.ai ödeme sayfasında devam edin.",
-  "settings.modelProvider.codingPlan.overseasPayment.paypal": "PayPal",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalDescription":
-    "PayPal yetkilendirme sayfasını açın, ardından devam etmek için buraya dönün.",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalAuthorize": "PayPal'a geç",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalContinue":
-    "PayPal'ı yetkilendirdim, ödemeye devam et",
-  "settings.modelProvider.codingPlan.overseasPayment.selectPaymentMethod": "Ödeme yöntemi",
-  "settings.modelProvider.codingPlan.overseasPayment.cardPayment": "Kredi kartı / banka kartı",
-  "settings.modelProvider.codingPlan.overseasPayment.savedCards": "Kayıtlı kartlar",
-  "settings.modelProvider.codingPlan.overseasPayment.refreshCards": "Kartları yenile",
-  "settings.modelProvider.codingPlan.overseasPayment.deleteCard": "Kartı sil",
-  "settings.modelProvider.codingPlan.overseasPayment.cardsLoading": "Kayıtlı kartlar yükleniyor...",
-  "settings.modelProvider.codingPlan.overseasPayment.noSavedCards": "Henüz kayıtlı kart yok.",
-  "settings.modelProvider.codingPlan.overseasPayment.addCard": "Kart ekle",
-  "settings.modelProvider.codingPlan.overseasPayment.changeCard": "Kartı değiştir",
-  "settings.modelProvider.codingPlan.overseasPayment.cardExpires":
-    "Son kullanma tarihi: {month}/{year}",
-  "settings.modelProvider.codingPlan.overseasPayment.cardInformation": "Kart bilgileri",
-  "settings.modelProvider.codingPlan.overseasPayment.nameOnCard": "Kart üzerindeki ad",
-  "settings.modelProvider.codingPlan.overseasPayment.billingAddress": "Fatura adresi",
-  "settings.modelProvider.codingPlan.overseasPayment.country": "Ülke",
-  "settings.modelProvider.codingPlan.overseasPayment.countryRequired":
-    "Fatura adresiniz için bir ülke veya bölge seçin.",
-  "settings.modelProvider.codingPlan.overseasPayment.addressLine1": "Adres satırı 1",
-  "settings.modelProvider.codingPlan.overseasPayment.city": "Şehir",
-  "settings.modelProvider.codingPlan.overseasPayment.postalCode": "Posta kodu",
-  "settings.modelProvider.codingPlan.overseasPayment.payWithCard": "Kartla öde",
-  "settings.modelProvider.codingPlan.overseasPayment.saveCard": "Kartı kaydet",
-  "settings.modelProvider.codingPlan.overseasPayment.confirm": "Onayla",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.originalAmount": "İndirim öncesi fiyat",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.discountActivity": "İndirim",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.currentPlanCredit":
-    "Mevcut plandan aktarılan kredi",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.payAmount": "Ödenecek tutar",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.deductions": "Düşülen tutarlar",
-  "settings.modelProvider.codingPlan.overseasPayment.addCardBeforeConfirm":
-    "Onaylamadan önce bir kart ekleyin.",
-  "settings.modelProvider.codingPlan.overseasPayment.stripeNotReady":
-    "Stripe hâlâ yükleniyor. Biraz sonra tekrar deneyin.",
-  "settings.modelProvider.codingPlan.overseasPayment.cardElementMissing":
-    "Kart bilgileri alanı henüz hazır değil. Sayfayı yenileyip tekrar deneyin.",
-  "settings.modelProvider.codingPlan.overseasPayment.stripe3dsFailed":
-    "Stripe 3DS doğrulaması başarısız oldu.",
-  "settings.modelProvider.codingPlan.overseasPayment.stripePaymentMethodFailed":
-    "Stripe ödeme yöntemi kullanılamadı.",
-  "settings.modelProvider.codingPlan.overseasPayment.stripePublishableKeyMissing":
-    "Bu derlemede Stripe ile kart bilgisi girişi yapılandırılmamış.",
-  "settings.modelProvider.codingPlan.overseasPayment.close": "Belki daha sonra",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalPolicyTitle": "Yenileme politikası",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyTitle":
-    "Hesap kullanım politikası",
-  "settings.modelProvider.codingPlan.overseasPayment.period.month": "ay",
-  "settings.modelProvider.codingPlan.overseasPayment.period.quarter": "çeyrek",
-  "settings.modelProvider.codingPlan.overseasPayment.period.year": "yıl",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.month": "Aylık",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.quarter": "Üç aylık",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.year": "Yıllık",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCharge":
-    "Her {period} için {price} otomatik olarak tahsil edilir.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalChargeFallback":
-    "Sonraki yenilemeler seçtiğiniz abonelik dönemine göre yapılır. Kesin yenileme tutarı, yenileme faturanızda belirtilir.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalDeduction":
-    "Ödemeler önce bonus kredilerinizden, ardından hesap bakiyenizden, son olarak da kredi kartınızdan tahsil edilir.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalMinimum":
-    "Kredi kartınızdan tahsilat yapılırken küçük bir asgari tutar uygulanır. Kalan tutar daha düşükse tahsil edilecek tutarı bu asgari tutara yuvarlarız.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalRecurring":
-    "{period} ödemeler, aboneliğinizi Hizmet Koşullarımıza uygun şekilde iptal edene kadar düzenli olarak tahsil edilir.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCancelPrefix":
-    "Otomatik yenilemeyi, yenileme tarihinden en az 1 gün önce ",
-  "settings.modelProvider.codingPlan.overseasPayment.subscriptionSettingLink":
-    "abonelik ayarlarınızdan",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCancelSuffix": " kapatabilirsiniz.",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyPrefix":
-    "GLM Coding Plan'ı yalnızca abone kullanabilir. Kullanım yalnızca ",
-  "settings.modelProvider.codingPlan.overseasPayment.supportedProductsLink":
-    "resmî olarak desteklenen ürünlerle",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyAfterSupportedProducts":
-    " sınırlıdır. Paylaşım, yeniden satış, devir veya üçüncü tarafların erişimi kesinlikle yasaktır. Uygunsuz, yetkisiz veya politikamıza aykırı kullanım, ücret iadesi yapılmaksızın hesabınızın derhâl kısıtlanmasına veya askıya alınmasına yol açabilir. Lütfen ",
-  "settings.modelProvider.codingPlan.overseasPayment.termsLink": "Koşullarımıza",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyBetween": " ve ",
-  "settings.modelProvider.codingPlan.overseasPayment.policyLink": "Politikamıza",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicySuffix": " uyun.",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationPrefix":
-    "Z.ai'nin yukarıdaki tutarı şimdi kartınızdan tahsil etmesini ve aboneliğinizi ",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationTermsLink": "koşullarımıza",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationSuffix":
-    " uygun şekilde iptal edene kadar aynı tutarı abonelik planınıza göre kartınızdan düzenli olarak tahsil etmesini kabul ediyorsunuz.",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementPrefix": "Ödeme yaparak ",
-  "settings.modelProvider.codingPlan.paymentDialog.serviceAgreementLink": "Hizmet sözleşmesini",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementBetween": " ve ",
-  "settings.modelProvider.codingPlan.paymentDialog.subscriptionAgreementLink":
-    "Abonelik ve otomatik yenileme sözleşmesini",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementSuffix":
-    " kabul etmiş olursunuz. Ödeme yapıldıktan sonra sanal ürünler için ücret iadesi yapılmaz.",
-  "settings.modelProvider.codingPlan.product.soldOut": "Tükendi",
-  "settings.modelProvider.codingPlan.product.forbidden": "Bu hesapla satın alınamaz",
-  "settings.modelProvider.codingPlan.product.unavailable": "Satın alınamaz",
-  "settings.modelProvider.codingPlan.product.subscribeNow": "Hemen abone ol",
-  "settings.modelProvider.codingPlan.product.unavailableTooltipPrefix": "Bu plan satın alınamaz. ",
-  "settings.modelProvider.codingPlan.product.unavailableTooltipLink": "Ayrıntıları görüntüle",
-  "settings.modelProvider.codingPlan.product.included": "Dâhil",
-  "settings.modelProvider.codingPlan.product.firstPromo": "İlk aboneliğe özel indirim",
-  "settings.modelProvider.codingPlan.product.delay": "Başlangıç zamanı: {time}",
-  "settings.modelProvider.codingPlan.zai.plan.lite.name": "Lite",
-  "settings.modelProvider.codingPlan.zai.plan.lite.summary": "Temel kullanım sınırları",
-  "settings.modelProvider.codingPlan.zai.plan.pro.name": "Pro",
-  "settings.modelProvider.codingPlan.zai.plan.pro.summary":
-    "Lite planının tüm avantajları ve Lite planının 5 katı kullanım hakkı",
-  "settings.modelProvider.codingPlan.zai.plan.max.name": "Max",
-  "settings.modelProvider.codingPlan.zai.plan.max.summary":
-    "Pro planının tüm avantajları ve Lite planının 20 katı kullanım hakkı",
-  "settings.modelProvider.codingPlan.bigmodel.plan.lite.name": "Lite",
-  "settings.modelProvider.codingPlan.bigmodel.plan.lite.summary": "Temel kullanım kotası",
-  "settings.modelProvider.codingPlan.bigmodel.plan.pro.name": "Pro",
-  "settings.modelProvider.codingPlan.bigmodel.plan.pro.summary":
-    "Lite kullanım kotasının 5 katı + tüm Lite avantajları",
-  "settings.modelProvider.codingPlan.bigmodel.plan.max.name": "Max",
-  "settings.modelProvider.codingPlan.bigmodel.plan.max.summary":
-    "Lite kullanım kotasının 20 katı + tüm Pro avantajları",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail0": "Temel kullanım hakkı",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail1":
-    "Küçük kod depolarında ufak değişikliklerle geliştirme",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail2":
-    "En yeni modellere kademeli erişim",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail3": "20+ kodlama aracı",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail0":
-    "Lite kullanım hakkının 5 katı",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail1":
-    "Orta ölçekli kod depolarında günlük geliştirme",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail2":
-    "En yeni modellere öncelikli erişim",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail3":
-    "Özenle seçilmiş MCP araçları",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail0":
-    "Lite kullanım hakkının 20 katı",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail1":
-    "Orta ve büyük ölçekli kod depolarında kapsamlı geliştirme",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail2":
-    "En yeni modellere ilk erişim",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail3":
-    "Yoğun saatlerde kaynaklara öncelikli erişim",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail0": "Temel kullanım hakkı dâhil",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail1":
-    "Küçük kod depolarında adım adım geliştirme",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail2":
-    "En yeni modellere kademeli erişim",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail3": "20+ kodlama aracı",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail0":
-    "Lite kullanım hakkının 5 katı",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail1":
-    "Orta ölçekli kod depolarında geliştirme",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail2": "Modellere öncelikli erişim",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail3": "Özenle seçilmiş MCP araçları",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail0":
-    "Lite kullanım hakkının 20 katı",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail1":
-    "Orta ve büyük ölçekli kod depolarında çalışma",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail2": "Modellere ilk erişim",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail3": "Yoğun saatlerde öncelik",
   "settings.modelProvider.enabledStatus": "Etkin",
   "settings.modelProvider.enableModel": "Etkinleştir",
   "settings.modelProvider.disabledStatus": "Devre dışı",
@@ -4923,7 +4335,7 @@ const trTR: Record<string, string> = {
   "settings.modelProvider.resetForm": "Formu sıfırla",
   "settings.modelProvider.fieldHelp": "{field} hakkında",
   "settings.modelProvider.help.contextWindow":
-    "Modelin tek seferde işleyebildiği bağlamın token cinsinden boyutu. ZCode, bağlamı yönetmek için bu değeri kullanır.\nModelin gerçek sınırını aşmayın.",
+    "Modelin tek seferde işleyebildiği bağlamın token cinsinden boyutu. ZxCode, bağlamı yönetmek için bu değeri kullanır.\nModelin gerçek sınırını aşmayın.",
   "settings.modelProvider.help.maxOutputTokens":
     "Modelin tek bir isteğe yanıt olarak üretebileceği en yüksek token sayısı.\nModelin gerçek sınırını aşmayın.",
   "settings.modelProvider.help.inputModalities":
@@ -4939,7 +4351,7 @@ const trTR: Record<string, string> = {
   "settings.modelProvider.help.advanced":
     "**MFJS araç şeması**: Moonshot'ın Kimi model API'sinde yaygın olarak kullanılan Moonshot Flavored JSON Schema biçimiyle uyumluluğu etkinleştirir. Yalnızca model API'si bu biçimi gerektiriyorsa etkinleştirin.",
   "settings.modelProvider.help.followRecommendedConfig":
-    "Model kimliğine, temel URL'ye ve API biçimine göre önerilen yapılandırmayı bulur. ZCode önerileri sürekli günceller ve bu güncellemeleri ayarlarınızla otomatik olarak eşitler.\nBir ayarı elle değiştirdiğinizde o ayarı artık siz yönetirsiniz ve öneri güncellemeleri o ayara uygulanmaz. Akıllı yapılandırma diğer ayarları yönetmeye devam eder.",
+    "Model kimliğine, temel URL'ye ve API biçimine göre önerilen yapılandırmayı bulur. ZxCode önerileri sürekli günceller ve bu güncellemeleri ayarlarınızla otomatik olarak eşitler.\nBir ayarı elle değiştirdiğinizde o ayarı artık siz yönetirsiniz ve öneri güncellemeleri o ayara uygulanmaz. Akıllı yapılandırma diğer ayarları yönetmeye devam eder.",
   "settings.modelProvider.modelDefaultsLoaded": "Bu modele uygun akıllı yapılandırma bulundu",
   "settings.modelProvider.modelConfigIncomplete": "Model yapılandırması eksik",
   "settings.modelProvider.models": "Model listesi",
@@ -5006,7 +4418,6 @@ const trTR: Record<string, string> = {
   "settings.usage.sectionTitle": "Kullanım istatistikleri",
   "settings.usage.sectionDescription": "Uygulamanın yerel oturum geçmişinden derlenir.",
   "settings.usage.tab.appUsage": "Uygulama kullanımı",
-  "settings.usage.tab.codingPlan": "Bireysel plan",
   "settings.usage.sectionDescriptionRemote":
     "Gerçek token ve araç kullanım verileri, seçili sağlayıcının izleme API’sinden eşitlenir.",
   "settings.usage.remoteTokenHint": "Seçili sağlayıcının model kullanım API’sinden",
@@ -5019,99 +4430,21 @@ const trTR: Record<string, string> = {
     "Network Search, Web Reader ve Zread çağrı sayıları seçili sağlayıcının araç kullanım API’sinden alınır.",
   "settings.usage.sourceProvider": "Kaynak: {provider}",
   "settings.usage.billingBanner.title": "{provider} Coding Plan",
-  "settings.usage.billingBanner.description":
-    "Coding Plan kullanım haklarınızı sorgulamak için {provider} hesabınızı bağlayın. Satın alma veya kurulumdan sonra ZCode’da kodlamaya devam edin.",
   "settings.usage.billingBanner.compactDescription":
     "Kullanım verilerini eşitlemek için {provider} hesabınızı bağlayın.",
   "settings.usage.billingBanner.buy": "Coding Plan satın al",
   "settings.usage.billingBanner.apiKeys": "API anahtarları",
   "settings.usage.billingBanner.usageDetails": "Kullanım ayrıntıları",
-  "settings.usage.entitlementTitle": "Coding Plan kullanım hakları",
-  "settings.usage.entitlementDescription":
-    "Bağlı Coding Plan hesabınızdan tam plan düzeyini, 5 saatlik istem havuzunu, haftalık kotayı ve aylık araç kotasını eşitleyin.",
-  "settings.usage.entitlementError":
-    "Coding Plan kullanım hakları yüklenemedi. Daha sonra tekrar deneyin veya sağlayıcı yapılandırmasını kontrol edin.",
   "usage.error.entitlement.credential":
     "Coding Plan kullanım hakkı bulunamadı. Coding Plan hesabınızı yeniden bağlayın veya hesabınızda etkin bir plan olduğunu doğrulayın.",
   "usage.error.entitlement.generic":
     "Coding Plan kullanım hakları yüklenemedi. Daha sonra tekrar deneyin veya sağlayıcı yapılandırmasını kontrol edin.",
-  "settings.usage.entitlementRemaining": "Araç kullanımı",
-  "settings.usage.entitlementRealtime": "Sağlayıcının kota API’sinden eşitlendi",
-  "settings.usage.entitlementHidden": "Sağlayıcı bu bakiyeyi gizli olarak işaretledi",
-  "settings.usage.entitlementPlan": "Etkin plan",
-  "settings.usage.entitlementPlanLevel": "Plan düzeyi",
-  "settings.usage.entitlementNoPlan": "Etkin Coding Plan aboneliği yok",
-  "settings.usage.entitlementExpires": "Bitiş tarihi: {date}",
-  "settings.usage.entitlementResetTime": "Sonraki sıfırlama",
-  "settings.usage.entitlementTokenUsage": "5 saatlik istem havuzunda kullanılan oran: {percent}",
   "settings.usage.quotaTitle": "Kalan kota",
-  "codingPlan.quotaReset.openDialog": "{count} sıfırlama hakkı al",
-  "codingPlan.quotaReset.countdown.daysHours": "{days} gün {hours} sa",
-  "codingPlan.quotaReset.countdown.daysOnly": "{days} gün",
-  "codingPlan.quotaReset.countdown.hoursMinutes": "{hours} sa {minutes} dk",
-  "codingPlan.quotaReset.countdown.hoursOnly": "{hours} sa",
-  "codingPlan.quotaReset.countdown.minutesSeconds": "{minutes} dk {seconds} sn",
-  "codingPlan.quotaReset.dialog.title": "Sıfırlanabilir kota",
-  "codingPlan.quotaReset.dialog.remaining": "Kalan kota",
-  "codingPlan.quotaReset.dialog.resettable": "Kullanılabilir sıfırlama hakları",
-  "codingPlan.quotaReset.dialog.fiveHour": "5 saatlik kotayı sıfırlama",
-  "codingPlan.quotaReset.dialog.week": "Haftalık kotayı sıfırlama",
-  "codingPlan.quotaReset.dialog.expiresIn": "{time} sonra sona erer",
-  "codingPlan.quotaReset.dialog.expiresInSoonest": "İlk hakkın süresi {time} sonra dolar",
-  "codingPlan.quotaReset.dialog.itemCount": "×{count}",
-  "codingPlan.quotaReset.dialog.back": "Geri",
-  "codingPlan.quotaReset.dialog.confirmHint":
-    "Bu işlem 1 sıfırlama hakkı kullanır (son kullanma tarihi: {date}) ve geri alınamaz.",
-  "codingPlan.quotaReset.opportunity": "{count} sıfırlama hakkı var",
-  "codingPlan.quotaReset.expiresIn": "{time} sonra sona erer",
-  "codingPlan.quotaReset.contextReminder.available": "{count} sıfırlama hakkı var",
-  "codingPlan.quotaReset.contextReminder.expiresIn": "Sıfırlama hakkının bitimine kalan süre",
-  "codingPlan.quotaReset.contextReminder.dismiss": "Hatırlatmayı kapat",
-  "codingPlan.quotaReset.reset": "Sıfırla",
-  "codingPlan.quotaReset.resetAria": "5 saatlik kotayı sıfırla",
-  "codingPlan.quotaReset.resetAriaWeek": "Haftalık kotayı sıfırla",
-  "codingPlan.quotaReset.confirm": "Sıfırla",
-  "codingPlan.quotaReset.confirmTitle": "5 saatlik kotanız sıfırlansın mı?",
-  "codingPlan.quotaReset.confirmTitleWeek": "Bu haftanın kotası sıfırlansın mı?",
-  "codingPlan.quotaReset.confirmAria": "5 saatlik kotanın sıfırlanmasını onayla",
-  "codingPlan.quotaReset.confirmAriaWeek": "Haftalık kotanın sıfırlanmasını onayla",
-  "codingPlan.quotaReset.success": "Sıfırlama başarılı",
-  "codingPlan.quotaReset.failed": "Sıfırlama başarısız oldu. Lütfen tekrar deneyin.",
-  "codingPlan.quotaReset.processing": "5 saatlik kota sıfırlanıyor...",
-  "codingPlan.quotaReset.processingWeek": "Haftalık kota sıfırlanıyor...",
-  "codingPlan.quotaReset.done": "5 saatlik kota sıfırlandı",
-  "codingPlan.quotaReset.doneWeek": "Haftalık kota sıfırlandı",
-  "codingPlan.quotaReset.completed": "Sıfırlandı",
-  "codingPlan.quotaReset.completedAt": "Sıfırlanma zamanı: {time}",
   "settings.usage.trendsTitle": "Kullanım eğilimleri",
-  "settings.usage.entitlementFiveHourUsage": "Kalan 5 saatlik kota",
-  "settings.usage.entitlementWeeklyUsage": "Kalan haftalık kota",
-  "settings.usage.entitlementMonthlyMcpUsage": "Araç çağrıları",
-  "settings.usage.entitlementServerMcpUsage": "ZCode MCP",
-  "settings.usage.entitlementResetAt": "Sıfırlama zamanı: {time}",
-  "settings.usage.entitlementUsageDetails": "Araç kullanım ayrıntıları",
-  "settings.usage.entitlementPromptCap": "5 saatlik istem havuzu",
-  "settings.usage.entitlementPromptCapValue": "{value} istem",
-  "settings.usage.entitlementToolCap": "Aylık MCP/araç kotası",
-  "settings.usage.entitlementToolCapValue": "{value}/ay",
-  "settings.usage.entitlementConcurrency": "Eşzamanlı işlem önceliği",
-  "settings.usage.entitlementConcurrencyValue": "{value}",
-  "settings.usage.entitlementPolicyHint":
-    "Kota değerleri güncel kullanım kılavuzuna dayanır ve platform politikasına göre değişebilir.",
-  "settings.usage.entitlementLoginRequired": "Oturum açmanız gerekiyor",
-  "settings.usage.entitlementNotConfigured":
-    "Kota sorgulamak için bağlı bir Z.ai veya BigModel Coding Plan hesabı bulunamadı. Önce bir Coding Plan hesabı bağlayın.",
-  "settings.usage.entitlementStatusActive": "Etkin",
-  "settings.usage.entitlementStatusError": "Hata",
-  "settings.usage.entitlementStatusLoading": "Yükleniyor",
-  "settings.usage.entitlementStatusLoginRequired": "Oturum açmanız gerekiyor",
-  "settings.usage.entitlementStatusNoPlan": "Abonelik yok",
-  "settings.usage.entitlementStatusNotConfigured": "Yapılandırılmadı",
   "sidebar.usage.summaryTitle": "Son 30 gün",
   "sidebar.usage.plan.title": "Kalan kullanım hakkı",
   "sidebar.usage.plan.upgrade": "Yükselt",
   "sidebar.usage.plan.renew": "Yenile",
-  "sidebar.usage.plan.codingPlanTitle": "Coding Plan",
   "sidebar.usage.plan.audienceIndividual": "Bireysel",
   "sidebar.usage.plan.audienceTeam": "Ekip",
   "sidebar.usage.plan.open": "Daha fazla",
@@ -5145,10 +4478,6 @@ const trTR: Record<string, string> = {
   "sidebar.usage.plan.fiveHour": "5 saat",
   "sidebar.usage.plan.weekly": "Haftalık",
   "sidebar.usage.plan.toolCalls": "Araç çağrıları",
-  "sidebar.usage.plan.mcp": "ZCode MCP",
-  "sidebar.usage.plan.zcodeMcp": "ZCode MCP",
-  "sidebar.usage.plan.zcodeMcpDescription":
-    "ZCode’un yerleşik eklentilerindeki MCP’ler için toplam günlük kota",
   "chat.planUsage.title": "Plan kullanımı",
   "chat.planUsage.titleWithPlan": "{plan} planının kullanımı",
   "chat.planUsage.providerFallback": "Geçerli sağlayıcı",
@@ -5174,15 +4503,6 @@ const trTR: Record<string, string> = {
   "settings.usage.range.7d": "Son 7 gün",
   "settings.usage.range.30d": "Son 30 gün",
   "settings.usage.appUsageRangeTitle": "Zaman aralığı",
-  "settings.usage.codingPlanRange.today": "Bugün",
-  "settings.usage.codingPlanRange.7d": "7 gün",
-  "settings.usage.codingPlanRange.30d": "30 gün",
-  "settings.usage.codingPlanRange.custom": "Özel",
-  "settings.usage.codingPlanMetric.credits": "Krediler",
-  "settings.usage.codingPlanMetric.usage": "Kullanım",
-  "settings.usage.codingPlanSubject.model": "Modeller",
-  "settings.usage.codingPlanSubject.tool": "Araçlar",
-  "settings.usage.codingPlanLegendTotal": "Toplam",
   "settings.usage.healthTitle": "Sistem sağlığı",
   "settings.usage.healthRange.7d": "Son 7 gün",
   "settings.usage.healthProMaxDecode": "Max&Pro yoğun saatlerde ortalama token üretim hızı",
@@ -5191,8 +4511,6 @@ const trTR: Record<string, string> = {
   "settings.usage.loadingTitle": "Kullanım hesaplanıyor",
   "settings.usage.appUsageLoadingDescription":
     "Uygulamanın yerel oturum geçmişi okunuyor. Bu biraz sürebilir.",
-  "settings.usage.codingPlanLoadingDescription":
-    "Seçili sağlayıcının izleme API'sinden veriler okunuyor. Bu biraz sürebilir.",
   "settings.usage.lastRefreshTime": "Son yenileme: {time}",
   "settings.usage.error":
     "Kullanım istatistikleri yüklenemedi. Daha sonra yeniden deneyin veya ağı ve sağlayıcı yapılandırmasını kontrol edin.",
@@ -5211,7 +4529,6 @@ const trTR: Record<string, string> = {
   "settings.usage.messages": "Mesajlar",
   "settings.usage.activeDays": "Etkin günler",
   "settings.usage.favoriteModel": "En çok kullanılan model",
-  "settings.usage.favoriteModelShare": "Kullanım payı: {share}",
   "settings.usage.longestSession": "En uzun oturum",
   "settings.usage.totalUsageDuration": "Toplam kullanım süresi",
   "settings.usage.activityTitle": "Etkinlik",
@@ -5220,8 +4537,6 @@ const trTR: Record<string, string> = {
   "settings.usage.currentStreak": "Güncel gün serisi",
   "settings.usage.longestStreak": "En uzun gün serisi",
   "settings.usage.cacheHitRate": "Önbellek isabet oranı",
-  "settings.usage.creditsTotal": "Toplam kredi",
-  "settings.usage.averageDailyCredits": "Günlük ortalama kredi",
   "settings.usage.peakHour": "En yoğun saat",
   "settings.usage.peakHourTokens": "{tokens} token",
   "settings.usage.unknownModel": "Bilinmeyen model",
@@ -5251,12 +4566,6 @@ const trTR: Record<string, string> = {
   "settings.usage.toolUsageTitle": "Araç kullanımı",
   "settings.usage.tokenTotal": "Toplam token kullanımı",
   "settings.usage.timesUnit": " kez",
-  "settings.usage.codingPlanNotConfiguredTitle": "Coding Plan bağlı değil",
-  "settings.usage.codingPlanNotConfiguredDescription":
-    "Plan kotasını, model kullanımını ve araç kullanımını görmek için Model Ayarları'nda Z.ai veya BigModel Coding Plan sağlayıcısını bağlayın.",
-  "settings.usage.codingPlanCurrentConnectionTitle": "Geçerli bağlantı Coding Plan kullanmıyor",
-  "settings.usage.codingPlanCurrentConnectionDescription":
-    "Plan kotasını ve kullanımını burada görmek için çalışma alanının model bağlantısını Bireysel Plan veya Ekip Planı olarak değiştirin.",
   "settings.usage.modelChartDescription":
     "Şu anda en yüksek kullanım payı yaklaşık {share} ile {model} modelinde.",
   "settings.usage.modelChart.other": "Diğer modeller",
@@ -5334,7 +4643,6 @@ const trTR: Record<string, string> = {
   "settings.skills.delete.title": "Beceriyi sil",
   "settings.skills.delete.description":
     '"{name}" silinsin mi? Beceri klasörü diskten silinir. Bu işlem geri alınamaz.',
-  "settings.skills.agent.glm": "ZCode Agent",
   "settings.skills.agent.unknown": "Bilinmeyen kaynak",
   "settings.skills.create.open": "Yeni beceri",
   "settings.skills.create.taskCreateFailed":
@@ -5375,10 +4683,10 @@ const trTR: Record<string, string> = {
   "settings.skills.import.mode.copy": "Kopyala",
   "settings.skills.import.mode.symlink": "Sembolik bağlantı",
   "settings.skills.import.mode.copy.description":
-    "Beceri dizininin tamamını ZCode'a kopyalar. Harici ajanın dizininde daha sonra yapılan değişiklikler otomatik olarak eşitlenmez.",
+    "Beceri dizininin tamamını ZxCode'a kopyalar. Harici ajanın dizininde daha sonra yapılan değişiklikler otomatik olarak eşitlenmez.",
   "settings.skills.import.mode.symlink.description":
-    "Harici ajanın beceri dizinine sembolik bağlantı oluşturur. Kaynakta daha sonra yapılan değişiklikler ZCode'a yansır. Becerinin çalışması için kaynak yolu erişilebilir kalmalıdır.",
-  "settings.skills.import.importing": "Beceriler ZCode'a aktarılıyor",
+    "Harici ajanın beceri dizinine sembolik bağlantı oluşturur. Kaynakta daha sonra yapılan değişiklikler ZxCode'a yansır. Becerinin çalışması için kaynak yolu erişilebilir kalmalıdır.",
+  "settings.skills.import.importing": "Beceriler ZxCode'a aktarılıyor",
   "settings.skills.import.imported": "İçe aktarıldı",
   "settings.skills.import.skipped": "Atlandı",
   "settings.skills.import.failed": "Başarısız",
@@ -5426,8 +4734,6 @@ const trTR: Record<string, string> = {
     "SKILL.md çok büyük olduğu için içerik kesildi",
   "settings.skills.diagnostics.code.skill_not_found": "Beceri bulunamadı",
   "settings.subagents.title": "Alt ajanlar",
-  "settings.subagents.description":
-    "ZCode Agent'ın kullandığı kullanıcı düzeyindeki alt ajan Markdown dosyalarını yönetin.",
   "settings.subagents.workspaceScopeUnsupported":
     "Çalışma alanı düzeyinde oluşturma ve düzenleme desteklenmiyor",
   "settings.subagents.searchPlaceholder": "Alt ajan ara...",
@@ -5620,12 +4926,12 @@ const trTR: Record<string, string> = {
   "settings.plugins.store.viewMoreFew": "Görüntüle: {names}",
   "settings.plugins.store.showLess": "Daha az göster",
   "settings.plugins.store.install": "Yükle",
-  "settings.plugins.store.extension.requiresUpdate": "Daha yeni bir ZCode sürümü gerekli",
+  "settings.plugins.store.extension.requiresUpdate": "Daha yeni bir ZxCode sürümü gerekli",
   "settings.plugins.store.extension.incompatibleHint":
-    "Bu eklenti daha yeni bir ZCode sürümü gerektiriyor. Önce ZCode’u güncelleyin, ardından eklentiyi yükleyin.",
+    "Bu eklenti daha yeni bir ZxCode sürümü gerektiriyor. Önce ZxCode’u güncelleyin, ardından eklentiyi yükleyin.",
   "settings.plugins.store.extension.title": "Sürekli çalışan kod içerir",
   "settings.plugins.store.extension.description":
-    "Eklenti etkinleştirildiğinde uzantı kodu ZCode içinde çalışmaya devam eder.",
+    "Eklenti etkinleştirildiğinde uzantı kodu ZxCode içinde çalışmaya devam eder.",
   "settings.plugins.store.extension.grantsTitle": "İstenen izinler",
   "settings.plugins.store.extension.noGrants": "İzin istenmiyor",
   "settings.plugins.store.extension.consentNote":
@@ -5840,10 +5146,10 @@ const trTR: Record<string, string> = {
   "settings.plugins.import.mode.copy": "Kopyala",
   "settings.plugins.import.mode.symlink": "Sembolik bağlantı",
   "settings.plugins.import.mode.copy.description":
-    "Eklenti dizininin tamamını ZCode'a kopyalar ve plugins.dirs ayarına ekler. Harici ajanın dizininde daha sonra yapılan değişiklikler otomatik olarak eşitlenmez.",
+    "Eklenti dizininin tamamını ZxCode'a kopyalar ve plugins.dirs ayarına ekler. Harici ajanın dizininde daha sonra yapılan değişiklikler otomatik olarak eşitlenmez.",
   "settings.plugins.import.mode.symlink.description":
-    "Harici ajanın eklenti dizinine sembolik bağlantı oluşturur ve bağlantıyı plugins.dirs ayarına ekler. ZCode kaynaktaki değişiklikleri izler. Eklentinin çalışması için kaynak yolunun erişilebilir kalması gerekir.",
-  "settings.plugins.import.importing": "Eklentiler ZCode'a aktarılıyor...",
+    "Harici ajanın eklenti dizinine sembolik bağlantı oluşturur ve bağlantıyı plugins.dirs ayarına ekler. ZxCode kaynaktaki değişiklikleri izler. Eklentinin çalışması için kaynak yolunun erişilebilir kalması gerekir.",
+  "settings.plugins.import.importing": "Eklentiler ZxCode'a aktarılıyor...",
   "settings.plugins.import.imported": "İçe aktarıldı",
   "settings.plugins.import.skipped": "Atlandı",
   "settings.plugins.import.failed": "Başarısız",
@@ -5851,10 +5157,8 @@ const trTR: Record<string, string> = {
   "settings.plugins.import.resultEmpty": "Eklentiler için sonuç döndürülmedi.",
   "settings.plugins.import.finish": "Tamam",
   "settings.commands.title": "Komutlar",
-  "settings.commands.description":
-    "ZCode Agent için .md komut dosyalarını yönetin. Sohbette /command-name yazarak komutları çağırabilirsiniz.",
   "settings.commands.sourceFilterLabel": "Kaynak filtresi",
-  "settings.commands.source.zcodeAgent": "ZCode Agent",
+  "settings.commands.source.zcodeAgent": "ZxCode Agent",
   "settings.commands.add": "Yeni",
   "settings.commands.addNew": "Yeni komut",
   "settings.commands.addDescription":
@@ -5915,10 +5219,10 @@ const trTR: Record<string, string> = {
   "settings.commands.import.mode.copy": "Kopyala",
   "settings.commands.import.mode.symlink": "Sembolik bağlantı",
   "settings.commands.import.mode.copy.description":
-    "Komut dosyasını ZCode'a kopyalar. Harici ajanın dosyasında sonradan yapılan değişiklikler otomatik olarak eşitlenmez.",
+    "Komut dosyasını ZxCode'a kopyalar. Harici ajanın dosyasında sonradan yapılan değişiklikler otomatik olarak eşitlenmez.",
   "settings.commands.import.mode.symlink.description":
-    "Harici ajanın komut dosyasına sembolik bağlantı oluşturur. ZCode kaynak dosyadaki değişiklikleri yansıtır, ancak komutun çalışması için kaynak yolunun erişilebilir kalması gerekir.",
-  "settings.commands.import.importing": "Komutlar ZCode'a aktarılıyor",
+    "Harici ajanın komut dosyasına sembolik bağlantı oluşturur. ZxCode kaynak dosyadaki değişiklikleri yansıtır, ancak komutun çalışması için kaynak yolunun erişilebilir kalması gerekir.",
+  "settings.commands.import.importing": "Komutlar ZxCode'a aktarılıyor",
   "settings.commands.import.imported": "İçe aktarıldı",
   "settings.commands.import.skipped": "Atlandı",
   "settings.commands.import.failed": "Başarısız",
@@ -6020,7 +5324,6 @@ const trTR: Record<string, string> = {
   "settings.hooks.customJson": "Özel alanlar (JSON)",
   "settings.hooks.customJsonObjectError": "Özel alanlar bir JSON nesnesi olmalıdır.",
   "settings.hooks.customJsonParseError": "Özel alanların JSON içeriği ayrıştırılamadı.",
-  "settings.plugins.zcodeOnly": "Yalnızca ZCode Agent",
   "settingsSync.dialog.title": "Ayarları içe aktar",
   "settingsSync.dialog.description":
     "Yalnızca eksik öğeler içe aktarılır. Mevcut ayarlar otomatik olarak atlanır.",
@@ -6029,8 +5332,7 @@ const trTR: Record<string, string> = {
   "settingsSync.action.rescanning": "Taranıyor...",
   "settingsSync.action.importSelected": "Seçilenleri içe aktar",
   "settingsSync.action.importing": "İçe aktarılıyor...",
-  "settingsSync.action.finish": "ZCode'u kullanmaya başla",
-  "settingsSync.agent.zcode": "ZCode Agent",
+  "settingsSync.action.finish": "ZxCode'u kullanmaya başla",
   "settingsSync.agent.claudeCode": "Claude Code",
   "settingsSync.agent.codexCli": "Codex CLI",
   "settingsSync.agent.openCode": "OpenCode",
@@ -6048,6 +5350,7 @@ const trTR: Record<string, string> = {
   "settingsSync.agent.roo": "Roo Code",
   "settingsSync.agent.codeBuddy": "CodeBuddy",
   "settingsSync.agent.agents": "Paylaşılan .agents",
+  "settingsSync.agent.zxcode": "ZxCode Agent",
   "settingsSync.category.providers": "Model sağlayıcıları",
   "settingsSync.category.providers.description": "Modeller ve kimlik bilgileri",
   "settingsSync.category.skills": "Beceriler",
@@ -6079,8 +5382,6 @@ const trTR: Record<string, string> = {
   "settingsSync.discovery.title": "İçe aktarılabilecek ayarlar bulundu",
   "settingsSync.discovery.description":
     "İçe aktarılabilecek ajan ayarları artık otomatik olarak taranmıyor.",
-  "settingsSync.discovery.helper":
-    "Yalnızca eksik öğeler içe aktarılacak. Mevcut ZCode ayarlarınız korunacak.",
   "settingsSync.discovery.agentCount": "Bulunan ajan sayısı: {count}",
   "settingsSync.discovery.categoryCount": "Bulunan kategori sayısı: {count}",
   "settingsSync.discovery.error": "Tarama başarısız oldu: {error}",
@@ -6107,7 +5408,7 @@ const trTR: Record<string, string> = {
   "onboarding.stepDescription.agentSettings":
     "Hangi ajanların model sağlayıcılarını içe aktarmak istediğinizi seçin.",
   "onboarding.stepDescription.migration":
-    "Taşımayı başlatın ve ZCode seçtiklerinizi içe aktarırken bekleyin.",
+    "Taşımayı başlatın ve ZxCode seçtiklerinizi içe aktarırken bekleyin.",
   "onboarding.sessions.empty":
     "Henüz çalışma alanı yok. Yerel geçmişi tarayın, ardından taşımak istediğiniz çalışma alanlarını seçin.",
   "onboarding.sessions.count": "{count} oturum",
@@ -6128,7 +5429,7 @@ const trTR: Record<string, string> = {
   "onboarding.agentsFile.error": "AGENTS.md dosyasının taşıma durumu kontrol edilemedi: {error}",
   "onboarding.agentsFile.confirmTitle": "Varsayılan AGENTS.md dosyasının üzerine yazılsın mı?",
   "onboarding.agentsFile.confirmDescription":
-    "ZCode, {source} dosyasını {target} konumuna kopyalayacak.\nHedef dosya zaten varsa ZCode’un varsayılan AGENTS yapılandırmasının üzerine yazılacak.",
+    "ZxCode, {source} dosyasını {target} konumuna kopyalayacak.\nHedef dosya zaten varsa ZxCode’un varsayılan AGENTS yapılandırmasının üzerine yazılacak.",
   "onboarding.agentsFile.confirmAction": "Üzerine yaz ve taşı",
   "onboarding.finish.summary.label.imported": "İçe aktarıldı",
   "onboarding.finish.summary.label.skipped": "Atlandı",
@@ -6218,8 +5519,8 @@ const trTR: Record<string, string> = {
   "chat.emptyResult.description":
     "Bu görev, sohbet içeriği üretmeden sona erdi. Model yanıt vermeden önce durdurulmuş olabilir.",
   "chat.placeholder.newTask":
-    "ZCode'a istediğinizi sorun. Bağlam eklemek için @, komutlar veya yetenekler için / kullanın",
-  "chat.placeholder.newTaskMobile": "ZCode'a istediğinizi sorun…",
+    "ZxCode'a istediğinizi sorun. Bağlam eklemek için @, komutlar veya yetenekler için / kullanın",
+  "chat.placeholder.newTaskMobile": "ZxCode'a istediğinizi sorun…",
   "chat.placeholder.followUpAsk": "Ek değişiklikler isteyin",
   "chat.placeholder.followUpQueue":
     "Ek değişiklik isteklerini sıraya almak için yazmaya devam edin",
@@ -6521,8 +5822,6 @@ const trTR: Record<string, string> = {
   "chat.compact.queued": "Sıkıştırma sıraya alındı. Sırası geldiğinde çalışacak.",
   "chat.compact.duplicateBlocked": "Bir sıkıştırma işlemi zaten sürüyor veya sırada bekliyor.",
   "chat.modelSwitch.contextWindowGuard.title": "Modeli değiştirmeden önce bağlamı sıkıştırın",
-  "chat.modelSwitch.contextWindowGuard.description":
-    "Bu sohbette {used} token kullanıldı. Bu miktar, {modelName} modelinde maksimum çıktı için yer ayrıldıktan sonra kalan {target} token bağlam sınırını aşıyor.\nÖnce mevcut modelle sohbeti sıkıştırın. Sıkıştırılmış bağlam sığarsa ZCode model değiştirme işlemine devam eder.",
   "chat.modelSwitch.contextWindowGuard.compress": "Sıkıştır",
   "chat.modelSwitch.contextWindowGuard.runningBlocked":
     "Bu sohbetin kullandığı bağlam, hedef modelde maksimum çıktı için yer ayrıldıktan sonra kalan kapasiteyi aşıyor. Modeli değiştirmeden önce sohbeti sıkıştırmak gerekiyor. Mevcut görev hâlâ çalıştığı için bağlam şu anda sıkıştırılamıyor. Görevin bitmesini bekleyin, ardından modeli değiştirmeyi yeniden deneyin.",
@@ -6534,11 +5833,11 @@ const trTR: Record<string, string> = {
     "Computer Use beklemede. İlk kullanımda otomatik olarak başlayacak.",
   "chat.toolbar.computerUse.tooltip.starting": "Computer Use eklentisi etkinleştiriliyor…",
   "chat.toolbar.computerUse.tooltip.ready":
-    "Computer Use hazır. ZCode'un ne yapmasını istediğinizi söylemeniz yeterli.",
+    "Computer Use hazır. ZxCode'un ne yapmasını istediğinizi söylemeniz yeterli.",
   "chat.toolbar.computerUse.tooltip.permissionRequired":
     "Gerekli macOS izinleri eksik. İzin vermek için tıklayın.",
   "chat.toolbar.computerUse.tooltip.error":
-    "Computer Use etkinleştirilemedi. ZCode uygulamasını yeniden başlatıp tekrar deneyin veya ZCode'dan günlükleri incelemesini isteyin.",
+    "Computer Use etkinleştirilemedi. ZxCode uygulamasını yeniden başlatıp tekrar deneyin veya ZxCode'dan günlükleri incelemesini isteyin.",
   "chat.toolbar.computerUse.tooltip.sessionBusy":
     "Bir sohbet devam ediyor. Computer Use şu anda açılıp kapatılamaz. Sohbet bittiğinde yeniden deneyin.",
   "chat.toolbar.mode.description":
@@ -6919,7 +6218,7 @@ const trTR: Record<string, string> = {
     "Yerel ajana ulaşılamadı. Genel iş akışları kullanılamıyor.",
   "workflows.hub.empty.title": "Açık projelerinizde henüz kayıtlı iş akışı yok",
   "workflows.hub.empty.hint":
-    "Sohbette ZCode ile bir iş akışı tasarlayın. Çalıştığında ZCode’dan iş akışını bir projeye kaydetmesini isteyin. Yalnızca açık projeler burada görünür.",
+    "Sohbette ZxCode ile bir iş akışı tasarlayın. Çalıştığında ZxCode’dan iş akışını bir projeye kaydetmesini isteyin. Yalnızca açık projeler burada görünür.",
   "workflows.hub.noWorkspace": "İş akışlarını görmek için bir çalışma alanı açın.",
   "workflows.hub.loadError": "İş akışları okunamadı: {error}",
   "workflows.hub.invalid": "{count} dosya okunamadı",
@@ -6982,7 +6281,7 @@ const trTR: Record<string, string> = {
   "workflows.hub.detail.description": "Açıklama",
   "workflows.hub.detail.whenToUse": "Ne zaman kullanılır?",
   "workflows.hub.detail.whenToUse.help":
-    "ZCode’un bu iş akışını hangi durumlarda seçmesi gerektiğini belirtir.",
+    "ZxCode’un bu iş akışını hangi durumlarda seçmesi gerektiğini belirtir.",
   "workflows.hub.detail.args": "Argümanlar",
   "workflows.hub.detail.args.name": "Ad",
   "workflows.hub.detail.args.type": "Tür",
@@ -7003,7 +6302,7 @@ const trTR: Record<string, string> = {
   "workflows.hub.detail.meta.descriptionRequired": "Açıklama zorunlu",
   "workflows.hub.detail.script": "Betik",
   "workflows.hub.detail.script.note":
-    "Betik salt okunurdur. Değiştirmek için sohbette ZCode ile düzenleyip yeni bir sürüm kaydedin.",
+    "Betik salt okunurdur. Değiştirmek için sohbette ZxCode ile düzenleyip yeni bir sürüm kaydedin.",
   "workflows.hub.detail.script.copy": "Betiği kopyala",
   "workflows.hub.detail.loadError": "Bu iş akışı okunamadı: {reason}",
   "workflows.hub.detail.notFound": "Bu iş akışı artık projede değil.",
@@ -7192,10 +6491,10 @@ const trTR: Record<string, string> = {
   "chat.toolCall.workflow.saveRun.announce.project": "Projeye kaydedildi",
   "chat.toolCall.workflow.saveRun.announce.global": "Genel iş akışı olarak kaydedildi",
   "chat.toolCall.workflow.saveRun.title": "İş akışını kaydet",
-  "chat.toolCall.workflow.saveRun.lead": "ZCode düzenleyip kaydetsin",
+  "chat.toolCall.workflow.saveRun.lead": "ZxCode düzenleyip kaydetsin",
   "chat.toolCall.workflow.saveRun.lead.hint":
-    "ZCode sizin için yeniden kullanılabilir bir iş akışı oluşturur, ardından onayınızı ister.",
-  "chat.toolCall.workflow.saveRun.lead.sending": "ZCode'a iletildi…",
+    "ZxCode sizin için yeniden kullanılabilir bir iş akışı oluşturur, ardından onayınızı ister.",
+  "chat.toolCall.workflow.saveRun.lead.sending": "ZxCode'a iletildi…",
   "chat.toolCall.workflow.saveRun.lead.unsupported": "Bu ajan doğrudan kaydedemez.",
   "chat.toolCall.workflow.saveRun.or": "veya olduğu gibi kaydet",
   "chat.toolCall.workflow.saveRun.name": "Ad",
@@ -7573,11 +6872,11 @@ const trTR: Record<string, string> = {
   "chat.slash.skills.empty": "Eşleşen beceri yok",
   "chat.slash.subagents.title": "Ajanlar",
   "chat.slash.subagents.empty": "Eşleşen ajan yok",
-  "chat.slash.emptyUnavailable": "Geçerli ZCode Agent oturumu için eğik çizgi komutu yayımlanmadı",
+  "chat.slash.emptyUnavailable": "Geçerli ZxCode Agent oturumu için eğik çizgi komutu yayımlanmadı",
   "chat.slash.emptyResults": "Eşleşen eğik çizgi komutu yok",
   "chat.error.connectionLost": "Ajanla bağlantı kesildi",
   "chat.error.runtimeRecycledReconnectFailed":
-    "ZCode ajan çalışma zamanı kapatıldı ve yeniden bağlanılamadı",
+    "ZxCode ajan çalışma zamanı kapatıldı ve yeniden bağlanılamadı",
   "chat.error.processExited": "Ajan işlemi beklenmedik şekilde sonlandı",
   "chat.error.dismiss": "Hata iletisini kapat",
   "chat.error.retry": "Yeniden dene",
@@ -7618,9 +6917,9 @@ const trTR: Record<string, string> = {
   "chat.quota.startPlan.concurrentLimit.switchModel":
     "Geçerli model için eşzamanlı istek sınırına ulaşıldı. Geçerli göreve devam etmek için modeli değiştirin.",
   "chat.quota.mcp.quotaExhausted":
-    'ZCode MCP "{server}" için bugünkü kota tükendi. Kota yarın sıfırlanacak.',
+    'ZxCode MCP "{server}" için bugünkü kota tükendi. Kota yarın sıfırlanacak.',
   "chat.quota.mcp.codingPlanRequired":
-    'ZCode MCP "{server}" için kota yok. Kullanmak için oturum açın veya Coding Plan aboneliği edinin.',
+    'ZxCode MCP "{server}" için kota yok. Kullanmak için oturum açın veya Coding Plan aboneliği edinin.',
   "chat.quota.providerLimited":
     "Geçerli hesabın kotasına veya plan sınırına ulaşıldı. Devam etmek için planı yükseltin veya düzenleyin.",
   "chat.quota.action.upgrade": "Yükselt",
@@ -7810,6 +7109,7 @@ const trTR: Record<string, string> = {
   "planTool.panel.syncing": "Plan eşitleniyor...",
   "planTool.guidance.enterMode": "Plan moduna geçildi",
   "chat.permission.switchMode.placeholder": "Uygulama planı",
+  "zcode.error.modelSuspiciousEmpty": "Model hiçbir içerik döndürmedi.",
   "zcode.unavailable": "Yapay zekâ ajanı kullanılamıyor",
   "zcode.initFailed": "Yapay zekâ ajanı başlatılamadı",
   "zcode.error.TASK_OWNED_BY_OTHER_HOST": "Bu görev başka bir bağlı görünümde zaten çalışıyor.",
@@ -7880,7 +7180,7 @@ const trTR: Record<string, string> = {
   "resourceManager.network.empty": "Yeni ağ istekleri bekleniyor...",
   "resourceManager.network.noMatches": "Eşleşen istek yok",
   "resourceManager.storage": "Depolama",
-  "resourceManager.appUsage": "ZCode",
+  "resourceManager.appUsage": "ZxCode",
   "resourceManager.systemUsage": "Sistem",
   "resourceManager.category.base": "Temel hizmetler",
   "resourceManager.category.task": "Görev işlemleri",
@@ -7890,34 +7190,10 @@ const trTR: Record<string, string> = {
   "resourceManager.sampling": "Ölçüm örnekleri alınıyor",
   "resourceManager.column.process": "İşlem",
   "resourceManager.column.pid": "PID",
-  "feedback.submit.template.section.errorHeading":
-    "Kullanım sırasında bir hatayla karşılaştım. Hatayı incelememe yardımcı olur musunuz?",
   "feedback.submit.template.section.errorSummary": "Hata özeti",
-  "feedback.submit.template.section.errorSummaryLine": "Hata özeti: {message}",
   "feedback.submit.template.section.errorDetail": "Hata ayrıntıları",
   "feedback.submit.template.section.errorTraceId": "TraceID: {traceId}",
-  "feedback.submit.template.section.copyErrorHeading": "ZCode hata bilgileri",
-  "feedback.submit.template.section.notProvided": "Belirtilmedi",
-  "feedback.submit.template.section.remoteLogEmpty": "Hiçbir bağlantı günlüğü kaydedilmedi",
-  "feedback.submit.template.section.taskFeedbackTitle": "Görevle ilgili geri bildirim: {title}",
-  "feedback.submit.template.section.remoteConnectFailed": "Uzak bağlantı kurulamadı",
-  "feedback.submit.template.section.taskHeading":
-    "Bu görevde bir sorunla karşılaştım. Sorunu incelememe yardımcı olur musunuz?",
-  "feedback.submit.template.section.taskInfo": "Görev bilgileri",
-  "feedback.submit.template.section.taskTitle": "Görev başlığı: {title}",
-  "feedback.submit.template.section.taskId": "Görev kimliği: {id}",
-  "feedback.submit.template.section.taskWorkspace": "Çalışma alanı: {path}",
-  "feedback.submit.template.section.taskSessionPath": "Görev oturumu: {path}",
-  "feedback.submit.template.section.taskLogPath": "Görev günlüğü: {path}",
-  "feedback.submit.template.section.problem": "Sorun",
-  "feedback.submit.template.section.whatDoing": "O sırada ne yapıyordum?",
-  "feedback.submit.template.section.expectedResult": "Beklenen sonuç",
-  "feedback.submit.template.section.supplement": "Lütfen açıklayın:",
-  "feedback.submit.template.section.remoteHeading":
-    "Uzak bağlantı kurulurken bir hata oluştu. Hatayı incelememe yardımcı olur musunuz?",
-  "feedback.submit.template.section.remoteLog": "Bağlantı günlükleri (son 30 kayıt)",
-  "feedback.submit.template.section.remoteEnvironment": "Bağlanmaya çalıştığım ortam",
-  "feedback.submit.template.section.featureSource": "Kaynak",
+  "feedback.submit.template.section.copyErrorHeading": "ZxCode hata bilgileri",
   "forms.labels.name": "Ad",
   "forms.labels.description": "Açıklama",
   "forms.labels.color": "Renk",
@@ -7968,7 +7244,7 @@ const trTR: Record<string, string> = {
   "automations.statusFilter.completed": "Tamamlandı",
   "automations.statusFilter.failed": "Başarısız",
   "automations.statusFilter.empty": "Bu filtreyle eşleşen görev yok",
-  "offPeak.keepAwakeBanner": "ZCode bir sohbet yürütürken bilgisayarınızı uyanık tutun.",
+  "offPeak.keepAwakeBanner": "ZxCode bir sohbet yürütürken bilgisayarınızı uyanık tutun.",
   "modelSelection.invalidated.fallback":
     "Önceki model seçiminiz artık kullanılamıyor. Geçerli varsayılan modele geçildi. Devam etmeden önce seçimi gözden geçirin.",
   "modelSelection.invalidated.reselect":
@@ -8136,10 +7412,6 @@ const trTR: Record<string, string> = {
   "automations.runs.delete": "Çalıştırma kaydını sil",
   "automations.runs.prevPage": "Önceki",
   "automations.runs.nextPage": "Sonraki",
-  "chat.cuaReadiness.toolsNotLoaded":
-    "ZCode Computer Use hâlâ hazırlanıyor. Araçların yüklenmesi henüz tamamlanmadı (yüklenen araç sayısı: {count}). Aşağıdaki izinleri verin. Yardımcı uygulama hazır olduğunda araçlar görünecek.",
-  "chat.cuaReadiness.toolsPreparing":
-    "ZCode Computer Use hâlâ hazırlanıyor. Araçlar henüz yüklenmedi. Aşağıdaki izinleri verin. Yardımcı uygulama hazır olduğunda araçlar görünecek.",
   "chat.toolCall.cua.requestAccess": "Computer Use erişimini kontrol et",
   "chat.toolCall.cua.appName": "Computer Use",
   "chat.toolCall.cua.listApps": "Çalışan uygulamaları listele",
@@ -8262,9 +7534,9 @@ const trTR: Record<string, string> = {
   "cuaPermission.modal.restartButton": "Helper’ı yeniden başlat",
   "cuaPermission.modal.restarting": "Helper yeniden başlatılıyor...",
   "cuaPermission.modal.restartFailed": "Helper yeniden başlatılamadı: {error}",
-  "cuaPermission.modal.relaunchAppButton": "ZCode’u yeniden başlat",
+  "cuaPermission.modal.relaunchAppButton": "ZxCode’u yeniden başlat",
   "cuaPermission.modal.relaunchAppHint":
-    "Helper’ı yeniden başlattıktan sonra hâlâ çalışmıyor mu? Helper sürecini tamamen yeniden yüklemek için ZCode’u yeniden başlatın.",
+    "Helper’ı yeniden başlattıktan sonra hâlâ çalışmıyor mu? Helper sürecini tamamen yeniden yüklemek için ZxCode’u yeniden başlatın.",
   "cuaPermission.status.granted": "İzin verildi",
   "cuaPermission.status.missing": "İzin eksik",
   "cuaPermission.status.unknown": "Bilinmiyor",
@@ -8277,8 +7549,6 @@ const trTR: Record<string, string> = {
   "cuaPermission.grantAlreadySatisfied": "Bu izin zaten verildi.",
   "cuaPermission.tools.agentUpdateRequired":
     "Bağlı ajanın sürümü, araçların hazır olup olmadığını güvenle kontrol etmek için çok eski. Ajanı güncelleyin veya yeniden başlatın, ardından tekrar kontrol edin.",
-  "cuaPermission.tools.untrustedRuntime":
-    "Computer Use araçları bulundu ancak doğrulanmış ZCode eklentisinden gelmiyorlar. Eklenti kurulumunu gözden geçirip yeniden kontrol edin.",
   "cuaPermission.perm.accessibility": "Erişilebilirlik",
   "cuaPermission.perm.accessibility.purpose":
     "Arayüz öğelerini okumak ve denetlemek, klavye ve fare girdisi üretmek",
@@ -8289,8 +7559,6 @@ const trTR: Record<string, string> = {
   "cuaPermission.osFloorDescription":
     "Bu özelliği kullanmadan önce macOS’i yükseltin. Eski sürümlerde izin ayarları tamamlanamaz.",
   "cuaPermission.ready": "İzinler hazır",
-  "cuaPermission.ready.sessionValidationHint":
-    "İlk oturumunuz başladığında ZCode, Computer Use araçlarını doğrudan o oturumda doğrulayacak.",
   "settings.computerUse.title": "Computer Use",
   "settings.computerUse.toggleLabel": "Computer Use özelliğini etkinleştir",
   "settings.computerUse.toggleDescription":
@@ -8321,10 +7589,7 @@ const trTR: Record<string, string> = {
   "chat.highspeed.originalModel": "Önceki model: {model}",
   "chat.highspeed.remainingTime": "Kalan süre: {time}",
   "chat.highspeed.generatedBy": "Highspeed tarafından üretildi",
-  "chat.highspeed.shareAction": "Paylaş",
   "chat.highspeed.viewAction": "Görüntüle",
-  "chat.highspeed.share": "Bu hızlandırılmış çalıştırmayı paylaş",
-  "chat.highspeed.shareFailed": "Paylaşılamadı. Daha sonra tekrar deneyin.",
   "chat.highspeed.savedDuration": "Yaklaşık {duration} kazanıldı",
   "chat.highspeed.statusTag": "HighSpeed",
   "chat.highspeed.cardExpiredFallback":
@@ -8338,8 +7603,6 @@ const trTR: Record<string, string> = {
     "Eşitleme yalnızca öğe ekler veya günceller. Yalnızca uzak cihazda bulunan içerik korunur.",
   "remoteSync.device.status.online": "Bağlı",
   "remoteSync.empty.title": "Bağlı cihaz yok",
-  "remoteSync.empty.description":
-    "Bu cihazın yapılandırmasını uzak cihazın ~/.zcode dizinine göndermek için bir SSH, WSL veya Docker cihazı bağlayın.",
   "remoteSync.empty.connect": "Uzak cihaz bağla",
   "remoteSync.device.neverSynced": "Henüz eşitlenmedi",
   "remoteSync.device.lastSynced.today": "Bugün eşitlendi (saat {time})",
@@ -8405,8 +7668,6 @@ const trTR: Record<string, string> = {
     "Uzak cihazdaki öğe sembolik bir bağlantı olduğu için üzerine yazılamıyor",
   "remoteSync.blocked.compatDirectory":
     "Uzak cihazdaki öğe ~/.agents uyumluluk dizininde olduğu için üzerine yazılamıyor",
-  "remoteSync.blocked.externalDirectory":
-    "Uzak cihazdaki aynı adlı eklenti ~/.zcode/plugins dizininin dışında (örneğin geliştirme için alınmış bir çalışma kopyasında) olduğu için güncellenemiyor",
   "remoteSync.blocked.targetCompatConfig":
     "Uzak cihaz ~/.agents uyumluluk yapılandırmasını kullanıyor. Gönderme işlemi bu yapılandırmayı devre dışı bırakır",
   "remoteSync.blocked.sourceRemoved": "Kaynak kaldırıldığı için eşitlenemiyor",
@@ -8462,54 +7723,6 @@ const trTR: Record<string, string> = {
   "remoteSync.providers.error.sessionUnavailable": "Uzak bağlantı artık kullanılamıyor",
   "remoteSync.providers.error.hostExecutionFailed": "Eşitleme bu cihazda çalıştırılamadı",
   "remoteSync.providers.error.unknown": "Bilinmeyen hata",
-  "voiceInput.button.start": "Sesle giriş",
-  "voiceInput.button.connecting": "Konuşma tanıma hizmetine bağlanılıyor...",
-  "voiceInput.button.stop": "Kaydı durdur",
-  "voiceInput.button.recognizing": "Konuşma tanınıyor...",
-  "voiceInput.action.openPrivacySettings": "Sistem Ayarları’nı aç",
-  "voiceInput.action.openSoundSettings": "Ses ayarlarını aç",
-  "voiceInput.permission.title": "Mikrofon erişimi gerekiyor",
-  "voiceInput.permission.description.mac":
-    "“Yeniden iste” düğmesine tıklayın, ardından sistem iletişim kutusunda “İzin Ver”i seçin. Sistem Ayarları › Gizlilik ve Güvenlik › Mikrofon bölümünde ZCode için erişimi de açabilirsiniz.",
-  "voiceInput.permission.reauthorize": "Yeniden iste",
-  "voiceInput.permission.restartTitle": "ZCode’u yeniden başlat",
-  "voiceInput.permission.restartDescription":
-    "Mikrofon izni sıfırlandı. ZCode’u yeniden başlatın, mikrofona tıklayın ve sistem iletişim kutusunda “İzin Ver”i seçin.",
-  "voiceInput.permission.relaunch": "ZCode’u yeniden başlat",
-  "voiceInput.permission.granted":
-    "Mikrofon erişimi açık. Sesle girişi başlatmak için mikrofona tıklayın.",
-  "voiceInput.permission.description.windows":
-    "Ayarlar › Gizlilik ve güvenlik › Mikrofon bölümünde hem “Mikrofon erişimi” hem de “Masaüstü uygulamalarının mikrofonunuza erişmesine izin verin” seçeneğini açın.",
-  "voiceInput.error.permissionDenied.linux":
-    "Mikrofona erişilemiyor. Sistemdeki mikrofon iznini ve PulseAudio / PipeWire giriş cihazını kontrol edin.",
-  "voiceInput.error.silent":
-    "Mikrofondan ses alınamadı. Bunun nedeni genellikle sistemde mikrofon erişiminin kapalı olması veya yanlış giriş cihazının seçilmesidir.",
-  "voiceInput.error.silent.linux":
-    "Mikrofondan ses alınamadı. PulseAudio / PipeWire giriş cihazını ve ses düzeyini kontrol edin.",
-  "voiceInput.error.noDevice": "Mikrofon bulunamadı. Bir mikrofon bağlayıp tekrar deneyin.",
-  "voiceInput.error.noDevice.linux":
-    "Mikrofon bulunamadı. Bir mikrofon bağlayın ve PulseAudio / PipeWire giriş cihazını kontrol edin.",
-  "voiceInput.error.deviceBusy":
-    "Mikrofon kullanılamıyor. Başka bir uygulama mikrofonu kullanıyor olabilir.",
-  "voiceInput.error.deviceBusy.linux":
-    "Mikrofon kullanılamıyor. Başka bir uygulama mikrofonu kullanıyor olabilir. PulseAudio / PipeWire giriş cihazını kontrol edin.",
-  "voiceInput.error.device_ended": "Mikrofonun bağlantısı kesildi. Sesle giriş iptal edildi.",
-  "voiceInput.error.too_quiet":
-    "Ses algılanmadı. Mikrofonun sessize alınmadığından ve çok uzakta olmadığından emin olun.",
-  "voiceInput.error.audio_too_short": "Kayıt çok kısa. Tekrar deneyin.",
-  "voiceInput.error.no_speech": "Konuşma tanınamadı. Mikrofona yaklaşıp tekrar deneyin.",
-  "voiceInput.error.network":
-    "Konuşma tanıma hizmetine bağlanılamıyor. Ağ bağlantınızı kontrol edin.",
-  "voiceInput.error.proxy":
-    "HTTP proxy üzerinden konuşma tanıma hizmetine bağlanılamıyor. Proxy’nin WebSocket desteği olduğundan emin olun veya hizmet adresini “Proxy kullanılmayacak adresler” listesine ekleyin. Ardından uygulamayı yeniden başlatın.",
-  "voiceInput.error.rate_limited": "Konuşma tanıma hizmeti meşgul. Daha sonra tekrar deneyin.",
-  "voiceInput.error.unavailable":
-    "Konuşma tanıma hizmeti kullanılamıyor. Daha sonra tekrar deneyin.",
-  "voiceInput.error.upstream_timeout":
-    "Konuşma tanıma işlemi zaman aşımına uğradı. Tekrar deneyin.",
-  "voiceInput.error.audio_limit_exceeded":
-    "Kayıt süresi üst sınırına ulaşıldı. Tanınan metin korundu.",
-  "voiceInput.error.failed": "Konuşma tanıma başarısız oldu. Tekrar deneyin.",
 
 };
 export default trTR;

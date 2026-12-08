@@ -123,7 +123,8 @@ describe("发布模型规则的前后缀与覆盖顺序", () => {
       try {
         const snapshot = await source.read();
         const modelIds = [
-          "GLM-5.3",
+          // GLM-5.3 单独处理：上游 v4.2.0 为裸型号新增精确规则 `.*glm-5\.3`（fullmatch），
+          // 纯前缀别名仍与基准等价，带尾缀变体改走家族规则，不再满足尾缀等价前提。
           "GLM-5.3-Flash",
           "GLM-5.2",
           "GLM-4.6v",
@@ -161,6 +162,20 @@ describe("发布模型规则的前后缀与覆盖顺序", () => {
           ]) {
             expect(get(alias), alias).toEqual(expected);
           }
+        }
+        // GLM-5.3：裸型号命中精确规则（500k 容量）；前缀别名等价，
+        // 日期 / :free / _custom 尾缀变体不再命中精确规则，落家族规则（1M）。
+        expect(get("GLM-5.3").properties?.contextWindow).toBe(500_000);
+        for (const alias of ["vendor/GLM-5.3", "gateway/vendor/GLM-5.3"]) {
+          expect(get(alias), alias).toEqual(get("GLM-5.3"));
+        }
+        for (const alias of [
+          "GLM-5.3-20250901",
+          "gateway/GLM-5.3-20250901",
+          "gateway/GLM-5.3:free",
+          "gateway/GLM-5.3_custom",
+        ]) {
+          expect(get(alias).properties?.contextWindow, alias).toBe(1_000_000);
         }
         // 先族基线、后具体变体：不能把匹配范围扩大后让族规则重新盖掉具体配置。
         expect(get("gateway/GLM-5.3-Flash-20250901").properties?.inputFormat?.supportsImage).toBe(
@@ -254,13 +269,15 @@ describe("发布模型规则的前后缀与覆盖顺序", () => {
       }
       expect([...enabledVendors].sort()).toEqual(
         [
-          // fork 配置的 OpenRouter 默认启用代表中 google 替换了上游的 qwen。
+          // v4.2.0 合并采纳上游 revision 53：OpenRouter 每家厂商（含 qwen、google）
+          // 都有默认启用代表。
           "anthropic",
           "deepseek",
           "google",
           "minimax",
           "moonshotai",
           "openai",
+          "qwen",
           "x-ai",
           "xiaomi",
           "z-ai",

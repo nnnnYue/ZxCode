@@ -332,6 +332,7 @@ export function revokeChatComposerAttachment(attachment: ChatComposerAttachment)
 
 export async function serializeChatComposerAttachment(
   attachment: ChatComposerAttachment,
+  input: { inlineTextTruncationMarker: string },
 ): Promise<ZCodePromptAttachment> {
   const mimeType = normalizeComposerMimeType(
     attachment.mimeType || inferAttachmentMimeType(attachment.filename),
@@ -448,7 +449,7 @@ export async function serializeChatComposerAttachment(
 
   const textContent =
     attachment.file && isTextLikeAttachment(attachment)
-      ? await readAttachmentText(attachment.file)
+      ? await readAttachmentText(attachment.file, input.inlineTextTruncationMarker)
       : undefined;
   return {
     kind: "file",
@@ -504,9 +505,9 @@ export function isMediaChatComposerAttachment(attachment: ChatComposerAttachment
   return isImageChatComposerAttachment(attachment) || isVideoChatComposerAttachment(attachment);
 }
 
-async function readAttachmentText(file: File): Promise<string> {
+async function readAttachmentText(file: File, truncationMarker: string): Promise<string> {
   const text = await file.text();
   return text.length > INLINE_TEXT_ATTACHMENT_MAX_CHARS
-    ? `${text.slice(0, INLINE_TEXT_ATTACHMENT_MAX_CHARS)}\n\n[内容过长，已截断]`
+    ? `${text.slice(0, INLINE_TEXT_ATTACHMENT_MAX_CHARS)}\n\n${truncationMarker}`
     : text;
 }

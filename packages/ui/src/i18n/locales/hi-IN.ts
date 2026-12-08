@@ -1,5 +1,33 @@
 /** Hindi translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const hiIN: Record<string, string> = {
+  "archives.reason.identity-mismatch": "यह सत्र इस डिवाइस और प्रोजेक्ट का है, यह सत्यापित नहीं हो सका। इसका इतिहास नहीं हटाया गया।",
+  "bots.storageRecovery.action": "बैकअप लें और पुनर्स्थापित करें",
+  "bots.storageRecovery.backupDescription": "क्षतिग्रस्त फ़ाइलों का बैकअप पहले उनकी मूल निर्देशिका में लिया जाता है। बैकअप विफल होने पर पुनर्प्राप्ति नहीं होती। क्रेडेंशियल और कार्य इतिहास सुरक्षित रहते हैं।",
+  "bots.storageRecovery.configImpact": "कॉन्फ़िगरेशन फ़ाइल क्षतिग्रस्त है। पुनर्प्राप्ति के बाद मौजूदा बॉट को फिर से जोड़ना होगा।",
+  "bots.storageRecovery.confirm": "पुनर्प्राप्ति की पुष्टि करें",
+  "bots.storageRecovery.confirmTitle": "बॉट डेटा का बैकअप लेकर पुनर्स्थापित करें?",
+  "bots.storageRecovery.description": "{files} क्षतिग्रस्त है। बॉट जोड़ना जारी रखने के लिए इसका बैकअप लेकर पुनर्निर्माण करें।",
+  "bots.storageRecovery.failed": "पुनर्प्राप्ति पूर्ण नहीं हुई। निर्देशिका अनुमतियाँ और खाली डिस्क स्थान जाँचें, फिर पुनः प्रयास करें। यदि डेटा बदला है, तो पुनर्प्राप्ति की फिर से समीक्षा करें।",
+  "bots.storageRecovery.stateImpact": "स्थिति फ़ाइल क्षतिग्रस्त है। बॉट कॉन्फ़िगरेशन सुरक्षित रहेगा, लेकिन वर्तमान सत्र संबंध, समूह अधिकृति और संदेश कर्सर रीसेट हो जाएँगे। नए सत्र शुरू करें या समूहों को फिर से अधिकृत करें।",
+  "bots.storageRecovery.success": "बैकअप और पुनर्स्थापना पूर्ण। अब आप फिर से बॉट जोड़ सकते हैं। बैकअप मूल फ़ाइल निर्देशिका में हैं।",
+  "bots.storageRecovery.title": "बॉट डेटा को पुनर्प्राप्ति की आवश्यकता है",
+  "git.managedWorktree.creation.initialize": "खाली कमिट बनाएँ और जारी रखें",
+  "git.managedWorktree.error.unborn-head": "इस रिपॉज़िटरी में अभी कोई कमिट नहीं है। जारी रखने के लिए एक खाली प्रारंभिक कमिट बनाएँ; स्टेज की गई फ़ाइलें कमिट नहीं होंगी।",
+  "newTab.filesPlaceholder": "फ़ाइलें खोजें",
+  "newTab.loading": "फ़ाइलें खोजी जा रही हैं…",
+  "newTab.noRecent": "हाल में खोली गई कोई वेबसाइट नहीं",
+  "newTab.noResults": "कोई परिणाम नहीं",
+  "newTab.open": "खोलें",
+  "newTab.openWebsite": "वेबसाइट खोलें",
+  "newTab.recent": "हाल में खोले गए",
+  "newTab.remove": "हाल की सूची से हटाएँ",
+  "newTab.results": "खोज परिणाम",
+  "newTab.retry": "पुनः प्रयास करें",
+  "newTab.searchError": "फ़ाइलें खोजी नहीं जा सकीं",
+  "newTab.searchPlaceholder": "फ़ाइलें खोजें या URL दर्ज करें",
+  "newTab.showLess": "कम दिखाएँ",
+  "newTab.showMore": "और दिखाएँ",
+  "newTab.unavailable": "इस वातावरण में उपलब्ध नहीं",
   "preinstalledTools.purpose.python":
     "दस्तावेज़ प्लगइन की स्क्रिप्ट चलाता है और स्प्रेडशीट, Word और PDF के लिए लाइब्रेरी उपलब्ध कराता है",
   "preinstalledTools.purpose.qpdf":
@@ -17,7 +45,7 @@ const hiIN: Record<string, string> = {
   "preinstalledTools.deleteDescription": "इससे डिस्क पर लगभग {size} GB जगह खाली होगी।",
   "preinstalledTools.deleteNotice.python": "एजेंट के जोड़े गए Python पैकेज भी हटा दिए जाएँगे।",
   "preinstalledTools.deleteAutoNotice":
-    "ऑटोमैटिक प्रीइंस्टॉल चालू होने पर ZCode अगली बार शुरू होते ही इसे फिर से डाउनलोड करेगा।",
+    "ऑटोमैटिक प्रीइंस्टॉल चालू होने पर ZxCode अगली बार शुरू होते ही इसे फिर से डाउनलोड करेगा।",
   "preinstalledTools.deleteCancel": "रद्द करें",
   "preinstalledTools.deletionBlocked": "एजेंट अभी {name} इस्तेमाल कर रहा है। बाद में फिर कोशिश करें।",
   "resourceManager.storage.category.preinstalledTools": "प्रीइंस्टॉल किए गए टूल",
@@ -29,7 +57,7 @@ const hiIN: Record<string, string> = {
   "preinstalledTools.agentEnabledDescription":
     "इसे बंद करें ताकि एजेंट इस कंप्यूटर पर पहले से इंस्टॉल किए गए {name} का इस्तेमाल कर सके।",
   "preinstalledTools.autoInstallDescription":
-    "ZCode शुरू होने पर बैकग्राउंड में टूल तैयार करें। इसे बंद करने पर आगे ऑटोमैटिक डाउनलोड नहीं होंगे। इंस्टॉल किए गए टूल उपलब्ध रहेंगे।",
+    "ZxCode शुरू होने पर बैकग्राउंड में टूल तैयार करें। इसे बंद करने पर आगे ऑटोमैटिक डाउनलोड नहीं होंगे। इंस्टॉल किए गए टूल उपलब्ध रहेंगे।",
   "preinstalledTools.remoteNotice":
     "एक रिमोट वर्कस्पेस खुला है। इस डायलॉग से इस कंप्यूटर के टूल प्रबंधित होते हैं। रिमोट डिवाइस पर टूल इंस्टॉल नहीं होते।",
   "preinstalledTools.download": "डाउनलोड करें",
@@ -42,7 +70,7 @@ const hiIN: Record<string, string> = {
     "दस्तावेज़ों को PDF में बदलने, प्रेज़ेंटेशन का फ़ॉर्मैट बदलने और स्प्रेडशीट फ़ॉर्मूलों की दोबारा गणना करने के लिए",
   "preinstalledTools.loading": "लोड हो रहा है...",
   "preinstalledTools.loadFailed":
-    "प्रीइंस्टॉल किए गए टूल शुरू नहीं हो सके। ZCode रीस्टार्ट करें और फिर कोशिश करें। समस्या बनी रहे तो सहायता → लॉग एक्सपोर्ट करें के ज़रिए इसकी रिपोर्ट करें।",
+    "प्रीइंस्टॉल किए गए टूल शुरू नहीं हो सके। ZxCode रीस्टार्ट करें और फिर कोशिश करें। समस्या बनी रहे तो सहायता → लॉग एक्सपोर्ट करें के ज़रिए इसकी रिपोर्ट करें।",
   "preinstalledTools.unavailable": "इस वर्शन में यह टूल अभी उपलब्ध नहीं है।",
   "preinstalledTools.readyInfo": "वर्शन {version} · {size} GB इस्तेमाल में",
   "preinstalledTools.downloadInfo": "{loaded} / {total} MB डाउनलोड हो रहा है",
@@ -68,6 +96,7 @@ const hiIN: Record<string, string> = {
   "chat.capsule.todo.pending": "लंबित",
   "chat.capsule.files.one": "{count} फ़ाइल बदली गई",
   "chat.capsule.files": "{count} फ़ाइलें बदली गईं",
+  "chat.attachments.inlineTextTruncated": "[सामग्री बहुत लंबी है, काट दी गई है]",
   "chat.capsule.activity.completed": "पूरा हुआ",
   "chat.capsule.activity.stopped": "रुक गया",
   "chat.capsule.activity.failed": "विफल",
@@ -232,8 +261,8 @@ const hiIN: Record<string, string> = {
     "इस कंप्यूटर के प्रोजेक्ट बाद में इसी पेज पर ‘हटाए गए प्रोजेक्ट’ से बहाल किए जा सकते हैं।",
   "projectManagement.confirm.restoreRemote":
     "किसी रिमोट प्रोजेक्ट को वापस लाने के लिए बाद में उसे उसके डिवाइस से फिर जोड़ें।",
-  "projectManagement.confirm.data.option": "इनका ZCode डेटा भी हटाएँ",
-  "projectManagement.confirm.data.optionOne": "इसका ZCode डेटा भी हटाएँ",
+  "projectManagement.confirm.data.option": "इनका ZxCode डेटा भी हटाएँ",
+  "projectManagement.confirm.data.optionOne": "इसका ZxCode डेटा भी हटाएँ",
   "projectManagement.confirm.data.note":
     "इस कंप्यूटर के {count} प्रोजेक्ट के सेशन, सेशन फ़ाइलें, चेकपॉइंट और मेमोरी।",
   "projectManagement.confirm.data.noteOne": "इस कंप्यूटर के प्रोजेक्ट के सेशन, सेशन फ़ाइलें, चेकपॉइंट और मेमोरी।",
@@ -312,8 +341,8 @@ const hiIN: Record<string, string> = {
   "project.hasUnread": "प्रोजेक्ट में अपठित टास्क हैं",
   "project.projectOrder": "प्रोजेक्ट का क्रम",
   "project.taskOrder": "टास्क का क्रम",
-  "project.browseHint": "ZCode इन फ़ोल्डरों को पढ़ और संपादित कर सकता है",
-  "project.connectAndBrowseHint": "डिवाइस की स्थिति: {status}। ZCode पहले कनेक्ट होगा।",
+  "project.browseHint": "ZxCode इन फ़ोल्डरों को पढ़ और संपादित कर सकता है",
+  "project.connectAndBrowseHint": "डिवाइस की स्थिति: {status}। ZxCode पहले कनेक्ट होगा।",
   "project.selectHost": "रिमोट कनेक्शन चुनें",
   "project.back": "वापस",
   "project.next": "आगे",
@@ -326,7 +355,7 @@ const hiIN: Record<string, string> = {
   "project.trustFolderTitle": "क्या आप इस फ़ोल्डर पर भरोसा करते हैं?",
   "project.trustFoldersTitle": "क्या आप इन फ़ोल्डरों पर भरोसा करते हैं?",
   "project.trustFoldersDescription":
-    "आपकी मौजूदा अनुमतियों के अनुसार ZCode इन फ़ोल्डरों की फ़ाइलें पढ़ और संपादित कर सकता है और कमांड चला सकता है। तभी आगे बढ़ें जब आपको सूची के हर फ़ोल्डर पर भरोसा हो।",
+    "आपकी मौजूदा अनुमतियों के अनुसार ZxCode इन फ़ोल्डरों की फ़ाइलें पढ़ और संपादित कर सकता है और कमांड चला सकता है। तभी आगे बढ़ें जब आपको सूची के हर फ़ोल्डर पर भरोसा हो।",
   "project.trustFoldersAndCreate": "फ़ोल्डरों पर भरोसा करें और प्रोजेक्ट बनाएँ",
   "project.trustFoldersAndRestore": "फ़ोल्डरों पर भरोसा करें और प्रोजेक्ट बहाल करें",
   "project.existingOnDeviceHint": "क्या इस डिवाइस पर पहले से प्रोजेक्ट हैं?",
@@ -346,6 +375,9 @@ const hiIN: Record<string, string> = {
   "project.projects": "प्रोजेक्ट",
   "project.timeline": "टाइमलाइन",
   "project.view": "व्यू फ़िल्टर करें",
+  "settings.dataBaseDirMigrationCorrupt": "डेटाबेस अखंडता जाँच में विफल रहा। पथ और मूल फ़ाइलें नहीं बदलीं।",
+  "settings.dataBaseDirMigrationSymlink": "स्रोत डेटा निर्देशिका में एक प्रतीकात्मक लिंक है। पथ नहीं बदला। जिन लिंक को माइग्रेट करना चाहते हैं उन्हें वास्तविक फ़ाइल या फ़ोल्डर से बदलें, फिर पुनः प्रयास करें।",
+  "settings.dataBaseDirMigrationUnverified": "माइग्रेशन सत्यापित नहीं हो सका। पथ नहीं बदला। मूल फ़ाइलें सुरक्षित रखें, जाँच के बाद पुनः प्रयास करें या कोई अन्य फ़ोल्डर चुनें।",
   "taskGroup.newGroup": "नया ग्रुप",
   "taskGroup.emptyDropZoneAction": "नया टास्क बनाएँ या कोई टास्क यहाँ खींचें।",
   "taskGroup.renameAction": "नाम बदलें",
@@ -408,7 +440,7 @@ const hiIN: Record<string, string> = {
   "git.managedWorktree.error.bucket-exhausted": "worktree के लिए फ़ोल्डर आवंटित नहीं हो पाया",
   "git.managedWorktree.error.worktree-dirty": "इस worktree में ऐसे बदलाव हैं जिन्हें कमिट नहीं किया गया है",
   "git.managedWorktree.error.worktree-in-use": "एक टास्क इस worktree का इस्तेमाल कर रहा है",
-  "git.managedWorktree.error.not-managed": "यह फ़ोल्डर ZCode के प्रबंधन वाला worktree नहीं है",
+  "git.managedWorktree.error.not-managed": "यह फ़ोल्डर ZxCode के प्रबंधन वाला worktree नहीं है",
   "git.managedWorktree.error.source-offline":
     "जिस डिवाइस पर यह प्रोजेक्ट है, वह कनेक्ट नहीं है। उसे कनेक्ट करें और फिर कोशिश करें।",
   "git.managedWorktree.error.git-failed": "Git की कार्रवाई विफल रही",
@@ -446,7 +478,7 @@ const hiIN: Record<string, string> = {
     "पुष्टि नहीं हो पाई कि टास्क शुरू हुआ या नहीं। कुछ भी नहीं हटाया गया। बाद में फिर कोशिश करें।",
   "git.managedWorktree.error.removing": "यह worktree हटाया जा रहा है। बाद में फिर कोशिश करें।",
   "git.managedWorktree.manage.unsupportedDevice":
-    "इस डिवाइस पर मौजूद ZCode वर्शन worktrees को मैनेज नहीं कर सकता। पहले रिमोट सेवा अपडेट करें।",
+    "इस डिवाइस पर मौजूद ZxCode वर्शन worktrees को मैनेज नहीं कर सकता। पहले रिमोट सेवा अपडेट करें।",
   "git.managedWorktree.manage.summary.one": "{count} worktree · लगभग {size}",
   "git.managedWorktree.manage.summaryCount.one": "{count} worktree",
   "git.managedWorktree.manage.nav": "Worktrees",
@@ -488,7 +520,7 @@ const hiIN: Record<string, string> = {
   "git.managedWorktree.manage.confirm.tasks":
     "इस worktree का इस्तेमाल करने वाले टास्क बने रहेंगे, लेकिन उन्हें सिर्फ़ पढ़ा जा सकेगा।",
   "git.managedWorktree.manage.confirm.discardChanges":
-    "कमिट न किए गए बदलाव और ट्रैक न की गई फ़ाइलें स्थायी रूप से मिट जाएँगी। ZCode उन्हें वापस नहीं ला सकता।",
+    "कमिट न किए गए बदलाव और ट्रैक न की गई फ़ाइलें स्थायी रूप से मिट जाएँगी। ZxCode उन्हें वापस नहीं ला सकता।",
   "git.managedWorktree.manage.confirm.sourceMissing":
     "सोर्स रिपॉज़िटरी अब मौजूद नहीं है, इसलिए बिना कमिट किए गए बदलावों की जाँच नहीं हो सकती। worktree हटाने के बाद आप उसे वापस नहीं ला सकते।",
   "git.managedWorktree.manage.confirm.removalLeftover":
@@ -568,8 +600,6 @@ const hiIN: Record<string, string> = {
   "remote.action.update-desktop": "डेस्कटॉप ऐप अपडेट करें",
   "remote.action.downgrade-server": "रिमोट डिवाइस को {version} पर स्विच करें",
   "remote.downgradeConfirmTitle": "रिमोट डिवाइस को {version} पर स्विच करें?",
-  "remote.downgradeConfirmDescription":
-    "रिमोट ZCode सेवा {current} से {version} पर स्विच होगी। यह इस डेस्कटॉप ऐप का वर्शन है। जो डिवाइस अभी भी डेस्कटॉप ऐप का नया वर्शन इस्तेमाल करते हैं, उन्हें कनेक्ट करते समय रिमोट डिवाइस को फिर से अपडेट करना होगा। हो सकता है कि पुराना वर्शन नए वर्शन में लिखी गई सामग्री पूरी तरह न दिखा पाए।",
   "remote.downgradeConfirm": "स्विच करें",
   "remote.downgradedHint":
     "एक पुराने डेस्कटॉप ऐप ने इस रिमोट डिवाइस को {from} से मौजूदा वर्शन पर स्विच किया था। आपकी पुष्टि के बाद ही रिमोट डिवाइस अपडेट होगा।",
@@ -597,8 +627,6 @@ const hiIN: Record<string, string> = {
   "remote.error.hostKeyChanged.reason":
     "डिवाइस की पहचान सहेजे गए रिकॉर्ड से मेल नहीं खाती। ज्ञात होस्ट की सूची अपडेट करने से पहले अपने एडमिन से इसकी पुष्टि करें।",
   "remote.error.sourceServerReleaseDnsFailed": "रिमोट सेवा का डाउनलोड पता रिज़ॉल्व नहीं हो सका",
-  "remote.error.sourceServerReleaseDnsFailed.reason":
-    "इस डिवाइस का नेटवर्क या ZCode की प्रॉक्सी सेटिंग जाँचें।",
   "remote.error.downloadFailed.reason":
     "इंस्टॉलेशन पैकेज डाउनलोड नहीं हो पाया। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
   "remote.error.uploadFailed.reason":
@@ -701,7 +729,7 @@ const hiIN: Record<string, string> = {
   "remote.phase.channel.docker": "कंटेनर से कनेक्शन बन रहा है",
   "occupationOnboarding.stepMode": "UI मोड",
   "occupationOnboarding.modeTitle": "अपना UI मोड चुनें",
-  "occupationOnboarding.modeDescription": "आप चाहते हैं कि ZCode अपने काम की प्रक्रिया कैसे दिखाए?",
+  "occupationOnboarding.modeDescription": "आप चाहते हैं कि ZxCode अपने काम की प्रक्रिया कैसे दिखाए?",
   "occupationOnboarding.coding": "कोडिंग मोड",
   "occupationOnboarding.codingDescription":
     "मुझे डेवलपमेंट के हर चरण में कोड, कमांड आउटपुट और बदलावों का विवरण देखना है।",
@@ -752,13 +780,12 @@ const hiIN: Record<string, string> = {
   "occupationOnboarding.migration": "बातचीत माइग्रेट करें",
   "occupationOnboarding.migrationDescription": "Claude Code से बातचीत का इतिहास माइग्रेट करें",
   "occupationOnboarding.memory": "वर्कस्पेस मेमोरी चालू करें",
-  "occupationOnboarding.memoryDescription": "ZCode को अपनी पसंद और अपने काम का कॉन्टेक्स्ट याद रखने दें।",
   "occupationOnboarding.suggestions": "टास्क के सुझाव अपने आप दिखाना चालू करें",
   "occupationOnboarding.suggestionsDescription":
     "नई बातचीत में सुझाव दिखाएँ। किसी सुझाव पर क्लिक करें और वह संदेश बॉक्स में भर जाएगा।",
   "occupationOnboarding.close": "शुरुआती सेटअप से बाहर निकलें",
   "plugin.discovery.confirmTitle": "आधिकारिक तौर पर सुझाया गया प्लगइन",
-  "plugin.discovery.official": "ZCode का आधिकारिक मार्केटप्लेस",
+  "plugin.discovery.official": "ZxCode का आधिकारिक मार्केटप्लेस",
   "plugin.discovery.workspaceEnable": "इस प्लगइन को मौजूदा वर्कस्पेस में चालू करें।",
   "plugin.discovery.userInstall":
     "इंस्टॉल किए गए प्लगइन इस उपयोगकर्ता के लिए सहेजे जाते हैं। इनके इस्तेमाल के लिए कॉन्फ़िगरेशन या अनुमति की ज़रूरत पड़ सकती है।",
@@ -766,22 +793,21 @@ const hiIN: Record<string, string> = {
   "plugin.discovery.skip": "छोड़ें",
   "plugin.discovery.install": "इंस्टॉल करें",
   "plugin.discovery.enable": "चालू करें",
-  "startup.global.silent": "ZCode शुरू हो रहा है",
+  "startup.global.silent": "ZxCode शुरू हो रहा है",
   "startup.global.upgrading": "लोकल डेटा अपग्रेड हो रहा है",
   "startup.global.initializing": "लोकल डेटा इनिशियलाइज़ हो रहा है",
   "startup.global.waiting": "डेटाबेस तैयार होने का इंतज़ार है",
   "startup.global.saving": "अपडेट सहेजे जा रहे हैं",
   "startup.global.finishing": "स्टार्टअप पूरा हो रहा है",
   "startup.global.servicesFailed":
-    "लोकल डेटा तैयार है, लेकिन ऐप की सेवाएँ शुरू नहीं हो सकीं। डायग्नोस्टिक जानकारी कॉपी करें, फिर ZCode बंद करके दोबारा खोलें।",
+    "लोकल डेटा तैयार है, लेकिन ऐप की सेवाएँ शुरू नहीं हो सकीं। डायग्नोस्टिक जानकारी कॉपी करें, फिर ZxCode बंद करके दोबारा खोलें।",
   "startup.global.starting": "लोकल डेटा तैयार हो रहा है",
   "startup.global.preparing_host_storage": "टास्क इंडेक्स तैयार हो रहा है",
   "startup.global.preparing_session_storage": "चैट इतिहास तैयार हो रहा है",
-  "startup.global.starting_services": "ZCode शुरू हो रहा है",
   "startup.global.ready": "लोकल डेटा तैयार है",
   "startup.global.failed": "स्टार्टअप की तैयारी पूरी नहीं हो सकी",
   "startup.global.help":
-    "तैयारी पूरी होते ही ZCode खुल जाएगा। अगर इतिहास में बहुत सारी एंट्री हैं, तो ज़्यादा समय लग सकता है। ऐप चालू रखें।",
+    "तैयारी पूरी होते ही ZxCode खुल जाएगा। अगर इतिहास में बहुत सारी एंट्री हैं, तो ज़्यादा समय लग सकता है। ऐप चालू रखें।",
   "startup.global.diagnostic": "डायग्नोस्टिक ID",
   "startup.global.copy": "डायग्नोस्टिक जानकारी कॉपी करें",
   "startup.global.exportLogs": "लॉग एक्सपोर्ट करें",
@@ -805,15 +831,15 @@ const hiIN: Record<string, string> = {
   "startup.global.error.open_failed":
     "डेटाबेस नहीं खुल सका। जाँचें कि डेटा डायरेक्टरी मौजूद है और उसे ऐक्सेस किया जा सकता है। फिर दोबारा कोशिश करें।",
   "startup.global.error.lock_timeout":
-    "डेटाबेस के राइट लॉक का इंतज़ार करते हुए समय सीमा समाप्त हो गई। हो सकता है कि कोई दूसरी ZCode या CLI प्रक्रिया डेटा अपडेट कर रही हो। उसके पूरा होने पर दोबारा कोशिश करें।",
+    "डेटाबेस के राइट लॉक का इंतज़ार करते हुए समय सीमा समाप्त हो गई। हो सकता है कि कोई दूसरी ZxCode या CLI प्रक्रिया डेटा अपडेट कर रही हो। उसके पूरा होने पर दोबारा कोशिश करें।",
   "startup.global.error.sql_failed":
     "तैयारी पूरी नहीं हुई। डायग्नोस्टिक जानकारी कॉपी करें और लॉग जाँचें। समस्या ठीक करके खुद दोबारा कोशिश करें। ऐप अपने आप दोबारा कोशिश नहीं करेगा।",
   "startup.global.error.startup_status_timeout":
-    "स्टार्टअप की स्थिति नहीं मिली। ZCode बंद करके फिर खोलें। अगर स्टार्टअप फिर विफल हो, तो सहायता टीम को डायग्नोस्टिक जानकारी दें।",
+    "स्टार्टअप की स्थिति नहीं मिली। ZxCode बंद करके फिर खोलें। अगर स्टार्टअप फिर विफल हो, तो सहायता टीम को डायग्नोस्टिक जानकारी दें।",
   "startup.global.error.transport_closed":
-    "तैयारी की प्रक्रिया बंद हो गई या उसका कनेक्शन टूट गया। माइग्रेशन रिकॉर्ड फिर से जाँचने के लिए ZCode बंद करके फिर खोलें।",
+    "तैयारी की प्रक्रिया बंद हो गई या उसका कनेक्शन टूट गया। माइग्रेशन रिकॉर्ड फिर से जाँचने के लिए ZxCode बंद करके फिर खोलें।",
   "startup.global.error.unsupported_runtime":
-    "कॉन्फ़िगर किया गया एजेंट स्टोरेज तैयार करने का समर्थन नहीं करता। ऐप के साथ आए एजेंट को बहाल करें, फिर ZCode खोलें।",
+    "कॉन्फ़िगर किया गया एजेंट स्टोरेज तैयार करने का समर्थन नहीं करता। ऐप के साथ आए एजेंट को बहाल करें, फिर ZxCode खोलें।",
   "startup.database.checking": "इतिहास की जाँच हो रही है",
   "startup.database.waiting_for_lock": "दूसरी विंडो में डेटा तैयार होने का इंतज़ार है",
   "startup.database.migrating": "इतिहास अपग्रेड हो रहा है",
@@ -846,7 +872,6 @@ const hiIN: Record<string, string> = {
   "chat.selections.file": "{name} · चयन",
   "chat.selections.mixedCount": "{count} चयन",
   "chat.previewCards.openExternalFailed": "यह फ़ाइल ब्राउज़र में नहीं खुल सकी",
-  "settings.modelProvider.connectionMode.switchToStartPlan": "Start Plan पर स्विच करें",
   "chat.composer.contextSearchHint": "प्लगइन, फ़ाइलें और चैट खोजने के लिए टाइप करें",
   "chat.composer.contextShortcut": "कॉन्टेक्स्ट जोड़ें",
   "chat.composer.capabilityShortcut": "क्षमताएँ चुनें",
@@ -857,7 +882,7 @@ const hiIN: Record<string, string> = {
   "chat.permission.feedback.ariaLabel": "अनुमति अस्वीकार करते समय मॉडल के लिए वैकल्पिक फ़ीडबैक",
   "chat.permission.feedback.placeholder": "मॉडल को बताएँ कि इसके बजाय क्या करना है...",
   "settings.computerUse.disabledToast":
-    "Computer Use बंद है। मौजूदा बातचीत में यह बदलाव लागू करने के लिए ZCode रीस्टार्ट करें।",
+    "Computer Use बंद है। मौजूदा बातचीत में यह बदलाव लागू करने के लिए ZxCode रीस्टार्ट करें।",
   "settings.modelProvider.connectionUnavailableNotice": "मौजूदा प्लान उपलब्ध नहीं है।",
   "settings.modelProvider.switchConnection": "“{connection}” पर स्विच करें",
   "settings.modelProvider.connectionSuggestionStale":
@@ -900,7 +925,6 @@ const hiIN: Record<string, string> = {
   "bots.topic.correction": "सुधार नए अनुरोध के रूप में भेजें। मूल रिकॉर्ड सुरक्षित रहेंगे।",
   "bots.group.syncing": "जवाब Feishu/Lark ग्रुप में सिंक होते हैं",
   "bots.group.paused": "ग्रुप सिंक रुका हुआ है",
-  "bots.group.sharedWorkspace": "सदस्य वर्कस्पेस की फ़ाइलें साझा करते हैं।",
   "bots.group.deliveryUnknown": "Feishu पर डिलीवरी की पुष्टि नहीं हुई",
   "bots.group.deliveryFailed": "Feishu पर डिलीवरी विफल रही",
   "bots.group.confirmReceived": "जाँच की: संदेश मिला",
@@ -924,7 +948,7 @@ const hiIN: Record<string, string> = {
   "common.saveChanges": "बदलाव सहेजें",
   "common.saving": "सहेजा जा रहा है...",
   "common.delete": "हटाएँ",
-  "conversation.row.unreadable": "यह संदेश देखने के लिए ZCode का नया वर्शन चाहिए",
+  "conversation.row.unreadable": "यह संदेश देखने के लिए ZxCode का नया वर्शन चाहिए",
   "settings.resourceGroup.item.one": "{count} आइटम",
   "settings.resourceGroup.item.other": "{count} आइटम",
   "pluginCreator.add": "जोड़ें",
@@ -1139,7 +1163,7 @@ const hiIN: Record<string, string> = {
     "कार्रवाई पूरी नहीं हो सकी या सूची रीफ़्रेश नहीं हो सकी। बचे हुए टास्क देखने के लिए सूची रीफ़्रेश करें।",
   "taskList.noArchivedTasks": "कोई आर्काइव किया गया टास्क नहीं है",
   "bots.title": "बॉट",
-  "bots.description": "बाहरी चैट और वेबहुक को ZCode बॉट से कनेक्ट करें।",
+  "bots.description": "बाहरी चैट और वेबहुक को ZxCode बॉट से कनेक्ट करें।",
   "bots.listTitle": "बॉट",
   "bots.addBot": "नया बॉट",
   "bots.addBinding": "बाइंडिंग जोड़ें",
@@ -1188,10 +1212,6 @@ const hiIN: Record<string, string> = {
   "bots.setup.guide.telegram.bind.3": "Telegram पर बाइंडिंग सफल होने की पुष्टि मिलने के बाद यहाँ लौटें।",
   "bots.setup.guide.weixin.create.1":
     "Weixin QR लॉगिन शुरू करें, Weixin से QR कोड स्कैन करें और अपने फ़ोन पर पुष्टि करें।",
-  "bots.setup.guide.weixin.create.2":
-    "ZCode, iLink से मिला bot_token अपने आप सहेज लेता है। स्कैन करने के बाद चैट सक्रिय करने के लिए Weixin में बॉट को कोई भी संदेश भेजें।",
-  "bots.setup.guide.weixin.create.3":
-    "ZCode में iLink क्लाइंट पहले से मौजूद है। यह लॉन्ग पोलिंग के लिए `/ilink/bot/getupdates` और जवाब भेजने के लिए `/ilink/bot/sendmessage` इस्तेमाल करता है।",
   "bots.setup.guide.weixin.bind.1": "Weixin में वह निजी चैट खोलें जिसे आप बाइंड करना चाहते हैं।",
   "bots.setup.guide.weixin.bind.2": "{command} भेजें।",
   "bots.setup.guide.weixin.bind.3":
@@ -1206,14 +1226,10 @@ const hiIN: Record<string, string> = {
   "bots.setup.guide.feishu.bind.2": "उस निजी चैट में {command} भेजें।",
   "bots.setup.guide.feishu.bind.3":
     "बाइंडिंग सफल होने के बाद यहाँ लौटकर वर्कस्पेस और CLI की डिफ़ॉल्ट सेटिंग पूरी करें।",
-  "bots.setup.guide.webhook.create.1":
-    "वेबहुक मोड के लिए थर्ड-पार्टी प्लेटफ़ॉर्म पर नेटिव बॉट की ज़रूरत नहीं है। आपके इंटीग्रेशन को सिर्फ़ POST के ज़रिए ZCode को संदेश भेजने होंगे।",
   "bots.setup.guide.webhook.create.2":
     "पहले साझा सीक्रेट सेट करें। अगर आप अपने सिस्टम पर एसिंक्रोनस जवाब भी पाना चाहते हैं, तो आउटबाउंड वेबहुक URL जोड़ें।",
   "bots.setup.guide.webhook.create.3":
     "हर बाहरी उपयोगकर्ता के लिए एक ही userId बनाए रखें ताकि बाइंडिंग और आगे का कॉन्टेक्स्ट उसी व्यक्ति से जुड़े रहें।",
-  "bots.setup.guide.webhook.bind.1":
-    "POST के ज़रिए ZCode के `/api/bots/webhook` एंडपॉइंट पर निजी संदेश का कॉलबैक भेजें।",
   "bots.setup.guide.webhook.bind.2":
     'पेलोड में कम से कम इस बॉट का botId, एक स्थिर userId और `chatType: "private"` शामिल करें। text का मान {command} सेट करें।',
   "bots.setup.guide.webhook.bind.3":
@@ -1353,7 +1369,7 @@ const hiIN: Record<string, string> = {
   "bots.runtime.telegramLongPollingStarting": "Telegram की लॉन्ग पोलिंग शुरू हो रही है।",
   "bots.runtime.telegramLongPollingStopped": "Telegram की लॉन्ग पोलिंग बंद है।",
   "bots.runtime.telegramLongPollingHandledElsewhere":
-    "ZCode की दूसरी विंडो Telegram की लॉन्ग पोलिंग संभाल रही है।",
+    "ZxCode की दूसरी विंडो Telegram की लॉन्ग पोलिंग संभाल रही है।",
   "bots.runtime.telegramTokenMissing": "Telegram बॉट का क्रेडेंशियल मौजूद नहीं है।",
   "bots.runtime.telegramPollingFailedRetrying":
     "Telegram की पोलिंग विफल रही। फिर से कोशिश की जा रही है।",
@@ -1441,57 +1457,14 @@ const hiIN: Record<string, string> = {
   "bots.unbindSuccess": "बॉट अनबाइंड हो गया",
   "bots.unbindFailed": "बॉट अनबाइंड नहीं हो सका: {error}",
   "bots.deleteFailed": "बॉट हटाया नहीं जा सका: {error}",
-  "welcome.title": "ZCode में आपका स्वागत है",
+  "welcome.title": "ZxCode में आपका स्वागत है",
   "welcome.username": "उपयोगकर्ता नाम",
   "welcome.password": "पासवर्ड",
   "welcome.login": "लॉगिन करें",
   "welcome.loggingIn": "लॉगिन हो रहा है...",
   "welcome.loginFailed": "लॉगिन विफल रहा",
-  "login.title": "ZCode में आपका स्वागत है",
-  "login.description": "ZCode का इस्तेमाल शुरू करने के लिए Z.AI में लॉगिन करें",
-  "login.copyright": "© 2026 ZCode। सर्वाधिकार सुरक्षित।",
-  "login.agreement.prefix": "लॉगिन करके आप इनसे सहमत होते हैं:",
-  "login.agreement.conjunction": "और",
-  "login.agreement.terms": "सेवा की शर्तें",
-  "login.agreement.privacy": "गोपनीयता नीति",
-  "login.singleLogin.browserButton": "ब्राउज़र से लॉगिन करें",
-  "login.singleLogin.switchToGlobal": "ग्लोबल पर स्विच करें",
-  "login.singleLogin.switchToDomestic": "切换到中国",
-  "login.singleLogin.waiting": "ब्राउज़र में प्रमाणीकरण का इंतज़ार है...",
-  "login.credentialStore.title": "क्रेडेंशियल स्टोर को रिकवर करना ज़रूरी है",
-  "login.credentialStore.description":
-    "क्रेडेंशियल फ़ाइल क्षतिग्रस्त है। आप इसका बैकअप लेकर खाली क्रेडेंशियल स्टोर बना सकते हैं।",
-  "login.credentialStore.restore": "क्रेडेंशियल का बैकअप लें और उन्हें रीसेट करें",
-  "login.credentialStore.confirm":
-    "इससे सभी सहेजे गए क्रेडेंशियल रीसेट हो जाएँगे। आपको दोबारा लॉगिन करना होगा और API कुंजियाँ, बॉट, MCP सेवाएँ और रिमोट ऐक्सेस फिर से कॉन्फ़िगर करने होंगे। मूल फ़ाइल सत्यापित बैकअप में सुरक्षित रहेगी। मूल फ़ाइल को जस का तस रखने के लिए रद्द करें।",
-  "login.credentialStore.done":
-    "मूल फ़ाइल का बैकअप ले लिया गया है और खाली क्रेडेंशियल स्टोर तैयार है। दोबारा लॉगिन करने के लिए रीलोड करें।",
-  "login.credentialStore.changed":
-    "क्रेडेंशियल फ़ाइल बदल गई है। कुछ भी रीसेट नहीं हुआ है। फ़ाइल की मौजूदा स्थिति का इस्तेमाल करने के लिए रीलोड करें।",
-  "login.credentialStore.failed":
-    "रिकवरी पूरी होने की पुष्टि नहीं हो सकी या रिकवरी अधूरी रही। कनेक्शन, डिस्क पर उपलब्ध जगह और फ़ाइल की अनुमतियाँ जाँचें, फिर कोशिश करें।",
-  "login.credentialStore.reload": "रीलोड करें",
   "login.oauth.regionTag.zai": "ग्लोबल",
   "login.oauth.regionTag.bigmodel": "CN",
-  "login.expired.title": "आपके सेशन की अवधि समाप्त हो गई है",
-  "login.expired.description": "अपना खाता सुरक्षित रखने के लिए दोबारा लॉगिन करें।",
-  "login.expired.action": "दोबारा लॉगिन करें",
-  "login.expired.restart": "पुष्टि करें और रीस्टार्ट करें",
-  "login.useApiKey": "API कुंजी इस्तेमाल करें",
-  "login.apiKey.title": "API कुंजी",
-  "login.apiKey.placeholder": "API कुंजी दर्ज करें",
-  "login.apiKey.providerLabel": "API कुंजी प्रोवाइडर",
-  "login.apiKey.provider.zai": "Z.ai",
-  "login.apiKey.provider.bigmodel": "BigModel",
-  "login.apiKey.getApiKey": "API कुंजी प्राप्त करें",
-  "login.apiKey.cancel": "रद्द करें",
-  "login.apiKey.continue": "जारी रखें",
-  "login.apiKey.emptyError": "API कुंजी दर्ज करें।",
-  "login.apiKey.providerMissingError":
-    "{provider} के लिए बिल्ट-इन प्रोवाइडर कॉन्फ़िगरेशन नहीं मिला। कृपया बाद में फिर कोशिश करें।",
-  "login.apiKey.saveError": "API कुंजी सहेजी नहीं जा सकी: {error}",
-  "login.apiKey.skipError": "API कुंजी का सेटअप छोड़ा नहीं जा सका: {error}",
-  "login.skip": "अभी छोड़ें",
   "settings.onboarding": "शुरुआती सेटअप",
   "settings.onboardingDescription":
     "अपनी भूमिका, इंटरफ़ेस मोड और प्राथमिकताएँ फिर से चुनें। डेटा इम्पोर्ट करने के लिए माइग्रेशन सेटिंग्स का इस्तेमाल करें।",
@@ -1499,7 +1472,6 @@ const hiIN: Record<string, string> = {
   "app.currentTheme": "मौजूदा थीम: {theme}",
   "app.login": "कनेक्ट करें",
   "app.logout": "डिस्कनेक्ट करें",
-  "logout.confirm.title": "डिस्कनेक्ट करके ZCode रीस्टार्ट करें?",
   "logout.confirm.descriptionWithRunningSessions":
     "अभी सक्रिय सेशन की संख्या {count} है। डिस्कनेक्ट करने पर ये सेशन बीच में रुक जाएँगे और ऐप रीस्टार्ट होगा।",
   "logout.confirm.descriptionDefault":
@@ -1852,7 +1824,7 @@ const hiIN: Record<string, string> = {
   "modelTrajectory.refresh": "रीफ़्रेश करें",
   "modelTrajectory.close": "बंद करें",
   "modelTrajectory.loading": "कॉल ट्रेस लोड हो रहा है...",
-  "modelTrajectory.empty": "कोई मॉडल कॉल दर्ज नहीं है (सिर्फ़ ZCode Agent ही model-io लिखता है)",
+  "modelTrajectory.empty": "कोई मॉडल कॉल दर्ज नहीं है (सिर्फ़ ZxCode Agent ही model-io लिखता है)",
   "modelTrajectory.error": "कॉल ट्रेस लोड नहीं हो सका",
   "modelTrajectory.truncatedNotice": "रिकॉर्ड बहुत ज़्यादा हैं। सबसे हाल के कॉल दिखाए जा रहे हैं",
   "modelTrajectory.summaryCalls": "{count} कॉल",
@@ -2360,7 +2332,7 @@ const hiIN: Record<string, string> = {
   "titleBar.menu.view.actualSize": "वास्तविक आकार",
   "titleBar.menu.view.zoomIn": "ज़ूम इन करें",
   "titleBar.menu.view.zoomOut": "ज़ूम आउट करें",
-  "titleBar.menu.help.about": "ZCode के बारे में",
+  "titleBar.menu.help.about": "ZxCode के बारे में",
   "titleBar.menu.help.checkForUpdates": "अपडेट की जाँच करें",
   "titleBar.menu.help.feedback": "फ़ीडबैक",
   "sidebar.menu.community": "समुदाय",
@@ -2420,14 +2392,6 @@ const hiIN: Record<string, string> = {
   "update.toast.ready": "v{version} डाउनलोड हो गया है। इंस्टॉल करने के लिए रीस्टार्ट करें",
   "update.toast.devSkipped": "डेवलपमेंट बिल्ड में अपडेट बंद हैं",
   "update.toast.error": "अपडेट की जाँच विफल रही: {error}",
-  "forceUpdate.title": "जारी रखने के लिए ZCode अपडेट करें",
-  "forceUpdate.description":
-    "आपका मौजूदा वर्शन v{currentVersion} न्यूनतम समर्थित वर्शन v{minimalVersion} से पुराना है। इस क्लाइंट का इस्तेमाल जारी रखने के लिए पहले अपडेट करें।",
-  "forceUpdate.currentVersion": "मौजूदा वर्शन",
-  "forceUpdate.minimalVersion": "न्यूनतम वर्शन",
-  "forceUpdate.action.check": "अपडेट की जाँच करें और डाउनलोड करें",
-  "forceUpdate.action.restart": "अपडेट इंस्टॉल करने के लिए रीस्टार्ट करें",
-  "forceUpdate.action.reload": "पेज रीलोड करें",
   "desktopMenu.help.checkingForUpdates": "अपडेट की जाँच हो रही है...",
   "desktopMenu.help.updateAvailableVersion": "अपडेट {version} उपलब्ध है",
   "desktopMenu.help.downloadingUpdateVersion": "अपडेट {version} डाउनलोड हो रहा है...",
@@ -2503,13 +2467,13 @@ const hiIN: Record<string, string> = {
   "workspaceSidebar.reconnectingManual": "मैन्युअल रूप से फिर से कनेक्ट किया जा रहा है",
   "workspaceSidebar.notConnected": "कनेक्ट नहीं है",
   "remote.error.sourceServerInstallRequired":
-    "रिमोट डिवाइस पर ZCode Server इंस्टॉल नहीं है। जारी रखने के लिए इंस्टॉलेशन की पुष्टि करें।",
+    "रिमोट डिवाइस पर ZxCode Server इंस्टॉल नहीं है। जारी रखने के लिए इंस्टॉलेशन की पुष्टि करें।",
   "remote.error.sourceServerIdentityChangePending":
     "जिस डिवाइस से कनेक्ट हो रहे हैं, उसकी पहचान बदल गई है। पुष्टि करें कि इसे नए डिवाइस के रूप में इस्तेमाल करना है या नहीं।",
   "remote.error.credentialsRequired":
     "इस्तेमाल करने योग्य SSH पासवर्ड या प्राइवेट की उपलब्ध नहीं है। इनमें से कोई एक जोड़ने के लिए सेटिंग्स पर वापस जाएँ।",
   "remote.error.sourceServerUpgradeRequired":
-    "रिमोट डिवाइस ZCode Desktop के इस वर्शन के साथ संगत नहीं है। डिवाइस को अपग्रेड करना ज़रूरी है।",
+    "रिमोट डिवाइस ZxCode Desktop के इस वर्शन के साथ संगत नहीं है। डिवाइस को अपग्रेड करना ज़रूरी है।",
   "remote.error.sourceServerRunningTasks":
     "रिमोट डिवाइस पर अभी भी टास्क चल रहे हैं। उनके पूरा होने का इंतज़ार करें या फ़ोर्स अपडेट की पुष्टि करें।",
   "remote.error.sourceServerDowngradeUnconfirmed":
@@ -2551,7 +2515,7 @@ const hiIN: Record<string, string> = {
   "remote.error.retryableHint": "आप बाद में फिर कोशिश कर सकते हैं।",
   "remote.error.connectionClosed": "रिमोट कनेक्शन बंद हो गया",
   "workspaceSidebar.unavailableLocalDirectory":
-    "वर्कस्पेस डायरेक्टरी मौजूद नहीं है या उसे ऐक्सेस नहीं किया जा सकता। फ़िलहाल आप सिर्फ़ इतिहास देख सकते हैं। जारी रखने के लिए डायरेक्टरी बहाल करें और ZCode को रीस्टार्ट करें।",
+    "वर्कस्पेस डायरेक्टरी मौजूद नहीं है या उसे ऐक्सेस नहीं किया जा सकता। फ़िलहाल आप सिर्फ़ इतिहास देख सकते हैं। जारी रखने के लिए डायरेक्टरी बहाल करें और ZxCode को रीस्टार्ट करें।",
   "workspaceSidebar.toggleSidebar": "साइडबार दिखाएँ या छिपाएँ",
   "workspaceSidebar.resizeSidebar": "साइडबार की चौड़ाई बदलें",
   "workspaceSidebar.showFileTree": "फ़ाइलें दिखाएँ",
@@ -2586,7 +2550,7 @@ const hiIN: Record<string, string> = {
   "ssh.assetInstallMode.local-download-upload": "लोकल डिवाइस पर डाउनलोड करें, फिर अपलोड करें",
   "ssh.assetInstallMode.remote-download": "रिमोट सर्वर पर डाउनलोड करें",
   "ssh.assetInstallModeDescription":
-    "रिमोट सर्वर पर डाउनलोड करने से अपलोड का इंतज़ार कम होता है। इसके लिए सर्वर को ZCode CDN तक पहुँच और डाउनलोड, एक्सट्रैक्शन व चेकसम जाँच के टूल चाहिए।",
+    "रिमोट सर्वर पर डाउनलोड करने से अपलोड का इंतज़ार कम होता है। इसके लिए सर्वर को ZxCode CDN तक पहुँच और डाउनलोड, एक्सट्रैक्शन व चेकसम जाँच के टूल चाहिए।",
   "ssh.password": "पासवर्ड",
   "ssh.passwordPlaceholder": "अपना SSH पासवर्ड दर्ज करें",
   "ssh.privateKey": "प्राइवेट की",
@@ -2678,7 +2642,7 @@ const hiIN: Record<string, string> = {
     "कनेक्शन विफल रहा · फिर कोशिश करें या कॉन्फ़िगरेशन बदलकर दोबारा कोशिश करें",
   "remote.phase.channel": "डिवाइस से कनेक्ट करें",
   "remote.phase.identify": "डिवाइस की पहचान करें",
-  "remote.phase.deploy": "ZCode Server इंस्टॉल करें",
+  "remote.phase.deploy": "ZxCode Server इंस्टॉल करें",
   "remote.phase.handshake": "शुरू करें और संगतता जाँचें",
   "remote.phase.workspace": "प्रोजेक्ट फ़ोल्डर खोलें",
   "remote.phaseSub.workspaceReading": "{path} पढ़ा जा रहा है",
@@ -2688,7 +2652,6 @@ const hiIN: Record<string, string> = {
   "remote.progress.copyError": "त्रुटि का विवरण कॉपी करें",
   "remote.progress.copied": "कॉपी हो गया",
   "remote.link.local": "यह डिवाइस",
-  "remote.link.localVersion": "ZCode v{version}",
   "remote.link.deviceHint": "कनेक्ट होने पर डिवाइस की जानकारी दिखेगी",
   "remote.link.devicePending": "रिमोट डिवाइस",
   "remote.recognizedDevice": "डिवाइस {device} से कनेक्ट हो गया",
@@ -2720,7 +2683,7 @@ const hiIN: Record<string, string> = {
   "remote.phaseSub.channelEstablished.docker": "कंटेनर से कनेक्ट हो गया",
   "remote.phaseSub.channelEstablished": "डिवाइस से कनेक्ट हो गया",
   "remote.phaseSub.identifyExisting": "डिवाइस {device} से कनेक्ट हो गया",
-  "remote.phaseSub.identifyNew": "नया डिवाइस · ZCode Server इंस्टॉल नहीं है",
+  "remote.phaseSub.identifyNew": "नया डिवाइस · ZxCode Server इंस्टॉल नहीं है",
   "remote.phaseSub.deploySkipped": "रिमोट डिवाइस पर पहले से v{version} है · डिप्लॉयमेंट छोड़ दिया गया",
   "remote.phaseSub.deployWaitingConfirm": "इंस्टॉल करने की पुष्टि का इंतज़ार है…",
   "remote.phaseSub.deployUploading": "{file} अपलोड हो रही है · {sent} / {total}",
@@ -2846,8 +2809,6 @@ const hiIN: Record<string, string> = {
   "remote.kind.server": "सर्वर",
   "remote.kind.wsl": "WSL",
   "remote.kind.docker": "Docker",
-  "remote.kind.server.note":
-    "सर्वर (चल रही ZCode सेवा से सीधा कनेक्शन) का विकल्प केवल डेवलपमेंट बिल्ड में दिखता है।",
   "remote.addAndConnect": "जोड़ें और कनेक्ट करें",
   "remote.connect": "कनेक्ट करें",
   "remote.connecting": "कनेक्ट हो रहा है...",
@@ -2858,16 +2819,12 @@ const hiIN: Record<string, string> = {
   "remote.connectionLog": "कनेक्शन लॉग",
   "remote.connectionLogEmpty": "कनेक्शन आउटपुट का इंतज़ार है...",
   "remote.connectingConfirmTitle": "मौजूदा कनेक्शन रोकें?",
-  "remote.sourceServerInstallTitle": "ZCode Server इंस्टॉल करना ज़रूरी है",
-  "remote.sourceServerInstallDescription":
-    "ZCode संगत रिलीज़ अपलोड करेगा, उसे ~/.zcode/server में इंस्टॉल करेगा और रिमोट सेवा शुरू करेगा। रिमोट डिवाइस पर मौजूद पुराने वर्शन की फ़ाइलें बनी रहेंगी।",
+  "remote.sourceServerInstallTitle": "ZxCode Server इंस्टॉल करना ज़रूरी है",
   "remote.sourceServerInstallConfirm": "इंस्टॉल करें और जारी रखें",
   "remote.installTarget": "टारगेट खाता",
   "remote.installVersion": "इंस्टॉल होने वाला वर्शन",
   "remote.installLocation": "इंस्टॉल करने का स्थान",
   "remote.sourceServerBoundaryTitle": "यह कंप्यूटर ऑफ़लाइन होने पर भी टास्क चलते रहते हैं",
-  "remote.sourceServerBoundaryDescription":
-    "ZCode बंद करने या कंप्यूटर को स्लीप मोड में डालने पर भी रिमोट टास्क चलते रहते हैं।",
   "remote.sourceServerBoundaryEyebrow": "नया रिमोट कनेक्शन",
   "remote.sourceServerBoundaryLocalDevice": "यह कंप्यूटर",
   "remote.sourceServerBoundaryLocalStatus": "स्लीप मोड में / बंद",
@@ -2889,8 +2846,6 @@ const hiIN: Record<string, string> = {
     "कनेक्शन टारगेट की पहचान बदलने के बाद इसे आर्काइव किया गया। इसे रिकॉर्ड के लिए रखा गया है।",
   "settings.source.retiredEntryNote": "कनेक्शन टारगेट बदल गया है। नई पहचान की पुष्टि हो गई है।",
   "settings.source.retiredNameSuffix": " (पुराना)",
-  "settings.source.reinstallRequired":
-    "रिमोट डिवाइस पर ZCode Server अनइंस्टॉल हो गया है। कनेक्शन और टास्क के रिकॉर्ड इस डिवाइस पर मौजूद हैं।",
   "settings.source.reinstallAndConnect": "दोबारा इंस्टॉल करें और कनेक्ट करें",
   "settings.source.copyDeviceId": "डिवाइस ID कॉपी करें",
   "common.justNow": "अभी-अभी",
@@ -2911,8 +2866,6 @@ const hiIN: Record<string, string> = {
   "settings.source.reinstallRemoteServiceHint":
     "इस कंप्यूटर वाला वर्शन इस्तेमाल होगा। प्रोजेक्ट और टास्क बने रहेंगे।",
   "settings.source.reinstallRemoteServiceTitle": "रिमोट सेवा दोबारा इंस्टॉल करें?",
-  "settings.source.reinstallRemoteServiceDescription":
-    "{source} पर ZCode Server {version} दोबारा इंस्टॉल होगा। खराब प्रोग्राम फ़ाइलें बदल दी जाएँगी। प्रोजेक्ट, टास्क, सेटिंग और लॉगिन की जानकारी बनी रहेगी।",
   "settings.source.reinstallRemoteServiceConfirm": "दोबारा इंस्टॉल करें",
   "settings.source.stopRemoteService": "रिमोट सेवा रोकें",
   "settings.source.stopRemoteServiceTitle": "रिमोट सेवा रोकें?",
@@ -2920,10 +2873,6 @@ const hiIN: Record<string, string> = {
     "इससे इस डिवाइस पर चल रहे सभी टास्क रुक जाएँगे। वे अपने आप दोबारा शुरू नहीं होंगे।",
   "settings.source.remoteServiceRunningTasksUnavailable": "डिवाइस ने टास्क की सूची उपलब्ध नहीं कराई।",
   "settings.source.remoteServiceNoRunningTasks": "इस डिवाइस पर अभी कोई टास्क नहीं चल रहा है।",
-  "settings.source.remoteServiceOtherClientsNotice":
-    "अगर किसी दूसरे कंप्यूटर पर ZCode इस डिवाइस से जुड़ा है, तो वह रिमोट सेवा फिर से शुरू कर सकता है।",
-  "settings.source.stopRemoteServiceStartupReconnectNotice":
-    "“स्टार्टअप पर अपने आप दोबारा कनेक्ट करें” चालू है, इसलिए अगली बार ZCode खोलने पर रिमोट सेवा फिर से शुरू हो जाएगी।",
   "settings.source.remoteServiceUpdateRequired": "रिमोट सेवा अपडेट करने के बाद उपलब्ध होगा",
   "settings.source.removeOpenProjects": "इन खुले प्रोजेक्ट का कनेक्शन टूट जाएगा:\n{projects}",
   "settings.source.noOpenProjects": "इस डिवाइस पर कोई प्रोजेक्ट खुला नहीं है।",
@@ -2931,8 +2880,6 @@ const hiIN: Record<string, string> = {
   "settings.machine.unknownRemote": "रिमोट डिवाइस",
   "settings.source.connectionName": "कनेक्शन का नाम",
   "settings.source.connectionAddress": "पता",
-  "settings.source.connectionNameHint":
-    "इस नाम का उपयोग केवल ZCode में इस कनेक्शन को पहचानने के लिए होता है।",
   "settings.source.deviceNameRequired": "डिवाइस का नाम देना ज़रूरी है।",
   "settings.source.error.connection-profile-unavailable":
     "यह कनेक्शन अब उपलब्ध नहीं है। रीफ़्रेश करें और फिर कोशिश करें।",
@@ -2970,15 +2917,10 @@ const hiIN: Record<string, string> = {
   "settings.source.hideMigrationReport": "माइग्रेशन रिपोर्ट छिपाएँ",
   "settings.source.online": "कनेक्ट है",
   "settings.source.unknownDevice": "रिमोट डिवाइस",
-  "settings.source.updateAvailable": "रिमोट कंपोनेंट के लिए अपडेट उपलब्ध है।",
-  "settings.source.updateRequired": "कनेक्ट करने से पहले रिमोट कंपोनेंट अपडेट करें।",
-  "settings.source.updateInProgress": "रिमोट कंपोनेंट अपडेट हो रहा है...",
-  "settings.source.updateProgress": "रिमोट कंपोनेंट के अपडेट की प्रगति",
   "settings.source.updatePhase.preparing": "अपडेट की तैयारी हो रही है",
   "settings.source.updatePhase.checking": "डिवाइस और अपडेट फ़ाइलों की जाँच हो रही है",
   "settings.source.updatePhase.downloading": "अपडेट फ़ाइलें डाउनलोड हो रही हैं",
   "settings.source.updatePhase.uploading": "अपडेट फ़ाइलें अपलोड हो रही हैं",
-  "settings.source.updatePhase.installing": "ZCode Server इंस्टॉल हो रहा है",
   "settings.source.updatePhase.reconnecting": "सेवा शुरू की जा रही है और कनेक्शन दोबारा स्थापित हो रहा है",
   "settings.source.updatePhase.completed": "अपडेट पूरा हुआ",
   "settings.source.updateLog": "अपडेट लॉग ({count})",
@@ -3044,14 +2986,10 @@ const hiIN: Record<string, string> = {
   "sourceServer.restartCompletedToast":
     "{source} पर रिमोट सेवा रीस्टार्ट हो गई और कनेक्शन दोबारा स्थापित हो गया।",
   "sourceServer.restartFailedToast": "{source} पर रिमोट सेवा रीस्टार्ट नहीं हो सकी। विवरण देखें।",
-  "sourceServer.controllerUpdateAvailableToast":
-    "{source} के लिए ZCode का अपडेट उपलब्ध है\nडेस्कटॉप {current} → {available}। इस स्रोत से मेल खाने के लिए ZCode अपडेट करें।",
   "settings.source.forceUpdate": "फ़ोर्स अपडेट करें",
   "settings.source.forceUpdateTitle": "इस डिवाइस को फ़ोर्स अपडेट करें?",
   "settings.source.forceUpdateDescription":
     "फ़ोर्स अपडेट करने से इस डिवाइस पर अभी चल रहे टास्क रुक जाएँगे। पुष्टि करें कि इन टास्क को बीच में रोका जा सकता है।",
-  "settings.source.controllerUpdateRequired":
-    "पहले इस ZCode Desktop को अपडेट करें। यहाँ से Server को अपडेट नहीं किया जा सकता।",
   "settings.source.neverConnected": "कनेक्ट नहीं है",
   "settings.source.unidentifiedProfiles": "कनेक्ट नहीं है",
   "settings.source.unidentifiedProfilesDescription":
@@ -3112,7 +3050,7 @@ const hiIN: Record<string, string> = {
   "remote.log.dockerTarget": "Docker कंटेनर टारगेट: {container}",
   "remote.log.requestingSession": "होस्ट प्रोसेस से रिमोट सेशन बनाने का अनुरोध किया जा रहा है...",
   "remote.log.sessionReady": "रिमोट सेशन सफलतापूर्वक बन गया है। अब आप डायरेक्टरी चुन सकते हैं।",
-  "server.description": "पहले से चल रहे ZCode सर्वर से कनेक्ट करें।",
+  "server.description": "पहले से चल रहे ZxCode सर्वर से कनेक्ट करें।",
   "server.url": "सर्वर URL",
   "server.urlPlaceholder": "जैसे https://studio.example.com:3030",
   "server.name": "डिस्प्ले नाम",
@@ -3265,7 +3203,7 @@ const hiIN: Record<string, string> = {
   "chat.changeSummary.reverted": "पूर्ववत किया गया",
   "chat.changeSummary.rewindDialog.title": "फ़ाइलों के बदलाव पूर्ववत करें",
   "chat.changeSummary.rewindDialog.description":
-    "लिखने से पहले ZCode फ़ाइलों की मौजूदा सामग्री दोबारा जाँचता है। अगर किसी दूसरे प्रोसेस ने कोई फ़ाइल बदली है, तो किसी भी फ़ाइल में कुछ नहीं लिखा जाएगा।",
+    "लिखने से पहले ZxCode फ़ाइलों की मौजूदा सामग्री दोबारा जाँचता है। अगर किसी दूसरे प्रोसेस ने कोई फ़ाइल बदली है, तो किसी भी फ़ाइल में कुछ नहीं लिखा जाएगा।",
   "chat.changeSummary.rewindDialog.loading":
     "जाँचा जा रहा है कि किन फ़ाइलों के बदलाव पूर्ववत किए जा सकते हैं...",
   "chat.changeSummary.rewindDialog.safeTitle": "सुरक्षित रूप से पूर्ववत किए जा सकने वाले: {count}",
@@ -3314,7 +3252,7 @@ const hiIN: Record<string, string> = {
   "chat.previewCards.video": "वीडियो",
   "chat.previewCards.audio": "ऑडियो",
   "chat.previewCards.openExternal": "ब्राउज़र में खोलें",
-  "chat.message.link.openInZCode": "ZCode में खोलें",
+  "chat.message.link.openInZCode": "ZxCode में खोलें",
   "chat.previewCards.previewInSidePane": "प्रीव्यू",
   "chat.previewCards.openDefaultApp": "डिफ़ॉल्ट ऐप में खोलें",
   "chat.previewCards.openWith": "इसमें खोलें",
@@ -3451,7 +3389,7 @@ const hiIN: Record<string, string> = {
     "बिल्ट-इन टर्मिनल शुरू करते समय, जहाँ संभव हो, लॉगिन शेल का एनवायरनमेंट, प्रॉक्सी, Kubernetes वेरिएबल और लोकल टर्मिनल का फ़ॉन्ट अपनाएँ।",
   "settings.terminalFontFamily": "टर्मिनल फ़ॉन्ट",
   "settings.terminalFontFamilyDescription":
-    "सिस्टम टर्मिनल की सेटिंग्स अपने आप पहचानने के लिए खाली छोड़ें। ZCode टर्मिनल में अलग फ़ॉन्ट लगाने के लिए उसका नाम दर्ज करें।",
+    "सिस्टम टर्मिनल की सेटिंग्स अपने आप पहचानने के लिए खाली छोड़ें। ZxCode टर्मिनल में अलग फ़ॉन्ट लगाने के लिए उसका नाम दर्ज करें।",
   "settings.terminalFontFamilyPlaceholder":
     "सिस्टम सेटिंग अपनाने के लिए खाली छोड़ें, जैसे MesloLGS NF, monospace",
   "settings.integratedTerminalShell": "इंटीग्रेटेड टर्मिनल शेल",
@@ -3603,7 +3541,7 @@ const hiIN: Record<string, string> = {
   "settings.messageStreamShowTodosDescription": "मैसेज स्ट्रीम में Todo टूल के कार्ड दिखाएँ।",
   "settings.zcodeInteractionBehavior": "इंटरैक्शन का तरीका",
   "settings.zcodeInteractionBehaviorDescription":
-    "जब ZCode काम कर रहा हो, तो आगे की कार्रवाइयाँ कतार में जोड़ें या उन्हें अगली टूल कॉल के बाद चलाने का निर्देश दें।",
+    "जब ZxCode काम कर रहा हो, तो आगे की कार्रवाइयाँ कतार में जोड़ें या उन्हें अगली टूल कॉल के बाद चलाने का निर्देश दें।",
   "settings.zcodeInteractionBehavior.option.queue": "कतार में जोड़ें",
   "settings.zcodeInteractionBehavior.option.guide": "निर्देश दें",
   "settings.pluginAutoRecommendation": "प्लगइन के ऑटोमैटिक सुझाव",
@@ -3651,7 +3589,7 @@ const hiIN: Record<string, string> = {
   "settings.dataBaseDirCopying": "डेटा कॉपी हो रहा है। ऐप बंद न करें...",
   "settings.dataBaseDirCopyFailed": "डेटा कॉपी नहीं हो सका। पाथ नहीं बदला गया।",
   "settings.dataBaseDirForbiddenInstallDir":
-    "Windows पर ZCode के इंस्टॉलेशन फ़ोल्डर को डेटा डायरेक्टरी के तौर पर इस्तेमाल नहीं किया जा सकता। ऐप के इंस्टॉलेशन फ़ोल्डर से बाहर कोई फ़ोल्डर चुनें।",
+    "Windows पर ZxCode के इंस्टॉलेशन फ़ोल्डर को डेटा डायरेक्टरी के तौर पर इस्तेमाल नहीं किया जा सकता। ऐप के इंस्टॉलेशन फ़ोल्डर से बाहर कोई फ़ोल्डर चुनें।",
   "settings.dataBaseDirRestartRequired": "डेटा सहेज लिया गया है। बदलाव लागू करने के लिए ऐप रीस्टार्ट करें।",
   "settings.locale.system": "सिस्टम डिफ़ॉल्ट",
   "settings.locale.zh-CN": "सरलीकृत चीनी",
@@ -3666,8 +3604,6 @@ const hiIN: Record<string, string> = {
   "sidebar.settings.theme.dark": "डार्क थीम",
   "settings.migration.title": "माइग्रेशन",
   "settings.migration.sectionTitle": "Claude हिस्ट्री का माइग्रेशन",
-  "settings.migration.sectionDescription":
-    "इस कंप्यूटर पर Claude Code की मूल हिस्ट्री स्कैन करें। चाहें तो वर्कस्पेस और गतिविधि की अवधि के हिसाब से फ़िल्टर करें, फिर चुने गए सेशन उनकी संबंधित ZCode टास्क सूचियों में इम्पोर्ट करें।",
   "settings.migration.badge.localOnly": "लोकल Claude रिकॉर्ड",
   "settings.migration.badge.manualOnly": "केवल मैन्युअल",
   "settings.migration.currentWorkspace": "मौजूदा वर्कस्पेस",
@@ -3720,14 +3656,14 @@ const hiIN: Record<string, string> = {
     "मूल सेशन नहीं मिला या वह अब मौजूदा वर्कस्पेस फ़िल्टर से मेल नहीं खाता।",
   "settings.usageTitle": "उपयोग के आँकड़े",
   "settings.usageDescription": "लोकल सेशन की गतिविधि और मॉडल उपयोग के अनुमानित कुल आँकड़े देखें।",
-  "resourceManager.storage.summaryTotal": "ZCode द्वारा इस्तेमाल की गई कुल जगह",
+  "resourceManager.storage.summaryTotal": "ZxCode द्वारा इस्तेमाल की गई कुल जगह",
   "resourceManager.storage.scanning": "गणना हो रही है...",
   "resourceManager.storage.lastScanned": "पिछली गणना: {time}",
   "resourceManager.storage.idle": "अभी गणना नहीं हुई",
   "resourceManager.storage.failed": "गणना विफल रही",
   "resourceManager.storage.rescan": "फिर से गणना करें",
   "resourceManager.storage.disk": "डिस्क",
-  "resourceManager.storage.diskUsage": "ZCode {used} जगह इस्तेमाल करता है",
+  "resourceManager.storage.diskUsage": "ZxCode {used} जगह इस्तेमाल करता है",
   "resourceManager.storage.diskFree": "कुल {total} में से {free} खाली",
   "resourceManager.storage.diskUnknown": "डिस्क की क्षमता उपलब्ध नहीं है",
   "resourceManager.storage.roots": "डेटा डायरेक्टरी",
@@ -3800,7 +3736,7 @@ const hiIN: Record<string, string> = {
   "settings.embeddedBrowserAllowInsecureCertificatesSavedHint":
     "सर्टिफ़िकेट सेटिंग सहेज ली गई। बदलाव लागू करने के लिए ऐप रीस्टार्ट करें।",
   "settings.browser.data.section": "ब्राउज़र डेटा",
-  "settings.browser.desktopOnly": "ब्राउज़र डेटा केवल ZCode डेस्कटॉप ऐप में प्रबंधित किया जा सकता है।",
+  "settings.browser.desktopOnly": "ब्राउज़र डेटा केवल ZxCode डेस्कटॉप ऐप में प्रबंधित किया जा सकता है।",
   "settings.browser.otherBrowser.defaultBrowser": "डिफ़ॉल्ट ब्राउज़र",
   "settings.browser.otherBrowser.defaultBrowserDescription":
     "बिल्ट-इन ब्राउज़र या Google Chrome जैसा कोई बाहरी ब्राउज़र चुनें।",
@@ -3812,7 +3748,7 @@ const hiIN: Record<string, string> = {
   "settings.browser.otherBrowser.control.edge": "मेरे Microsoft Edge को नियंत्रित करें",
   "settings.browser.otherBrowser.connected": "कनेक्टेड",
   "settings.browser.otherBrowser.notInstalled":
-    "एक्सटेंशन नहीं मिला। {browser} में ZCode Browser Bridge एक्सटेंशन इंस्टॉल करें।",
+    "एक्सटेंशन नहीं मिला। {browser} में ZxCode Browser Bridge एक्सटेंशन इंस्टॉल करें।",
   "settings.browser.otherBrowser.steps.chrome":
     "इंस्टॉल करने के लिए अपने ब्राउज़र में {url} खोलें। ऊपर दाईं ओर “Developer mode” चालू करें, फिर ऊपर बाईं ओर “Load unpacked” पर क्लिक करके नीचे दिया गया फ़ोल्डर चुनें।",
   "settings.browser.otherBrowser.steps.edge":
@@ -3824,7 +3760,7 @@ const hiIN: Record<string, string> = {
   "settings.browser.otherBrowser.openFolder": "एक्सटेंशन फ़ोल्डर खोलें",
   "settings.browser.otherBrowser.openFailed": "एक्सटेंशन फ़ोल्डर नहीं खुल सका।",
   "settings.browser.otherBrowser.unavailable":
-    "कनेक्शन पोर्ट इस्तेमाल में है। ZCode की अतिरिक्त विंडो या इंस्टेंस बंद करें और ZCode रीस्टार्ट करें।",
+    "कनेक्शन पोर्ट इस्तेमाल में है। ZxCode की अतिरिक्त विंडो या इंस्टेंस बंद करें और ZxCode रीस्टार्ट करें।",
   "settings.browser.import.title": "Chrome की लॉगिन स्थिति इम्पोर्ट करें",
   "settings.browser.import.description":
     "Chrome की लॉगिन स्थिति एक बार बिल्ट-इन ब्राउज़र में इम्पोर्ट करें। इससे AI उन साइटों को खोल सकेगा जिन पर आप पहले से लॉगिन हैं और आसानी से काम कर सकेगा।",
@@ -3841,12 +3777,12 @@ const hiIN: Record<string, string> = {
   "settings.browser.import.elevationCancelled":
     "Windows की एडमिन अनुमति का अनुरोध रद्द हो गया। कोई कुकी इम्पोर्ट नहीं हुई।",
   "settings.browser.import.helperVerificationFailed":
-    "ZCode अपने Windows सुरक्षित इम्पोर्ट कंपोनेंट की जाँच नहीं कर सका। कुकीज़ इम्पोर्ट करने से पहले ZCode फिर से इंस्टॉल करें या अपडेट करें।",
+    "ZxCode अपने Windows सुरक्षित इम्पोर्ट कंपोनेंट की जाँच नहीं कर सका। कुकीज़ इम्पोर्ट करने से पहले ZxCode फिर से इंस्टॉल करें या अपडेट करें।",
   "settings.browser.import.appBoundFailed":
     "Windows, Chrome की App-Bound कुकीज़ अनलॉक नहीं कर सका। कोई कुकी इम्पोर्ट नहीं हुई।",
   "settings.browser.import.adminConfirmTitle": "Chrome कुकीज़ इम्पोर्ट करने के लिए एडमिन अनुमति दें?",
   "settings.browser.import.adminConfirmDescription":
-    "Windows पर Chrome, App-Bound एन्क्रिप्शन से कुकीज़ को सुरक्षित रखता है। केवल इस इम्पोर्ट के लिए ZCode एडमिन अनुमति माँगेगा, एक अस्थायी सिस्टम सेवा शुरू करेगा और इम्पोर्ट के तुरंत बाद उसे हटा देगा। ZCode कभी भी Chrome के पासवर्ड नहीं पढ़ता या इम्पोर्ट करता।",
+    "Windows पर Chrome, App-Bound एन्क्रिप्शन से कुकीज़ को सुरक्षित रखता है। केवल इस इम्पोर्ट के लिए ZxCode एडमिन अनुमति माँगेगा, एक अस्थायी सिस्टम सेवा शुरू करेगा और इम्पोर्ट के तुरंत बाद उसे हटा देगा। ZxCode कभी भी Chrome के पासवर्ड नहीं पढ़ता या इम्पोर्ट करता।",
   "settings.browser.import.adminConsent": "केवल इस बार कुकीज़ इम्पोर्ट करने के लिए मेरी एडमिन अनुमति है",
   "settings.browser.import.adminConfirmAction": "जारी रखें और अनुमति माँगें",
   "settings.browser.import.cookieProtected":
@@ -3911,7 +3847,6 @@ const hiIN: Record<string, string> = {
   "settings.mcp.trust.trusted": "मौजूदा घोषणा पर भरोसा किया गया है",
   "settings.mcp.trust.failed":
     "घोषणा बदल गई है या भरोसा दर्ज करने की सुविधा उपलब्ध नहीं है। रीफ़्रेश करके फिर कोशिश करें।",
-  "settings.mcp.description": "ZCode Agent में इस्तेमाल होने वाले MCP सर्वर कॉन्फ़िगरेशन प्रबंधित करें।",
   "settings.mcp.create.open": "MCP सर्वर जोड़ें",
   "settings.mcp.import.open": "बाहरी एजेंटों से MCP सर्वर इम्पोर्ट करें",
   "settings.mcp.import.action": "इम्पोर्ट करें",
@@ -3945,7 +3880,7 @@ const hiIN: Record<string, string> = {
     "प्लगइन के इस MCP सर्वर का कनेक्शन पूरा करने के लिए अनुमति पेज खोलें।",
   "settings.mcp.oauth.openAuthorization": "अनुमति पेज खोलें",
   "settings.mcp.statusOnlyUnsupported":
-    "यह ZCode Agent OAuth की स्थिति रीफ़्रेश नहीं कर सकता। ZCode को अपग्रेड या रीस्टार्ट करें, फिर पूरी स्थिति रीफ़्रेश करने के लिए MCP सेटिंग्स दोबारा खोलें।",
+    "यह ZxCode Agent OAuth की स्थिति रीफ़्रेश नहीं कर सकता। ZxCode को अपग्रेड या रीस्टार्ट करें, फिर पूरी स्थिति रीफ़्रेश करने के लिए MCP सेटिंग्स दोबारा खोलें।",
   "settings.mcp.refreshFailed": "MCP की स्थिति रीफ़्रेश नहीं हो सकी: {error}",
   "settings.mcp.status.toolCount": "{count} टूल",
   "settings.mcp.status.connectedReason": "कनेक्टेड है और उपलब्ध है।",
@@ -3969,7 +3904,7 @@ const hiIN: Record<string, string> = {
   "settings.mcp.failure.official_origin_untrusted":
     "MCP सर्वर का URL सुरक्षा जाँच में विफल रहा। कनेक्शन रोक दिया गया।",
   "settings.mcp.failure.not_authenticated":
-    "आपने लॉगिन नहीं किया है। इस MCP सर्वर का इस्तेमाल करने के लिए ZCode में लॉगिन करें।",
+    "आपने लॉगिन नहीं किया है। इस MCP सर्वर का इस्तेमाल करने के लिए ZxCode में लॉगिन करें।",
   "settings.mcp.failure.coding_plan_required":
     "इस खाते में कोई Coding Plan नहीं है। इस MCP सर्वर का इस्तेमाल करने के लिए Coding Plan खरीदें या कॉन्फ़िगर करें।",
   "settings.mcp.failure.server_not_found": "MCP सर्वर नहीं मिला। प्लगइन या सर्वर का कॉन्फ़िगरेशन जाँचें।",
@@ -3984,7 +3919,7 @@ const hiIN: Record<string, string> = {
   "settings.mcp.failureAdvice.config_invalid":
     "MCP कमांड, आर्ग्युमेंट, सर्वर पता और एनवायरनमेंट वेरिएबल जाँचें। कॉन्फ़िगरेशन ठीक करें, फिर स्थिति रीफ़्रेश करें।",
   "settings.mcp.failureAdvice.runtime_unavailable":
-    "जिस डिवाइस पर यह MCP चलता है, उस पर ज़रूरी रनटाइम इंस्टॉल या कॉन्फ़िगर करें। सुनिश्चित करें कि ZCode को स्टार्टअप कमांड मिल रही है।",
+    "जिस डिवाइस पर यह MCP चलता है, उस पर ज़रूरी रनटाइम इंस्टॉल या कॉन्फ़िगर करें। सुनिश्चित करें कि ZxCode को स्टार्टअप कमांड मिल रही है।",
   "settings.mcp.failureAdvice.process_start_failed":
     "जिस डिवाइस पर यह MCP चलता है, उस पर स्टार्टअप कमांड, वर्किंग डायरेक्टरी, स्क्रिप्ट पाथ और स्क्रिप्ट चलाने की अनुमतियाँ जाँचें। प्लगइन की डिपेंडेंसी फ़ाइल (जैसे requirements.txt) से Python डिपेंडेंसी इंस्टॉल करें। इसके लिए वही इंटरप्रेटर या वर्चुअल एनवायरनमेंट इस्तेमाल करें जो स्टार्टअप कमांड इस्तेमाल करती है। Node वाले MCP सर्वर के लिए Node.js और पैकेज डिपेंडेंसी जाँचें। एनवायरनमेंट ठीक करने के बाद रीफ़्रेश करें।",
   "settings.mcp.failureAdvice.network_unreachable":
@@ -3998,11 +3933,11 @@ const hiIN: Record<string, string> = {
   "settings.mcp.failureAdvice.unexpected_disconnect":
     "नीचे दी गई त्रुटि और सर्वर लॉग देखें। जाँचें कि कहीं प्रोसेस बंद तो नहीं हुआ, कोई डिपेंडेंसी गायब तो नहीं है या कनेक्शन बीच में टूटा तो नहीं। फिर स्थिति रीफ़्रेश करें।",
   "settings.mcp.failureAdvice.oauth_authorization_failed":
-    "इस MCP सर्वर का अनुमति लिंक दोबारा खोलें। ब्राउज़र में अनुमति प्रक्रिया पूरी करें, फिर ZCode पर लौटकर स्थिति रीफ़्रेश करें।",
+    "इस MCP सर्वर का अनुमति लिंक दोबारा खोलें। ब्राउज़र में अनुमति प्रक्रिया पूरी करें, फिर ZxCode पर लौटकर स्थिति रीफ़्रेश करें।",
   "settings.mcp.failureAdvice.official_origin_untrusted":
     "जाँचें कि प्लगइन और सर्वर का पता भरोसेमंद कॉन्फ़िगरेशन से मिले हैं। सुरक्षा जाँच बंद न करें और किसी अनजान पते पर लॉगिन क्रेडेंशियल दर्ज न करें।",
   "settings.mcp.failureAdvice.not_authenticated":
-    "ZCode में लॉगिन करें, फिर MCP की स्थिति रीफ़्रेश करें। अगर खाता अब भी लॉगिन दिखता है, तो दोबारा लॉगिन करके फिर कोशिश करें।",
+    "ZxCode में लॉगिन करें, फिर MCP की स्थिति रीफ़्रेश करें। अगर खाता अब भी लॉगिन दिखता है, तो दोबारा लॉगिन करके फिर कोशिश करें।",
   "settings.mcp.failureAdvice.coding_plan_required":
     "मॉडल सेटिंग्स में खाते का Coding Plan और चुनी गई टीम या प्रोजेक्ट जाँचें। पहुँच सक्रिय होने की पुष्टि करके रीफ़्रेश करें।",
   "settings.mcp.failureAdvice.server_not_found":
@@ -4080,7 +4015,7 @@ const hiIN: Record<string, string> = {
   "settings.mcpServers.import.targetLabel": "इम्पोर्ट का टारगेट",
   "settings.mcpServers.import.target.global": "ग्लोबल सेटिंग्स में इम्पोर्ट करें",
   "settings.mcpServers.import.target.project": "प्रोजेक्ट में इम्पोर्ट करें",
-  "settings.mcpServers.import.importing": "ZCode में MCP सर्वर इम्पोर्ट हो रहे हैं...",
+  "settings.mcpServers.import.importing": "ZxCode में MCP सर्वर इम्पोर्ट हो रहे हैं...",
   "settings.mcpServers.import.imported": "इम्पोर्ट किए गए",
   "settings.mcpServers.import.skipped": "छोड़ दिए गए",
   "settings.mcpServers.import.failed": "विफल",
@@ -4182,15 +4117,9 @@ const hiIN: Record<string, string> = {
   "settings.modelProvider.or": "या",
   "settings.modelProvider.connectionMode": "कनेक्शन मोड",
   "settings.modelProvider.connectionMode.oauth": "OAuth",
-  "settings.modelProvider.connectionMode.codingPlan": "व्यक्तिगत प्लान",
-  "settings.modelProvider.connectionMode.startPlan": "Start Plan",
-  "settings.modelProvider.connectionMode.startPlanCount": "Start Plan × {count}",
-  "settings.modelProvider.connectionMode.switchToStartPlanPrefix": "स्विच करें:",
   "settings.modelProvider.connectionMode.teamPlan": "टीम प्लान",
   "settings.modelProvider.connectionMode.apiKeyBadge": "API",
   "settings.modelProvider.connectionMode.usageBasedApi": "उपयोग-आधारित API",
-  "settings.modelProvider.connectionMode.codingPlanBadge": "व्यक्तिगत",
-  "settings.modelProvider.connectionMode.startPlanBadge": "मुफ़्त",
   "settings.modelProvider.connectionMode.teamPlanBadge": "टीम",
   "settings.modelProvider.connectionMode.loadFailed": "कनेक्शन सेटिंग्स लोड नहीं हो सकीं",
   "settings.modelProvider.connectionMode.noAvailablePlan": "कोई प्लान उपलब्ध नहीं है",
@@ -4221,7 +4150,7 @@ const hiIN: Record<string, string> = {
   "settings.modelProvider.startPlan.highlight.trial.label": "ट्रायल की अवधि",
   "settings.modelProvider.startPlan.highlight.trial.value": "5 कैलेंडर दिन",
   "settings.modelProvider.startPlan.highlight.trial.description":
-    "ZCode 3.x में लॉगिन करने के बाद ट्रायल की अवधि शुरू होती है।",
+    "ZxCode 3.x में लॉगिन करने के बाद ट्रायल की अवधि शुरू होती है।",
   "settings.modelProvider.startPlan.highlight.quota.label": "दैनिक कोटा",
   "settings.modelProvider.startPlan.highlight.quota.value": "रोज़ 30 लाख टोकन",
   "settings.modelProvider.startPlan.highlight.quota.description":
@@ -4231,502 +4160,15 @@ const hiIN: Record<string, string> = {
   "settings.modelProvider.startPlan.highlight.metering.description":
     "उपयोग की गणना प्लैटफ़ॉर्म के GLM फ़्लैगशिप मॉडल इस्तेमाल करने के बाद ही होती है।",
   "settings.modelProvider.startPlan.compatibility":
-    "BYOK और BYOA समर्थित हैं। ZCode बेस URL, API फ़ॉर्मैट और API कुंजी अपने आप प्रबंधित करता है।",
-  "settings.modelProvider.codingPlan.title": "{provider} - Coding Plan",
-  "settings.modelProvider.codingPlan.webview.title": "प्लान अपग्रेड करें",
-  "settings.modelProvider.codingPlan.webview.authInjectFailed":
-    "प्लान पेज पर आपका लॉगिन नहीं हो सका। फिर कोशिश करें।",
-  "settings.modelProvider.codingPlan.webview.retry": "फिर कोशिश करें",
-  "settings.modelProvider.codingPlan.webview.loadFailed": "प्लान पेज लोड नहीं हो सका।",
-  "settings.modelProvider.codingPlan.webview.openWebsite": "आधिकारिक वेबसाइट से खरीदें",
-  "settings.modelProvider.codingPlan.status.loginRequired": "लॉगिन नहीं हैं",
-  "settings.modelProvider.codingPlan.status.disconnected": "कनेक्ट नहीं है",
-  "settings.modelProvider.codingPlan.status.checking": "जाँच हो रही है...",
-  "settings.modelProvider.codingPlan.status.notPurchased":
-    "सब्सक्रिप्शन नहीं है। सब्सक्रिप्शन लेने पर चालू होगा",
-  "settings.modelProvider.codingPlan.status.purchased": "सब्सक्रिप्शन सक्रिय है",
-  "settings.modelProvider.codingPlan.status.unavailable": "जानकारी नहीं मिल सकी",
+    "BYOK और BYOA समर्थित हैं। ZxCode बेस URL, API फ़ॉर्मैट और API कुंजी अपने आप प्रबंधित करता है।",
   "settings.modelProvider.remoteOAuthNotReady":
     "रिमोट Source पर सीधे OAuth लॉगिन शुरू नहीं किया जा सकता। API कुंजी सेट करें या लोकल Source से लॉगिन किया हुआ खाता सिंक करें।",
-  "settings.modelProvider.codingPlan.status.teamExpired":
-    "टीम प्लान की अवधि समाप्त हो गई है। अपनी टीम के एडमिन से संपर्क करें।",
-  "settings.modelProvider.codingPlan.status.teamUnavailable":
-    "आपको टीम प्लान आवंटित नहीं किया गया है। अपनी टीम के एडमिन से संपर्क करें।",
-  "settings.modelProvider.codingPlan.status.unsupported": "अभी समर्थित नहीं है",
-  "settings.modelProvider.codingPlan.bigmodel.unregisteredHint":
-    "यह BigModel खाता अभी पंजीकृत नहीं है। पहले पंजीकरण करें।",
-  "settings.modelProvider.codingPlan.bigmodel.registerAction": "पंजीकरण करें",
-  "settings.modelProvider.codingPlan.description.disconnected":
-    "Coding Plan के लाभ देखने के लिए कनेक्ट करें।",
-  "settings.modelProvider.codingPlan.description.checking":
-    "मौजूदा प्रोवाइडर की API कुंजी से Coding Plan के लाभों की जाँच हो रही है।",
-  "settings.modelProvider.codingPlan.description.notPurchased":
-    "मौजूदा API कुंजी या खाते के लिए कोई सक्रिय Coding Plan नहीं मिला।",
-  "settings.modelProvider.codingPlan.description.purchased":
-    "Coding Plan सक्रिय है और इस प्रोवाइडर के साथ इस्तेमाल किया जा सकता है।",
-  "settings.modelProvider.codingPlan.description.credentialFailed":
-    "आपके प्लान की जानकारी नहीं मिल सकी। फिर से लॉगिन करें और दोबारा कोशिश करें।",
-  "settings.modelProvider.codingPlan.description.unavailable":
-    "Coding Plan के लाभों की पुष्टि नहीं हो सकी। फिर से कनेक्ट करें और दोबारा कोशिश करें।",
-  "settings.modelProvider.codingPlan.description.unsupported":
-    "यह प्रोवाइडर अभी Coding Plan की स्थिति जाँचने की सुविधा नहीं देता।",
-  "settings.modelProvider.codingPlan.login": "{provider} में लॉगिन करें",
-  "settings.modelProvider.codingPlan.connect": "{provider} से कनेक्ट करें",
-  "settings.modelProvider.codingPlan.purchaseLoginRequiredShort": "खरीदने के लिए लॉगिन करें",
-  "settings.modelProvider.codingPlan.purchaseConnectRequiredShort": "खरीदने के लिए कनेक्ट करें",
-  "settings.modelProvider.codingPlan.disconnect": "अनलिंक करें",
-  "settings.modelProvider.codingPlan.subscribe": "सब्सक्राइब करें",
-  "settings.modelProvider.codingPlan.upgrade": "अपग्रेड करें",
-  "settings.modelProvider.codingPlan.renew": "रिन्यू करें",
-  "settings.modelProvider.codingPlan.currentPlan": "मौजूदा प्लान",
-  "settings.modelProvider.codingPlan.purchased": "खरीदा गया",
-  "settings.modelProvider.codingPlan.startPlan.expiredBadge": "अवधि समाप्त",
-  "settings.modelProvider.codingPlan.startPlan.expiredAction": "समाप्त",
-  "settings.modelProvider.codingPlan.cancelUpgrade": "वापस",
-  "settings.modelProvider.codingPlan.purchase.title": "Coding Plan अपग्रेड करें",
-  "settings.modelProvider.codingPlan.purchase.pricingTitle": "कीमतें",
-  "settings.modelProvider.codingPlan.purchase.pricingDescription":
-    "अपने लिए सही प्लान चुनें और AI के साथ कोडिंग शुरू करें।",
-  "settings.modelProvider.codingPlan.purchase.moreInfo": "अधिक जानकारी",
-  "settings.modelProvider.codingPlan.purchase.billingCycleTitle": "बिलिंग चक्र चुनें",
-  "settings.modelProvider.codingPlan.purchase.paymentConfirmTitle": "भुगतान की पुष्टि करें",
-  "settings.modelProvider.codingPlan.purchase.paymentTitle": "भुगतान",
-  "settings.modelProvider.codingPlan.purchase.personal": "व्यक्तिगत उपयोगकर्ता",
-  "settings.modelProvider.codingPlan.purchase.team": "टीमें",
-  "settings.modelProvider.codingPlan.purchase.individualsSectionTitle": "व्यक्तिगत उपयोगकर्ताओं के लिए",
-  "settings.modelProvider.codingPlan.purchase.teamsSectionTitle": "टीमों के लिए",
-  "settings.modelProvider.codingPlan.purchaseBanner.startPlanTitle": "Start Plan",
-  "settings.modelProvider.codingPlan.purchaseBanner.startPlanDescription":
-    "प्लैटफ़ॉर्म पर GLM के फ़्लैगशिप मॉडल का कोटा मुफ़्त में आज़माएँ।",
-  "settings.modelProvider.codingPlan.purchaseBanner.personalTitle": "व्यक्तिगत उपयोगकर्ताओं के लिए",
-  "settings.modelProvider.codingPlan.purchaseBanner.personalDescription":
-    "व्यक्तिगत डेवलपर के लिए, Coding Plan के अपने अलग कोटे के साथ।",
-  "settings.modelProvider.codingPlan.purchaseBanner.temporarilySoldOut": "फ़िलहाल बिक चुका है",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamTitle": "टीमों के लिए",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamDescription":
-    "टीम में मिलकर काम करने के लिए, सीटों और केंद्रीकृत बिलिंग के साथ।",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamStandardDescription":
-    "छोटी टीमों के लिए जिन्हें साझा कोटा और सीट प्रबंधन चाहिए।",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamAdvancedDescription":
-    "बड़ी मात्रा में काम करने वाली इंजीनियरिंग टीमों के लिए जिन्हें अधिक कोटा और सीटें आवंटित करने में लचीलापन चाहिए।",
-  "settings.modelProvider.codingPlan.purchase.choosePlan": "प्लान चुनें",
-  "settings.modelProvider.codingPlan.purchase.choosePlanDescription":
-    "पहले प्लानों की क्षमता की तुलना करें। अगले चरण में बिलिंग चक्र और अंतिम भुगतान राशि की पुष्टि होगी।",
-  "settings.modelProvider.codingPlan.purchase.selectPlan": "चुनें",
-  "settings.modelProvider.codingPlan.purchase.select": "चुनें",
-  "settings.modelProvider.codingPlan.purchase.selected": "चुना गया",
-  "settings.modelProvider.codingPlan.purchase.fromPrice": "{price}+",
-  "settings.modelProvider.codingPlan.purchase.fromPriceSuffix": "",
-  "settings.modelProvider.codingPlan.purchase.previewLoading": "भुगतान राशि की गणना हो रही है...",
-  "settings.modelProvider.codingPlan.purchase.previewLoadingDescription":
-    "कृपया प्रतीक्षा करें। पुष्टि और भुगतान के लिए एक ही भुगतान विवरण इस्तेमाल होगा।",
-  "settings.modelProvider.codingPlan.purchase.previewUnavailableDescription":
-    "भुगतान राशि उपलब्ध नहीं है। वापस जाएँ और बिलिंग चक्र फिर से चुनें।",
-  "settings.modelProvider.codingPlan.purchase.teamTitle": "टीम प्लान",
-  "settings.modelProvider.codingPlan.purchase.teamDescription":
-    "सीटें, साझा कोटा और केंद्रीकृत बिलिंग बाद में उपलब्ध होंगे।",
-  "settings.modelProvider.codingPlan.purchase.teamCardDescription":
-    "साझा कोटा, सीट प्रबंधन और केंद्रीकृत बिलिंग।",
-  "settings.modelProvider.codingPlan.purchase.comingSoon": "जल्द उपलब्ध होगा",
-  "settings.modelProvider.codingPlan.purchase.chooseBillingCycle": "{plan} के लिए बिलिंग चक्र चुनें",
-  "settings.modelProvider.codingPlan.purchase.billingCycleDescription":
-    "भुगतान से पहले कीमतें और छूट अपडेट होंगी। अंतिम राशि की पुष्टि भुगतान के स्टेप में होगी।",
-  "settings.modelProvider.codingPlan.purchase.continueToPayment": "भुगतान के लिए आगे बढ़ें",
-  "settings.modelProvider.codingPlan.purchase.summaryPlan": "प्लान",
-  "settings.modelProvider.codingPlan.purchase.summaryBillingCycle": "बिलिंग चक्र",
-  "settings.modelProvider.codingPlan.purchase.summaryDueToday": "आज देय राशि",
-  "settings.modelProvider.codingPlan.purchase.summaryStatus": "स्थिति",
-  "settings.modelProvider.codingPlan.purchase.servicePeriod": "सेवा अवधि",
-  "settings.modelProvider.codingPlan.purchase.durationValue": "{duration} {unit}",
-  "settings.modelProvider.codingPlan.purchase.autoRenewPeriod": "हर {period} अपने आप रिन्यू होगा",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyTitle": "रिन्यूअल नीति",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyCharge":
-    "जब तक आप सब्सक्रिप्शन रद्द नहीं करते, यह {price}{unit} की दर से अपने आप रिन्यू होता रहेगा।",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyPreview":
-    "अगले चरण में भुगतान का पूर्वावलोकन दिखेगा, जहाँ अंतिम छूट, क्रेडिट और भुगतान राशि की पुष्टि होगी।",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyCancel":
-    "अगले रिन्यूअल से पहले आप प्लान प्रबंधन में जाकर ऑटो-रिन्यूअल बंद कर सकते हैं।",
-  "settings.modelProvider.codingPlan.purchase.termsAccepted":
-    "मैंने रिन्यूअल नीति और सब्सक्रिप्शन की शर्तें समझ ली हैं और मैं उनसे सहमत हूँ।",
-  "settings.modelProvider.codingPlan.purchase.paymentPreparing": "भुगतान की तैयारी हो रही है...",
-  "settings.modelProvider.codingPlan.purchase.securityChecking": "सुरक्षा सत्यापन की प्रतीक्षा है...",
-  "settings.modelProvider.codingPlan.purchase.paymentPolling": "भुगतान की पुष्टि की प्रतीक्षा है...",
-  "settings.modelProvider.codingPlan.purchase.paymentStarted": "इस भुगतान पेज पर भुगतान पूरा करें",
-  "settings.modelProvider.codingPlan.purchase.paymentStartedDescription":
-    "भुगतान सेवा की प्रक्रिया पूरी होने तक यह पैनल खुला रखें। भुगतान सफल होने से पहले आप भुगतान की पुष्टि वाले पेज पर वापस जा सकते हैं।",
-  "settings.modelProvider.codingPlan.purchase.paymentInProgress": "भुगतान जारी है...",
-  "settings.modelProvider.codingPlan.purchase.successTitle": "भुगतान सफल रहा",
-  "settings.modelProvider.codingPlan.purchase.successDescription":
-    "आपके Coding Plan का भुगतान सफल रहा। यह पैनल बंद करने के बाद प्रोवाइडर की स्थिति रीफ़्रेश होगी।",
-  "settings.modelProvider.codingPlan.purchase.successRefreshingDescription":
-    "आपका भुगतान सफल रहा। प्लान की स्थिति रीफ़्रेश हो रही है। आप यह पैनल बंद कर सकते हैं। प्रोवाइडर के पेज पर रीफ़्रेश जारी रहेगा।",
-  "settings.modelProvider.codingPlan.purchase.statusSyncing": "सिंक हो रहा है...",
-  "settings.modelProvider.codingPlan.purchase.statusActive": "सक्रिय",
-  "settings.modelProvider.codingPlan.purchase.refreshNow": "अभी रीफ़्रेश करें",
-  "settings.modelProvider.codingPlan.purchase.done": "हो गया",
-  "settings.modelProvider.codingPlan.purchase.teamMemberNoticeTitle": "अपने टीम प्लान में सदस्य जोड़ें",
-  "settings.modelProvider.codingPlan.purchase.teamMemberNoticeDescription":
-    "BigModel के टीम प्लान प्रबंधन पेज पर खुद को या अन्य सदस्यों को जोड़ें। सदस्य जोड़ने के बाद ZCode में टीम का कोटा उपलब्ध होगा।",
-  "settings.modelProvider.codingPlan.purchase.manageTeamPlan": "टीम प्लान प्रबंधित करें",
-  "settings.modelProvider.codingPlan.manage": "प्रबंधित करें",
-  "settings.modelProvider.planCard.codingPlan": "Coding Plan",
-  "settings.modelProvider.planCard.startPlan": "Start Plan",
   "settings.modelProvider.planCard.usage.fiveHour": "5 घंटे का उपयोग",
   "settings.modelProvider.planCard.usage.week": "1 हफ़्ते का उपयोग",
   "settings.modelProvider.planCard.usage.totalTokens": "कुल टोकन",
-  "settings.modelProvider.codingPlan.recheck": "फिर से जाँचें",
-  "settings.modelProvider.codingPlan.checkingPlans": "जाँच हो रही है...",
-  "settings.modelProvider.codingPlan.switchAccount": "खाता बदलें",
-  "settings.modelProvider.codingPlan.useApiKeyProvider": "API कुंजी इस्तेमाल करें",
-  "settings.modelProvider.codingPlan.nextResetAt": "{date} को कोटा रीसेट होगा",
-  "settings.modelProvider.codingPlan.renewsAt": "{date} को रिन्यू होगा",
-  "settings.modelProvider.codingPlan.expiresAt": "{date} को अवधि समाप्त होगी",
   "settings.modelProvider.startPlan.pendingUntil": "{date} तक लंबित",
   "settings.modelProvider.startPlan.refreshEntitlement": "ऐक्सेस रीफ़्रेश करें",
   "settings.modelProvider.startPlan.expiresAt": "{date} को अवधि समाप्त होगी",
-  "settings.modelProvider.codingPlan.openApiKeyProvider": "BigModel - API कुंजी खोलें",
-  "settings.modelProvider.codingPlan.plansTitle": "Coding Plan",
-  "settings.modelProvider.codingPlan.billingDiscountInfo.open": "150% कोटा ऑफ़र का विवरण देखें",
-  "settings.modelProvider.codingPlan.audience.personal": "व्यक्तिगत उपयोगकर्ता",
-  "settings.modelProvider.codingPlan.audience.enterprise": "एंटरप्राइज़",
-  "settings.modelProvider.codingPlan.period.monthly": "मासिक",
-  "settings.modelProvider.codingPlan.period.quarterly": "तिमाही",
-  "settings.modelProvider.codingPlan.period.yearly": "वार्षिक",
-  "settings.modelProvider.codingPlan.unit.usd.month": "/माह",
-  "settings.modelProvider.codingPlan.unit.usd.quarter": "/तिमाही",
-  "settings.modelProvider.codingPlan.unit.usd.year": "/वर्ष",
-  "settings.modelProvider.codingPlan.unit.cny.month": "/माह",
-  "settings.modelProvider.codingPlan.unit.cny.quarter": "/तिमाही",
-  "settings.modelProvider.codingPlan.unit.cny.year": "/वर्ष",
-  "settings.modelProvider.codingPlan.monthlyEquivalent": "{price}/माह के बराबर",
-  "settings.modelProvider.codingPlan.monthlyFlexibleBilling": "लचीली मासिक बिलिंग",
-  "settings.modelProvider.codingPlan.providerFormDescription":
-    "Coding Plan इन सेटिंग्स को प्रबंधित करता है। कुंजी खुद दर्ज करने के लिए API कुंजी वाला विकल्प चुनें।",
-  "settings.modelProvider.codingPlan.retry": "दोबारा कोशिश करें",
-  "settings.modelProvider.codingPlan.viewPrices": "कीमतें देखें",
-  "settings.modelProvider.codingPlan.productsLoading": "Coding Plan लोड हो रहा है...",
-  "settings.modelProvider.codingPlan.productsLoadingDescription":
-    "{provider} से नवीनतम प्लान और कीमतें प्राप्त की जा रही हैं।",
-  "settings.modelProvider.codingPlan.purchase.authStateError":
-    "आपके लॉगिन की स्थिति पता नहीं चल सकी। दोबारा कोशिश करें।",
-  "settings.modelProvider.codingPlan.purchase.authStateRetry": "लॉगिन की स्थिति फिर से जाँचें",
-  "settings.modelProvider.codingPlan.productsError": "प्लान लोड नहीं हो सके",
-  "settings.modelProvider.codingPlan.productsReconnectTitle": "प्लान देखने के लिए कनेक्ट करें",
-  "settings.modelProvider.codingPlan.reconnectToViewPlans": "फिर से कनेक्ट करें",
-  "settings.modelProvider.codingPlan.productsLoginRequired":
-    "कीमतें और उपलब्ध Coding Plan विकल्प रीफ़्रेश करने के लिए अपना {provider} खाता फिर से कनेक्ट करें।",
-  "settings.modelProvider.codingPlan.purchaseLoginRequired":
-    "अपना खाता फिर से कनेक्ट करें और दोबारा कोशिश करें।",
-  "settings.modelProvider.codingPlan.productsEmpty": "कोई प्लान उपलब्ध नहीं है",
-  "settings.modelProvider.codingPlan.productsEmptyDescription":
-    "{provider} से इस खाते के लिए खरीदने योग्य कोई Coding Plan विकल्प नहीं मिला।",
-  "settings.modelProvider.codingPlan.dynamicUnsupportedTitle": "डायनैमिक प्लान उपलब्ध नहीं हैं",
-  "settings.modelProvider.codingPlan.dynamicUnsupportedDescription":
-    "फ़िलहाल ऐप में सिर्फ़ Z.ai / BigModel Coding Plan का सब्सक्रिप्शन लिया जा सकता है।",
-  "settings.modelProvider.codingPlan.priceUnavailable": "कीमत उपलब्ध नहीं है",
-  "settings.modelProvider.codingPlan.systemBusy": "सिस्टम व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।",
-  "settings.modelProvider.codingPlan.subscriptionBusy": "सब्सक्रिप्शन सेवा व्यस्त है",
-  "settings.modelProvider.codingPlan.subscriptionBusyButton": "सिस्टम व्यस्त है",
-  "settings.modelProvider.codingPlan.pendingOrder":
-    "एक ऑर्डर अधूरा है। नई खरीद शुरू करने से पहले उसे पूरा करें या रद्द करें।",
-  "settings.modelProvider.codingPlan.paymentTimeout":
-    "भुगतान अभी लंबित है। भुगतान पेज पर प्रक्रिया पूरी होने के बाद अपने Coding Plan की स्थिति फिर से जाँचें।",
-  "settings.modelProvider.codingPlan.zaiOverseasPaymentRequired":
-    "Z.ai के ग्लोबल प्लान का भुगतान PayPal या Z.ai के आधिकारिक भुगतान पेज से करना होगा। इसके लिए Alipay की भुगतान अनुबंध प्रक्रिया इस्तेमाल नहीं की जा सकती।",
-  "settings.modelProvider.codingPlan.paypalSetupRequired":
-    "भुगतान जारी रखने से पहले PayPal को अनुमति दें।",
-  "settings.modelProvider.codingPlan.paypalApproveUrlMissing":
-    "PayPal से अनुमति का लिंक नहीं मिला। थोड़ी देर बाद फिर कोशिश करें।",
-  "settings.modelProvider.codingPlan.paypalUnsupported":
-    "इस खाते या क्षेत्र के लिए PayPal समर्थित नहीं है।",
-  "settings.modelProvider.codingPlan.paypalCancelled":
-    "PayPal को अनुमति देने की प्रक्रिया रद्द हो गई। फिर से कोशिश करने के लिए PayPal दोबारा चुनें।",
-  "settings.modelProvider.codingPlan.paypalSubscribeFailed":
-    "PayPal सब्सक्रिप्शन शुरू नहीं हो सका। जाँचें कि PayPal को अनुमति देने की प्रक्रिया पूरी हो गई है, फिर दोबारा कोशिश करें या कार्ड से भुगतान करें।",
-  "settings.modelProvider.codingPlan.securityVerificationRequired":
-    "खरीदारी जारी रखने से पहले सुरक्षा सत्यापन पूरा करें।",
-  "settings.modelProvider.codingPlan.securityVerificationCancelled": "सुरक्षा सत्यापन रद्द हो गया।",
-  "settings.modelProvider.codingPlan.securityVerificationFailed":
-    "सुरक्षा सत्यापन विफल रहा। थोड़ी देर में फिर कोशिश करें।",
-  "settings.modelProvider.codingPlan.start.loginEnable": "चालू करने के लिए कनेक्ट करें",
-  "settings.modelProvider.codingPlan.start.loginTrial": "Z.ai से कनेक्ट करें",
-  "settings.modelProvider.codingPlan.start.enabled": "चालू है",
-  "settings.modelProvider.codingPlan.start.freeBadge": "मुफ़्त",
-  "settings.modelProvider.codingPlan.start.freeEquityTitle": "मुफ़्त प्लान शुरू करें",
-  "settings.modelProvider.codingPlan.start.freeEquityDetails":
-    "लॉगिन करने के बाद कोडिंग की बुनियादी सुविधाएँ उपलब्ध होंगी।",
-  "settings.modelProvider.codingPlan.paymentDialog.title": "{product} का ऑटो-रिन्यूअल प्लान",
-  "settings.modelProvider.codingPlan.paymentDialog.close": "भुगतान डायलॉग बंद करें",
-  "settings.modelProvider.codingPlan.paymentDialog.originalAmount": "प्लान की कीमत",
-  "settings.modelProvider.codingPlan.paymentDialog.discountActivity": "छूट",
-  "settings.modelProvider.codingPlan.paymentDialog.currentPlanCredit": "मौजूदा प्लान का शेष मूल्य",
-  "settings.modelProvider.codingPlan.paymentDialog.payAmount": "देय राशि",
-  "settings.modelProvider.codingPlan.paymentDialog.deductions": "कटौतियाँ",
-  "settings.modelProvider.codingPlan.paymentDialog.alipayScan": "भुगतान के लिए Alipay से स्कैन करें",
-  "settings.modelProvider.codingPlan.paymentDialog.polling": "भुगतान की पुष्टि का इंतज़ार है...",
-  "settings.modelProvider.codingPlan.paymentDialog.qrAlt": "भुगतान का QR कोड",
-  "settings.modelProvider.codingPlan.paymentDialog.qrLoading": "QR कोड बन रहा है...",
-  "settings.modelProvider.codingPlan.paymentDialog.qrError": "QR कोड नहीं बन सका। फिर कोशिश करें।",
-  "settings.modelProvider.codingPlan.paymentDialog.qrExpired": "QR कोड की वैधता समाप्त हो गई",
-  "settings.modelProvider.codingPlan.paymentDialog.refreshQr": "QR कोड रीफ़्रेश करें",
-  "settings.modelProvider.codingPlan.paymentDialog.tipAutoRenew":
-    "सब्सक्रिप्शन {price}/माह की दर से अपने आप रिन्यू होगा।",
-  "settings.modelProvider.codingPlan.paymentDialog.tipDeduction":
-    "राशि पहले क्रेडिट से, फिर बैलेंस से और अंत में Alipay से कटेगी।",
-  "settings.modelProvider.codingPlan.paymentDialog.tipPeriodic":
-    "प्लान हर महीने रिन्यू होगा, जब तक आप सेवा की शर्तों के अनुसार इसे रद्द नहीं करते।",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancel":
-    "रिन्यूअल की तारीख से कम से कम 3 दिन पहले आप अपने प्लान के सारांश से ऑटो-रिन्यूअल बंद कर सकते हैं।",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancelPrefix":
-    "रिन्यूअल की तारीख से कम से कम 3 दिन पहले आप अपने ",
-  "settings.modelProvider.codingPlan.paymentDialog.planOverviewLink": "प्लान के सारांश",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancelSuffix": " से ऑटो-रिन्यूअल बंद कर सकते हैं।",
-  "settings.modelProvider.codingPlan.paymentDialog.ruleTitle": "खाता उपयोग नीति",
-  "settings.modelProvider.codingPlan.paymentDialog.ruleDescription":
-    "सब्सक्रिप्शन वाले खाते का उपयोग केवल उत्पादों के लिए आधिकारिक रूप से तय दायरे में करें। खाता किसी तीसरे पक्ष को उधार न दें, हस्तांतरित न करें और न ही उसे इस्तेमाल करने के लिए दें। इसका उपयोग किसी अनुचित काम या नियमों का उल्लंघन करने के लिए न करें। उल्लंघन पाए जाने पर प्लेटफ़ॉर्म बिना रिफ़ंड के खाते पर पाबंदियाँ लगा सकता है या उसे प्रतिबंधित कर सकता है।",
-  "settings.modelProvider.codingPlan.paymentDialog.agreement":
-    "भुगतान करके आप सेवा की शर्तों और सब्सक्रिप्शन के ऑटो-रिन्यूअल की शर्तों से सहमत होते हैं। भुगतान के बाद वर्चुअल उत्पादों के लिए रिफ़ंड नहीं मिलता।",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethod": "सेवा का तरीका",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodTooltipTitle": "सेवा के तरीके का विवरण",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodTooltipDescription":
-    "1. मासिक प्लान की एकमुश्त खरीद केवल 1, 3, 6 या 12 महीने के लिए उपलब्ध है। 12 महीने की खरीद पर 10% की छूट मिलती है।\n2. निरंतर सब्सक्रिप्शन: ऑटो-रिन्यूअल की राशि पहले गिफ़्ट बैलेंस से, फिर बैलेंस से और अंत में Alipay से कटती है।",
-  "settings.modelProvider.codingPlan.enterprise.tier.lite": "Lite",
-  "settings.modelProvider.codingPlan.enterprise.tier.pro": "Pro",
-  "settings.modelProvider.codingPlan.enterprise.tier.max": "Max",
-  "settings.modelProvider.codingPlan.enterprise.configTitle": "टीम प्लान की सेटिंग",
-  "settings.modelProvider.codingPlan.enterprise.packageType": "प्लान का प्रकार",
-  "settings.modelProvider.codingPlan.enterprise.packageSeats": "प्लान की सीटें",
-  "settings.modelProvider.codingPlan.enterprise.autoRenewAuthorization":
-    "आप हमें अपने लिए ऑटो-रिन्यूअल चालू करने की अनुमति देते हैं",
-  "settings.modelProvider.codingPlan.enterprise.seatMonthlyPrice": "{price} / सीट / माह",
-  "settings.modelProvider.codingPlan.enterprise.refresh": "रीफ़्रेश करें",
-  "settings.modelProvider.codingPlan.enterprise.singleSeatPrice": "प्रति सीट कीमत",
-  "settings.modelProvider.codingPlan.enterprise.singleSeatFrom": "प्रति सीट के हिसाब से कीमत",
-  "settings.modelProvider.codingPlan.enterprise.unitPrice": "प्रति सीट कीमत",
-  "settings.modelProvider.codingPlan.enterprise.seats": "सीटें",
-  "settings.modelProvider.codingPlan.enterprise.seatInputUnit": "सीटें",
-  "settings.modelProvider.codingPlan.enterprise.seatsUnit": "सीटें",
-  "settings.modelProvider.codingPlan.enterprise.duration": "अवधि",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.month": "माह",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.quarter": "तिमाही",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.year": "वर्ष",
-  "settings.modelProvider.codingPlan.enterprise.durationInputUnit.month": "महीने",
-  "settings.modelProvider.codingPlan.enterprise.durationInputUnit.year": "वर्ष",
-  "settings.modelProvider.codingPlan.enterprise.durationDiscountOption": "10% की छूट",
-  "settings.modelProvider.codingPlan.enterprise.calculating": "गणना हो रही है...",
-  "settings.modelProvider.codingPlan.enterprise.productsLoadingDescription":
-    "BigModel से टीम प्लान की कीमतें लोड हो रही हैं...",
-  "settings.modelProvider.codingPlan.enterprise.productsEmptyDescription":
-    "फ़िलहाल कोई टीम प्लान उपलब्ध नहीं है।",
-  "settings.modelProvider.codingPlan.enterprise.productsError": "टीम प्लान लोड नहीं हो सके",
-  "settings.modelProvider.codingPlan.enterprise.choosePurchaseMethod": "सेवा का तरीका",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodDescription":
-    "आप हमें अपने लिए ऑटो-रिन्यूअल चालू करने की अनुमति देते हैं। भुगतान की पुष्टि करने से पहले सेवा का तरीका, सीटों की संख्या और एकमुश्त खरीद की अवधि चुनें।",
-  "settings.modelProvider.codingPlan.enterprise.continuousDescription":
-    "प्लान चुनी हुई बिलिंग अवधि के अनुसार अपने आप रिन्यू होता है।",
-  "settings.modelProvider.codingPlan.enterprise.oneTimeDescription":
-    "चुनी हुई अवधि के लिए एकमुश्त खरीद।",
-  "settings.modelProvider.codingPlan.enterprise.unit.monthly": "/ सीट / माह",
-  "settings.modelProvider.codingPlan.enterprise.unit.quarterly": "/ सीट / तिमाही",
-  "settings.modelProvider.codingPlan.enterprise.unit.yearly": "/ सीट / वर्ष",
-  "settings.modelProvider.codingPlan.enterprise.benefitSeats": "सीटों के हिसाब से टीम को ऐक्सेस",
-  "settings.modelProvider.codingPlan.enterprise.benefitBilling": "केंद्रीकृत बिलिंग और भुगतान",
-  "settings.modelProvider.codingPlan.enterprise.benefitQuota": "टीम का कोडिंग कोटा",
-  "settings.modelProvider.codingPlan.enterprise.balanceTitle": "बैलेंस से कटौती",
-  "settings.modelProvider.codingPlan.enterprise.useGiftBalance": "गिफ़्ट बैलेंस इस्तेमाल करें",
-  "settings.modelProvider.codingPlan.enterprise.useCashBalance": "बैलेंस इस्तेमाल करें",
-  "settings.modelProvider.codingPlan.enterprise.currentGiftBalance": "मौजूदा गिफ़्ट बैलेंस: {amount}",
-  "settings.modelProvider.codingPlan.enterprise.currentCashBalance": "खाते का मौजूदा बैलेंस: {amount}",
-  "settings.modelProvider.codingPlan.enterprise.recharge": "बैलेंस जोड़ें",
-  "settings.modelProvider.codingPlan.enterprise.giftBalance": "गिफ़्ट बैलेंस",
-  "settings.modelProvider.codingPlan.enterprise.cashBalance": "कैश बैलेंस",
-  "settings.modelProvider.codingPlan.enterprise.balanceAvailable": "उपलब्ध राशि: {amount}",
-  "settings.modelProvider.codingPlan.enterprise.giftBalanceDeduction": "गिफ़्ट बैलेंस से कटौती",
-  "settings.modelProvider.codingPlan.enterprise.cashBalanceDeduction": "कैश बैलेंस से कटौती",
-  "settings.modelProvider.codingPlan.enterprise.calculateDescription":
-    "ऑर्डर का अनुमान तैयार होते ही भुगतान राशि अपडेट हो जाएगी।",
-  "settings.modelProvider.codingPlan.enterprise.paymentNotesTitle": "भुगतान संबंधी जानकारी",
-  "settings.modelProvider.codingPlan.enterprise.paymentNotesDescription":
-    "BigModel बैलेंस और गिफ़्ट बैलेंस से होने वाली कटौतियों का अनुमान लगाता है। निरंतर सब्सक्रिप्शन के लिए इन कटौतियों के बाद भी तीसरे पक्ष के ज़रिए भुगतान की न्यूनतम आवश्यक राशि बची रहनी चाहिए।",
-  "settings.modelProvider.codingPlan.enterprise.amountDetails": "राशि का विवरण",
-  "settings.modelProvider.codingPlan.enterprise.seatQuantity": "सीटें",
-  "settings.modelProvider.codingPlan.enterprise.seatCountValue": "{count} सीटें",
-  "settings.modelProvider.codingPlan.enterprise.orderOriginalAmount": "ऑर्डर की मूल राशि",
-  "settings.modelProvider.codingPlan.enterprise.orderDiscount": "{discount} की छूट",
-  "settings.modelProvider.codingPlan.enterprise.teamAgreementPrefix": "मुझे स्वीकार है: ",
-  "settings.modelProvider.codingPlan.enterprise.teamAgreementLink": "टीम प्लान खरीद अनुबंध",
-  "settings.modelProvider.codingPlan.enterprise.cancel": "रद्द करें",
-  "settings.modelProvider.codingPlan.enterprise.confirmPay": "पुष्टि करें और भुगतान करें",
-  "settings.modelProvider.codingPlan.enterprise.confirmTitle": "{product} एंटरप्राइज़ प्लान खरीदें",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.title":
-    "{product} एंटरप्राइज़ प्लान का भुगतान",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipTotal":
-    "QR कोड में दी गई कुल राशि की गणना सीटों की संख्या और खरीद की अवधि के आधार पर की गई है।",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipDeduction":
-    "बैलेंस और गिफ़्ट बैलेंस से कटौतियाँ भुगतान की पुष्टि वाले पेज पर तय किए गए अनुमान के अनुसार होंगी।",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipComplete":
-    "भुगतान सफल होने पर एंटरप्राइज़ प्लान की कीमतें और Coding Plan के तहत मिलने वाले लाभ अपने आप अपडेट हो जाएँगे।",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderTitle": "आपके एक ऑर्डर का भुगतान बाकी है",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderDescription":
-    "इसी ऑर्डर के साथ आगे बढ़ें? आप इस ऑर्डर को रद्द करके नया प्लान चुन सकते हैं या मूल ऑर्डर का भुगतान जारी रख सकते हैं।",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderCancel": "ऑर्डर रद्द करें",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderContinue": "भुगतान जारी रखें",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderProductMissing":
-    "जिस ऑर्डर का भुगतान बाकी है, उसका प्लान नहीं मिला। प्लान की सूची रीफ़्रेश करके फिर कोशिश करें।",
-  "settings.modelProvider.codingPlan.overseasPayment.title": "{product} का वैश्विक भुगतान",
-  "settings.modelProvider.codingPlan.overseasPayment.description":
-    "देय राशि: {price}। PayPal चुनें या Z.ai के आधिकारिक भुगतान पेज पर आगे बढ़ें।",
-  "settings.modelProvider.codingPlan.overseasPayment.paypal": "PayPal",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalDescription":
-    "PayPal को अनुमति देने वाला पेज खोलें, फिर आगे बढ़ने के लिए यहाँ लौटें।",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalAuthorize": "PayPal पर जाएँ",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalContinue":
-    "मैंने PayPal को अनुमति दे दी है, भुगतान जारी रखें",
-  "settings.modelProvider.codingPlan.overseasPayment.selectPaymentMethod": "भुगतान का तरीका",
-  "settings.modelProvider.codingPlan.overseasPayment.cardPayment": "क्रेडिट कार्ड / डेबिट कार्ड",
-  "settings.modelProvider.codingPlan.overseasPayment.savedCards": "सहेजे गए कार्ड",
-  "settings.modelProvider.codingPlan.overseasPayment.refreshCards": "कार्ड की सूची रीफ़्रेश करें",
-  "settings.modelProvider.codingPlan.overseasPayment.deleteCard": "कार्ड हटाएँ",
-  "settings.modelProvider.codingPlan.overseasPayment.cardsLoading": "सहेजे गए कार्ड लोड हो रहे हैं...",
-  "settings.modelProvider.codingPlan.overseasPayment.noSavedCards": "अभी कोई कार्ड सहेजा नहीं गया है।",
-  "settings.modelProvider.codingPlan.overseasPayment.addCard": "कार्ड जोड़ें",
-  "settings.modelProvider.codingPlan.overseasPayment.changeCard": "कार्ड बदलें",
-  "settings.modelProvider.codingPlan.overseasPayment.cardExpires": "वैधता समाप्ति: {month}/{year}",
-  "settings.modelProvider.codingPlan.overseasPayment.cardInformation": "कार्ड की जानकारी",
-  "settings.modelProvider.codingPlan.overseasPayment.nameOnCard": "कार्ड पर लिखा नाम",
-  "settings.modelProvider.codingPlan.overseasPayment.billingAddress": "बिलिंग पता",
-  "settings.modelProvider.codingPlan.overseasPayment.country": "देश",
-  "settings.modelProvider.codingPlan.overseasPayment.countryRequired": "बिलिंग के लिए देश या क्षेत्र चुनें।",
-  "settings.modelProvider.codingPlan.overseasPayment.addressLine1": "पते की पहली पंक्ति",
-  "settings.modelProvider.codingPlan.overseasPayment.city": "शहर",
-  "settings.modelProvider.codingPlan.overseasPayment.postalCode": "डाक कोड",
-  "settings.modelProvider.codingPlan.overseasPayment.payWithCard": "कार्ड से भुगतान करें",
-  "settings.modelProvider.codingPlan.overseasPayment.saveCard": "कार्ड सहेजें",
-  "settings.modelProvider.codingPlan.overseasPayment.confirm": "पुष्टि करें",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.originalAmount": "मूल कीमत",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.discountActivity": "छूट",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.currentPlanCredit":
-    "मौजूदा प्लान का क्रेडिट",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.payAmount": "देय राशि",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.deductions": "कटौतियाँ",
-  "settings.modelProvider.codingPlan.overseasPayment.addCardBeforeConfirm":
-    "पुष्टि करने से पहले कार्ड जोड़ें।",
-  "settings.modelProvider.codingPlan.overseasPayment.stripeNotReady":
-    "Stripe अभी लोड हो रहा है। थोड़ी देर में फिर कोशिश करें।",
-  "settings.modelProvider.codingPlan.overseasPayment.cardElementMissing":
-    "कार्ड की जानकारी भरने का फ़ॉर्म अभी तैयार नहीं है। रीफ़्रेश करके फिर कोशिश करें।",
-  "settings.modelProvider.codingPlan.overseasPayment.stripe3dsFailed":
-    "Stripe 3DS सत्यापन विफल रहा।",
-  "settings.modelProvider.codingPlan.overseasPayment.stripePaymentMethodFailed":
-    "Stripe का भुगतान तरीका विफल रहा।",
-  "settings.modelProvider.codingPlan.overseasPayment.stripePublishableKeyMissing":
-    "इस बिल्ड में Stripe से कार्ड की जानकारी दर्ज करने की सुविधा कॉन्फ़िगर नहीं की गई है।",
-  "settings.modelProvider.codingPlan.overseasPayment.close": "शायद बाद में",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalPolicyTitle": "रिन्यूअल नीति",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyTitle": "खाता उपयोग नीति",
-  "settings.modelProvider.codingPlan.overseasPayment.period.month": "माह",
-  "settings.modelProvider.codingPlan.overseasPayment.period.quarter": "तिमाही",
-  "settings.modelProvider.codingPlan.overseasPayment.period.year": "वर्ष",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.month": "मासिक",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.quarter": "तिमाही",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.year": "वार्षिक",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCharge":
-    "हर {period} {price} अपने आप चार्ज किए जाएँगे।",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalChargeFallback":
-    "आगे के रिन्यूअल आपके चुने हुए सब्सक्रिप्शन चक्र के अनुसार होंगे। रिन्यूअल की असल राशि आपके रिन्यूअल बिल के अनुसार तय होगी।",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalDeduction":
-    "भुगतान पहले बोनस क्रेडिट से, फिर आपके खाते की शेष राशि से और अंत में क्रेडिट कार्ड से लिया जाएगा।",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalMinimum":
-    "क्रेडिट कार्ड से भुगतान के लिए एक छोटी न्यूनतम राशि तय है। अगर बची हुई राशि इससे कम है, तो हम कटौती बढ़ाकर इस न्यूनतम राशि के बराबर कर देंगे।",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalRecurring":
-    "जब तक आप हमारी सेवा की शर्तों के अनुसार सब्सक्रिप्शन रद्द नहीं करते, {period} शुल्क लिया जाता रहेगा।",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCancelPrefix":
-    "रिन्यूअल की तारीख से कम से कम 1 दिन पहले आप अपनी ",
-  "settings.modelProvider.codingPlan.overseasPayment.subscriptionSettingLink": "सब्सक्रिप्शन सेटिंग",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCancelSuffix":
-    " में ऑटो-रिन्यूअल बंद कर सकते हैं।",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyPrefix":
-    "केवल सब्सक्राइबर ही GLM Coding Plan का इस्तेमाल कर सकता है, और वह भी केवल ",
-  "settings.modelProvider.codingPlan.overseasPayment.supportedProductsLink":
-    "आधिकारिक रूप से समर्थित प्रोडक्ट",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyAfterSupportedProducts":
-    " में। इसे साझा करना, दोबारा बेचना, हस्तांतरित करना या किसी तीसरे पक्ष को ऐक्सेस देना सख्त मना है। अनुचित या अनधिकृत इस्तेमाल या नीति के उल्लंघन पर खाता तुरंत प्रतिबंधित या निलंबित किया जा सकता है और कोई रिफ़ंड नहीं मिलेगा। कृपया हमारी ",
-  "settings.modelProvider.codingPlan.overseasPayment.termsLink": "शर्तों",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyBetween": " और ",
-  "settings.modelProvider.codingPlan.overseasPayment.policyLink": "नीति",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicySuffix": " का पालन करें।",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationPrefix":
-    "आप सहमत हैं कि Z.ai आपके कार्ड से ऊपर दी गई राशि अभी लेगा और फिर आपके सब्सक्रिप्शन प्लान के अनुसार नियमित रूप से लेता रहेगा, जब तक आप हमारी ",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationTermsLink": "शर्तों",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationSuffix":
-    " के अनुसार सब्सक्रिप्शन रद्द नहीं करते।",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementPrefix": "भुगतान करके आप ",
-  "settings.modelProvider.codingPlan.paymentDialog.serviceAgreementLink": "सेवा समझौते",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementBetween": " और ",
-  "settings.modelProvider.codingPlan.paymentDialog.subscriptionAgreementLink":
-    "सब्सक्रिप्शन और ऑटो-रिन्यूअल समझौते",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementSuffix":
-    " से सहमत होते हैं। भुगतान के बाद वर्चुअल प्रोडक्ट के लिए रिफ़ंड नहीं मिलता।",
-  "settings.modelProvider.codingPlan.product.soldOut": "बिक चुका है",
-  "settings.modelProvider.codingPlan.product.forbidden": "इस खाते के लिए उपलब्ध नहीं है",
-  "settings.modelProvider.codingPlan.product.unavailable": "उपलब्ध नहीं है",
-  "settings.modelProvider.codingPlan.product.subscribeNow": "अभी सब्सक्राइब करें",
-  "settings.modelProvider.codingPlan.product.unavailableTooltipPrefix":
-    "यह प्लान खरीदने के लिए उपलब्ध नहीं है। ",
-  "settings.modelProvider.codingPlan.product.unavailableTooltipLink": "विवरण देखें",
-  "settings.modelProvider.codingPlan.product.included": "शामिल है",
-  "settings.modelProvider.codingPlan.product.firstPromo": "पहले सब्सक्रिप्शन पर छूट",
-  "settings.modelProvider.codingPlan.product.delay": "{time} से लागू",
-  "settings.modelProvider.codingPlan.zai.plan.lite.name": "Lite",
-  "settings.modelProvider.codingPlan.zai.plan.lite.summary": "बुनियादी उपयोग सीमाएँ",
-  "settings.modelProvider.codingPlan.zai.plan.pro.name": "Pro",
-  "settings.modelProvider.codingPlan.zai.plan.pro.summary":
-    "Lite के सभी लाभ और Lite की तुलना में 5 गुना उपयोग",
-  "settings.modelProvider.codingPlan.zai.plan.max.name": "Max",
-  "settings.modelProvider.codingPlan.zai.plan.max.summary":
-    "Pro के सभी लाभ और Lite की तुलना में 20 गुना उपयोग",
-  "settings.modelProvider.codingPlan.bigmodel.plan.lite.name": "Lite",
-  "settings.modelProvider.codingPlan.bigmodel.plan.lite.summary": "बुनियादी उपयोग कोटा",
-  "settings.modelProvider.codingPlan.bigmodel.plan.pro.name": "Pro",
-  "settings.modelProvider.codingPlan.bigmodel.plan.pro.summary":
-    "Lite का 5 गुना उपयोग कोटा + Lite के सभी लाभ",
-  "settings.modelProvider.codingPlan.bigmodel.plan.max.name": "Max",
-  "settings.modelProvider.codingPlan.bigmodel.plan.max.summary":
-    "Lite का 20 गुना उपयोग कोटा + Pro के सभी लाभ",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail0": "बुनियादी उपयोग कोटा",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail1":
-    "छोटे रेपो में छोटे-छोटे बदलाव",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail2":
-    "नवीनतम मॉडल चरणों में उपलब्ध होंगे",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail3": "20+ कोडिंग टूल",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail0":
-    "Lite का 5 गुना उपयोग कोटा",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail1":
-    "मध्यम आकार के रेपो में रोज़मर्रा का डेवलपमेंट",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail2":
-    "नवीनतम मॉडल के ऐक्सेस में प्राथमिकता",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail3": "चुनिंदा MCP टूल",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail0":
-    "Lite का 20 गुना उपयोग कोटा",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail1":
-    "मध्यम से बड़े रेपो में गहन डेवलपमेंट",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail2":
-    "नवीनतम मॉडल का ऐक्सेस सबसे पहले",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail3":
-    "अधिक माँग के समय संसाधनों में प्राथमिकता",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail0": "बुनियादी उपयोग शामिल है",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail1": "छोटे रेपो में क्रमिक बदलाव",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail2":
-    "नवीनतम मॉडल धीरे-धीरे उपलब्ध होंगे",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail3": "20+ कोडिंग टूल",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail0": "Lite की तुलना में 5 गुना उपयोग",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail1": "मध्यम आकार के रेपो में डेवलपमेंट",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail2": "मॉडल के ऐक्सेस में प्राथमिकता",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail3": "चुनिंदा MCP टूल",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail0": "Lite की तुलना में 20 गुना उपयोग",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail1": "मध्यम से बड़े रेपो में काम",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail2": "मॉडल का ऐक्सेस सबसे पहले",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail3": "अधिक माँग के समय प्राथमिकता",
   "settings.modelProvider.enabledStatus": "सक्षम",
   "settings.modelProvider.enableModel": "सक्षम करें",
   "settings.modelProvider.disabledStatus": "अक्षम",
@@ -4744,7 +4186,7 @@ const hiIN: Record<string, string> = {
   "settings.modelProvider.resetForm": "फ़ॉर्म रीसेट करें",
   "settings.modelProvider.fieldHelp": "{field} के बारे में",
   "settings.modelProvider.help.contextWindow":
-    "मॉडल एक बार में जितने टोकन का कॉन्टेक्स्ट प्रोसेस कर सकता है। ZCode इसी मान के आधार पर कॉन्टेक्स्ट प्रबंधित करता है।\nमॉडल की वास्तविक सीमा से अधिक मान न दें।",
+    "मॉडल एक बार में जितने टोकन का कॉन्टेक्स्ट प्रोसेस कर सकता है। ZxCode इसी मान के आधार पर कॉन्टेक्स्ट प्रबंधित करता है।\nमॉडल की वास्तविक सीमा से अधिक मान न दें।",
   "settings.modelProvider.help.maxOutputTokens":
     "एक अनुरोध के जवाब में मॉडल अधिकतम जितने टोकन जनरेट कर सकता है।\nमॉडल की वास्तविक सीमा से अधिक मान न दें।",
   "settings.modelProvider.help.inputModalities":
@@ -4760,7 +4202,7 @@ const hiIN: Record<string, string> = {
   "settings.modelProvider.help.advanced":
     "**MFJS टूल स्कीमा**: Moonshot Flavored JSON Schema के साथ संगतता सक्षम करता है। यह फ़ॉर्मैट आम तौर पर Moonshot के Kimi मॉडल API में इस्तेमाल होता है। इसे तभी सक्षम करें जब मॉडल API को इस फ़ॉर्मैट की ज़रूरत हो।",
   "settings.modelProvider.help.followRecommendedConfig":
-    "मॉडल ID, बेस URL और API फ़ॉर्मैट के आधार पर सुझाया गया कॉन्फ़िगरेशन चुनता है। ZCode सुझावों को लगातार अपडेट करता है और उन्हें आपके लिए अपने आप सिंक करता है।\nजब आप कोई सेटिंग खुद बदलते हैं, तो उसका प्रबंधन आपके हाथ में आ जाता है और आगे के सुझाव उस पर लागू नहीं होते। बाकी सेटिंग्स का प्रबंधन स्मार्ट कॉन्फ़िगरेशन करता रहता है।",
+    "मॉडल ID, बेस URL और API फ़ॉर्मैट के आधार पर सुझाया गया कॉन्फ़िगरेशन चुनता है। ZxCode सुझावों को लगातार अपडेट करता है और उन्हें आपके लिए अपने आप सिंक करता है।\nजब आप कोई सेटिंग खुद बदलते हैं, तो उसका प्रबंधन आपके हाथ में आ जाता है और आगे के सुझाव उस पर लागू नहीं होते। बाकी सेटिंग्स का प्रबंधन स्मार्ट कॉन्फ़िगरेशन करता रहता है।",
   "settings.modelProvider.modelDefaultsLoaded": "इस मॉडल के लिए स्मार्ट कॉन्फ़िगरेशन मिल गया",
   "settings.modelProvider.modelConfigIncomplete": "मॉडल कॉन्फ़िगरेशन अधूरा है",
   "settings.modelProvider.models": "मॉडल सूची",
@@ -4825,7 +4267,6 @@ const hiIN: Record<string, string> = {
   "settings.usage.sectionTitle": "उपयोग के आँकड़े",
   "settings.usage.sectionDescription": "ये आँकड़े ऐप के लोकल सेशन इतिहास पर आधारित हैं।",
   "settings.usage.tab.appUsage": "ऐप का उपयोग",
-  "settings.usage.tab.codingPlan": "व्यक्तिगत प्लान",
   "settings.usage.sectionDescriptionRemote":
     "टोकन और टूल के वास्तविक उपयोग के आँकड़े चुने गए प्रोवाइडर के मॉनिटरिंग API से सिंक होते हैं।",
   "settings.usage.remoteTokenHint": "चुने गए प्रोवाइडर के मॉडल उपयोग API से",
@@ -4838,99 +4279,21 @@ const hiIN: Record<string, string> = {
     "चुने गए प्रोवाइडर के टूल उपयोग API से Network Search / Web Reader / Zread की कॉल संख्या।",
   "settings.usage.sourceProvider": "स्रोत: {provider}",
   "settings.usage.billingBanner.title": "{provider} Coding Plan",
-  "settings.usage.billingBanner.description":
-    "Coding Plan के लाभ देखने के लिए अपना {provider} खाता कनेक्ट करें। खरीदारी या सेटअप के बाद ZCode में कोडिंग जारी रखें।",
   "settings.usage.billingBanner.compactDescription":
     "उपयोग के आँकड़े सिंक करने के लिए अपना {provider} खाता कनेक्ट करें।",
   "settings.usage.billingBanner.buy": "Coding Plan खरीदें",
   "settings.usage.billingBanner.apiKeys": "API कुंजियाँ",
   "settings.usage.billingBanner.usageDetails": "उपयोग का विवरण",
-  "settings.usage.entitlementTitle": "Coding Plan के लाभ",
-  "settings.usage.entitlementDescription":
-    "कनेक्ट किए गए Coding Plan खाते से प्लान का वास्तविक स्तर, 5 घंटे का प्रॉम्प्ट कोटा, साप्ताहिक कोटा और मासिक टूल कोटा सिंक करें।",
-  "settings.usage.entitlementError":
-    "Coding Plan के लाभ लोड नहीं हो सके। बाद में फिर कोशिश करें या प्रोवाइडर का कॉन्फ़िगरेशन जाँचें।",
   "usage.error.entitlement.credential":
     "Coding Plan का कोई लाभ नहीं मिला। Coding Plan खाता फिर से कनेक्ट करें या जाँचें कि खाते पर कोई प्लान सक्रिय है।",
   "usage.error.entitlement.generic":
     "Coding Plan के लाभ लोड नहीं हो सके। बाद में फिर कोशिश करें या प्रोवाइडर का कॉन्फ़िगरेशन जाँचें।",
-  "settings.usage.entitlementRemaining": "टूल का उपयोग",
-  "settings.usage.entitlementRealtime": "प्रोवाइडर के कोटा API से सिंक किया गया",
-  "settings.usage.entitlementHidden": "प्रोवाइडर ने यह शेष कोटा छिपाया है",
-  "settings.usage.entitlementPlan": "सक्रिय प्लान",
-  "settings.usage.entitlementPlanLevel": "प्लान का स्तर",
-  "settings.usage.entitlementNoPlan": "कोई सक्रिय Coding Plan नहीं है",
-  "settings.usage.entitlementExpires": "{date} को समाप्त होगा",
-  "settings.usage.entitlementResetTime": "अगला रीसेट",
-  "settings.usage.entitlementTokenUsage": "5 घंटे के प्रॉम्प्ट कोटे का {percent} इस्तेमाल हुआ",
   "settings.usage.quotaTitle": "शेष कोटा",
-  "codingPlan.quotaReset.openDialog": "{count} बार कोटा रीसेट करने के मौके पाएँ",
-  "codingPlan.quotaReset.countdown.daysHours": "{days} दिन {hours} घंटे",
-  "codingPlan.quotaReset.countdown.daysOnly": "{days} दिन",
-  "codingPlan.quotaReset.countdown.hoursMinutes": "{hours} घंटे {minutes} मिनट",
-  "codingPlan.quotaReset.countdown.hoursOnly": "{hours} घंटे",
-  "codingPlan.quotaReset.countdown.minutesSeconds": "{minutes} मिनट {seconds} सेकंड",
-  "codingPlan.quotaReset.dialog.title": "रीसेट किया जा सकने वाला कोटा",
-  "codingPlan.quotaReset.dialog.remaining": "शेष कोटा",
-  "codingPlan.quotaReset.dialog.resettable": "उपलब्ध रीसेट",
-  "codingPlan.quotaReset.dialog.fiveHour": "5 घंटे के कोटे का रीसेट",
-  "codingPlan.quotaReset.dialog.week": "साप्ताहिक कोटे का रीसेट",
-  "codingPlan.quotaReset.dialog.expiresIn": "{time} में समाप्त होगा",
-  "codingPlan.quotaReset.dialog.expiresInSoonest": "पहला रीसेट {time} में समाप्त होगा",
-  "codingPlan.quotaReset.dialog.itemCount": "×{count}",
-  "codingPlan.quotaReset.dialog.back": "वापस",
-  "codingPlan.quotaReset.dialog.confirmHint":
-    "इससे 1 रीसेट इस्तेमाल होगा (समाप्ति: {date})। इसे पूर्ववत नहीं किया जा सकता।",
-  "codingPlan.quotaReset.opportunity": "{count} रीसेट उपलब्ध",
-  "codingPlan.quotaReset.expiresIn": "{time} में समाप्त होगा",
-  "codingPlan.quotaReset.contextReminder.available": "{count} रीसेट उपलब्ध",
-  "codingPlan.quotaReset.contextReminder.expiresIn": "रीसेट समाप्त होने में शेष:",
-  "codingPlan.quotaReset.contextReminder.dismiss": "रिमाइंडर बंद करें",
-  "codingPlan.quotaReset.reset": "रीसेट करें",
-  "codingPlan.quotaReset.resetAria": "5 घंटे का कोटा रीसेट करें",
-  "codingPlan.quotaReset.resetAriaWeek": "साप्ताहिक कोटा रीसेट करें",
-  "codingPlan.quotaReset.confirm": "रीसेट करें",
-  "codingPlan.quotaReset.confirmTitle": "अपना 5 घंटे का कोटा रीसेट करें?",
-  "codingPlan.quotaReset.confirmTitleWeek": "इस सप्ताह का कोटा रीसेट करें?",
-  "codingPlan.quotaReset.confirmAria": "5 घंटे का कोटा रीसेट करने की पुष्टि करें",
-  "codingPlan.quotaReset.confirmAriaWeek": "साप्ताहिक कोटा रीसेट करने की पुष्टि करें",
-  "codingPlan.quotaReset.success": "रीसेट सफल रहा",
-  "codingPlan.quotaReset.failed": "रीसेट नहीं हो सका। फिर कोशिश करें।",
-  "codingPlan.quotaReset.processing": "5 घंटे का कोटा रीसेट हो रहा है...",
-  "codingPlan.quotaReset.processingWeek": "साप्ताहिक कोटा रीसेट हो रहा है...",
-  "codingPlan.quotaReset.done": "5 घंटे का कोटा रीसेट हो गया",
-  "codingPlan.quotaReset.doneWeek": "साप्ताहिक कोटा रीसेट हो गया",
-  "codingPlan.quotaReset.completed": "रीसेट हो गया",
-  "codingPlan.quotaReset.completedAt": "{time} पर रीसेट हुआ",
   "settings.usage.trendsTitle": "उपयोग के रुझान",
-  "settings.usage.entitlementFiveHourUsage": "5 घंटे का शेष कोटा",
-  "settings.usage.entitlementWeeklyUsage": "शेष साप्ताहिक कोटा",
-  "settings.usage.entitlementMonthlyMcpUsage": "टूल कॉल",
-  "settings.usage.entitlementServerMcpUsage": "ZCode MCP",
-  "settings.usage.entitlementResetAt": "{time} पर रीसेट होगा",
-  "settings.usage.entitlementUsageDetails": "टूल उपयोग का विवरण",
-  "settings.usage.entitlementPromptCap": "5 घंटे का प्रॉम्प्ट कोटा",
-  "settings.usage.entitlementPromptCapValue": "{value} प्रॉम्प्ट",
-  "settings.usage.entitlementToolCap": "मासिक MCP/टूल कोटा",
-  "settings.usage.entitlementToolCapValue": "{value}/माह",
-  "settings.usage.entitlementConcurrency": "समवर्ती अनुरोधों की प्राथमिकता",
-  "settings.usage.entitlementConcurrencyValue": "{value}",
-  "settings.usage.entitlementPolicyHint":
-    "कोटे की सीमाएँ मौजूदा उपयोग गाइड के अनुसार हैं और प्लेटफ़ॉर्म की नीति के साथ बदल सकती हैं।",
-  "settings.usage.entitlementLoginRequired": "लॉगिन आवश्यक है",
-  "settings.usage.entitlementNotConfigured":
-    "कोटा देखने के लिए Z.ai या BigModel का कोई Coding Plan खाता कनेक्ट नहीं है। पहले एक Coding Plan खाता कनेक्ट करें।",
-  "settings.usage.entitlementStatusActive": "सक्रिय",
-  "settings.usage.entitlementStatusError": "त्रुटि",
-  "settings.usage.entitlementStatusLoading": "लोड हो रहा है",
-  "settings.usage.entitlementStatusLoginRequired": "लॉगिन आवश्यक है",
-  "settings.usage.entitlementStatusNoPlan": "सब्सक्रिप्शन नहीं है",
-  "settings.usage.entitlementStatusNotConfigured": "कॉन्फ़िगर नहीं किया गया",
   "sidebar.usage.summaryTitle": "पिछले 30 दिन",
   "sidebar.usage.plan.title": "शेष कोटा",
   "sidebar.usage.plan.upgrade": "अपग्रेड करें",
   "sidebar.usage.plan.renew": "रिन्यू करें",
-  "sidebar.usage.plan.codingPlanTitle": "Coding Plan",
   "sidebar.usage.plan.audienceIndividual": "व्यक्तिगत",
   "sidebar.usage.plan.audienceTeam": "टीम",
   "sidebar.usage.plan.open": "और देखें",
@@ -4964,9 +4327,6 @@ const hiIN: Record<string, string> = {
   "sidebar.usage.plan.fiveHour": "5 घंटे",
   "sidebar.usage.plan.weekly": "साप्ताहिक",
   "sidebar.usage.plan.toolCalls": "टूल कॉल",
-  "sidebar.usage.plan.mcp": "ZCode MCP",
-  "sidebar.usage.plan.zcodeMcp": "ZCode MCP",
-  "sidebar.usage.plan.zcodeMcpDescription": "ZCode के बिल्ट-इन प्लगइन MCP का कुल दैनिक कोटा",
   "chat.planUsage.title": "प्लान का उपयोग",
   "chat.planUsage.titleWithPlan": "{plan} प्लान का उपयोग",
   "chat.planUsage.providerFallback": "वर्तमान प्रोवाइडर",
@@ -4992,15 +4352,6 @@ const hiIN: Record<string, string> = {
   "settings.usage.range.7d": "पिछले 7 दिन",
   "settings.usage.range.30d": "पिछले 30 दिन",
   "settings.usage.appUsageRangeTitle": "समयावधि",
-  "settings.usage.codingPlanRange.today": "आज",
-  "settings.usage.codingPlanRange.7d": "7 दिन",
-  "settings.usage.codingPlanRange.30d": "30 दिन",
-  "settings.usage.codingPlanRange.custom": "कस्टम",
-  "settings.usage.codingPlanMetric.credits": "क्रेडिट",
-  "settings.usage.codingPlanMetric.usage": "उपयोग",
-  "settings.usage.codingPlanSubject.model": "मॉडल",
-  "settings.usage.codingPlanSubject.tool": "टूल",
-  "settings.usage.codingPlanLegendTotal": "कुल",
   "settings.usage.healthTitle": "सिस्टम की स्थिति",
   "settings.usage.healthRange.7d": "पिछले 7 दिन",
   "settings.usage.healthProMaxDecode": "व्यस्त समय में Max&Pro की औसत डिकोड गति",
@@ -5009,8 +4360,6 @@ const hiIN: Record<string, string> = {
   "settings.usage.loadingTitle": "उपयोग की गणना हो रही है",
   "settings.usage.appUsageLoadingDescription":
     "ऐप के लोकल सेशन का इतिहास पढ़ा जा रहा है। इसमें थोड़ा समय लग सकता है।",
-  "settings.usage.codingPlanLoadingDescription":
-    "चुने गए प्रोवाइडर के मॉनिटरिंग API से डेटा पढ़ा जा रहा है। इसमें थोड़ा समय लग सकता है।",
   "settings.usage.lastRefreshTime": "पिछला रीफ़्रेश: {time}",
   "settings.usage.error":
     "उपयोग के आँकड़े लोड नहीं हो सके। बाद में फिर कोशिश करें या नेटवर्क और प्रोवाइडर का कॉन्फ़िगरेशन जाँचें।",
@@ -5029,7 +4378,6 @@ const hiIN: Record<string, string> = {
   "settings.usage.messages": "संदेश",
   "settings.usage.activeDays": "सक्रिय दिन",
   "settings.usage.favoriteModel": "सबसे ज़्यादा इस्तेमाल किया गया मॉडल",
-  "settings.usage.favoriteModelShare": "{share} हिस्सेदारी",
   "settings.usage.longestSession": "सबसे लंबा सेशन",
   "settings.usage.totalUsageDuration": "उपयोग की कुल अवधि",
   "settings.usage.activityTitle": "गतिविधि",
@@ -5038,8 +4386,6 @@ const hiIN: Record<string, string> = {
   "settings.usage.currentStreak": "लगातार सक्रिय दिन",
   "settings.usage.longestStreak": "सर्वाधिक लगातार सक्रिय दिन",
   "settings.usage.cacheHitRate": "कैश हिट दर",
-  "settings.usage.creditsTotal": "कुल क्रेडिट",
-  "settings.usage.averageDailyCredits": "औसत दैनिक क्रेडिट",
   "settings.usage.peakHour": "सबसे व्यस्त घंटा",
   "settings.usage.peakHourTokens": "{tokens} टोकन",
   "settings.usage.unknownModel": "अज्ञात मॉडल",
@@ -5068,13 +4414,6 @@ const hiIN: Record<string, string> = {
   "settings.usage.toolUsageTitle": "टूल उपयोग",
   "settings.usage.tokenTotal": "कुल टोकन उपयोग",
   "settings.usage.timesUnit": " बार",
-  "settings.usage.codingPlanNotConfiguredTitle": "Coding Plan जुड़ा नहीं है",
-  "settings.usage.codingPlanNotConfiguredDescription":
-    "प्लान का कोटा, मॉडल उपयोग और टूल उपयोग देखने के लिए मॉडल सेटिंग्स में Z.ai या BigModel का Coding Plan प्रोवाइडर जोड़ें।",
-  "settings.usage.codingPlanCurrentConnectionTitle":
-    "मौजूदा कनेक्शन में Coding Plan का उपयोग नहीं हो रहा है",
-  "settings.usage.codingPlanCurrentConnectionDescription":
-    "यहाँ प्लान का कोटा और उपयोग देखने के लिए वर्कस्पेस का मॉडल कनेक्शन व्यक्तिगत प्लान या टीम प्लान पर स्विच करें।",
   "settings.usage.modelChartDescription": "फ़िलहाल {model} की हिस्सेदारी सबसे ज़्यादा है, लगभग {share}।",
   "settings.usage.modelChart.other": "अन्य मॉडल",
   "settings.usage.modelChart.input": "इनपुट",
@@ -5152,7 +4491,6 @@ const hiIN: Record<string, string> = {
   "settings.skills.delete.title": "स्किल हटाएँ",
   "settings.skills.delete.description":
     "“{name}” हटाएँ? स्किल का फ़ोल्डर डिस्क से हट जाएगा। इस कार्रवाई को वापस नहीं लिया जा सकता।",
-  "settings.skills.agent.glm": "ZCode Agent",
   "settings.skills.agent.unknown": "अज्ञात स्रोत",
   "settings.skills.create.open": "नई स्किल",
   "settings.skills.create.taskCreateFailed":
@@ -5193,10 +4531,10 @@ const hiIN: Record<string, string> = {
   "settings.skills.import.mode.copy": "कॉपी",
   "settings.skills.import.mode.symlink": "सिमलिंक",
   "settings.skills.import.mode.copy.description":
-    "स्किल की पूरी डायरेक्टरी ZCode में कॉपी करें। बाद में बाहरी एजेंट की डायरेक्टरी में किए गए बदलाव अपने आप सिंक नहीं होंगे।",
+    "स्किल की पूरी डायरेक्टरी ZxCode में कॉपी करें। बाद में बाहरी एजेंट की डायरेक्टरी में किए गए बदलाव अपने आप सिंक नहीं होंगे।",
   "settings.skills.import.mode.symlink.description":
-    "बाहरी एजेंट की स्किल डायरेक्टरी का लिंक बनाएँ। स्रोत में बाद में किए गए बदलाव ZCode में भी दिखेंगे। स्किल के काम करने के लिए स्रोत का पाथ उपलब्ध रहना चाहिए।",
-  "settings.skills.import.importing": "ZCode में स्किल इम्पोर्ट की जा रही हैं",
+    "बाहरी एजेंट की स्किल डायरेक्टरी का लिंक बनाएँ। स्रोत में बाद में किए गए बदलाव ZxCode में भी दिखेंगे। स्किल के काम करने के लिए स्रोत का पाथ उपलब्ध रहना चाहिए।",
+  "settings.skills.import.importing": "ZxCode में स्किल इम्पोर्ट की जा रही हैं",
   "settings.skills.import.imported": "इम्पोर्ट हुई",
   "settings.skills.import.skipped": "छोड़ी गई",
   "settings.skills.import.failed": "विफल",
@@ -5241,8 +4579,6 @@ const hiIN: Record<string, string> = {
   "settings.skills.diagnostics.code.skill_too_large": "SKILL.md बहुत बड़ी है। इसकी सामग्री काट दी गई है",
   "settings.skills.diagnostics.code.skill_not_found": "स्किल नहीं मिली",
   "settings.subagents.title": "सबएजेंट",
-  "settings.subagents.description":
-    "यूज़र स्तर की उन सबएजेंट Markdown फ़ाइलों को मैनेज करें जिन्हें ZCode Agent इस्तेमाल करता है।",
   "settings.subagents.workspaceScopeUnsupported":
     "वर्कस्पेस स्तर पर सबएजेंट बनाना या संपादित करना समर्थित नहीं है",
   "settings.subagents.searchPlaceholder": "सबएजेंट खोजें...",
@@ -5424,12 +4760,12 @@ const hiIN: Record<string, string> = {
   "settings.plugins.store.viewMoreFew": "{names} देखें",
   "settings.plugins.store.showLess": "कम दिखाएँ",
   "settings.plugins.store.install": "इंस्टॉल करें",
-  "settings.plugins.store.extension.requiresUpdate": "ZCode का नया वर्शन चाहिए",
+  "settings.plugins.store.extension.requiresUpdate": "ZxCode का नया वर्शन चाहिए",
   "settings.plugins.store.extension.incompatibleHint":
-    "इस प्लगइन के लिए ZCode का नया वर्शन चाहिए। ZCode अपडेट करें, फिर प्लगइन इंस्टॉल करें।",
+    "इस प्लगइन के लिए ZxCode का नया वर्शन चाहिए। ZxCode अपडेट करें, फिर प्लगइन इंस्टॉल करें।",
   "settings.plugins.store.extension.title": "लगातार चलने वाला कोड शामिल है",
   "settings.plugins.store.extension.description":
-    "प्लगइन चालू होने पर उसका एक्सटेंशन कोड ZCode के अंदर चलता रहता है।",
+    "प्लगइन चालू होने पर उसका एक्सटेंशन कोड ZxCode के अंदर चलता रहता है।",
   "settings.plugins.store.extension.grantsTitle": "माँगी गई अनुमतियाँ",
   "settings.plugins.store.extension.noGrants": "कोई अनुमति नहीं माँगी गई",
   "settings.plugins.store.extension.consentNote":
@@ -5637,10 +4973,10 @@ const hiIN: Record<string, string> = {
   "settings.plugins.import.mode.copy": "कॉपी",
   "settings.plugins.import.mode.symlink": "सिमलिंक",
   "settings.plugins.import.mode.copy.description":
-    "प्लगइन की पूरी डायरेक्टरी ZCode में कॉपी करें और उसे plugins.dirs में रजिस्टर करें। बाहरी एजेंट की डायरेक्टरी में बाद में किए गए बदलाव अपने आप सिंक नहीं होंगे।",
+    "प्लगइन की पूरी डायरेक्टरी ZxCode में कॉपी करें और उसे plugins.dirs में रजिस्टर करें। बाहरी एजेंट की डायरेक्टरी में बाद में किए गए बदलाव अपने आप सिंक नहीं होंगे।",
   "settings.plugins.import.mode.symlink.description":
-    "बाहरी एजेंट की प्लगइन डायरेक्टरी का लिंक बनाएँ और उसे plugins.dirs में रजिस्टर करें। स्रोत में बाद में किए गए बदलाव ZCode में भी दिखेंगे, लेकिन प्लगइन के काम करने के लिए स्रोत का पाथ उपलब्ध रहना ज़रूरी है।",
-  "settings.plugins.import.importing": "ZCode में प्लगइन इम्पोर्ट हो रहे हैं...",
+    "बाहरी एजेंट की प्लगइन डायरेक्टरी का लिंक बनाएँ और उसे plugins.dirs में रजिस्टर करें। स्रोत में बाद में किए गए बदलाव ZxCode में भी दिखेंगे, लेकिन प्लगइन के काम करने के लिए स्रोत का पाथ उपलब्ध रहना ज़रूरी है।",
+  "settings.plugins.import.importing": "ZxCode में प्लगइन इम्पोर्ट हो रहे हैं...",
   "settings.plugins.import.imported": "इम्पोर्ट किया गया",
   "settings.plugins.import.skipped": "छोड़ा गया",
   "settings.plugins.import.failed": "विफल",
@@ -5648,10 +4984,8 @@ const hiIN: Record<string, string> = {
   "settings.plugins.import.resultEmpty": "किसी प्लगइन का नतीजा नहीं मिला।",
   "settings.plugins.import.finish": "हो गया",
   "settings.commands.title": "कमांड",
-  "settings.commands.description":
-    "ZCode Agent की .md कमांड फ़ाइलें प्रबंधित करें। चैट में /command-name से कमांड चला सकते हैं।",
   "settings.commands.sourceFilterLabel": "स्रोत के अनुसार फ़िल्टर",
-  "settings.commands.source.zcodeAgent": "ZCode Agent",
+  "settings.commands.source.zcodeAgent": "ZxCode Agent",
   "settings.commands.add": "नया",
   "settings.commands.addNew": "नया कमांड",
   "settings.commands.addDescription": "कमांड का नाम और प्रॉम्प्ट दर्ज करें, फिर सूची पर लौटने के लिए सहेजें।",
@@ -5709,10 +5043,10 @@ const hiIN: Record<string, string> = {
   "settings.commands.import.mode.copy": "कॉपी",
   "settings.commands.import.mode.symlink": "सिमलिंक",
   "settings.commands.import.mode.copy.description":
-    "कमांड फ़ाइल को ZCode में कॉपी करें। बाहरी एजेंट की फ़ाइल में बाद में किए गए बदलाव अपने आप सिंक नहीं होंगे।",
+    "कमांड फ़ाइल को ZxCode में कॉपी करें। बाहरी एजेंट की फ़ाइल में बाद में किए गए बदलाव अपने आप सिंक नहीं होंगे।",
   "settings.commands.import.mode.symlink.description":
-    "बाहरी एजेंट की कमांड फ़ाइल का लिंक बनाएँ। स्रोत फ़ाइल में बाद में किए गए बदलाव ZCode में भी दिखेंगे, लेकिन कमांड के काम करने के लिए स्रोत पाथ उपलब्ध रहना चाहिए।",
-  "settings.commands.import.importing": "ZCode में कमांड इम्पोर्ट किए जा रहे हैं",
+    "बाहरी एजेंट की कमांड फ़ाइल का लिंक बनाएँ। स्रोत फ़ाइल में बाद में किए गए बदलाव ZxCode में भी दिखेंगे, लेकिन कमांड के काम करने के लिए स्रोत पाथ उपलब्ध रहना चाहिए।",
+  "settings.commands.import.importing": "ZxCode में कमांड इम्पोर्ट किए जा रहे हैं",
   "settings.commands.import.imported": "इम्पोर्ट हुआ",
   "settings.commands.import.skipped": "छोड़ दिया गया",
   "settings.commands.import.failed": "विफल",
@@ -5803,7 +5137,6 @@ const hiIN: Record<string, string> = {
   "settings.hooks.customJson": "कस्टम फ़ील्ड का JSON",
   "settings.hooks.customJsonObjectError": "कस्टम फ़ील्ड एक JSON ऑब्जेक्ट के रूप में होने चाहिए।",
   "settings.hooks.customJsonParseError": "कस्टम फ़ील्ड का JSON पार्स नहीं हो सका।",
-  "settings.plugins.zcodeOnly": "केवल ZCode Agent",
   "settingsSync.dialog.title": "सेटिंग्स इम्पोर्ट करें",
   "settingsSync.dialog.description":
     "केवल वे आइटम इम्पोर्ट होंगे जो पहले से मौजूद नहीं हैं। मौजूदा सेटिंग्स अपने आप छोड़ दी जाएँगी।",
@@ -5812,8 +5145,7 @@ const hiIN: Record<string, string> = {
   "settingsSync.action.rescanning": "स्कैन हो रहा है...",
   "settingsSync.action.importSelected": "चुने गए आइटम इम्पोर्ट करें",
   "settingsSync.action.importing": "इम्पोर्ट हो रहा है...",
-  "settingsSync.action.finish": "ZCode इस्तेमाल करना शुरू करें",
-  "settingsSync.agent.zcode": "ZCode Agent",
+  "settingsSync.action.finish": "ZxCode इस्तेमाल करना शुरू करें",
   "settingsSync.agent.claudeCode": "Claude Code",
   "settingsSync.agent.codexCli": "Codex CLI",
   "settingsSync.agent.openCode": "OpenCode",
@@ -5831,6 +5163,7 @@ const hiIN: Record<string, string> = {
   "settingsSync.agent.roo": "Roo Code",
   "settingsSync.agent.codeBuddy": "CodeBuddy",
   "settingsSync.agent.agents": "साझा .agents",
+  "settingsSync.agent.zxcode": "ZxCode Agent",
   "settingsSync.category.providers": "मॉडल प्रोवाइडर",
   "settingsSync.category.providers.description": "मॉडल और क्रेडेंशियल",
   "settingsSync.category.skills": "स्किल",
@@ -5860,8 +5193,6 @@ const hiIN: Record<string, string> = {
   "settingsSync.complete.finished": "इम्पोर्ट की प्रक्रिया पूरी हो गई है।",
   "settingsSync.discovery.title": "इम्पोर्ट की जा सकने वाली सेटिंग्स मिलीं",
   "settingsSync.discovery.description": "इम्पोर्ट की जा सकने वाली एजेंट सेटिंग्स अब अपने आप स्कैन नहीं होतीं।",
-  "settingsSync.discovery.helper":
-    "सिर्फ़ वे आइटम इम्पोर्ट होंगे जो अभी मौजूद नहीं हैं। आपकी मौजूदा ZCode सेटिंग्स ओवरराइट नहीं होंगी।",
   "settingsSync.discovery.agentCount": "मिले एजेंट: {count}",
   "settingsSync.discovery.categoryCount": "मिली श्रेणियाँ: {count}",
   "settingsSync.discovery.error": "स्कैन विफल रहा: {error}",
@@ -5886,7 +5217,7 @@ const hiIN: Record<string, string> = {
     "अंतिम माइग्रेशन से पहले बाहरी एजेंटों से चुने हुए कमांड इम्पोर्ट करें।",
   "onboarding.stepDescription.agentSettings": "चुनें कि किन एजेंटों के मॉडल प्रोवाइडर इम्पोर्ट करने हैं।",
   "onboarding.stepDescription.migration":
-    "माइग्रेशन शुरू करें और ZCode के चुने हुए आइटम इम्पोर्ट करने तक इंतज़ार करें।",
+    "माइग्रेशन शुरू करें और ZxCode के चुने हुए आइटम इम्पोर्ट करने तक इंतज़ार करें।",
   "onboarding.sessions.empty":
     "अभी कोई वर्कस्पेस नहीं है। लोकल इतिहास स्कैन करें, फिर माइग्रेट करने के लिए वर्कस्पेस चुनें।",
   "onboarding.sessions.count": "{count} सेशन",
@@ -5905,7 +5236,7 @@ const hiIN: Record<string, string> = {
   "onboarding.agentsFile.error": "AGENTS.md के माइग्रेशन की स्थिति जाँची नहीं जा सकी: {error}",
   "onboarding.agentsFile.confirmTitle": "डिफ़ॉल्ट AGENTS.md को ओवरराइट करें?",
   "onboarding.agentsFile.confirmDescription":
-    "ZCode {source} को {target} में कॉपी करेगा।\nअगर टारगेट फ़ाइल पहले से मौजूद है, तो ZCode का डिफ़ॉल्ट AGENTS कॉन्फ़िगरेशन ओवरराइट हो जाएगा।",
+    "ZxCode {source} को {target} में कॉपी करेगा।\nअगर टारगेट फ़ाइल पहले से मौजूद है, तो ZxCode का डिफ़ॉल्ट AGENTS कॉन्फ़िगरेशन ओवरराइट हो जाएगा।",
   "onboarding.agentsFile.confirmAction": "ओवरराइट करके माइग्रेट करें",
   "onboarding.finish.summary.label.imported": "इम्पोर्ट हुए",
   "onboarding.finish.summary.label.skipped": "छोड़े गए",
@@ -5992,8 +5323,8 @@ const hiIN: Record<string, string> = {
   "chat.emptyResult.description":
     "यह टास्क बिना किसी चैट सामग्री के समाप्त हुआ। हो सकता है कि मॉडल का जवाब आने से पहले ही टास्क रोक दिया गया हो।",
   "chat.placeholder.newTask":
-    "ZCode से कुछ भी पूछें। कॉन्टेक्स्ट जोड़ने के लिए @ और कमांड या क्षमताएँ चुनने के लिए / इस्तेमाल करें",
-  "chat.placeholder.newTaskMobile": "ZCode से कुछ भी पूछें…",
+    "ZxCode से कुछ भी पूछें। कॉन्टेक्स्ट जोड़ने के लिए @ और कमांड या क्षमताएँ चुनने के लिए / इस्तेमाल करें",
+  "chat.placeholder.newTaskMobile": "ZxCode से कुछ भी पूछें…",
   "chat.placeholder.followUpAsk": "बताएँ कि आगे क्या बदलना है",
   "chat.placeholder.followUpQueue": "आगे के बदलाव कतार में जोड़ने के लिए लिखते रहें",
   "chat.placeholder.loading": "टास्क शुरू हो रहा है...",
@@ -6281,8 +5612,6 @@ const hiIN: Record<string, string> = {
   "chat.compact.queued": "कॉन्टेक्स्ट कंप्रेशन कतार में है। अपनी बारी पर शुरू होगा।",
   "chat.compact.duplicateBlocked": "कॉन्टेक्स्ट कंप्रेशन पहले से चल रहा है या कतार में है।",
   "chat.modelSwitch.contextWindowGuard.title": "मॉडल बदलने से पहले कॉन्टेक्स्ट कंप्रेस करें",
-  "chat.modelSwitch.contextWindowGuard.description":
-    "इस बातचीत में {used} टोकन इस्तेमाल हुए हैं। अधिकतम आउटपुट के लिए जगह रखने के बाद {modelName} के कॉन्टेक्स्ट में {target} टोकन की जगह उपलब्ध है, जो इस बातचीत के लिए कम है।\nपहले मौजूदा मॉडल से इस बातचीत को कंप्रेस करें। अगर कंप्रेस किया गया कॉन्टेक्स्ट उपलब्ध जगह में समा जाता है, तो ZCode मॉडल बदलने की प्रक्रिया जारी रखेगा।",
   "chat.modelSwitch.contextWindowGuard.compress": "कंप्रेस करें",
   "chat.modelSwitch.contextWindowGuard.runningBlocked":
     "अधिकतम आउटपुट के लिए जगह रखने के बाद नए मॉडल में जितना कॉन्टेक्स्ट उपलब्ध है, यह बातचीत उससे ज़्यादा इस्तेमाल कर चुकी है। मॉडल बदलने से पहले बातचीत को कंप्रेस करना ज़रूरी है। मौजूदा टास्क चल रहा है, इसलिए अभी कंप्रेशन शुरू नहीं हो सकता। टास्क पूरा होने तक प्रतीक्षा करें, फिर मॉडल बदलने की कोशिश करें।",
@@ -6294,11 +5623,11 @@ const hiIN: Record<string, string> = {
     "Computer Use अभी निष्क्रिय है। पहली बार इस्तेमाल करने पर यह अपने आप शुरू होगा",
   "chat.toolbar.computerUse.tooltip.starting": "Computer Use प्लगइन चालू हो रहा है...",
   "chat.toolbar.computerUse.tooltip.ready":
-    "Computer Use तैयार है। बस बताएँ कि आप ZCode से क्या करवाना चाहते हैं",
+    "Computer Use तैयार है। बस बताएँ कि आप ZxCode से क्या करवाना चाहते हैं",
   "chat.toolbar.computerUse.tooltip.permissionRequired":
     "macOS की ज़रूरी अनुमतियाँ नहीं मिली हैं। अनुमति देने के लिए क्लिक करें",
   "chat.toolbar.computerUse.tooltip.error":
-    "Computer Use चालू नहीं हो सका। ZCode ऐप फिर से शुरू करके दोबारा कोशिश करें, या ZCode से लॉग की जाँच करने को कहें",
+    "Computer Use चालू नहीं हो सका। ZxCode ऐप फिर से शुरू करके दोबारा कोशिश करें, या ZxCode से लॉग की जाँच करने को कहें",
   "chat.toolbar.computerUse.tooltip.sessionBusy":
     "बातचीत चल रही है। अभी Computer Use चालू या बंद नहीं किया जा सकता। बातचीत पूरी होने के बाद फिर कोशिश करें।",
   "chat.toolbar.mode.description":
@@ -6670,7 +5999,7 @@ const hiIN: Record<string, string> = {
   "workflows.hub.global.noLocalRuntime": "लोकल एजेंट से कनेक्ट नहीं हो सका। ग्लोबल वर्कफ़्लो उपलब्ध नहीं हैं।",
   "workflows.hub.empty.title": "आपके खुले प्रोजेक्ट में अभी कोई वर्कफ़्लो सहेजा नहीं गया है",
   "workflows.hub.empty.hint":
-    "चैट में ZCode के साथ वर्कफ़्लो डिज़ाइन करें। जब वह ठीक से चलने लगे, तो ZCode से उसे किसी प्रोजेक्ट में सहेजने को कहें। यहाँ सिर्फ़ खुले प्रोजेक्ट दिखते हैं।",
+    "चैट में ZxCode के साथ वर्कफ़्लो डिज़ाइन करें। जब वह ठीक से चलने लगे, तो ZxCode से उसे किसी प्रोजेक्ट में सहेजने को कहें। यहाँ सिर्फ़ खुले प्रोजेक्ट दिखते हैं।",
   "workflows.hub.noWorkspace": "वर्कस्पेस के वर्कफ़्लो देखने के लिए उसे खोलें।",
   "workflows.hub.loadError": "वर्कफ़्लो पढ़े नहीं जा सके: {error}",
   "workflows.hub.invalid": "{count} फ़ाइलें पढ़ी नहीं जा सकीं",
@@ -6731,7 +6060,7 @@ const hiIN: Record<string, string> = {
   "workflows.hub.detail.description": "विवरण",
   "workflows.hub.detail.whenToUse": "कब इस्तेमाल करें",
   "workflows.hub.detail.whenToUse.help":
-    "ZCode के लिए संकेत कि किन परिस्थितियों में यह वर्कफ़्लो चुनना चाहिए।",
+    "ZxCode के लिए संकेत कि किन परिस्थितियों में यह वर्कफ़्लो चुनना चाहिए।",
   "workflows.hub.detail.args": "आर्ग्युमेंट",
   "workflows.hub.detail.args.name": "नाम",
   "workflows.hub.detail.args.type": "प्रकार",
@@ -6752,7 +6081,7 @@ const hiIN: Record<string, string> = {
   "workflows.hub.detail.meta.descriptionRequired": "विवरण ज़रूरी है",
   "workflows.hub.detail.script": "स्क्रिप्ट",
   "workflows.hub.detail.script.note":
-    "स्क्रिप्ट यहाँ सिर्फ़ पढ़ी जा सकती है। इसे बदलने के लिए चैट में ZCode के साथ संशोधित करें और नया वर्शन सहेजें।",
+    "स्क्रिप्ट यहाँ सिर्फ़ पढ़ी जा सकती है। इसे बदलने के लिए चैट में ZxCode के साथ संशोधित करें और नया वर्शन सहेजें।",
   "workflows.hub.detail.script.copy": "स्क्रिप्ट कॉपी करें",
   "workflows.hub.detail.loadError": "यह वर्कफ़्लो पढ़ा नहीं जा सका: {reason}",
   "workflows.hub.detail.notFound": "यह वर्कफ़्लो अब प्रोजेक्ट में नहीं है।",
@@ -6936,10 +6265,10 @@ const hiIN: Record<string, string> = {
   "chat.toolCall.workflow.saveRun.announce.project": "प्रोजेक्ट में सहेजा गया",
   "chat.toolCall.workflow.saveRun.announce.global": "ग्लोबल वर्कफ़्लो के रूप में सहेजा गया",
   "chat.toolCall.workflow.saveRun.title": "वर्कफ़्लो सहेजें",
-  "chat.toolCall.workflow.saveRun.lead": "ZCode को इसे बेहतर बनाकर सहेजने दें",
+  "chat.toolCall.workflow.saveRun.lead": "ZxCode को इसे बेहतर बनाकर सहेजने दें",
   "chat.toolCall.workflow.saveRun.lead.hint":
-    "ZCode इससे आपके लिए दोबारा इस्तेमाल करने लायक वर्कफ़्लो तैयार करता है, फिर आपसे पुष्टि माँगता है।",
-  "chat.toolCall.workflow.saveRun.lead.sending": "ZCode को सौंप दिया गया...",
+    "ZxCode इससे आपके लिए दोबारा इस्तेमाल करने लायक वर्कफ़्लो तैयार करता है, फिर आपसे पुष्टि माँगता है।",
+  "chat.toolCall.workflow.saveRun.lead.sending": "ZxCode को सौंप दिया गया...",
   "chat.toolCall.workflow.saveRun.lead.unsupported": "यह एजेंट सीधे सहेज नहीं सकता।",
   "chat.toolCall.workflow.saveRun.or": "या इसे ज्यों का त्यों सहेजें",
   "chat.toolCall.workflow.saveRun.name": "नाम",
@@ -7304,11 +6633,11 @@ const hiIN: Record<string, string> = {
   "chat.slash.skills.empty": "कोई मेल खाती स्किल नहीं मिली",
   "chat.slash.subagents.title": "एजेंट",
   "chat.slash.subagents.empty": "कोई मेल खाता एजेंट नहीं मिला",
-  "chat.slash.emptyUnavailable": "मौजूदा ZCode Agent सेशन के लिए कोई स्लैश कमांड उपलब्ध नहीं कराई गई है",
+  "chat.slash.emptyUnavailable": "मौजूदा ZxCode Agent सेशन के लिए कोई स्लैश कमांड उपलब्ध नहीं कराई गई है",
   "chat.slash.emptyResults": "कोई मेल खाती स्लैश कमांड नहीं मिली",
   "chat.error.connectionLost": "एजेंट से कनेक्शन टूट गया",
   "chat.error.runtimeRecycledReconnectFailed":
-    "ZCode एजेंट रनटाइम बंद कर दिया गया और दोबारा कनेक्ट नहीं हो सका",
+    "ZxCode एजेंट रनटाइम बंद कर दिया गया और दोबारा कनेक्ट नहीं हो सका",
   "chat.error.processExited": "एजेंट की प्रोसेस अचानक बंद हो गई",
   "chat.error.dismiss": "त्रुटि संदेश बंद करें",
   "chat.error.retry": "फिर कोशिश करें",
@@ -7347,9 +6676,9 @@ const hiIN: Record<string, string> = {
   "chat.quota.startPlan.concurrentLimit.switchModel":
     "मौजूदा मॉडल के लिए एक साथ अनुरोध भेजने की सीमा पूरी हो गई है। अपना मौजूदा टास्क जारी रखने के लिए मॉडल बदलें।",
   "chat.quota.mcp.quotaExhausted":
-    'ZCode MCP "{server}" का आज का कोटा इस्तेमाल हो गया है। यह कल रीसेट होगा।',
+    'ZxCode MCP "{server}" का आज का कोटा इस्तेमाल हो गया है। यह कल रीसेट होगा।',
   "chat.quota.mcp.codingPlanRequired":
-    'ZCode MCP "{server}" के लिए कोई कोटा उपलब्ध नहीं है। इसका इस्तेमाल करने के लिए लॉगिन करें या Coding Plan लें।',
+    'ZxCode MCP "{server}" के लिए कोई कोटा उपलब्ध नहीं है। इसका इस्तेमाल करने के लिए लॉगिन करें या Coding Plan लें।',
   "chat.quota.providerLimited":
     "मौजूदा खाते का कोटा या प्लान की सीमा पूरी हो गई है। जारी रखने के लिए प्लान अपग्रेड करें या उसमें बदलाव करें।",
   "chat.quota.action.upgrade": "अपग्रेड करें",
@@ -7527,6 +6856,7 @@ const hiIN: Record<string, string> = {
   "planTool.panel.syncing": "प्लान सिंक हो रहा है...",
   "planTool.guidance.enterMode": "प्लान मोड चालू हो गया",
   "chat.permission.switchMode.placeholder": "इम्प्लीमेंटेशन प्लान",
+  "zcode.error.modelSuspiciousEmpty": "मॉडल ने कोई सामग्री नहीं लौटाई।",
   "zcode.unavailable": "AI एजेंट उपलब्ध नहीं है",
   "zcode.initFailed": "AI एजेंट शुरू नहीं हो सका",
   "zcode.error.TASK_OWNED_BY_OTHER_HOST": "यह टास्क पहले से किसी दूसरे जुड़े हुए व्यू में चल रहा है।",
@@ -7592,7 +6922,7 @@ const hiIN: Record<string, string> = {
   "resourceManager.network.empty": "नए नेटवर्क अनुरोधों का इंतज़ार है...",
   "resourceManager.network.noMatches": "कोई मेल खाता अनुरोध नहीं मिला",
   "resourceManager.storage": "स्टोरेज",
-  "resourceManager.appUsage": "ZCode",
+  "resourceManager.appUsage": "ZxCode",
   "resourceManager.systemUsage": "सिस्टम",
   "resourceManager.category.base": "बुनियादी सेवाएँ",
   "resourceManager.category.task": "टास्क प्रोसेस",
@@ -7602,34 +6932,10 @@ const hiIN: Record<string, string> = {
   "resourceManager.sampling": "मेट्रिक्स के सैंपल लिए जा रहे हैं",
   "resourceManager.column.process": "प्रोसेस",
   "resourceManager.column.pid": "PID",
-  "feedback.submit.template.section.errorHeading":
-    "इस्तेमाल करते समय मुझे एक त्रुटि मिली। कृपया इसकी जाँच में मदद करें।",
   "feedback.submit.template.section.errorSummary": "त्रुटि का सारांश",
-  "feedback.submit.template.section.errorSummaryLine": "त्रुटि का सारांश: {message}",
   "feedback.submit.template.section.errorDetail": "त्रुटि का विवरण",
   "feedback.submit.template.section.errorTraceId": "TraceID: {traceId}",
-  "feedback.submit.template.section.copyErrorHeading": "ZCode की त्रुटि की जानकारी",
-  "feedback.submit.template.section.notProvided": "जानकारी नहीं दी गई",
-  "feedback.submit.template.section.remoteLogEmpty": "कोई कनेक्शन लॉग रिकॉर्ड नहीं हुआ",
-  "feedback.submit.template.section.taskFeedbackTitle": "टास्क पर फ़ीडबैक: {title}",
-  "feedback.submit.template.section.remoteConnectFailed": "रिमोट कनेक्शन विफल रहा",
-  "feedback.submit.template.section.taskHeading":
-    "मुझे इस टास्क में एक समस्या आई। कृपया इसकी जाँच में मदद करें।",
-  "feedback.submit.template.section.taskInfo": "टास्क की जानकारी",
-  "feedback.submit.template.section.taskTitle": "टास्क का शीर्षक: {title}",
-  "feedback.submit.template.section.taskId": "टास्क ID: {id}",
-  "feedback.submit.template.section.taskWorkspace": "वर्कस्पेस: {path}",
-  "feedback.submit.template.section.taskSessionPath": "टास्क का सेशन: {path}",
-  "feedback.submit.template.section.taskLogPath": "टास्क का लॉग: {path}",
-  "feedback.submit.template.section.problem": "समस्या",
-  "feedback.submit.template.section.whatDoing": "उस समय मेरा काम",
-  "feedback.submit.template.section.expectedResult": "अपेक्षित परिणाम",
-  "feedback.submit.template.section.supplement": "कृपया विवरण दें:",
-  "feedback.submit.template.section.remoteHeading":
-    "रिमोट कनेक्शन बनाते समय एक त्रुटि हुई। कृपया इसकी जाँच में मदद करें।",
-  "feedback.submit.template.section.remoteLog": "कनेक्शन लॉग (पिछली 30 प्रविष्टियाँ)",
-  "feedback.submit.template.section.remoteEnvironment": "जिस एनवायरनमेंट से मैंने कनेक्ट करने की कोशिश की",
-  "feedback.submit.template.section.featureSource": "स्रोत",
+  "feedback.submit.template.section.copyErrorHeading": "ZxCode की त्रुटि की जानकारी",
   "forms.labels.name": "नाम",
   "forms.labels.description": "विवरण",
   "forms.labels.color": "रंग",
@@ -7678,7 +6984,7 @@ const hiIN: Record<string, string> = {
   "automations.statusFilter.completed": "पूरे हुए",
   "automations.statusFilter.failed": "विफल",
   "automations.statusFilter.empty": "इस फ़िल्टर से मेल खाने वाला कोई टास्क नहीं है",
-  "offPeak.keepAwakeBanner": "जब ZCode में चैट चल रही हो, तो कंप्यूटर को स्लीप मोड में जाने से रोकें।",
+  "offPeak.keepAwakeBanner": "जब ZxCode में चैट चल रही हो, तो कंप्यूटर को स्लीप मोड में जाने से रोकें।",
   "modelSelection.invalidated.fallback":
     "पहले चुना गया मॉडल अब उपलब्ध नहीं है। मौजूदा डिफ़ॉल्ट मॉडल चुन लिया गया है। जारी रखने से पहले इसे जाँचें।",
   "modelSelection.invalidated.reselect": "पहले चुना गया मॉडल अब उपलब्ध नहीं है। मॉडल फिर से चुनें।",
@@ -7839,10 +7145,6 @@ const hiIN: Record<string, string> = {
   "automations.runs.delete": "रन हटाएँ",
   "automations.runs.prevPage": "पिछला",
   "automations.runs.nextPage": "अगला",
-  "chat.cuaReadiness.toolsNotLoaded":
-    "ZCode Computer Use अभी तैयार हो रहा है। इसके सभी टूल अभी लोड नहीं हुए हैं (लोड हुए: {count})। नीचे दी गई अनुमतियाँ दें। हेल्पर तैयार होते ही टूल दिखाई देंगे।",
-  "chat.cuaReadiness.toolsPreparing":
-    "ZCode Computer Use अभी तैयार हो रहा है। इसके टूल अभी लोड नहीं हुए हैं। नीचे दी गई अनुमतियाँ दें। हेल्पर तैयार होते ही टूल दिखाई देंगे।",
   "chat.toolCall.cua.requestAccess": "Computer Use की अनुमतियाँ जाँचें",
   "chat.toolCall.cua.appName": "Computer Use",
   "chat.toolCall.cua.listApps": "चल रहे ऐप्स की सूची दिखाएँ",
@@ -7964,9 +7266,9 @@ const hiIN: Record<string, string> = {
   "cuaPermission.modal.restartButton": "Helper रीस्टार्ट करें",
   "cuaPermission.modal.restarting": "Helper रीस्टार्ट हो रहा है...",
   "cuaPermission.modal.restartFailed": "Helper रीस्टार्ट नहीं हो सका: {error}",
-  "cuaPermission.modal.relaunchAppButton": "ZCode रीस्टार्ट करें",
+  "cuaPermission.modal.relaunchAppButton": "ZxCode रीस्टार्ट करें",
   "cuaPermission.modal.relaunchAppHint":
-    "Helper रीस्टार्ट करने के बाद भी काम नहीं कर रहा? Helper की प्रोसेस पूरी तरह से रीलोड करने के लिए ZCode रीस्टार्ट करें।",
+    "Helper रीस्टार्ट करने के बाद भी काम नहीं कर रहा? Helper की प्रोसेस पूरी तरह से रीलोड करने के लिए ZxCode रीस्टार्ट करें।",
   "cuaPermission.status.granted": "अनुमति मिली",
   "cuaPermission.status.missing": "अनुमति नहीं मिली",
   "cuaPermission.status.unknown": "अज्ञात",
@@ -7979,8 +7281,6 @@ const hiIN: Record<string, string> = {
   "cuaPermission.grantAlreadySatisfied": "यह अनुमति पहले ही दी जा चुकी है।",
   "cuaPermission.tools.agentUpdateRequired":
     "कनेक्टेड एजेंट का वर्शन इतना पुराना है कि सुरक्षित रूप से जाँचा नहीं जा सकता कि टूल तैयार हैं या नहीं। एजेंट को अपडेट या रीस्टार्ट करें, फिर दोबारा जाँचें।",
-  "cuaPermission.tools.untrustedRuntime":
-    "Computer Use के टूल मिले, लेकिन वे सत्यापित ZCode प्लगइन से नहीं आए हैं। प्लगइन का इंस्टॉलेशन जाँचें, फिर दोबारा जाँच करें।",
   "cuaPermission.perm.accessibility": "सुलभता (Accessibility)",
   "cuaPermission.perm.accessibility.purpose":
     "UI एलिमेंट पढ़ना और नियंत्रित करना, साथ ही कीबोर्ड और माउस इनपुट उत्पन्न करना",
@@ -7991,8 +7291,6 @@ const hiIN: Record<string, string> = {
   "cuaPermission.osFloorDescription":
     "Computer Use इस्तेमाल करने से पहले macOS अपग्रेड करें। पुराने वर्शन पर अनुमतियों का सेटअप पूरा नहीं किया जा सकता।",
   "cuaPermission.ready": "अनुमतियाँ तैयार हैं",
-  "cuaPermission.ready.sessionValidationHint":
-    "आपका पहला सेशन शुरू होने पर ZCode उसी सेशन के लिए Computer Use के टूल सत्यापित करेगा।",
   "settings.computerUse.title": "Computer Use",
   "settings.computerUse.toggleLabel": "Computer Use चालू करें",
   "settings.computerUse.toggleDescription":
@@ -8022,10 +7320,7 @@ const hiIN: Record<string, string> = {
   "chat.highspeed.originalModel": "मूल मॉडल: {model}",
   "chat.highspeed.remainingTime": "बचा हुआ समय: {time}",
   "chat.highspeed.generatedBy": "Highspeed द्वारा जनरेट किया गया",
-  "chat.highspeed.shareAction": "शेयर करें",
   "chat.highspeed.viewAction": "देखें",
-  "chat.highspeed.share": "इस तेज़ रन को शेयर करें",
-  "chat.highspeed.shareFailed": "शेयर नहीं हो सका। बाद में फिर कोशिश करें।",
   "chat.highspeed.savedDuration": "लगभग {duration} की बचत",
   "chat.highspeed.statusTag": "HighSpeed",
   "chat.highspeed.cardExpiredFallback":
@@ -8039,8 +7334,6 @@ const hiIN: Record<string, string> = {
     "सिंक केवल आइटम जोड़ता या अपडेट करता है। जो सामग्री सिर्फ़ रिमोट डिवाइस पर है, वह बनी रहती है।",
   "remoteSync.device.status.online": "कनेक्टेड",
   "remoteSync.empty.title": "कोई डिवाइस कनेक्टेड नहीं है",
-  "remoteSync.empty.description":
-    "इस डिवाइस का कॉन्फ़िगरेशन किसी SSH, WSL या Docker डिवाइस की ~/.zcode डायरेक्टरी में भेजने के लिए उस डिवाइस को कनेक्ट करें।",
   "remoteSync.empty.connect": "रिमोट डिवाइस कनेक्ट करें",
   "remoteSync.device.neverSynced": "अभी तक सिंक नहीं हुआ",
   "remoteSync.device.lastSynced.today": "आज {time} पर सिंक हुआ",
@@ -8105,8 +7398,6 @@ const hiIN: Record<string, string> = {
     "रिमोट आइटम एक सिंबॉलिक लिंक है, इसलिए इसे ओवरराइट नहीं किया जा सकता",
   "remoteSync.blocked.compatDirectory":
     "रिमोट आइटम ~/.agents कम्पैटिबिलिटी डायरेक्टरी में है, इसलिए इसे ओवरराइट नहीं किया जा सकता",
-  "remoteSync.blocked.externalDirectory":
-    "इसी नाम का रिमोट प्लगइन ~/.zcode/plugins के बाहर है (जैसे किसी डेवलपमेंट चेकआउट में), इसलिए इसे अपडेट नहीं किया जा सकता",
   "remoteSync.blocked.targetCompatConfig":
     "रिमोट डिवाइस ~/.agents कम्पैटिबिलिटी कॉन्फ़िगरेशन इस्तेमाल करता है। पुश करने से यह निष्क्रिय हो जाएगा",
   "remoteSync.blocked.sourceRemoved": "स्रोत हटा दिया गया है, इसलिए इसे सिंक नहीं किया जा सकता",
@@ -8158,51 +7449,6 @@ const hiIN: Record<string, string> = {
   "remoteSync.providers.error.sessionUnavailable": "रिमोट कनेक्शन अब उपलब्ध नहीं है",
   "remoteSync.providers.error.hostExecutionFailed": "इस डिवाइस पर सिंक नहीं चल सका",
   "remoteSync.providers.error.unknown": "अज्ञात त्रुटि",
-  "voiceInput.button.start": "वॉइस इनपुट",
-  "voiceInput.button.connecting": "स्पीच रिकग्निशन सेवा से कनेक्ट हो रहा है...",
-  "voiceInput.button.stop": "रिकॉर्डिंग रोकें",
-  "voiceInput.button.recognizing": "बोले गए शब्द पहचाने जा रहे हैं...",
-  "voiceInput.action.openPrivacySettings": "सिस्टम सेटिंग्स खोलें",
-  "voiceInput.action.openSoundSettings": "साउंड सेटिंग्स खोलें",
-  "voiceInput.permission.title": "माइक्रोफ़ोन इस्तेमाल करने की अनुमति चाहिए",
-  "voiceInput.permission.description.mac":
-    '"फिर से अनुरोध करें" पर क्लिक करें, फिर सिस्टम डायलॉग में "अनुमति दें" चुनें। आप सिस्टम सेटिंग्स › गोपनीयता और सुरक्षा › माइक्रोफ़ोन में ZCode का स्विच भी चालू कर सकते हैं।',
-  "voiceInput.permission.reauthorize": "फिर से अनुरोध करें",
-  "voiceInput.permission.restartTitle": "ZCode रीस्टार्ट करें",
-  "voiceInput.permission.restartDescription":
-    'माइक्रोफ़ोन की अनुमति रीसेट हो गई है। ZCode रीस्टार्ट करें, माइक्रोफ़ोन पर क्लिक करें, फिर सिस्टम डायलॉग में "अनुमति दें" चुनें।',
-  "voiceInput.permission.relaunch": "ZCode रीस्टार्ट करें",
-  "voiceInput.permission.granted":
-    "माइक्रोफ़ोन इस्तेमाल करने की अनुमति मिल गई है। वॉइस इनपुट शुरू करने के लिए माइक्रोफ़ोन पर क्लिक करें।",
-  "voiceInput.permission.description.windows":
-    'सेटिंग्स › गोपनीयता और सुरक्षा › माइक्रोफ़ोन में "माइक्रोफ़ोन का ऐक्सेस" और "डेस्कटॉप ऐप्स को अपना माइक्रोफ़ोन इस्तेमाल करने दें", दोनों विकल्प चालू करें।',
-  "voiceInput.error.permissionDenied.linux":
-    "माइक्रोफ़ोन का ऐक्सेस नहीं मिल रहा है। सिस्टम में माइक्रोफ़ोन की अनुमति और PulseAudio / PipeWire का इनपुट डिवाइस जाँचें।",
-  "voiceInput.error.silent":
-    "माइक्रोफ़ोन से कोई आवाज़ नहीं आई। आम तौर पर ऐसा तब होता है जब सिस्टम में माइक्रोफ़ोन की अनुमति बंद हो या गलत इनपुट डिवाइस चुना गया हो।",
-  "voiceInput.error.silent.linux":
-    "माइक्रोफ़ोन से कोई आवाज़ नहीं आई। PulseAudio / PipeWire का इनपुट डिवाइस और वॉल्यूम जाँचें।",
-  "voiceInput.error.noDevice": "कोई माइक्रोफ़ोन नहीं मिला। माइक्रोफ़ोन कनेक्ट करके फिर कोशिश करें।",
-  "voiceInput.error.noDevice.linux":
-    "कोई माइक्रोफ़ोन नहीं मिला। माइक्रोफ़ोन कनेक्ट करें और PulseAudio / PipeWire का इनपुट डिवाइस जाँचें।",
-  "voiceInput.error.deviceBusy":
-    "माइक्रोफ़ोन इस्तेमाल नहीं किया जा सकता। हो सकता है कोई दूसरा ऐप इसे इस्तेमाल कर रहा हो।",
-  "voiceInput.error.deviceBusy.linux":
-    "माइक्रोफ़ोन इस्तेमाल नहीं किया जा सकता। हो सकता है कोई दूसरा ऐप इसे इस्तेमाल कर रहा हो। PulseAudio / PipeWire का इनपुट डिवाइस जाँचें।",
-  "voiceInput.error.device_ended": "माइक्रोफ़ोन डिस्कनेक्ट हो गया। वॉइस इनपुट रद्द कर दिया गया।",
-  "voiceInput.error.too_quiet":
-    "कोई आवाज़ नहीं मिली। जाँचें कि माइक्रोफ़ोन म्यूट तो नहीं है या आपसे बहुत दूर तो नहीं है।",
-  "voiceInput.error.audio_too_short": "रिकॉर्डिंग बहुत छोटी है। फिर कोशिश करें।",
-  "voiceInput.error.no_speech": "कोई शब्द पहचाना नहीं जा सका। माइक्रोफ़ोन के पास आकर फिर कोशिश करें।",
-  "voiceInput.error.network": "स्पीच रिकग्निशन सेवा से कनेक्ट नहीं हो पा रहा है। अपना नेटवर्क जाँचें।",
-  "voiceInput.error.proxy":
-    'HTTP प्रॉक्सी के ज़रिए स्पीच रिकग्निशन सेवा से कनेक्ट नहीं हो पा रहा है। जाँचें कि प्रॉक्सी WebSocket का समर्थन करती है, या सेवा का पता "प्रॉक्सी का इस्तेमाल न करें" में जोड़कर ऐप रीस्टार्ट करें।',
-  "voiceInput.error.rate_limited": "स्पीच रिकग्निशन सेवा व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।",
-  "voiceInput.error.unavailable": "स्पीच रिकग्निशन सेवा उपलब्ध नहीं है। थोड़ी देर बाद फिर कोशिश करें।",
-  "voiceInput.error.upstream_timeout": "स्पीच रिकग्निशन का समय समाप्त हो गया। फिर कोशिश करें।",
-  "voiceInput.error.audio_limit_exceeded":
-    "रिकॉर्डिंग अपनी अधिकतम अवधि तक पहुँच गई। अब तक पहचाना गया टेक्स्ट सुरक्षित है।",
-  "voiceInput.error.failed": "स्पीच रिकग्निशन विफल रहा। फिर कोशिश करें।",
 
 };
 export default hiIN;

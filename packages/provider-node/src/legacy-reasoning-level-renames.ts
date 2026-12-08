@@ -2,7 +2,10 @@
 export const legacyReasoningLevelRenames = [
   {
     modelMatch: ".*glm-5(?:[.\\-:/\\[].*)?",
-    simplifiedModelMatch: ".*glm-5.*",
+    // 旧规则 `.*glm-5.*` 在 23aa0480 采纳上游 revision 43+ 时改为带网关前缀与日期后缀的
+    // `(?:.*/)?glm-5(?:-[0-9]{6,8})?`（值域仍含 disabled），改名表需认得新身份，
+    // 否则该家族的历史 off 选择无法恢复且完整性断言找不到归属规则。
+    simplifiedModelMatch: "(?:.*/)?glm-5(?:-[0-9]{6,8})?",
     oldLevel: "off",
   },
   {

@@ -237,7 +237,7 @@ schema/协议声明了 11 个 AppSettings 字段，但全仓无生产读写方�
 
 **品牌回写（合并带入的漂移，逐项回写 fork 拼写）**：
 - `wdio.conf.ts` E2E 入口 `dist/zcode.cjs`→`dist/zxcode.cjs`（第 6 处同型漂移）；`installer.nsh` 卸载清理取上游两遍校验实现后全量回写 `ZXCODE_*` 常量与「ZxCode」文案；doctor 脚本 env/路径、`run-macos-stapler.sh` env 键、browser-use 规格文档同型回写。
-- channels.ts IPC 键（zxcode: 前缀 + 新通道回写）、`desktopDeepLinkUrl` scheme `zxcode`、`shared/paths.ts`/`settingService.ts` 的 `.zxcode`/`ZXCODE_*`、`shared/model-selection.ts` 分隔符、`project-sidebar` 契约（ManagedWorktree 类型恢复）、`zcode-server-cli` cli/core 的 `ZXCODE_VERSION` 等 4 键、desktop `desktopHostProcess`/observer 的 `ZXCODE_*`、host/index 与 main/index 以基线重建后嫁接上游合法新增（chrome-extension、managed-worktree inventory router、UpdateDataBaseDir、附件打开全链、浏览器预览源地址、GetSystemLanguageTag）。
+- channels.ts IPC 键（zxcode: 前缀 + 新通道回写）、`desktopDeepLinkUrl` scheme `zxcode`、`shared/paths.ts`/`settingService.ts` 的 `.zxcode`/`ZXCODE_*`、`shared/model-selection.ts` 分隔符、`project-sidebar` 契约（ManagedWorktree 类型恢复）、`zcode-server-cli` cli/core 的 `ZXCODE_VERSION` 等 4 键、desktop `desktopHostProcess`/observer 的 `ZXCODE_*`、host/index 与 main/index 以基线重建后嫁接上游合法新增（chrome-extension、managed-worktree inventory router、UpdateDataBaseDir、附件打开全链、浏览器预览源地址）。
 - `packages/client/src/globals.d.ts` 以基线重建 + 嫁接 `updateDataBaseDir`/`onOpenAttachmentPaths`/扩展通知声明（基线即缺的 window 声明补齐）。
 
 **接入缝修复（悬空导入级）**：`packages/services/src/accessor.ts`（上游组装根带回 13 项剔除域服务字段，61 个 tsc 错）按基线重建 + 仅嫁接 `managedWorktreeInventoryService?`；`zcodeAgentService.ts`/`platform.ts`/`test-ids.ts` 同型重建（fork test-id 16 个恢复）；`architecture-policy.yaml` 与文件树重新对齐（上游登记的 fork 已删模块清账）。
@@ -250,3 +250,11 @@ schema/协议声明了 11 个 AppSettings 字段，但全仓无生产读写方�
 - desktop host 新增 `ZXCODE_REMOTE_MEDIA_RANGE_PREVIEW_ENABLED`/`ZCODE_PROCESS_LABEL` 统一为 `ZXCODE_*` 拼写（生产方与消费方同侧）。
 - Sites 入口（new-tab-launcher 的 `useMarketPluginUi` 链）以 no-op 占位：Sites 部署域维持剔除（§二）；`settings.plugins.marketplace.recommendTitle`/`settings.memory.viewer.disabled` 两个 en 死键删除。
 - feedback-privacy 脱敏模块保留并登记（消费方为 exportLogs/RemoteConnection/CLI 日志序列化，属隐私脱敏基础设施，非 §四遥测上传）。
+
+**审查修复与接线缝合轮（同日，构建链验证后追加）**：
+- core 测试 21 失败清零（5 处 src hunk 恢复 + 16 处测试方言修正，失败集为基线严格子集）；desktop 缝合 10 项（chrome-extension 资源品牌回写：manifest/_locales/icons；`windowHostAttachmentRpcPolicy` 频道白名单从 registry 拆出并登记架构豁免）；services `memoryService` 的 workspaceIdentity 数据根统一；合规面：guard 脚本拦截面增强、`third-party/inventory.json` 重生成（剔除域许可清账）、孤儿登录 e2e 删除、智谱版权文案回流清除。
+- `apps/zcode-cli` 域三个漏网缝合点（旧守门只覆盖 `packages/` 主链与 desktop，构建链验证才暴露）：adapters 恢复上游保留域改动（`windows-executable.splitWindowsPath` Windows PATH 带引号修复、`runner-runtime-headers.RuntimeHeadersRefreshError` 请求前刷新流——此前被误裁而消费方已取上游）；shared `browser-use/commands.ts` 补回上游新增的 `openScope`/`releaseScope` 命令成员（错向保 fork 版致 node-repl-host 类型断裂）；bootstrap `zcode-protocol-entrypoint.ts` 按 fork 形态重做接线——该文件自 v4.0 同步起即整体取上游而依赖模块被拒入、从未编译通过（存量破损，本轮构建链首次暴露）：官方插件命令代理端点（上游 zcode-server 转发链）、ARMS 遥测引导、凭据 Host 桥接（`interaction/requestCredentialCipher` fork 桌面 Host 无实现且 fork 凭据仓库为同步接口）三域省略，官方 MCP 身份头端口桥接按上游重建为 `zcode-protocol/official-mcp-auth-port.ts`（host 未登录时结构化降级），`ZCODE_`→`ZXCODE_` env 拼写回写。
+- provider-node 测试对齐（三个失败均为 f9efa70a 存量，非本合并引入）：ox-alpha/GLM 家族 Responses 值域按 modelRules+modelApiRules 叠加机制修正断言；`account:zai-start-plan` access 断言改为剔除断言（生产配置基线即 0 条 providerRules，引用 §十六 provider 清洗）；synchronizer mock 违例返回值按 `ZCodeBuiltinDownloadResult` 联合契约修正。
+- `tools/prompt-trajectory` 4 处类型修复（基线存量欠债）：`ccRequestPath` 贯穿录制链、modelSelection 改标准 `{providerId, modelId, options}` shape（原对字符串做对象展开）、fixture 接口补 `modelProperties`。
+- i18n：附件截断标记 `[内容过长，已截断]` 从 lib 硬编码改为 `chat.attachments.inlineTextTruncated` 键（10 locale 全量补译，截断标记进正文必须随界面语言）。
+- bootstrap 测试域：`account-config-delivery` 的 zhipu 账号域交付用例按 §一/§八/§十六 改写为剔除断言（`providerUpdateAccountConfig` handler 已删、src 为编译 stub、宿主发送端 0 消费）；`cli-session-control/runtime.test.ts` 修复上游自带的测试/合同偏差（`createSession` 入参 `cwd` 不在 0.14 规格 strictObject、`mutationResultSchema` 要求回执 `requestId`）并补 `ZXCODE_STORAGE_DIR` 漏改。

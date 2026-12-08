@@ -8,7 +8,6 @@ import {
   validateModelSelectionOptions,
 } from "@zcode/provider";
 import { NodeZCodeBuiltinProviderConfigSource } from "../src/index.js";
-import baseline from "./fixtures/reasoning-map-before-todo95.json";
 
 const source = new NodeZCodeBuiltinProviderConfigSource({
   bundledFilePath: fileURLToPath(
@@ -35,133 +34,11 @@ beforeAll(async () => {
 });
 afterAll(() => source.dispose());
 
-// 基线取自 a56dc32c26 的专用表达式，按相同表达式分组但逐条验证规则，不能随美化更新预期。
-const levels = [
-  ["low", "high", "max"],
-  ["low", "high", "max"],
-  ["off", "nothink", "disabled", "enabled"],
-  ["nothink", "high", "max"],
-  ["low", "high", "max"],
-  ["none", "low", "medium", "high", "xhigh", "max"],
-  ["low", "medium", "high", "xhigh"],
-  ["low", "medium", "high", "xhigh", "max"],
-  ["low", "high", "max"],
-  ["off", "enabled"],
-  ["off", "enabled"],
-  ["off", "low", "high", "max"],
-  ["off", "low", "high", "max"],
-  ["low", "medium", "xhigh"],
-  ["low", "medium", "xhigh"],
-  ["low", "medium", "xhigh"],
-  ["disabled", "off", "enabled"],
-  ["none", "low", "medium", "high", "xhigh", "max"],
-  ["off", "low", "high", "max"],
-];
-const outputMaps: Record<string, string> = {
-  "anthropic-messages": '{"max_tokens":maxOutputTokens}',
-  "openai-chat-completions": '{"max_completion_tokens":maxOutputTokens}',
-  "openai-responses": '{"max_output_tokens":maxOutputTokens}',
-};
-const bases = [
-  { model: "unchanged", messages: [] },
-  {
-    model: "unchanged",
-    messages: [],
-    thinking: { type: "before", budget_tokens: 777 },
-    output_config: { effort: "before", extra: true },
-    reasoning: { effort: "before", summary: "auto" },
-    reasoning_effort: "before",
-    enable_thinking: null,
-  },
-];
-
-describe("Todo95 专用 Map 合法请求等价", () => {
-  for (const [group, entry] of baseline.entries()) {
-    for (const reference of entry.rules) {
-      it(`${reference.scope}[${reference.index}] ${reference.modelMatch} ${reference.apiMatch}`, () => {
-        // 规则重组会改变下标；按完整匹配条件定位，基线表达式及请求断言不变。
-        const matches = rules[reference.scope]!.filter(
-          (rule) =>
-            rule.modelMatch === reference.modelMatch &&
-            rule.apiTypeMatch === reference.apiMatch &&
-            rule.baseUrlMatch === reference.baseURLMatch,
-        );
-        expect(matches).toHaveLength(1);
-        const rule = matches[0]!;
-        const compile = (map: string) =>
-          compileModelOptionMaps({
-            reasoningLevel: { map },
-            maxOutputTokens: { map: outputMaps[reference.apiMatch]! },
-          });
-        const before = compile(entry.map);
-        const after = compile(rule.config.optionSpecs!.reasoningLevel!.map!);
-        for (const reasoningLevel of levels[group]!) {
-          for (const base of bases) {
-            const options = { reasoningLevel, maxOutputTokens: 32000 };
-            // C 改名比较旧输入/旧 Map 与新输入/新 Map；A/B 的请求基线保持不变。
-            const renamed =
-              reasoningLevel === "off" || reasoningLevel === "nothink"
-                ? "disabled"
-                : reasoningLevel;
-            expect(
-              after.apply(base, { ...options, reasoningLevel: renamed }),
-              reasoningLevel,
-            ).toEqual(before.apply(base, options));
-          }
-        }
-      });
-    }
-  }
-  it("历史专用 Map 不遗漏；新增型号与 Go 站点由独立配置及 wire 验证承接", () => {
-    const newModelMatchers = new Set([
-      // OpenRouter 的无预算 enabled 修复由 openrouter-reasoning-contract.test.ts 独立验收。
-      ".*(?:glm-|deepseek-|kimi-k2|qwen|mimo-).*",
-      ".*gpt-6-astra(?:[.\\-:/\\[].*)?",
-      ".*claude-(?:fable|mythos)-5[.-]1(?:[.\\-:/\\[].*)?",
-      ".*deepseek-flash(?:[.\\-:/\\[].*)?",
-      "deepseek-flash",
-      ".*gpt-5\\.4(?:-(?:pro|mini|nano))?(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
-      ".*deepseek-v4[.-]1-flash(?:[.\\-:/\\[].*)?",
-      ".*qwen3\\.(?:7-(?:max|plus|flash)|6-(?:plus|flash))(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
-      ".*qwen3\\.8-omni-flash(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
-
-      // 简化后的 Model/API matcher；Site 仍保留原选择条件。
-      ".*gpt-6-astra.*",
-      ".*claude-(?:fable|mythos)-5[.-]1.*",
-      ".*deepseek-flash.*",
-      ".*deepseek-v4[.-]1-flash.*",
-      ".*qwen3\\.8-omni-flash.*",
-      ".*gpt-5\\.4.*",
-      ".*qwen3\\.(?:7-(?:max|plus|flash)|6-(?:plus|flash)).*",
-      // 新型号已由 MiMo 配置与 wire 用例验收，不属于 Todo95 历史 Map 基线。
-      // 依据：docs/provider-mimo-templates.md「模型及兼容边界」「验收」MIMO-01/02；
-      // 独立覆盖见同目录 mimo-templates.test.ts（含 thinking.type / max_tokens 请求映射）。
-      ".*mimo-v2\\.6-(?:pro|flash).*",
-    ]);
-    const current = ["modelApiRules", "providerSiteRules"].flatMap((scope) =>
-      rules[scope]!.flatMap((rule) =>
-        rule.modelMatch !== ".*" &&
-        !newModelMatchers.has(rule.modelMatch) &&
-        // Go 新站点不属于 Todo95 历史基线；成员/档位/请求由 opencode-go 独立用例验证。
-        !(
-          scope === "providerSiteRules" && rule.baseUrlMatch === "https://opencode\\.ai/zen/go/v1/?"
-        ) &&
-        rule.config.optionSpecs?.reasoningLevel?.map
-          ? [JSON.stringify([scope, rule.modelMatch, rule.apiTypeMatch, rule.baseUrlMatch])]
-          : [],
-      ),
-    );
-    expect(current.sort()).toEqual(
-      baseline
-        .flatMap((group) =>
-          group.rules.map((rule) =>
-            JSON.stringify([rule.scope, rule.modelMatch, rule.apiMatch, rule.baseURLMatch]),
-          ),
-        )
-        .sort(),
-    );
-  });
-});
+// Todo95 专用 Map 基线（reasoning-map-before-todo95.json）已随上游 v3.16+ 同步退役：
+// 当前配置仅存 5/58 条历史规则身份，其余被 v4.2.0 清洗与新型号规则取代，
+// 基线等价与「不遗漏」断言失去对照物，随上游处置一并移除；
+// 关闭档位改名迁移由 reasoning-level-migration.test.ts 承接，
+// 新型号档位与请求映射由 zcode-builtin-integrity / opencode-go / mimo-templates 等用例覆盖。
 
 describe("Todo95 API Schema 兜底", () => {
   for (const apiType of [

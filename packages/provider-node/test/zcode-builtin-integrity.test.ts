@@ -101,12 +101,6 @@ describe("ZCode Built-in Provider Config 完整性", () => {
       expect(snapshot.revision).toMatch(
         new RegExp(`^zxcode-builtin:${rawRelease.revision}:[a-f0-9]{64}$`, "u"),
       );
-      const apiTemplateIds = [
-        "zai-api",
-        "bigmodel-api",
-        "zai-standard-api",
-        "bigmodel-standard-api",
-      ] as const;
       // fork：账号型（zhipu-account）Provider 已全部下线，snapshot.providers 恒为空；
       // 套餐 / Start / Off-peak / 加速卡成员与能力一致性断言随功能一并移除。
       const resolve = (modelId: string) =>
@@ -137,6 +131,9 @@ describe("ZCode Built-in Provider Config 完整性", () => {
         ...glm53,
         properties: {
           ...glm53.properties,
+          // v4.2.0 合并采纳上游 revision 53：GLM-5.3 家族容量上调至 1M，精确规则 `.*glm-5\.3`
+          // 仍为 glm-5.3 保留 500k；Flash 无精确规则，走家族 1M，其余事实与 glm-5.3 一致。
+          contextWindow: 1_000_000,
           inputFormat: {
             ...glm53.properties?.inputFormat,
             supportsImage: true,
@@ -168,18 +165,18 @@ describe("ZCode Built-in Provider Config 完整性", () => {
       const snapshot = await source.read();
       expect(
         snapshot.providerTemplates?.get("moonshot-kimi")?.config.builtinModelIds.slice(0, 3),
-      ).toEqual(["kimi-k3", "kimi-k2.7-code", "kimi-k2.6"]);
+      ).toEqual(["kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "kimi-k3"]);
       expect(
         snapshot.providerTemplates?.get("minimax")?.config.builtinModelIds.slice(0, 2),
-      ).toEqual(["MiniMax-M3.1-Flash", "MiniMax-M3"]);
+      ).toEqual(["MiniMax-M4", "MiniMax-M3.1-Flash"]);
       for (const providerId of ["qwen-alibaba-model-studio-cn", "qwen-alibaba-model-studio-intl"]) {
         expect(
           snapshot.providerTemplates?.get(providerId)?.config.builtinModelIds.slice(0, 2),
         ).toEqual(["qwen3.8-max", "qwen3.8-flash"]);
       }
       expect(snapshot.providerTemplates?.get("openai")?.config.builtinModelIds.slice(0, 4)).toEqual(
-        // fork 配置在头部补充了 gpt-6-sol / gpt-6-luna。
-        ["gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6-sol"],
+        // v4.2.0 合并采纳上游 revision 53：gpt-6 系列成为默认启用代表，5.6/5.4 降为历史成员。
+        ["gpt-6-astra", "gpt-5.6-terra", "gpt-6.1-sol", "gpt-6.1-terra"],
       );
 
       const resolve = (
@@ -296,7 +293,9 @@ describe("ZCode Built-in Provider Config 完整性", () => {
         },
       });
 
-      // MiniMax-M3.1-Flash：族规则命中后由专用规则覆盖容量与 Reasoning 档位。
+      // MiniMax-M3.1-Flash：v4.2.0 合并采纳上游 revision 53 后，专用容量/档位收进模板层
+      // （maxOutputTokens 524288、五档 reasoning）；直连（无 templateId）解析命中族规则
+      // `.*MiniMax-M3.*`（32k 上限 + 图/视频输入），Reasoning 落回 Model 两档兜底。
       const minimaxM31Flash = resolve(
         "minimax",
         "MiniMax-M3.1-Flash",
@@ -311,8 +310,8 @@ describe("ZCode Built-in Provider Config 完整性", () => {
           supportsVideo: true,
         },
       });
-      expect(minimaxM31Flash.optionSpecs?.maxOutputTokens).toMatchObject({ max: 128_000 });
-      expect(minimaxM31Flash.optionSpecs?.reasoningLevel?.values).toEqual(["low", "high", "max"]);
+      expect(minimaxM31Flash.optionSpecs?.maxOutputTokens).toMatchObject({ max: 32_000 });
+      expect(minimaxM31Flash.optionSpecs?.reasoningLevel?.values).toEqual(["disabled", "enabled"]);
     } finally {
       source.dispose();
     }
@@ -395,11 +394,8 @@ describe("ZCode Built-in Provider Config 完整性", () => {
           );
         }
         for (const [vendor, enabled] of enabledByVendor) {
-          // fork 配置的 openrouter/qwen 成员默认全部关闭（代表型号由直连模板提供）。
-          if (templateId === "openrouter" && vendor === "qwen") {
-            expect(enabled, `${templateId}/${vendor}`).toBe(false);
-            continue;
-          }
+          // v4.2.0 合并采纳上游 revision 53 后，openrouter 每家维护厂商（含 qwen、google）
+          // 都恢复默认启用代表，不再保留 fork 时期“qwen 全关”的特例。
           expect(enabled, `${templateId}/${vendor}`).toBe(true);
         }
       }
@@ -465,8 +461,11 @@ describe("ZCode Built-in Provider Config 完整性", () => {
         }
       }
 
-      expect(exactEnabled.get("openai\0gpt-5.6-sol")).toBe(true);
-      expect(exactEnabled.get("minimax\0MiniMax-M3")).toBe(true);
+      // v4.2.0 合并采纳上游 revision 53：默认启用代表切换为各厂商新一代旗舰。
+      expect(exactEnabled.get("openai\0gpt-6-astra")).toBe(true);
+      expect(exactEnabled.get("openai\0gpt-5.6-sol")).toBe(false);
+      expect(exactEnabled.get("minimax\0MiniMax-M4")).toBe(true);
+      expect(exactEnabled.get("minimax\0MiniMax-M3")).toBe(false);
       expect(exactEnabled.get("xai\0grok-4.3")).toBe(false);
     } finally {
       source.dispose();
@@ -481,7 +480,9 @@ describe("ZCode Built-in Provider Config 完整性", () => {
 
     try {
       const snapshot = await source.read();
-      // fork：账号型 Provider 全部下线，产品分组只保留 Built-in 模板层。
+      // fork：账号型 Provider 全部下线，产品分组只保留 Built-in 模板层；
+      // v4.2.0 合并采纳上游 revision 53，新增 Kimi Code / MiniMax M Plan / Qwen Coding Plan /
+      // TokenHub / 火山方舟 / StepFun / Google / SiliconFlow / opencode-*-google 等模板。
       expect(snapshot.providers.keys()).toEqual([]);
       expect(snapshot.providerTemplates?.keys()).toEqual([
         "zai-api",
@@ -489,22 +490,38 @@ describe("ZCode Built-in Provider Config 完整性", () => {
         "bigmodel-api",
         "bigmodel-standard-api",
         "moonshot-kimi",
+        "kimi-code-cn",
+        "kimi-code-intl",
         "minimax",
+        "minimax-m-plan-cn",
         "deepseek",
         "qwen-alibaba-model-studio-cn",
         "qwen-alibaba-model-studio-intl",
+        "qwen-coding-plan-cn",
+        "qwen-token-plan-team-cn",
         "xiaomi-mimo",
         "xiaomi-mimo-token-plan",
+        "tencent-tokenhub-cn",
+        "tencent-tokenhub-intl",
+        "volcengine-ark",
+        "volcengine-coding-plan",
+        "volcengine-agent-plan",
+        "stepfun",
+        "stepfun-step-plan",
         "openai",
         "anthropic",
         "xai",
+        "google",
+        "siliconflow-cn",
         "openrouter",
-        "opencode-go-chat",
-        "opencode-go-messages",
         "opencode-go-responses",
+        "opencode-go-messages",
+        "opencode-go-chat",
+        "opencode-go-google",
         "opencode-zen-responses",
         "opencode-zen-messages",
         "opencode-zen-chat",
+        "opencode-zen-google",
       ]);
       for (const [templateId, template] of snapshot.providerTemplates?.entries() ?? []) {
         expect(
@@ -542,13 +559,16 @@ describe("ZCode Built-in Provider Config 完整性", () => {
       });
 
       expect(snapshot.providerTemplates?.get("openai")?.config.toJSON()).toMatchObject({
+        // v4.2.0 合并采纳上游 revision 53：gpt-6 系列带头，5.6/5.4 降为历史成员。
         builtinModelIds: [
           "gpt-6-astra",
-          "gpt-6-sol",
+          "gpt-5.6-terra",
+          "gpt-6.1-sol",
+          "gpt-6.1-terra",
           "gpt-6-luna",
           "gpt-5.6-sol",
-          "gpt-5.6-terra",
           "gpt-5.6-luna",
+          "gpt-5.6",
           "gpt-5.4",
           "gpt-5.4-pro",
           "gpt-5.4-mini",
@@ -564,8 +584,10 @@ describe("ZCode Built-in Provider Config 完整性", () => {
       expect(snapshot.providerTemplates?.get("anthropic")?.config.toJSON()).toMatchObject({
         builtinModelIds: [
           "claude-fable-5-1",
-          "claude-fable-5",
           "claude-opus-5-5",
+          "claude-sonnet-5-5",
+          "claude-haiku-5-5",
+          "claude-fable-5",
           "claude-opus-5",
           "claude-sonnet-5",
           "claude-haiku-4-5-20251001",
@@ -577,7 +599,7 @@ describe("ZCode Built-in Provider Config 完整性", () => {
         api: { type: "anthropic-messages", baseUrl: "https://api.anthropic.com/v1" },
       });
       expect(snapshot.providerTemplates?.get("xai")?.config.toJSON()).toMatchObject({
-        builtinModelIds: ["grok-4.7", "grok-4.6", "grok-build-0.1", "grok-4.3"],
+        builtinModelIds: ["grok-build-0.1", "grok-4.7", "grok-4.6", "grok-4.3"],
         access: {
           type: "api-key",
           apiKeyManagementUrl: "https://console.x.ai",
@@ -924,22 +946,38 @@ describe("ZCode Built-in Provider Config 完整性", () => {
         "template:bigmodel-api",
         "template:bigmodel-standard-api",
         "template:moonshot-kimi",
+        "template:kimi-code-cn",
+        "template:kimi-code-intl",
         "template:minimax",
+        "template:minimax-m-plan-cn",
         "template:deepseek",
         "template:qwen-alibaba-model-studio-cn",
         "template:qwen-alibaba-model-studio-intl",
+        "template:qwen-coding-plan-cn",
+        "template:qwen-token-plan-team-cn",
         "template:xiaomi-mimo",
         "template:xiaomi-mimo-token-plan",
+        "template:tencent-tokenhub-cn",
+        "template:tencent-tokenhub-intl",
+        "template:volcengine-ark",
+        "template:volcengine-coding-plan",
+        "template:volcengine-agent-plan",
+        "template:stepfun",
+        "template:stepfun-step-plan",
         "template:openai",
         "template:anthropic",
         "template:xai",
+        "template:google",
+        "template:siliconflow-cn",
         "template:openrouter",
-        "template:opencode-go-chat",
-        "template:opencode-go-messages",
         "template:opencode-go-responses",
+        "template:opencode-go-messages",
+        "template:opencode-go-chat",
+        "template:opencode-go-google",
         "template:opencode-zen-responses",
         "template:opencode-zen-messages",
         "template:opencode-zen-chat",
+        "template:opencode-zen-google",
       ]);
 
       for (const provider of resolution.registryProviders) {

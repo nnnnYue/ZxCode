@@ -1,5 +1,15 @@
 /** Korean translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const koKR: Record<string, string> = {
+  "bots.storageRecovery.action": "백업 및 복원",
+  "bots.storageRecovery.backupDescription": "손상된 파일은 먼저 원본 디렉터리에 백업됩니다. 백업에 실패하면 복구가 중단됩니다. 자격 증명과 작업 기록은 유지됩니다.",
+  "bots.storageRecovery.configImpact": "설정 파일이 손상되었습니다. 복구 후 기존 봇을 다시 추가해야 합니다.",
+  "bots.storageRecovery.confirm": "복구 확인",
+  "bots.storageRecovery.confirmTitle": "봇 데이터를 백업하고 복원할까요?",
+  "bots.storageRecovery.description": "{files}이(가) 손상되었습니다. 백업 후 다시 구성하면 봇을 계속 추가할 수 있습니다.",
+  "bots.storageRecovery.failed": "복구가 완료되지 않았습니다. 디렉터리 권한과 여유 디스크 공간을 확인한 후 다시 시도하세요. 데이터가 변경되었다면 복구 내용을 다시 확인하세요.",
+  "bots.storageRecovery.stateImpact": "상태 파일이 손상되었습니다. 봇 설정은 유지되지만 현재 세션 연결, 그룹 권한 및 메시지 커서는 초기화됩니다. 새 세션을 시작하거나 그룹 권한을 다시 부여하세요.",
+  "bots.storageRecovery.success": "백업 및 복원이 완료되었습니다. 이제 봇을 다시 추가할 수 있습니다. 백업은 원본 파일 디렉터리에 있습니다.",
+  "bots.storageRecovery.title": "봇 데이터 복구가 필요합니다",
   "newTab.unavailable": "현재 환경에서는 지원되지 않습니다",
   "newTab.open": "열기",
   "newTab.recent": "최근에 연 웹사이트",
@@ -20,6 +30,7 @@ const koKR: Record<string, string> = {
   "chat.capsule.todo.pending": "대기 중",
   "chat.capsule.files.one": "파일 {count}개 변경",
   "chat.capsule.files": "파일 {count}개 변경",
+  "chat.attachments.inlineTextTruncated": "[내용이 너무 길어 잘렸습니다]",
   "chat.capsule.activity.completed": "완료",
   "chat.capsule.activity.stopped": "중지됨",
   "chat.capsule.activity.failed": "실패",
@@ -142,8 +153,8 @@ const koKR: Record<string, string> = {
     "이 컴퓨터의 프로젝트는 나중에 이 페이지의 제거된 프로젝트에서 복원할 수 있습니다.",
   "projectManagement.confirm.restoreRemote":
     "원격 프로젝트를 나중에 되돌리려면 해당 기기에서 다시 추가하세요.",
-  "projectManagement.confirm.data.option": "ZCode 데이터도 함께 삭제",
-  "projectManagement.confirm.data.optionOne": "ZCode 데이터도 함께 삭제",
+  "projectManagement.confirm.data.option": "ZxCode 데이터도 함께 삭제",
+  "projectManagement.confirm.data.optionOne": "ZxCode 데이터도 함께 삭제",
   "projectManagement.confirm.data.note":
     "이 컴퓨터에 있는 프로젝트 {count}개의 세션, 세션 파일, 체크포인트, 메모리입니다.",
   "projectManagement.confirm.data.noteOne":
@@ -225,8 +236,8 @@ const koKR: Record<string, string> = {
   "project.hasUnread": "프로젝트에 읽지 않은 작업이 있습니다",
   "project.projectOrder": "프로젝트 순서",
   "project.taskOrder": "작업 순서",
-  "project.browseHint": "ZCode가 이 폴더를 읽고 편집할 수 있습니다",
-  "project.connectAndBrowseHint": "기기 상태: {status}. ZCode가 먼저 연결합니다.",
+  "project.browseHint": "ZxCode가 이 폴더를 읽고 편집할 수 있습니다",
+  "project.connectAndBrowseHint": "기기 상태: {status}. ZxCode가 먼저 연결합니다.",
   "project.selectHost": "원격 연결 선택",
   "project.back": "뒤로",
   "project.next": "다음",
@@ -239,7 +250,7 @@ const koKR: Record<string, string> = {
   "project.trustFolderTitle": "이 폴더를 신뢰하시겠습니까?",
   "project.trustFoldersTitle": "이 폴더들을 신뢰하시겠습니까?",
   "project.trustFoldersDescription":
-    "ZCode는 현재 권한 설정 범위 안에서 이 폴더의 파일을 읽고 편집하며 명령을 실행할 수 있습니다. 나열된 모든 폴더를 신뢰하는 경우에만 계속하세요.",
+    "ZxCode는 현재 권한 설정 범위 안에서 이 폴더의 파일을 읽고 편집하며 명령을 실행할 수 있습니다. 나열된 모든 폴더를 신뢰하는 경우에만 계속하세요.",
   "project.trustFoldersAndCreate": "폴더 신뢰 후 만들기",
   "project.trustFoldersAndRestore": "폴더 신뢰 후 복원",
   "project.existingOnDeviceHint": "이 기기에 이미 프로젝트가 있나요?",
@@ -259,6 +270,9 @@ const koKR: Record<string, string> = {
   "project.projects": "프로젝트",
   "project.timeline": "타임라인",
   "project.view": "보기 필터",
+  "settings.dataBaseDirMigrationCorrupt": "데이터베이스 무결성 검사에 실패했습니다. 경로와 원본 파일은 변경되지 않았습니다.",
+  "settings.dataBaseDirMigrationSymlink": "원본 데이터 디렉터리에 심볼릭 링크가 있습니다. 경로는 변경되지 않았습니다. 마이그레이션할 링크를 실제 파일이나 폴더로 교체한 후 다시 시도하세요.",
+  "settings.dataBaseDirMigrationUnverified": "마이그레이션을 검증할 수 없습니다. 경로는 변경되지 않았습니다. 원본 파일을 유지하고 확인 후 다시 시도하거나 다른 폴더를 선택하세요.",
   "taskGroup.newGroup": "새 그룹",
   "taskGroup.emptyDropZoneAction": "새 작업을 만들거나 여기로 드래그하세요.",
   "taskGroup.renameAction": "이름 바꾸기",
@@ -372,8 +386,6 @@ const koKR: Record<string, string> = {
   "remote.action.update-desktop": "데스크톱 앱 업데이트",
   "remote.action.downgrade-server": "원격을 {version}(으)로 전환",
   "remote.downgradeConfirmTitle": "원격을 {version}(으)로 전환하시겠습니까?",
-  "remote.downgradeConfirmDescription":
-    "원격 ZCode 서비스가 {current}에서 이 데스크톱 앱과 같은 버전인 {version}(으)로 전환됩니다. 여전히 최신 데스크톱 앱을 사용하는 기기는 연결할 때 원격을 다시 업데이트해야 합니다. 이전 버전에서는 최신 버전이 기록한 콘텐츠가 완전히 표시되지 않을 수 있습니다.",
   "remote.downgradeConfirm": "전환",
   "remote.downgradedHint":
     "이전 데스크톱 앱이 이 원격을 {from}에서 현재 버전으로 전환했습니다. 원격은 확인한 후에만 업데이트됩니다.",
@@ -401,8 +413,6 @@ const koKR: Record<string, string> = {
   "remote.error.hostKeyChanged.reason":
     "기기 ID가 저장된 기록과 다릅니다. known hosts를 업데이트하기 전에 관리자에게 확인하세요.",
   "remote.error.sourceServerReleaseDnsFailed": "원격 서비스 다운로드 주소를 확인할 수 없습니다",
-  "remote.error.sourceServerReleaseDnsFailed.reason":
-    "이 기기의 네트워크 또는 ZCode 프록시 설정을 확인하세요.",
   "remote.error.downloadFailed.reason":
     "설치 패키지를 다운로드할 수 없습니다. 연결을 확인하고 다시 시도하세요.",
   "remote.error.uploadFailed.reason":
@@ -512,7 +522,7 @@ const koKR: Record<string, string> = {
   "remote.phase.channel.docker": "컨테이너에 연결 중",
   "occupationOnboarding.stepMode": "UI 모드",
   "occupationOnboarding.modeTitle": "UI 모드 선택",
-  "occupationOnboarding.modeDescription": "ZCode가 작업을 어떻게 보여 주길 원하시나요?",
+  "occupationOnboarding.modeDescription": "ZxCode가 작업을 어떻게 보여 주길 원하시나요?",
   "occupationOnboarding.coding": "코딩 모드",
   "occupationOnboarding.codingDescription":
     "개발 과정 전반에서 코드, 명령 출력, 변경 세부 정보를 보고 싶습니다.",
@@ -563,28 +573,25 @@ const koKR: Record<string, string> = {
   "occupationOnboarding.migration": "대화 마이그레이션",
   "occupationOnboarding.migrationDescription": "Claude Code의 대화 기록을 마이그레이션합니다",
   "occupationOnboarding.memory": "워크스페이스 메모리 사용",
-  "occupationOnboarding.memoryDescription":
-    "ZCode가 사용자의 선호와 작업 컨텍스트를 기억하도록 합니다.",
   "occupationOnboarding.suggestions": "능동적 작업 제안 사용",
   "occupationOnboarding.suggestionsDescription":
     "새 대화에 제안을 표시합니다. 클릭하면 입력창에 채워집니다.",
   "occupationOnboarding.close": "온보딩 종료",
-  "startup.global.silent": "ZCode 시작 중",
+  "startup.global.silent": "ZxCode 시작 중",
   "startup.global.upgrading": "로컬 데이터 업그레이드 중",
   "startup.global.initializing": "로컬 데이터 초기화 중",
   "startup.global.waiting": "데이터베이스 준비 대기 중",
   "startup.global.saving": "업데이트 저장 중",
   "startup.global.finishing": "시작 마무리 중",
   "startup.global.servicesFailed":
-    "로컬 데이터는 준비되었지만 앱 서비스를 시작하지 못했습니다. 진단 정보를 복사한 후 ZCode를 종료하고 다시 여세요.",
+    "로컬 데이터는 준비되었지만 앱 서비스를 시작하지 못했습니다. 진단 정보를 복사한 후 ZxCode를 종료하고 다시 여세요.",
   "startup.global.starting": "로컬 데이터 준비 중",
   "startup.global.preparing_host_storage": "작업 인덱스 준비 중",
   "startup.global.preparing_session_storage": "채팅 기록 준비 중",
-  "startup.global.starting_services": "ZCode 시작 중",
   "startup.global.ready": "로컬 데이터 준비 완료",
   "startup.global.failed": "시작 준비 실패",
   "startup.global.help":
-    "준비가 끝나면 ZCode가 열립니다. 기록이 많으면 시간이 더 걸릴 수 있습니다. 앱을 계속 실행해 두세요.",
+    "준비가 끝나면 ZxCode가 열립니다. 기록이 많으면 시간이 더 걸릴 수 있습니다. 앱을 계속 실행해 두세요.",
   "startup.global.diagnostic": "진단 ID",
   "startup.global.copy": "진단 정보 복사",
   "startup.global.exportLogs": "로그 내보내기",
@@ -609,15 +616,15 @@ const koKR: Record<string, string> = {
   "startup.global.error.open_failed":
     "데이터베이스를 열 수 없습니다. 데이터 디렉터리가 존재하고 액세스할 수 있는지 확인한 후 다시 시도하세요.",
   "startup.global.error.lock_timeout":
-    "데이터베이스 쓰기 잠금 대기 시간이 초과되었습니다. 다른 ZCode 또는 CLI 프로세스가 데이터를 업데이트하는 중일 수 있습니다. 완료된 후 다시 시도하세요.",
+    "데이터베이스 쓰기 잠금 대기 시간이 초과되었습니다. 다른 ZxCode 또는 CLI 프로세스가 데이터를 업데이트하는 중일 수 있습니다. 완료된 후 다시 시도하세요.",
   "startup.global.error.sql_failed":
     "준비가 완료되지 않았습니다. 진단 정보를 복사하고 로그를 확인하세요. 문제를 해결한 후 직접 다시 시도하세요. 앱은 자동으로 다시 시도하지 않습니다.",
   "startup.global.error.startup_status_timeout":
-    "시작 상태를 받지 못했습니다. ZCode를 종료하고 다시 여세요. 다시 실패하면 진단 정보를 지원팀에 제공하세요.",
+    "시작 상태를 받지 못했습니다. ZxCode를 종료하고 다시 여세요. 다시 실패하면 진단 정보를 지원팀에 제공하세요.",
   "startup.global.error.transport_closed":
-    "준비 프로세스가 종료되었거나 연결이 끊어졌습니다. ZCode를 종료하고 다시 열어 마이그레이션 기록을 다시 확인하세요.",
+    "준비 프로세스가 종료되었거나 연결이 끊어졌습니다. ZxCode를 종료하고 다시 열어 마이그레이션 기록을 다시 확인하세요.",
   "startup.global.error.unsupported_runtime":
-    "구성된 에이전트가 스토리지 준비를 지원하지 않습니다. 번들 에이전트를 복원한 후 ZCode를 다시 여세요.",
+    "구성된 에이전트가 스토리지 준비를 지원하지 않습니다. 번들 에이전트를 복원한 후 ZxCode를 다시 여세요.",
   "startup.database.checking": "기록 확인 중",
   "startup.database.waiting_for_lock": "다른 창에서 데이터를 준비하기를 기다리는 중",
   "startup.database.migrating": "기록 업그레이드 중",
@@ -651,7 +658,6 @@ const koKR: Record<string, string> = {
   "chat.selections.file": "{name} · 선택 영역",
   "chat.selections.mixedCount": "선택 영역 {count}개",
   "chat.previewCards.openExternalFailed": "브라우저에서 이 파일을 열 수 없습니다",
-  "settings.modelProvider.connectionMode.switchToStartPlan": "Start Plan으로 전환",
   "chat.composer.contextSearchHint": "입력하여 플러그인, 파일, 채팅 검색",
   "chat.composer.contextShortcut": "컨텍스트 추가",
   "chat.composer.capabilityShortcut": "기능 선택",
@@ -662,7 +668,7 @@ const koKR: Record<string, string> = {
   "chat.permission.feedback.ariaLabel": "거부 시 모델에 전달할 피드백(선택 사항)",
   "chat.permission.feedback.placeholder": "대신 무엇을 해야 할지 모델에 알려 주세요...",
   "settings.computerUse.disabledToast":
-    "Computer Use가 비활성화되었습니다. 기존 대화에 적용하려면 ZCode를 다시 시작해야 합니다.",
+    "Computer Use가 비활성화되었습니다. 기존 대화에 적용하려면 ZxCode를 다시 시작해야 합니다.",
   "settings.modelProvider.connectionUnavailableNotice": "현재 플랜을 사용할 수 없습니다.",
   "settings.modelProvider.switchConnection": "“{connection}”(으)로 전환",
   "settings.modelProvider.connectionSuggestionStale":
@@ -702,7 +708,6 @@ const koKR: Record<string, string> = {
   "bots.topic.correction": "수정 사항은 새 요청으로 제출하세요. 원본 기록은 유지됩니다.",
   "bots.group.syncing": "응답이 Feishu/Lark 그룹에 동기화됩니다",
   "bots.group.paused": "그룹 동기화 일시 중지됨",
-  "bots.group.sharedWorkspace": "멤버가 워크스페이스 파일을 공유합니다.",
   "bots.group.deliveryUnknown": "Feishu 전송 확인 안 됨",
   "bots.group.deliveryFailed": "Feishu 전송 실패",
   "bots.group.confirmReceived": "확인됨: 수신함",
@@ -726,7 +731,7 @@ const koKR: Record<string, string> = {
   "common.saveChanges": "변경 사항 저장",
   "common.saving": "저장 중...",
   "common.delete": "삭제",
-  "conversation.row.unreadable": "이 내용을 보려면 최신 버전의 ZCode가 필요합니다",
+  "conversation.row.unreadable": "이 내용을 보려면 최신 버전의 ZxCode가 필요합니다",
   "settings.resourceGroup.item.one": "{count}개 항목",
   "settings.resourceGroup.item.other": "{count}개 항목",
   "pluginCreator.add": "추가",
@@ -835,7 +840,7 @@ const koKR: Record<string, string> = {
     "작업 또는 목록 새로고침에 실패했습니다. 새로고침하여 남은 작업을 확인하세요.",
   "taskList.noArchivedTasks": "보관된 작업이 없습니다",
   "bots.title": "봇",
-  "bots.description": "외부 채팅과 Webhook을 ZCode 봇에 연결합니다.",
+  "bots.description": "외부 채팅과 Webhook을 ZxCode 봇에 연결합니다.",
   "bots.listTitle": "봇",
   "bots.addBot": "새 봇",
   "bots.addBinding": "바인딩 추가",
@@ -886,10 +891,6 @@ const koKR: Record<string, string> = {
   "bots.setup.guide.telegram.bind.3": "Telegram에서 바인딩 성공을 확인한 후 이곳으로 돌아오세요.",
   "bots.setup.guide.weixin.create.1":
     "Weixin QR 로그인을 시작하고 Weixin으로 QR 코드를 스캔한 다음 휴대폰에서 확인하세요.",
-  "bots.setup.guide.weixin.create.2":
-    "ZCode는 iLink가 반환한 bot_token을 자동으로 저장합니다. 스캔 후 Weixin에서 봇에게 아무 메시지나 보내 채팅을 활성화하세요.",
-  "bots.setup.guide.weixin.create.3":
-    "ZCode는 내장 iLink 클라이언트를 사용합니다. 롱 폴링에는 `/ilink/bot/getupdates`, 응답에는 `/ilink/bot/sendmessage`를 사용합니다.",
   "bots.setup.guide.weixin.bind.1": "바인딩할 Weixin 개인 채팅을 여세요.",
   "bots.setup.guide.weixin.bind.2": "{command}을(를) 보내세요.",
   "bots.setup.guide.weixin.bind.3":
@@ -904,14 +905,10 @@ const koKR: Record<string, string> = {
   "bots.setup.guide.feishu.bind.2": "해당 개인 채팅에서 {command}을(를) 보내세요.",
   "bots.setup.guide.feishu.bind.3":
     "바인딩에 성공하면 이곳으로 돌아와 워크스페이스와 CLI 기본값 설정을 마치세요.",
-  "bots.setup.guide.webhook.create.1":
-    "Webhook 모드는 서드파티 제품의 네이티브 봇이 필요하지 않습니다. 연동 시스템이 ZCode로 메시지를 POST하기만 하면 됩니다.",
   "bots.setup.guide.webhook.create.2":
     "먼저 공유 시크릿을 설정하세요. 비동기 응답을 다시 푸시받으려면 발신 Webhook URL도 추가하세요.",
   "bots.setup.guide.webhook.create.3":
     "바인딩과 이후 컨텍스트가 같은 사람으로 확인되도록 외부 사용자마다 고정된 userId를 하나씩 유지하세요.",
-  "bots.setup.guide.webhook.bind.1":
-    "ZCode의 `/api/bots/webhook` 엔드포인트로 개인 메시지 콜백을 POST하세요.",
   "bots.setup.guide.webhook.bind.2":
     '페이로드에는 최소한 이 botId, 고정된 userId, `chatType: "private"`가 포함되어야 하며, text는 {command}(으)로 설정해야 합니다.',
   "bots.setup.guide.webhook.bind.3":
@@ -1052,7 +1049,7 @@ const koKR: Record<string, string> = {
   "bots.runtime.telegramLongPollingStarting": "Telegram 롱 폴링을 시작하는 중입니다.",
   "bots.runtime.telegramLongPollingStopped": "Telegram 롱 폴링이 중지되었습니다.",
   "bots.runtime.telegramLongPollingHandledElsewhere":
-    "Telegram 롱 폴링을 다른 ZCode 창에서 처리하고 있습니다.",
+    "Telegram 롱 폴링을 다른 ZxCode 창에서 처리하고 있습니다.",
   "bots.runtime.telegramTokenMissing": "Telegram 봇 자격 증명이 없습니다.",
   "bots.runtime.telegramPollingFailedRetrying":
     "Telegram 폴링에 실패했습니다. 다시 시도하는 중입니다.",
@@ -1139,35 +1136,14 @@ const koKR: Record<string, string> = {
   "bots.unbindSuccess": "봇 바인딩이 해제되었습니다",
   "bots.unbindFailed": "봇 바인딩을 해제하지 못했습니다: {error}",
   "bots.deleteFailed": "봇을 삭제하지 못했습니다: {error}",
-  "welcome.title": "ZCode에 오신 것을 환영합니다",
+  "welcome.title": "ZxCode에 오신 것을 환영합니다",
   "welcome.username": "사용자 이름",
   "welcome.password": "비밀번호",
   "welcome.login": "로그인",
   "welcome.loggingIn": "로그인 중...",
   "welcome.loginFailed": "로그인 실패",
-  "login.title": "ZCode에 오신 것을 환영합니다",
-  "login.description": "계정을 연결하여 ZCode 사용을 시작하세요",
   "login.oauth.regionTag.zai": "글로벌",
   "login.oauth.regionTag.bigmodel": "CN",
-  "login.expired.title": "세션이 만료되었습니다",
-  "login.expired.description": "계정을 안전하게 보호하기 위해 다시 로그인하세요.",
-  "login.expired.action": "다시 로그인",
-  "login.expired.restart": "확인 후 다시 시작",
-  "login.useApiKey": "API Key 사용",
-  "login.apiKey.title": "API Key",
-  "login.apiKey.placeholder": "API Key 입력",
-  "login.apiKey.providerLabel": "API Key 공급자",
-  "login.apiKey.provider.zai": "Z.ai",
-  "login.apiKey.provider.bigmodel": "BigModel",
-  "login.apiKey.getApiKey": "API Key 받기",
-  "login.apiKey.cancel": "취소",
-  "login.apiKey.continue": "계속",
-  "login.apiKey.emptyError": "API Key를 입력하세요.",
-  "login.apiKey.providerMissingError":
-    "{provider}의 내장 공급자 구성을 찾을 수 없습니다. 잠시 후 다시 시도하세요.",
-  "login.apiKey.saveError": "API Key를 저장하지 못했습니다: {error}",
-  "login.apiKey.skipError": "API Key 설정을 건너뛰지 못했습니다: {error}",
-  "login.skip": "지금은 건너뛰기",
   "settings.onboarding": "온보딩",
   "settings.onboardingDescription":
     "역할, 인터페이스 모드, 환경설정을 다시 선택합니다. 데이터를 가져오려면 마이그레이션 설정을 사용하세요.",
@@ -1175,7 +1151,6 @@ const koKR: Record<string, string> = {
   "app.currentTheme": "현재: {theme}",
   "app.login": "연결",
   "app.logout": "연결 해제",
-  "logout.confirm.title": "연결을 해제하고 ZCode를 다시 시작하시겠습니까?",
   "logout.confirm.descriptionWithRunningSessions":
     "현재 세션 {count}개가 실행 중입니다. 연결을 해제하면 세션이 중단되고 앱이 다시 시작됩니다.",
   "logout.confirm.descriptionDefault":
@@ -1526,7 +1501,7 @@ const koKR: Record<string, string> = {
   "modelTrajectory.refresh": "새로고침",
   "modelTrajectory.close": "닫기",
   "modelTrajectory.loading": "호출 기록 로드 중…",
-  "modelTrajectory.empty": "기록된 모델 호출이 없습니다(ZCode Agent만 model-io를 기록합니다)",
+  "modelTrajectory.empty": "기록된 모델 호출이 없습니다(ZxCode Agent만 model-io를 기록합니다)",
   "modelTrajectory.error": "호출 기록을 불러오지 못했습니다",
   "modelTrajectory.truncatedNotice": "기록이 너무 많아 최근 호출만 표시합니다",
   "modelTrajectory.summaryCalls": "호출 {count}회",
@@ -2045,7 +2020,7 @@ const koKR: Record<string, string> = {
   "titleBar.menu.view.actualSize": "실제 크기",
   "titleBar.menu.view.zoomIn": "확대",
   "titleBar.menu.view.zoomOut": "축소",
-  "titleBar.menu.help.about": "ZCode 정보",
+  "titleBar.menu.help.about": "ZxCode 정보",
   "titleBar.menu.help.checkForUpdates": "업데이트 확인",
   "titleBar.menu.help.feedback": "피드백",
   "sidebar.menu.community": "커뮤니티",
@@ -2104,14 +2079,6 @@ const koKR: Record<string, string> = {
   "update.toast.ready": "v{version} 다운로드 완료, 다시 시작하여 설치하세요",
   "update.toast.devSkipped": "개발 빌드에서는 업데이트가 비활성화됩니다",
   "update.toast.error": "업데이트 확인 실패: {error}",
-  "forceUpdate.title": "계속하려면 ZCode를 업데이트하세요",
-  "forceUpdate.description":
-    "현재 버전 v{currentVersion}은(는) 지원되는 최소 버전 v{minimalVersion}보다 낮습니다. 이 클라이언트를 계속 사용하려면 먼저 업데이트하세요.",
-  "forceUpdate.currentVersion": "현재 버전",
-  "forceUpdate.minimalVersion": "최소 버전",
-  "forceUpdate.action.check": "업데이트 확인 및 다운로드",
-  "forceUpdate.action.restart": "다시 시작하여 업데이트 설치",
-  "forceUpdate.action.reload": "페이지 다시 로드",
   "desktopMenu.help.checkingForUpdates": "업데이트 확인 중...",
   "desktopMenu.help.updateAvailableVersion": "업데이트 가능 {version}",
   "desktopMenu.help.downloadingUpdateVersion": "업데이트 {version} 다운로드 중...",
@@ -2194,7 +2161,7 @@ const koKR: Record<string, string> = {
   "remote.error.credentialsRequired":
     "사용할 수 있는 SSH 비밀번호나 개인 키 자격 증명이 없습니다. 설정으로 돌아가 추가하세요.",
   "remote.error.sourceServerUpgradeRequired":
-    "원격 기기가 이 ZCode Desktop 버전과 호환되지 않아 업그레이드해야 합니다.",
+    "원격 기기가 이 ZxCode Desktop 버전과 호환되지 않아 업그레이드해야 합니다.",
   "remote.error.sourceServerRunningTasks":
     "원격 기기에 아직 실행 중인 작업이 있습니다. 완료될 때까지 기다리거나 강제 업데이트를 확인하세요.",
   "remote.error.sourceServerDowngradeUnconfirmed":
@@ -2235,7 +2202,7 @@ const koKR: Record<string, string> = {
   "remote.error.retryableHint": "나중에 다시 시도할 수 있습니다.",
   "remote.error.connectionClosed": "원격 연결이 닫혔습니다",
   "workspaceSidebar.unavailableLocalDirectory":
-    "워크스페이스 디렉터리가 존재하지 않거나 액세스할 수 없습니다. 지금은 기록만 볼 수 있습니다. 계속하려면 디렉터리를 복원하고 ZCode를 다시 시작하세요.",
+    "워크스페이스 디렉터리가 존재하지 않거나 액세스할 수 없습니다. 지금은 기록만 볼 수 있습니다. 계속하려면 디렉터리를 복원하고 ZxCode를 다시 시작하세요.",
   "workspaceSidebar.toggleSidebar": "사이드바 전환",
   "workspaceSidebar.resizeSidebar": "사이드바 크기 조정",
   "workspaceSidebar.showFileTree": "파일 표시",
@@ -2270,7 +2237,7 @@ const koKR: Record<string, string> = {
   "ssh.assetInstallMode.local-download-upload": "로컬에서 다운로드 후 업로드",
   "ssh.assetInstallMode.remote-download": "원격 서버에서 다운로드",
   "ssh.assetInstallModeDescription":
-    "원격 서버에서 다운로드하면 업로드 대기 시간이 줄지만, 서버가 ZCode CDN에 접속할 수 있어야 하며 다운로드, 압축 해제, 체크섬 도구가 있어야 합니다.",
+    "원격 서버에서 다운로드하면 업로드 대기 시간이 줄지만, 서버가 ZxCode CDN에 접속할 수 있어야 하며 다운로드, 압축 해제, 체크섬 도구가 있어야 합니다.",
   "ssh.password": "비밀번호",
   "ssh.passwordPlaceholder": "SSH 비밀번호 입력",
   "ssh.privateKey": "개인 키",
@@ -2360,7 +2327,7 @@ const koKR: Record<string, string> = {
   "remote.connectingSubtitleFailed": "연결 실패 · 다시 시도하거나 구성을 조정한 후 시도하세요",
   "remote.phase.channel": "기기에 연결",
   "remote.phase.identify": "기기 식별",
-  "remote.phase.deploy": "ZCode Server 설치",
+  "remote.phase.deploy": "ZxCode Server 설치",
   "remote.phase.handshake": "시작 및 호환성 확인",
   "remote.phase.workspace": "프로젝트 폴더 열기",
   "remote.phaseSub.workspaceReading": "{path} 읽는 중",
@@ -2370,7 +2337,6 @@ const koKR: Record<string, string> = {
   "remote.progress.copyError": "오류 세부 정보 복사",
   "remote.progress.copied": "복사됨",
   "remote.link.local": "이 기기",
-  "remote.link.localVersion": "ZCode v{version}",
   "remote.link.deviceHint": "연결 후 기기 세부 정보가 표시됩니다",
   "remote.link.devicePending": "원격 기기",
   "remote.recognizedDevice": "{device} 기기에 연결됨",
@@ -2402,7 +2368,7 @@ const koKR: Record<string, string> = {
   "remote.phaseSub.channelEstablished.docker": "컨테이너에 연결됨",
   "remote.phaseSub.channelEstablished": "기기에 연결됨",
   "remote.phaseSub.identifyExisting": "{device} 기기에 연결됨",
-  "remote.phaseSub.identifyNew": "새 기기 · ZCode Server 미설치",
+  "remote.phaseSub.identifyNew": "새 기기 · ZxCode Server 미설치",
   "remote.phaseSub.deploySkipped": "원격이 이미 v{version} · 배포 건너뜀",
   "remote.phaseSub.deployWaitingConfirm": "설치 확인 대기 중…",
   "remote.phaseSub.deployUploading": "{file} 업로드 중 · {sent} / {total}",
@@ -2526,8 +2492,6 @@ const koKR: Record<string, string> = {
   "remote.kind.server": "Server",
   "remote.kind.wsl": "WSL",
   "remote.kind.docker": "Docker",
-  "remote.kind.server.note":
-    "Server(실행 중인 ZCode 서비스에 직접 연결)는 개발 빌드에서만 표시됩니다.",
   "remote.addAndConnect": "추가 후 연결",
   "remote.connect": "연결",
   "remote.connecting": "연결 중...",
@@ -2538,16 +2502,12 @@ const koKR: Record<string, string> = {
   "remote.connectionLog": "연결 로그",
   "remote.connectionLogEmpty": "연결 출력을 기다리는 중...",
   "remote.connectingConfirmTitle": "현재 연결을 중지하시겠습니까?",
-  "remote.sourceServerInstallTitle": "ZCode Server 설치 필요",
-  "remote.sourceServerInstallDescription":
-    "ZCode가 일치하는 릴리스를 업로드하여 ~/.zcode/server에 설치하고 원격 서비스를 시작합니다. 기존 레거시 원격 파일은 보존됩니다.",
+  "remote.sourceServerInstallTitle": "ZxCode Server 설치 필요",
   "remote.sourceServerInstallConfirm": "설치 후 계속",
   "remote.installTarget": "대상 계정",
   "remote.installVersion": "설치 버전",
   "remote.installLocation": "설치 위치",
   "remote.sourceServerBoundaryTitle": "로컬이 오프라인이어도 작업은 계속 실행됩니다",
-  "remote.sourceServerBoundaryDescription":
-    "ZCode를 닫거나 컴퓨터를 절전 모드로 전환해도 원격 작업은 계속 실행됩니다.",
   "remote.sourceServerBoundaryEyebrow": "새 원격 연결",
   "remote.sourceServerBoundaryLocalDevice": "이 컴퓨터",
   "remote.sourceServerBoundaryLocalStatus": "절전 / 종료됨",
@@ -2569,8 +2529,6 @@ const koKR: Record<string, string> = {
     "연결 대상 ID가 변경된 후 보관되었으며 기록용으로 유지됩니다",
   "settings.source.retiredEntryNote": "연결 대상이 변경되었으며 새 ID가 확인되었습니다",
   "settings.source.retiredNameSuffix": " (이전)",
-  "settings.source.reinstallRequired":
-    "원격에서 ZCode Server가 제거되었습니다. 연결 및 작업 기록은 이 기기에 남아 있습니다.",
   "settings.source.reinstallAndConnect": "다시 설치 후 연결",
   "settings.source.copyDeviceId": "기기 ID 복사",
   "common.justNow": "방금",
@@ -2591,8 +2549,6 @@ const koKR: Record<string, string> = {
   "settings.source.reinstallRemoteServiceHint":
     "이 컴퓨터의 버전을 사용합니다. 프로젝트와 작업은 유지됩니다.",
   "settings.source.reinstallRemoteServiceTitle": "원격 서비스를 다시 설치하시겠습니까?",
-  "settings.source.reinstallRemoteServiceDescription":
-    "{source}에 ZCode Server {version}이(가) 다시 설치됩니다. 손상된 프로그램 파일이 교체됩니다. 프로젝트, 작업, 설정, 로그인 정보는 유지됩니다.",
   "settings.source.reinstallRemoteServiceConfirm": "다시 설치",
   "settings.source.stopRemoteService": "원격 서비스 중지",
   "settings.source.stopRemoteServiceTitle": "원격 서비스를 중지하시겠습니까?",
@@ -2601,10 +2557,6 @@ const koKR: Record<string, string> = {
   "settings.source.remoteServiceRunningTasksUnavailable":
     "기기에서 작업 목록을 제공하지 않았습니다.",
   "settings.source.remoteServiceNoRunningTasks": "현재 이 기기에서 실행 중인 작업이 없습니다.",
-  "settings.source.remoteServiceOtherClientsNotice":
-    "다른 컴퓨터의 ZCode가 이 기기에 연결되어 있다면 원격 서비스가 다시 시작될 수 있습니다.",
-  "settings.source.stopRemoteServiceStartupReconnectNotice":
-    "“시작 시 자동으로 다시 연결”이 켜져 있어 다음에 ZCode를 열 때 원격 서비스가 다시 시작됩니다.",
   "settings.source.remoteServiceUpdateRequired": "원격 서비스를 업데이트한 후 사용할 수 있습니다",
   "settings.source.removeOpenProjects": "열려 있는 다음 프로젝트의 연결이 끊어집니다:\n{projects}",
   "settings.source.noOpenProjects": "이 기기에는 열려 있는 프로젝트가 없습니다.",
@@ -2612,7 +2564,6 @@ const koKR: Record<string, string> = {
   "settings.machine.unknownRemote": "원격 기기",
   "settings.source.connectionName": "연결 이름",
   "settings.source.connectionAddress": "주소",
-  "settings.source.connectionNameHint": "ZCode에서 이 연결을 구분하는 데만 사용됩니다.",
   "settings.source.deviceNameRequired": "기기 이름은 필수입니다.",
   "settings.source.error.connection-profile-unavailable":
     "이 연결을 더 이상 사용할 수 없습니다. 새로고침한 후 다시 시도하세요.",
@@ -2650,15 +2601,10 @@ const koKR: Record<string, string> = {
   "settings.source.hideMigrationReport": "마이그레이션 보고서 숨기기",
   "settings.source.online": "연결됨",
   "settings.source.unknownDevice": "원격 기기",
-  "settings.source.updateAvailable": "원격 구성 요소 업데이트를 사용할 수 있습니다.",
-  "settings.source.updateRequired": "연결하기 전에 원격 구성 요소를 업데이트하세요.",
-  "settings.source.updateInProgress": "원격 구성 요소 업데이트 중…",
-  "settings.source.updateProgress": "원격 구성 요소 업데이트 진행률",
   "settings.source.updatePhase.preparing": "업데이트 준비 중",
   "settings.source.updatePhase.checking": "기기 및 업데이트 파일 확인 중",
   "settings.source.updatePhase.downloading": "업데이트 파일 다운로드 중",
   "settings.source.updatePhase.uploading": "업데이트 파일 업로드 중",
-  "settings.source.updatePhase.installing": "ZCode Server 설치 중",
   "settings.source.updatePhase.reconnecting": "서비스 시작 및 다시 연결 중",
   "settings.source.updatePhase.completed": "업데이트 완료",
   "settings.source.updateLog": "업데이트 로그({count})",
@@ -2725,14 +2671,10 @@ const koKR: Record<string, string> = {
   "sourceServer.restartCompletedToast": "{source}의 원격 서비스를 다시 시작하고 다시 연결했습니다.",
   "sourceServer.restartFailedToast":
     "{source}의 원격 서비스를 다시 시작할 수 없습니다. 세부 정보를 확인하세요.",
-  "sourceServer.controllerUpdateAvailableToast":
-    "ZCode에 {source}용 업데이트가 있습니다\n데스크톱 {current} → {available}, 이 Source에 맞게 ZCode를 업데이트하세요.",
   "settings.source.forceUpdate": "강제 업데이트",
   "settings.source.forceUpdateTitle": "이 기기를 강제로 업데이트하시겠습니까?",
   "settings.source.forceUpdateDescription":
     "강제 업데이트하면 이 기기에서 아직 실행 중인 작업이 중지됩니다. 해당 작업이 중단되어도 괜찮은지 확인하세요.",
-  "settings.source.controllerUpdateRequired":
-    "먼저 이 ZCode Desktop을 업데이트하세요. 여기에서는 Server를 업데이트할 수 없습니다.",
   "settings.source.neverConnected": "연결되지 않음",
   "settings.source.unidentifiedProfiles": "연결되지 않음",
   "settings.source.unidentifiedProfilesDescription":
@@ -2794,7 +2736,7 @@ const koKR: Record<string, string> = {
   "remote.log.dockerTarget": "Docker 컨테이너 대상: {container}",
   "remote.log.requestingSession": "호스트 프로세스에 원격 세션 생성을 요청하는 중...",
   "remote.log.sessionReady": "원격 세션이 생성되었습니다. 이제 디렉터리를 선택할 수 있습니다.",
-  "server.description": "이미 실행 중인 ZCode 서버에 연결합니다.",
+  "server.description": "이미 실행 중인 ZxCode 서버에 연결합니다.",
   "server.url": "서버 URL",
   "server.urlPlaceholder": "예: https://studio.example.com:3030",
   "server.name": "표시 이름",
@@ -2948,7 +2890,7 @@ const koKR: Record<string, string> = {
   "chat.changeSummary.reverted": "실행 취소됨",
   "chat.changeSummary.rewindDialog.title": "파일 변경 사항 실행 취소",
   "chat.changeSummary.rewindDialog.description":
-    "ZCode는 쓰기 전에 현재 파일 내용을 다시 확인합니다. 다른 프로세스가 파일을 변경했다면 어떤 파일도 쓰지 않습니다.",
+    "ZxCode는 쓰기 전에 현재 파일 내용을 다시 확인합니다. 다른 프로세스가 파일을 변경했다면 어떤 파일도 쓰지 않습니다.",
   "chat.changeSummary.rewindDialog.loading": "되돌릴 수 있는 파일 확인 중…",
   "chat.changeSummary.rewindDialog.safeTitle": "안전하게 실행 취소 가능 {count}",
   "chat.changeSummary.rewindDialog.unsafeTitle": "실행 취소 시 위험 {count}",
@@ -2994,7 +2936,7 @@ const koKR: Record<string, string> = {
   "chat.previewCards.video": "동영상",
   "chat.previewCards.audio": "오디오",
   "chat.previewCards.openExternal": "브라우저에서 열기",
-  "chat.message.link.openInZCode": "ZCode에서 열기",
+  "chat.message.link.openInZCode": "ZxCode에서 열기",
   "chat.previewCards.previewInSidePane": "미리 보기",
   "chat.previewCards.openDefaultApp": "기본 앱으로 열기",
   "chat.previewCards.openWith": "연결 프로그램",
@@ -3131,7 +3073,7 @@ const koKR: Record<string, string> = {
     "내장 터미널을 시작할 때 가능하면 로그인 셸 환경, 프록시, Kubernetes 변수, 로컬 터미널 글꼴을 상속합니다.",
   "settings.terminalFontFamily": "터미널 글꼴",
   "settings.terminalFontFamilyDescription":
-    "비워 두면 시스템 터미널 설정을 자동으로 감지합니다. 값을 설정하면 ZCode 터미널 글꼴을 재정의합니다.",
+    "비워 두면 시스템 터미널 설정을 자동으로 감지합니다. 값을 설정하면 ZxCode 터미널 글꼴을 재정의합니다.",
   "settings.terminalFontFamilyPlaceholder": "비워 두면 상속(예: MesloLGS NF, monospace)",
   "settings.integratedTerminalShell": "통합 터미널 셸",
   "settings.integratedTerminalShellDescription":
@@ -3283,7 +3225,7 @@ const koKR: Record<string, string> = {
   "settings.messageStreamShowTodosDescription": "메시지 스트림에 Todo 도구 카드를 표시합니다. ",
   "settings.zcodeInteractionBehavior": "상호 작용 방식",
   "settings.zcodeInteractionBehaviorDescription":
-    "ZCode가 실행 중일 때 후속 동작을 대기열에 추가하거나, 다음 도구 호출 후 실행되도록 안내합니다.",
+    "ZxCode가 실행 중일 때 후속 동작을 대기열에 추가하거나, 다음 도구 호출 후 실행되도록 안내합니다.",
   "settings.zcodeInteractionBehavior.option.queue": "대기열",
   "settings.zcodeInteractionBehavior.option.guide": "안내",
   "settings.askUserQuestionAutoResolution": "질문 자동 계속",
@@ -3327,7 +3269,7 @@ const koKR: Record<string, string> = {
   "settings.dataBaseDirCopying": "데이터를 복사하는 중입니다. 앱을 닫지 마세요...",
   "settings.dataBaseDirCopyFailed": "데이터 복사에 실패했습니다. 경로가 변경되지 않았습니다.",
   "settings.dataBaseDirForbiddenInstallDir":
-    "Windows에서는 데이터 디렉터리를 ZCode 설치 폴더로 지정할 수 없습니다. 앱 설치 위치 밖의 폴더를 선택하세요.",
+    "Windows에서는 데이터 디렉터리를 ZxCode 설치 폴더로 지정할 수 없습니다. 앱 설치 위치 밖의 폴더를 선택하세요.",
   "settings.dataBaseDirRestartRequired":
     "데이터가 저장되었습니다. 적용하려면 앱을 다시 시작하세요.",
   "settings.locale.system": "시스템 기본값",
@@ -3343,8 +3285,6 @@ const koKR: Record<string, string> = {
   "sidebar.settings.theme.dark": "다크 테마",
   "settings.migration.title": "마이그레이션",
   "settings.migration.sectionTitle": "Claude 기록 마이그레이션",
-  "settings.migration.sectionDescription":
-    "이 컴퓨터의 네이티브 Claude Code 기록을 스캔하고, 필요하면 워크스페이스와 활동 기간으로 필터링한 다음, 선택한 세션을 해당하는 ZCode 작업 목록으로 가져옵니다.",
   "settings.migration.badge.localOnly": "로컬 Claude 기록",
   "settings.migration.badge.manualOnly": "수동 전용",
   "settings.migration.currentWorkspace": "현재 워크스페이스",
@@ -3398,14 +3338,14 @@ const koKR: Record<string, string> = {
     "소스 세션을 찾을 수 없거나 더 이상 현재 워크스페이스 필터와 일치하지 않습니다.",
   "settings.usageTitle": "사용량 통계",
   "settings.usageDescription": "로컬 세션에서 집계한 대략적인 활동 및 모델 사용량을 확인합니다.",
-  "resourceManager.storage.summaryTotal": "ZCode 총 사용량",
+  "resourceManager.storage.summaryTotal": "ZxCode 총 사용량",
   "resourceManager.storage.scanning": "계산 중…",
   "resourceManager.storage.lastScanned": "마지막 계산 {time}",
   "resourceManager.storage.idle": "아직 계산되지 않음",
   "resourceManager.storage.failed": "계산 실패",
   "resourceManager.storage.rescan": "다시 계산",
   "resourceManager.storage.disk": "디스크",
-  "resourceManager.storage.diskUsage": "ZCode 사용량 {used}",
+  "resourceManager.storage.diskUsage": "ZxCode 사용량 {used}",
   "resourceManager.storage.diskFree": "{total} 중 {free} 사용 가능",
   "resourceManager.storage.diskUnknown": "디스크 용량을 확인할 수 없음",
   "resourceManager.storage.roots": "데이터 디렉터리",
@@ -3479,7 +3419,7 @@ const koKR: Record<string, string> = {
   "settings.embeddedBrowserAllowInsecureCertificatesSavedHint":
     "인증서 설정이 저장되었습니다. 앱을 다시 시작해야 적용됩니다.",
   "settings.browser.data.section": "브라우저 데이터",
-  "settings.browser.desktopOnly": "브라우저 데이터는 ZCode 데스크톱 앱에서만 관리할 수 있습니다.",
+  "settings.browser.desktopOnly": "브라우저 데이터는 ZxCode 데스크톱 앱에서만 관리할 수 있습니다.",
   "settings.browser.otherBrowser.defaultBrowser": "기본 브라우저",
   "settings.browser.otherBrowser.defaultBrowserDescription":
     "내장 브라우저 또는 Google Chrome 같은 외부 브라우저를 선택합니다.",
@@ -3491,7 +3431,7 @@ const koKR: Record<string, string> = {
   "settings.browser.otherBrowser.control.edge": "내 Microsoft Edge 제어",
   "settings.browser.otherBrowser.connected": "연결됨",
   "settings.browser.otherBrowser.notInstalled":
-    "확장 프로그램을 찾을 수 없습니다. {browser}에 ZCode Browser Bridge 확장 프로그램을 설치하세요.",
+    "확장 프로그램을 찾을 수 없습니다. {browser}에 ZxCode Browser Bridge 확장 프로그램을 설치하세요.",
   "settings.browser.otherBrowser.steps.chrome":
     '설치 방법: 브라우저에서 {url}를 열고 오른쪽 위의 "개발자 모드"를 켠 다음, 왼쪽 위에 나타나는 "압축해제된 확장 프로그램 로드"를 클릭하고 아래 폴더를 선택하세요.',
   "settings.browser.otherBrowser.steps.edge":
@@ -3502,7 +3442,7 @@ const koKR: Record<string, string> = {
   "settings.browser.otherBrowser.openFolder": "확장 프로그램 폴더 열기",
   "settings.browser.otherBrowser.openFailed": "확장 프로그램 폴더를 열 수 없습니다.",
   "settings.browser.otherBrowser.unavailable":
-    "연결 포트가 사용 중입니다. 추가로 실행 중인 ZCode를 닫고 ZCode를 다시 시작하세요.",
+    "연결 포트가 사용 중입니다. 추가로 실행 중인 ZxCode를 닫고 ZxCode를 다시 시작하세요.",
   "settings.browser.import.title": "Chrome 로그인 상태 가져오기",
   "settings.browser.import.description":
     "Chrome 로그인 상태를 내장 브라우저로 한 번 가져와, AI가 이미 로그인된 사이트를 열고 더 원활하게 작업할 수 있게 합니다.",
@@ -3520,13 +3460,13 @@ const koKR: Record<string, string> = {
   "settings.browser.import.elevationCancelled":
     "Windows 관리자 권한이 취소되었습니다. 쿠키를 가져오지 않았습니다.",
   "settings.browser.import.helperVerificationFailed":
-    "ZCode가 Windows 보안 가져오기 구성 요소를 확인할 수 없습니다. 쿠키를 가져오기 전에 ZCode를 다시 설치하거나 업데이트하세요.",
+    "ZxCode가 Windows 보안 가져오기 구성 요소를 확인할 수 없습니다. 쿠키를 가져오기 전에 ZxCode를 다시 설치하거나 업데이트하세요.",
   "settings.browser.import.appBoundFailed":
     "Windows에서 Chrome의 App-Bound 쿠키를 잠금 해제할 수 없습니다. 쿠키를 가져오지 않았습니다.",
   "settings.browser.import.adminConfirmTitle":
     "Chrome 쿠키를 가져오기 위해 관리자 권한을 허용하시겠습니까?",
   "settings.browser.import.adminConfirmDescription":
-    "Windows에서 Chrome은 App-Bound 암호화로 쿠키를 보호합니다. 이번 가져오기에 한해 ZCode가 관리자 권한을 요청하고, 임시 시스템 서비스를 시작한 다음 바로 삭제합니다. Chrome 비밀번호는 절대 읽거나 가져오지 않습니다.",
+    "Windows에서 Chrome은 App-Bound 암호화로 쿠키를 보호합니다. 이번 가져오기에 한해 ZxCode가 관리자 권한을 요청하고, 임시 시스템 서비스를 시작한 다음 바로 삭제합니다. Chrome 비밀번호는 절대 읽거나 가져오지 않습니다.",
   "settings.browser.import.adminConsent": "이번 쿠키 가져오기에 한해 관리자 권한을 허용합니다",
   "settings.browser.import.adminConfirmAction": "계속 및 권한 요청",
   "settings.browser.import.cookieProtected":
@@ -3594,7 +3534,6 @@ const koKR: Record<string, string> = {
   "settings.mcp.trust.trusted": "현재 선언이 신뢰됨",
   "settings.mcp.trust.failed":
     "선언이 변경되었거나 신뢰를 사용할 수 없습니다. 새로고침한 후 다시 시도하세요.",
-  "settings.mcp.description": "ZCode Agent에서 사용하는 MCP 서버 구성을 관리합니다.",
   "settings.mcp.create.open": "MCP 서버 추가",
   "settings.mcp.import.open": "외부 에이전트에서 MCP 서버 가져오기",
   "settings.mcp.import.action": "가져오기",
@@ -3628,7 +3567,7 @@ const koKR: Record<string, string> = {
     "권한 부여를 열어 이 플러그인 MCP 서버 연결을 완료하세요.",
   "settings.mcp.oauth.openAuthorization": "권한 부여 열기",
   "settings.mcp.statusOnlyUnsupported":
-    "이 ZCode Agent는 OAuth 상태를 새로고침할 수 없습니다. ZCode를 업그레이드하거나 다시 시작한 다음, MCP 설정을 다시 열어 전체 새로고침을 실행하세요.",
+    "이 ZxCode Agent는 OAuth 상태를 새로고침할 수 없습니다. ZxCode를 업그레이드하거나 다시 시작한 다음, MCP 설정을 다시 열어 전체 새로고침을 실행하세요.",
   "settings.mcp.refreshFailed": "MCP 상태를 새로고침하지 못했습니다: {error}",
   "settings.mcp.status.toolCount": "도구 {count}개",
   "settings.mcp.status.connectedReason": "연결되어 사용할 수 있습니다.",
@@ -3653,7 +3592,7 @@ const koKR: Record<string, string> = {
   "settings.mcp.failure.official_origin_untrusted":
     "MCP 서버 URL이 보안 검사를 통과하지 못해 연결이 차단되었습니다.",
   "settings.mcp.failure.not_authenticated":
-    "로그인하지 않았습니다. 이 MCP 서버를 사용하려면 ZCode에 로그인하세요.",
+    "로그인하지 않았습니다. 이 MCP 서버를 사용하려면 ZxCode에 로그인하세요.",
   "settings.mcp.failure.coding_plan_required":
     "이 계정에는 Coding Plan이 없습니다. 이 MCP 서버를 사용하려면 Coding Plan을 구매하거나 구성하세요.",
   "settings.mcp.failure.server_not_found":
@@ -3672,7 +3611,7 @@ const koKR: Record<string, string> = {
   "settings.mcp.failureAdvice.config_invalid":
     "MCP 명령, 인수, 서버 주소, 환경 변수를 확인하세요. 설정을 수정한 뒤 상태를 새로고침하세요.",
   "settings.mcp.failureAdvice.runtime_unavailable":
-    "이 MCP를 실행하는 기기에서 필요한 런타임을 설치하거나 설정하고, ZCode가 시작 명령을 찾을 수 있는지 확인하세요.",
+    "이 MCP를 실행하는 기기에서 필요한 런타임을 설치하거나 설정하고, ZxCode가 시작 명령을 찾을 수 있는지 확인하세요.",
   "settings.mcp.failureAdvice.process_start_failed":
     "이 MCP를 실행하는 기기에서 시작 명령, 작업 디렉터리, 스크립트 경로, 실행 권한을 확인하세요. Python 종속성은 해당 명령의 인터프리터 또는 가상 환경으로 플러그인의 requirements 파일(예: requirements.txt)에서 설치하세요. Node MCP는 Node.js와 패키지 종속성을 확인하세요. 환경을 고친 뒤 새로고침하세요.",
   "settings.mcp.failureAdvice.network_unreachable":
@@ -3686,11 +3625,11 @@ const koKR: Record<string, string> = {
   "settings.mcp.failureAdvice.unexpected_disconnect":
     "아래 오류와 서버 로그를 확인하세요. 프로세스 종료, 종속성 누락, 연결 중단 여부를 점검한 뒤 상태를 새로고침하세요.",
   "settings.mcp.failureAdvice.oauth_authorization_failed":
-    "이 MCP 서버의 인증 링크를 다시 여세요. 브라우저에서 인증을 완료한 뒤 ZCode로 돌아와 상태를 새로고침하세요.",
+    "이 MCP 서버의 인증 링크를 다시 여세요. 브라우저에서 인증을 완료한 뒤 ZxCode로 돌아와 상태를 새로고침하세요.",
   "settings.mcp.failureAdvice.official_origin_untrusted":
     "플러그인과 서버 주소가 신뢰할 수 있는 설정에서 왔는지 확인하세요. 보안 검사를 끄거나 알 수 없는 주소에 로그인 정보를 입력하지 마세요.",
   "settings.mcp.failureAdvice.not_authenticated":
-    "ZCode에 로그인한 뒤 MCP 상태를 새로고침하세요. 계정이 로그인된 것으로 보이면 다시 로그인하고 재시도하세요.",
+    "ZxCode에 로그인한 뒤 MCP 상태를 새로고침하세요. 계정이 로그인된 것으로 보이면 다시 로그인하고 재시도하세요.",
   "settings.mcp.failureAdvice.coding_plan_required":
     "모델 설정에서 계정의 Coding Plan과 선택한 팀 또는 프로젝트를 확인하세요. 사용 가능한 상태임을 확인한 뒤 새로고침하세요.",
   "settings.mcp.failureAdvice.server_not_found":
@@ -3768,7 +3707,7 @@ const koKR: Record<string, string> = {
   "settings.mcpServers.import.targetLabel": "가져올 위치",
   "settings.mcpServers.import.target.global": "전역으로 가져오기",
   "settings.mcpServers.import.target.project": "프로젝트로 가져오기",
-  "settings.mcpServers.import.importing": "ZCode로 MCP 서버를 가져오는 중",
+  "settings.mcpServers.import.importing": "ZxCode로 MCP 서버를 가져오는 중",
   "settings.mcpServers.import.imported": "가져옴",
   "settings.mcpServers.import.skipped": "건너뜀",
   "settings.mcpServers.import.failed": "실패",
@@ -3874,15 +3813,9 @@ const koKR: Record<string, string> = {
   "settings.modelProvider.or": "또는",
   "settings.modelProvider.connectionMode": "연결 방식",
   "settings.modelProvider.connectionMode.oauth": "OAuth",
-  "settings.modelProvider.connectionMode.codingPlan": "개인 플랜",
-  "settings.modelProvider.connectionMode.startPlan": "Start Plan",
-  "settings.modelProvider.connectionMode.startPlanCount": "Start Plan × {count}",
-  "settings.modelProvider.connectionMode.switchToStartPlanPrefix": "전환:",
   "settings.modelProvider.connectionMode.teamPlan": "팀 플랜",
   "settings.modelProvider.connectionMode.apiKeyBadge": "API",
   "settings.modelProvider.connectionMode.usageBasedApi": "종량제 API",
-  "settings.modelProvider.connectionMode.codingPlanBadge": "개인",
-  "settings.modelProvider.connectionMode.startPlanBadge": "무료",
   "settings.modelProvider.connectionMode.teamPlanBadge": "팀",
   "settings.modelProvider.connectionMode.loadFailed": "연결 설정을 불러오지 못했습니다",
   "settings.modelProvider.connectionMode.noAvailablePlan": "사용 가능한 플랜 없음",
@@ -3912,7 +3845,7 @@ const koKR: Record<string, string> = {
   "settings.modelProvider.startPlan.highlight.trial.label": "체험 기간",
   "settings.modelProvider.startPlan.highlight.trial.value": "5일(달력 기준)",
   "settings.modelProvider.startPlan.highlight.trial.description":
-    "ZCode 3.x에 로그인한 후부터 기간이 시작됩니다.",
+    "ZxCode 3.x에 로그인한 후부터 기간이 시작됩니다.",
   "settings.modelProvider.startPlan.highlight.quota.label": "일일 할당량",
   "settings.modelProvider.startPlan.highlight.quota.value": "매일 3M 토큰",
   "settings.modelProvider.startPlan.highlight.quota.description":
@@ -3922,494 +3855,15 @@ const koKR: Record<string, string> = {
   "settings.modelProvider.startPlan.highlight.metering.description":
     "플랫폼 GLM 플래그십 모델을 사용한 경우에만 계량됩니다.",
   "settings.modelProvider.startPlan.compatibility":
-    "BYOK 및 BYOA를 지원합니다. Base URL, API 형식, API Key는 ZCode가 자동으로 관리합니다.",
-  "settings.modelProvider.codingPlan.title": "{provider} - Coding Plan",
-  "settings.modelProvider.codingPlan.webview.title": "플랜 업그레이드",
-  "settings.modelProvider.codingPlan.webview.authInjectFailed":
-    "플랜 페이지에 로그인할 수 없습니다. 다시 시도하세요.",
-  "settings.modelProvider.codingPlan.webview.retry": "다시 시도",
-  "settings.modelProvider.codingPlan.webview.loadFailed": "플랜 페이지를 불러오지 못했습니다.",
-  "settings.modelProvider.codingPlan.webview.openWebsite": "공식 웹사이트에서 구매",
-  "settings.modelProvider.codingPlan.status.loginRequired": "로그인되지 않음",
-  "settings.modelProvider.codingPlan.status.disconnected": "연결되지 않음",
-  "settings.modelProvider.codingPlan.status.checking": "확인 중",
-  "settings.modelProvider.codingPlan.status.notPurchased": "구독하지 않음, 구독 후 활성화됩니다",
-  "settings.modelProvider.codingPlan.status.purchased": "구독 중",
-  "settings.modelProvider.codingPlan.status.unavailable": "가져오기 실패",
+    "BYOK 및 BYOA를 지원합니다. Base URL, API 형식, API Key는 ZxCode가 자동으로 관리합니다.",
   "settings.modelProvider.remoteOAuthNotReady":
     "원격 Source에서는 OAuth 로그인을 직접 시작할 수 없습니다. API Key를 구성하거나 로컬 Source에서 로그인된 계정을 동기화하세요.",
-  "settings.modelProvider.codingPlan.status.teamExpired":
-    "팀 플랜이 만료되었습니다. 팀 관리자에게 문의하세요.",
-  "settings.modelProvider.codingPlan.status.teamUnavailable":
-    "팀 플랜이 할당되지 않았습니다. 팀 관리자에게 문의하세요.",
-  "settings.modelProvider.codingPlan.status.unsupported": "아직 지원되지 않음",
-  "settings.modelProvider.codingPlan.bigmodel.unregisteredHint":
-    "이 BigModel 계정은 아직 등록되지 않았습니다. 먼저 등록하세요.",
-  "settings.modelProvider.codingPlan.bigmodel.registerAction": "등록",
-  "settings.modelProvider.codingPlan.description.disconnected":
-    "Coding Plan 이용 권한을 보려면 연결하세요.",
-  "settings.modelProvider.codingPlan.description.checking":
-    "현재 공급자 API Key로 Coding Plan 이용 권한을 확인하는 중입니다.",
-  "settings.modelProvider.codingPlan.description.notPurchased":
-    "현재 API Key 또는 계정에 활성 Coding Plan이 없습니다.",
-  "settings.modelProvider.codingPlan.description.purchased":
-    "Coding Plan이 활성화되어 이 공급자에서 사용할 수 있습니다.",
-  "settings.modelProvider.codingPlan.description.credentialFailed":
-    "플랜을 가져오지 못했습니다. 다시 로그인한 후 시도하세요.",
-  "settings.modelProvider.codingPlan.description.unavailable":
-    "Coding Plan 이용 권한을 확인할 수 없습니다. 다시 연결한 후 시도하세요.",
-  "settings.modelProvider.codingPlan.description.unsupported":
-    "이 공급자는 아직 Coding Plan 상태 확인을 지원하지 않습니다.",
-  "settings.modelProvider.codingPlan.login": "{provider}에 로그인",
-  "settings.modelProvider.codingPlan.connect": "{provider}에 연결",
-  "settings.modelProvider.codingPlan.purchaseLoginRequiredShort": "로그인 후 구매",
-  "settings.modelProvider.codingPlan.purchaseConnectRequiredShort": "연결 후 구매",
-  "settings.modelProvider.codingPlan.disconnect": "연결 해제",
-  "settings.modelProvider.codingPlan.subscribe": "구독",
-  "settings.modelProvider.codingPlan.upgrade": "업그레이드",
-  "settings.modelProvider.codingPlan.renew": "갱신",
-  "settings.modelProvider.codingPlan.currentPlan": "현재",
-  "settings.modelProvider.codingPlan.purchased": "구매함",
-  "settings.modelProvider.codingPlan.startPlan.expiredBadge": "만료됨",
-  "settings.modelProvider.codingPlan.startPlan.expiredAction": "종료됨",
-  "settings.modelProvider.codingPlan.cancelUpgrade": "뒤로",
-  "settings.modelProvider.codingPlan.purchase.title": "Coding Plan 업그레이드",
-  "settings.modelProvider.codingPlan.purchase.pricingTitle": "요금제",
-  "settings.modelProvider.codingPlan.purchase.pricingDescription":
-    "나에게 꼭 맞는 요금제를 찾아 AI 코딩을 시작하세요.",
-  "settings.modelProvider.codingPlan.purchase.moreInfo": "자세히 보기",
-  "settings.modelProvider.codingPlan.purchase.billingCycleTitle": "결제 주기 선택",
-  "settings.modelProvider.codingPlan.purchase.paymentConfirmTitle": "결제 확인",
-  "settings.modelProvider.codingPlan.purchase.paymentTitle": "결제",
-  "settings.modelProvider.codingPlan.purchase.personal": "개인",
-  "settings.modelProvider.codingPlan.purchase.team": "팀",
-  "settings.modelProvider.codingPlan.purchase.individualsSectionTitle": "개인용",
-  "settings.modelProvider.codingPlan.purchase.teamsSectionTitle": "팀용",
-  "settings.modelProvider.codingPlan.purchaseBanner.startPlanTitle": "Start Plan",
-  "settings.modelProvider.codingPlan.purchaseBanner.startPlanDescription":
-    "플랫폼 GLM 플래그십 모델 할당량을 무료로 사용해 보세요.",
-  "settings.modelProvider.codingPlan.purchaseBanner.personalTitle": "개인용",
-  "settings.modelProvider.codingPlan.purchaseBanner.personalDescription":
-    "전용 Coding Plan 할당량이 필요한 개인 개발자를 위한 플랜입니다.",
-  "settings.modelProvider.codingPlan.purchaseBanner.temporarilySoldOut": "일시 품절",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamTitle": "팀용",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamDescription":
-    "좌석과 통합 결제가 필요한 팀 협업용 플랜입니다.",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamStandardDescription":
-    "공유 할당량과 좌석 관리가 필요한 소규모 팀을 위한 플랜입니다.",
-  "settings.modelProvider.codingPlan.purchaseBanner.teamAdvancedDescription":
-    "더 많은 할당량과 유연한 좌석이 필요한 대규모 엔지니어링 팀을 위한 플랜입니다.",
-  "settings.modelProvider.codingPlan.purchase.choosePlan": "플랜 선택",
-  "settings.modelProvider.codingPlan.purchase.choosePlanDescription":
-    "먼저 플랜 용량을 비교하세요. 결제 주기와 최종 결제는 다음 단계에서 확인합니다.",
-  "settings.modelProvider.codingPlan.purchase.selectPlan": "선택",
-  "settings.modelProvider.codingPlan.purchase.select": "선택",
-  "settings.modelProvider.codingPlan.purchase.selected": "선택됨",
-  "settings.modelProvider.codingPlan.purchase.fromPrice": "{price}부터",
-  "settings.modelProvider.codingPlan.purchase.fromPriceSuffix": "",
-  "settings.modelProvider.codingPlan.purchase.previewLoading": "결제 금액 계산 중",
-  "settings.modelProvider.codingPlan.purchase.previewLoadingDescription":
-    "잠시 기다려 주세요. 확인과 결제에는 같은 결제 정보가 사용됩니다.",
-  "settings.modelProvider.codingPlan.purchase.previewUnavailableDescription":
-    "결제 금액을 확인할 수 없습니다. 돌아가서 결제 주기를 다시 선택하세요.",
-  "settings.modelProvider.codingPlan.purchase.teamTitle": "팀 플랜",
-  "settings.modelProvider.codingPlan.purchase.teamDescription":
-    "좌석, 공유 할당량, 통합 결제는 추후 제공될 예정입니다.",
-  "settings.modelProvider.codingPlan.purchase.teamCardDescription":
-    "공유 할당량, 좌석 관리, 통합 결제.",
-  "settings.modelProvider.codingPlan.purchase.comingSoon": "출시 예정",
-  "settings.modelProvider.codingPlan.purchase.chooseBillingCycle": "{plan}의 결제 주기 선택",
-  "settings.modelProvider.codingPlan.purchase.billingCycleDescription":
-    "가격과 할인은 결제 전에 새로고침됩니다. 최종 금액은 결제 단계에서 확인합니다.",
-  "settings.modelProvider.codingPlan.purchase.continueToPayment": "결제 계속",
-  "settings.modelProvider.codingPlan.purchase.summaryPlan": "플랜",
-  "settings.modelProvider.codingPlan.purchase.summaryBillingCycle": "결제 주기",
-  "settings.modelProvider.codingPlan.purchase.summaryDueToday": "오늘 결제 금액",
-  "settings.modelProvider.codingPlan.purchase.summaryStatus": "상태",
-  "settings.modelProvider.codingPlan.purchase.servicePeriod": "서비스 기간",
-  "settings.modelProvider.codingPlan.purchase.durationValue": "{duration} {unit}",
-  "settings.modelProvider.codingPlan.purchase.autoRenewPeriod": "{period}마다 자동 갱신",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyTitle": "갱신 정책",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyCharge":
-    "취소하지 않으면 구독이 {price}{unit}에 자동으로 갱신됩니다.",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyPreview":
-    "최종 할인, 크레딧, 결제 금액은 다음 결제 미리 보기에서 확인합니다.",
-  "settings.modelProvider.codingPlan.purchase.renewalPolicyCancel":
-    "다음 갱신 전에 요금제 관리에서 자동 갱신을 끌 수 있습니다.",
-  "settings.modelProvider.codingPlan.purchase.termsAccepted":
-    "갱신 정책 및 구독 약관을 이해했으며 이에 동의합니다.",
-  "settings.modelProvider.codingPlan.purchase.paymentPreparing": "결제 준비 중",
-  "settings.modelProvider.codingPlan.purchase.securityChecking": "보안 확인 대기 중",
-  "settings.modelProvider.codingPlan.purchase.paymentPolling": "결제 확인 대기 중",
-  "settings.modelProvider.codingPlan.purchase.paymentStarted":
-    "이 결제 페이지에서 결제를 완료하세요",
-  "settings.modelProvider.codingPlan.purchase.paymentStartedDescription":
-    "결제 채널이 완료될 때까지 이 패널을 열어 두세요. 결제가 완료되기 전에는 결제 확인 페이지로 돌아갈 수 있습니다.",
-  "settings.modelProvider.codingPlan.purchase.paymentInProgress": "결제 진행 중",
-  "settings.modelProvider.codingPlan.purchase.successTitle": "결제 완료",
-  "settings.modelProvider.codingPlan.purchase.successDescription":
-    "Coding Plan 결제가 완료되었습니다. 이 패널을 닫으면 공급자 상태가 새로고침됩니다.",
-  "settings.modelProvider.codingPlan.purchase.successRefreshingDescription":
-    "결제가 완료되었습니다. 플랜 상태를 새로고침하는 중이며, 이 패널을 닫아도 공급자 페이지에서 계속 새로고침됩니다.",
-  "settings.modelProvider.codingPlan.purchase.statusSyncing": "동기화 중",
-  "settings.modelProvider.codingPlan.purchase.statusActive": "활성",
-  "settings.modelProvider.codingPlan.purchase.refreshNow": "지금 새로고침",
-  "settings.modelProvider.codingPlan.purchase.done": "완료",
-  "settings.modelProvider.codingPlan.purchase.teamMemberNoticeTitle": "팀 플랜에 멤버 할당",
-  "settings.modelProvider.codingPlan.purchase.teamMemberNoticeDescription":
-    "BigModel 팀 플랜 관리 페이지에서 본인 또는 다른 멤버를 추가하세요. 할당되면 ZCode에서 팀 할당량을 사용할 수 있습니다.",
-  "settings.modelProvider.codingPlan.purchase.manageTeamPlan": "팀 플랜 관리",
-  "settings.modelProvider.codingPlan.manage": "관리",
-  "settings.modelProvider.planCard.codingPlan": "Coding Plan",
-  "settings.modelProvider.planCard.startPlan": "Start Plan",
   "settings.modelProvider.planCard.usage.fiveHour": "5시간 사용량",
   "settings.modelProvider.planCard.usage.week": "1주 사용량",
   "settings.modelProvider.planCard.usage.totalTokens": "총 토큰",
-  "settings.modelProvider.codingPlan.recheck": "다시 확인",
-  "settings.modelProvider.codingPlan.checkingPlans": "확인 중...",
-  "settings.modelProvider.codingPlan.switchAccount": "계정 전환",
-  "settings.modelProvider.codingPlan.useApiKeyProvider": "API Key 사용",
-  "settings.modelProvider.codingPlan.nextResetAt": "할당량 초기화: {date}",
-  "settings.modelProvider.codingPlan.renewsAt": "갱신일: {date}",
-  "settings.modelProvider.codingPlan.expiresAt": "만료일: {date}",
   "settings.modelProvider.startPlan.pendingUntil": "대기 중: {date}까지",
   "settings.modelProvider.startPlan.refreshEntitlement": "이용 권한 새로고침",
   "settings.modelProvider.startPlan.expiresAt": "만료일: {date}",
-  "settings.modelProvider.codingPlan.openApiKeyProvider": "BigModel - API Key 열기",
-  "settings.modelProvider.codingPlan.plansTitle": "Coding Plan",
-  "settings.modelProvider.codingPlan.billingDiscountInfo.open": "150% 할당량 이벤트 자세히 보기",
-  "settings.modelProvider.codingPlan.audience.personal": "개인",
-  "settings.modelProvider.codingPlan.audience.enterprise": "기업",
-  "settings.modelProvider.codingPlan.period.monthly": "월간",
-  "settings.modelProvider.codingPlan.period.quarterly": "분기",
-  "settings.modelProvider.codingPlan.period.yearly": "연간",
-  "settings.modelProvider.codingPlan.unit.usd.month": "/월",
-  "settings.modelProvider.codingPlan.unit.usd.quarter": "/분기",
-  "settings.modelProvider.codingPlan.unit.usd.year": "/년",
-  "settings.modelProvider.codingPlan.unit.cny.month": "/월",
-  "settings.modelProvider.codingPlan.unit.cny.quarter": "/분기",
-  "settings.modelProvider.codingPlan.unit.cny.year": "/년",
-  "settings.modelProvider.codingPlan.monthlyEquivalent": "월 {price} 상당",
-  "settings.modelProvider.codingPlan.monthlyFlexibleBilling": "유연한 월별 결제",
-  "settings.modelProvider.codingPlan.providerFormDescription":
-    "이 설정은 Coding Plan에서 관리됩니다. 키를 직접 입력하려면 API Key 항목을 사용하세요.",
-  "settings.modelProvider.codingPlan.retry": "다시 시도",
-  "settings.modelProvider.codingPlan.viewPrices": "가격 보기",
-  "settings.modelProvider.codingPlan.productsLoading": "Coding Plan 불러오는 중",
-  "settings.modelProvider.codingPlan.productsLoadingDescription":
-    "{provider}에서 최신 요금제와 가격을 가져오는 중입니다.",
-  "settings.modelProvider.codingPlan.purchase.authStateError":
-    "로그인 상태를 읽지 못했습니다. 다시 시도하세요.",
-  "settings.modelProvider.codingPlan.purchase.authStateRetry": "로그인 상태 다시 확인",
-  "settings.modelProvider.codingPlan.productsError": "요금제를 불러올 수 없습니다",
-  "settings.modelProvider.codingPlan.productsReconnectTitle": "연결하여 요금제 보기",
-  "settings.modelProvider.codingPlan.reconnectToViewPlans": "다시 연결",
-  "settings.modelProvider.codingPlan.productsLoginRequired":
-    "가격과 구매 가능한 Coding Plan 상품을 새로고침하려면 {provider} 계정을 다시 연결하세요.",
-  "settings.modelProvider.codingPlan.purchaseLoginRequired":
-    "계정을 다시 연결한 후 다시 시도하세요.",
-  "settings.modelProvider.codingPlan.productsEmpty": "사용 가능한 요금제가 없습니다",
-  "settings.modelProvider.codingPlan.productsEmptyDescription":
-    "{provider}에서 이 계정에 대해 구매 가능한 Coding Plan 상품을 반환하지 않았습니다.",
-  "settings.modelProvider.codingPlan.dynamicUnsupportedTitle": "동적 요금제를 사용할 수 없습니다",
-  "settings.modelProvider.codingPlan.dynamicUnsupportedDescription":
-    "앱 내 구독은 현재 Z.ai / BigModel Coding Plan에만 연결되어 있습니다.",
-  "settings.modelProvider.codingPlan.priceUnavailable": "가격 정보 없음",
-  "settings.modelProvider.codingPlan.systemBusy": "시스템이 혼잡합니다. 잠시 후 다시 시도하세요.",
-  "settings.modelProvider.codingPlan.subscriptionBusy": "구독 혼잡",
-  "settings.modelProvider.codingPlan.subscriptionBusyButton": "시스템 혼잡",
-  "settings.modelProvider.codingPlan.pendingOrder":
-    "완료되지 않은 주문이 있습니다. 새로 구매하기 전에 해당 주문을 완료하거나 취소하세요.",
-  "settings.modelProvider.codingPlan.paymentTimeout":
-    "결제가 아직 진행 중입니다. 결제 페이지가 완료되면 Coding Plan 상태를 다시 확인하세요.",
-  "settings.modelProvider.codingPlan.zaiOverseasPaymentRequired":
-    "Z.ai 글로벌 요금제는 Alipay 서명 절차가 아닌 PayPal 또는 Z.ai 공식 결제 페이지를 통해 결제해야 합니다.",
-  "settings.modelProvider.codingPlan.paypalSetupRequired":
-    "결제를 계속하기 전에 PayPal을 승인하세요.",
-  "settings.modelProvider.codingPlan.paypalApproveUrlMissing":
-    "PayPal에서 승인 링크를 반환하지 않았습니다. 잠시 후 다시 시도하세요.",
-  "settings.modelProvider.codingPlan.paypalUnsupported":
-    "이 계정 또는 지역에서는 PayPal을 지원하지 않습니다.",
-  "settings.modelProvider.codingPlan.paypalCancelled":
-    "PayPal 승인이 취소되었습니다. 다시 시도하려면 PayPal을 다시 선택하세요.",
-  "settings.modelProvider.codingPlan.paypalSubscribeFailed":
-    "PayPal 구독을 생성할 수 없습니다. PayPal 승인이 완료되었는지 확인한 후 다시 시도하거나 카드로 결제하세요.",
-  "settings.modelProvider.codingPlan.securityVerificationRequired":
-    "구매를 계속하기 전에 보안 인증을 완료하세요.",
-  "settings.modelProvider.codingPlan.securityVerificationCancelled": "보안 인증이 취소되었습니다.",
-  "settings.modelProvider.codingPlan.securityVerificationFailed":
-    "보안 인증에 실패했습니다. 잠시 후 다시 시도하세요.",
-  "settings.modelProvider.codingPlan.start.loginEnable": "연결하여 사용",
-  "settings.modelProvider.codingPlan.start.loginTrial": "Z.ai 연결",
-  "settings.modelProvider.codingPlan.start.enabled": "사용 중",
-  "settings.modelProvider.codingPlan.start.freeBadge": "무료",
-  "settings.modelProvider.codingPlan.start.freeEquityTitle": "무료 플랜 시작",
-  "settings.modelProvider.codingPlan.start.freeEquityDetails":
-    "로그인하면 기본 코딩 기능을 사용할 수 있습니다.",
-  "settings.modelProvider.codingPlan.paymentDialog.title": "{product} 자동 갱신 요금제",
-  "settings.modelProvider.codingPlan.paymentDialog.close": "결제 대화상자 닫기",
-  "settings.modelProvider.codingPlan.paymentDialog.originalAmount": "요금제 가격",
-  "settings.modelProvider.codingPlan.paymentDialog.discountActivity": "할인",
-  "settings.modelProvider.codingPlan.paymentDialog.currentPlanCredit": "현재 요금제 잔여 가치",
-  "settings.modelProvider.codingPlan.paymentDialog.payAmount": "결제 금액",
-  "settings.modelProvider.codingPlan.paymentDialog.deductions": "차감",
-  "settings.modelProvider.codingPlan.paymentDialog.alipayScan": "Alipay로 스캔하여 결제",
-  "settings.modelProvider.codingPlan.paymentDialog.polling": "결제 확인 대기 중",
-  "settings.modelProvider.codingPlan.paymentDialog.qrAlt": "결제 QR 코드",
-  "settings.modelProvider.codingPlan.paymentDialog.qrLoading": "QR 코드 생성 중",
-  "settings.modelProvider.codingPlan.paymentDialog.qrError":
-    "QR 코드를 생성할 수 없습니다. 다시 시도하세요.",
-  "settings.modelProvider.codingPlan.paymentDialog.qrExpired": "QR 코드가 만료되었습니다",
-  "settings.modelProvider.codingPlan.paymentDialog.refreshQr": "QR 코드 새로고침",
-  "settings.modelProvider.codingPlan.paymentDialog.tipAutoRenew":
-    "구독은 월 {price}(으)로 자동 갱신됩니다.",
-  "settings.modelProvider.codingPlan.paymentDialog.tipDeduction":
-    "차감 순서: 크레딧, 잔액, Alipay 순입니다.",
-  "settings.modelProvider.codingPlan.paymentDialog.tipPeriodic":
-    "서비스 약관에 따라 취소할 때까지 요금제가 매월 갱신됩니다.",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancel":
-    "갱신일 최소 3일 전에 요금제 개요에서 자동 갱신을 해제할 수 있습니다.",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancelPrefix":
-    "갱신일 최소 3일 전에 다음에서 자동 갱신을 해제할 수 있습니다: ",
-  "settings.modelProvider.codingPlan.paymentDialog.planOverviewLink": "요금제 개요",
-  "settings.modelProvider.codingPlan.paymentDialog.tipCancelSuffix": ".",
-  "settings.modelProvider.codingPlan.paymentDialog.ruleTitle": "계정 사용 정책",
-  "settings.modelProvider.codingPlan.paymentDialog.ruleDescription":
-    "구독한 계정은 공식적으로 허용된 제품 범위 내에서만 사용하세요. 제3자에게 대여, 양도 또는 제공하지 말고, 부적절하거나 규칙을 위반하는 행위에 사용하지 마세요. 위반이 확인되면 플랫폼은 환불 없이 계정을 제한하거나 정지할 수 있습니다.",
-  "settings.modelProvider.codingPlan.paymentDialog.agreement":
-    "결제 시 서비스 및 구독 자동 갱신 약관에 동의한 것으로 간주됩니다. 가상 상품은 결제 후 환불되지 않습니다.",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethod": "서비스 방식",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodTooltipTitle": "서비스 방식 상세",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodTooltipDescription":
-    "1. 월 단위 일회성 구매는 1, 3, 6, 12개월만 지원합니다. 12개월 구매 시 10% 할인됩니다.\n2. 연속 구독: 자동 갱신 시 증정 잔액 > 잔액 > Alipay 순서로 차감됩니다.",
-  "settings.modelProvider.codingPlan.enterprise.tier.lite": "Lite",
-  "settings.modelProvider.codingPlan.enterprise.tier.pro": "Pro",
-  "settings.modelProvider.codingPlan.enterprise.tier.max": "Max",
-  "settings.modelProvider.codingPlan.enterprise.configTitle": "팀 플랜 구성",
-  "settings.modelProvider.codingPlan.enterprise.packageType": "요금제 유형",
-  "settings.modelProvider.codingPlan.enterprise.packageSeats": "요금제 좌석 수",
-  "settings.modelProvider.codingPlan.enterprise.autoRenewAuthorization":
-    "자동 갱신 활성화를 승인합니다",
-  "settings.modelProvider.codingPlan.enterprise.seatMonthlyPrice": "{price} / 좌석 / 월",
-  "settings.modelProvider.codingPlan.enterprise.refresh": "새로고침",
-  "settings.modelProvider.codingPlan.enterprise.singleSeatPrice": "좌석당 가격",
-  "settings.modelProvider.codingPlan.enterprise.singleSeatFrom": "좌석당 가격",
-  "settings.modelProvider.codingPlan.enterprise.unitPrice": "좌석당 가격",
-  "settings.modelProvider.codingPlan.enterprise.seats": "좌석 수",
-  "settings.modelProvider.codingPlan.enterprise.seatInputUnit": "좌석",
-  "settings.modelProvider.codingPlan.enterprise.seatsUnit": "좌석",
-  "settings.modelProvider.codingPlan.enterprise.duration": "기간",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.month": "개월",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.quarter": "분기",
-  "settings.modelProvider.codingPlan.enterprise.durationUnit.year": "년",
-  "settings.modelProvider.codingPlan.enterprise.durationInputUnit.month": "개월",
-  "settings.modelProvider.codingPlan.enterprise.durationInputUnit.year": "년",
-  "settings.modelProvider.codingPlan.enterprise.durationDiscountOption": "10% 할인",
-  "settings.modelProvider.codingPlan.enterprise.calculating": "계산 중",
-  "settings.modelProvider.codingPlan.enterprise.productsLoadingDescription":
-    "BigModel에서 팀 요금제 가격을 불러오는 중입니다.",
-  "settings.modelProvider.codingPlan.enterprise.productsEmptyDescription":
-    "현재 이용 가능한 팀 요금제 상품이 없습니다.",
-  "settings.modelProvider.codingPlan.enterprise.productsError": "팀 요금제를 불러올 수 없습니다",
-  "settings.modelProvider.codingPlan.enterprise.choosePurchaseMethod": "서비스 방식",
-  "settings.modelProvider.codingPlan.enterprise.purchaseMethodDescription":
-    "자동 갱신 활성화를 승인합니다. 결제를 확인하기 전에 서비스 방식, 좌석 수, 일회성 구매 기간을 선택하세요.",
-  "settings.modelProvider.codingPlan.enterprise.continuousDescription":
-    "선택한 결제 주기로 자동 갱신됩니다.",
-  "settings.modelProvider.codingPlan.enterprise.oneTimeDescription":
-    "선택한 기간에 대한 일회성 구매입니다.",
-  "settings.modelProvider.codingPlan.enterprise.unit.monthly": "/ 좌석 / 월",
-  "settings.modelProvider.codingPlan.enterprise.unit.quarterly": "/ 좌석 / 분기",
-  "settings.modelProvider.codingPlan.enterprise.unit.yearly": "/ 좌석 / 년",
-  "settings.modelProvider.codingPlan.enterprise.benefitSeats": "좌석 기반 팀 이용 권한",
-  "settings.modelProvider.codingPlan.enterprise.benefitBilling": "통합 청구 및 결제",
-  "settings.modelProvider.codingPlan.enterprise.benefitQuota": "팀 코딩 할당량",
-  "settings.modelProvider.codingPlan.enterprise.balanceTitle": "잔액 차감",
-  "settings.modelProvider.codingPlan.enterprise.useGiftBalance": "증정 잔액 사용",
-  "settings.modelProvider.codingPlan.enterprise.useCashBalance": "잔액 사용",
-  "settings.modelProvider.codingPlan.enterprise.currentGiftBalance": "현재 증정 잔액 {amount}",
-  "settings.modelProvider.codingPlan.enterprise.currentCashBalance": "현재 계정 잔액 {amount}",
-  "settings.modelProvider.codingPlan.enterprise.recharge": "충전",
-  "settings.modelProvider.codingPlan.enterprise.giftBalance": "증정 잔액",
-  "settings.modelProvider.codingPlan.enterprise.cashBalance": "현금 잔액",
-  "settings.modelProvider.codingPlan.enterprise.balanceAvailable": "사용 가능 {amount}",
-  "settings.modelProvider.codingPlan.enterprise.giftBalanceDeduction": "증정 잔액 차감",
-  "settings.modelProvider.codingPlan.enterprise.cashBalanceDeduction": "현금 잔액 차감",
-  "settings.modelProvider.codingPlan.enterprise.calculateDescription":
-    "주문 견적이 준비되면 결제 금액이 업데이트됩니다.",
-  "settings.modelProvider.codingPlan.enterprise.paymentNotesTitle": "결제 안내",
-  "settings.modelProvider.codingPlan.enterprise.paymentNotesDescription":
-    "잔액 및 증정 차감액은 BigModel에서 산정합니다. 연속 구독은 필요한 최소 제3자 결제 금액을 유지해야 합니다.",
-  "settings.modelProvider.codingPlan.enterprise.amountDetails": "금액 상세",
-  "settings.modelProvider.codingPlan.enterprise.seatQuantity": "좌석 수",
-  "settings.modelProvider.codingPlan.enterprise.seatCountValue": "{count}석",
-  "settings.modelProvider.codingPlan.enterprise.orderOriginalAmount": "원래 주문 금액",
-  "settings.modelProvider.codingPlan.enterprise.orderDiscount": "{discount} 할인",
-  "settings.modelProvider.codingPlan.enterprise.teamAgreementPrefix": "다음에 동의합니다: ",
-  "settings.modelProvider.codingPlan.enterprise.teamAgreementLink": "팀 요금제 구매 약관",
-  "settings.modelProvider.codingPlan.enterprise.cancel": "취소",
-  "settings.modelProvider.codingPlan.enterprise.confirmPay": "확인 및 결제",
-  "settings.modelProvider.codingPlan.enterprise.confirmTitle": "{product} 기업 요금제 구매",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.title": "{product} 기업 요금제 결제",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipTotal":
-    "QR 금액은 좌석 수와 구매 기간에 따라 계산된 총액입니다.",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipDeduction":
-    "잔액 및 증정 차감은 결제 확인 페이지에서 확정된 견적을 따릅니다.",
-  "settings.modelProvider.codingPlan.enterprise.paymentDialog.tipComplete":
-    "결제가 완료되면 기업 가격과 Coding Plan 이용 권한이 자동으로 새로고침됩니다.",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderTitle": "미결제 주문이 있습니다",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderDescription":
-    "계속 진행하시겠습니까? 이 주문을 취소하고 새 요금제를 선택하거나, 원래 주문의 결제를 계속할 수 있습니다.",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderCancel": "주문 취소",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderContinue": "결제 계속",
-  "settings.modelProvider.codingPlan.enterprise.pendingOrderProductMissing":
-    "이 미결제 주문의 요금제를 찾을 수 없습니다. 요금제를 새로고침한 후 다시 시도하세요.",
-  "settings.modelProvider.codingPlan.overseasPayment.title": "{product} 글로벌 결제",
-  "settings.modelProvider.codingPlan.overseasPayment.description":
-    "결제 금액: {price}. PayPal을 선택하거나 Z.ai 공식 결제 페이지에서 계속하세요.",
-  "settings.modelProvider.codingPlan.overseasPayment.paypal": "PayPal",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalDescription":
-    "PayPal 승인을 연 다음 이곳으로 돌아와 계속하세요.",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalAuthorize": "PayPal로 계속",
-  "settings.modelProvider.codingPlan.overseasPayment.paypalContinue": "PayPal 승인 완료, 결제 계속",
-  "settings.modelProvider.codingPlan.overseasPayment.selectPaymentMethod": "결제 수단",
-  "settings.modelProvider.codingPlan.overseasPayment.cardPayment": "신용카드 / 체크카드",
-  "settings.modelProvider.codingPlan.overseasPayment.savedCards": "저장된 카드",
-  "settings.modelProvider.codingPlan.overseasPayment.refreshCards": "카드 새로고침",
-  "settings.modelProvider.codingPlan.overseasPayment.deleteCard": "카드 삭제",
-  "settings.modelProvider.codingPlan.overseasPayment.cardsLoading": "저장된 카드 불러오는 중...",
-  "settings.modelProvider.codingPlan.overseasPayment.noSavedCards": "저장된 카드가 없습니다.",
-  "settings.modelProvider.codingPlan.overseasPayment.addCard": "카드 추가",
-  "settings.modelProvider.codingPlan.overseasPayment.changeCard": "카드 변경",
-  "settings.modelProvider.codingPlan.overseasPayment.cardExpires": "만료 {month}/{year}",
-  "settings.modelProvider.codingPlan.overseasPayment.cardInformation": "카드 정보",
-  "settings.modelProvider.codingPlan.overseasPayment.nameOnCard": "카드 소유자 이름",
-  "settings.modelProvider.codingPlan.overseasPayment.billingAddress": "청구지 주소",
-  "settings.modelProvider.codingPlan.overseasPayment.country": "국가",
-  "settings.modelProvider.codingPlan.overseasPayment.countryRequired":
-    "청구 국가 또는 지역을 선택하세요.",
-  "settings.modelProvider.codingPlan.overseasPayment.addressLine1": "주소 1",
-  "settings.modelProvider.codingPlan.overseasPayment.city": "도시",
-  "settings.modelProvider.codingPlan.overseasPayment.postalCode": "우편번호",
-  "settings.modelProvider.codingPlan.overseasPayment.payWithCard": "카드로 결제",
-  "settings.modelProvider.codingPlan.overseasPayment.saveCard": "카드 저장",
-  "settings.modelProvider.codingPlan.overseasPayment.confirm": "확인",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.originalAmount": "정가",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.discountActivity": "할인",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.currentPlanCredit":
-    "현재 요금제 크레딧",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.payAmount": "결제 금액",
-  "settings.modelProvider.codingPlan.overseasPayment.amount.deductions": "차감",
-  "settings.modelProvider.codingPlan.overseasPayment.addCardBeforeConfirm":
-    "확인하기 전에 카드를 추가하세요.",
-  "settings.modelProvider.codingPlan.overseasPayment.stripeNotReady":
-    "Stripe를 아직 불러오는 중입니다. 잠시 후 다시 시도하세요.",
-  "settings.modelProvider.codingPlan.overseasPayment.cardElementMissing":
-    "카드 입력란이 준비되지 않았습니다. 새로고침한 후 다시 시도하세요.",
-  "settings.modelProvider.codingPlan.overseasPayment.stripe3dsFailed":
-    "Stripe 3DS 인증에 실패했습니다.",
-  "settings.modelProvider.codingPlan.overseasPayment.stripePaymentMethodFailed":
-    "Stripe 결제 수단 처리에 실패했습니다.",
-  "settings.modelProvider.codingPlan.overseasPayment.stripePublishableKeyMissing":
-    "이 빌드에는 Stripe 카드 입력이 구성되어 있지 않습니다.",
-  "settings.modelProvider.codingPlan.overseasPayment.close": "나중에",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalPolicyTitle": "갱신 정책",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyTitle": "계정 사용 정책",
-  "settings.modelProvider.codingPlan.overseasPayment.period.month": "월",
-  "settings.modelProvider.codingPlan.overseasPayment.period.quarter": "분기",
-  "settings.modelProvider.codingPlan.overseasPayment.period.year": "년",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.month": "매월",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.quarter": "매 분기",
-  "settings.modelProvider.codingPlan.overseasPayment.recurringPeriod.year": "매년",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCharge":
-    "{period}마다 {price}이(가) 자동으로 청구됩니다.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalChargeFallback":
-    "이후 갱신은 선택한 구독 주기를 따릅니다. 실제 갱신 금액은 갱신 청구서를 기준으로 합니다.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalDeduction":
-    "결제 금액은 보너스 크레딧, 계정 잔액, 신용카드 순으로 차감됩니다.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalMinimum":
-    "신용카드 청구 시 소액의 최소 금액이 적용됩니다. 남은 금액이 이보다 적으면 최소 금액에 맞게 올림하여 차감합니다.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalRecurring":
-    "서비스 약관에 따라 취소할 때까지 {period} 요금이 반복 청구됩니다.",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCancelPrefix":
-    "갱신일 최소 1일 전에 다음에서 자동 갱신을 해제할 수 있습니다: ",
-  "settings.modelProvider.codingPlan.overseasPayment.subscriptionSettingLink": "구독 설정",
-  "settings.modelProvider.codingPlan.overseasPayment.renewalCancelSuffix": ".",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyPrefix":
-    "GLM Coding Plan은 구독자 본인이 다음 범위 내에서만 사용할 수 있습니다: ",
-  "settings.modelProvider.codingPlan.overseasPayment.supportedProductsLink": "공식 지원 제품",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyAfterSupportedProducts":
-    ". 공유, 재판매, 양도 또는 제3자 접근은 엄격히 금지됩니다. 부적절하거나 승인되지 않았거나 정책을 위반하는 사용은 환불 없이 즉시 계정 제한 또는 정지로 이어질 수 있습니다. 다음을 준수하세요: ",
-  "settings.modelProvider.codingPlan.overseasPayment.termsLink": "약관",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicyBetween": " 및 ",
-  "settings.modelProvider.codingPlan.overseasPayment.policyLink": "정책",
-  "settings.modelProvider.codingPlan.overseasPayment.accountPolicySuffix": ".",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationPrefix":
-    "귀하는 다음에 따라 취소할 때까지 Z.ai가 위 금액을 지금 그리고 구독 요금제에 따라 반복적으로 카드에 청구하는 데 동의합니다: ",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationTermsLink": "약관",
-  "settings.modelProvider.codingPlan.overseasPayment.authorizationSuffix": ".",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementPrefix":
-    "결제 시 다음에 동의한 것으로 간주됩니다: ",
-  "settings.modelProvider.codingPlan.paymentDialog.serviceAgreementLink": "서비스 약관",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementBetween": " 및 ",
-  "settings.modelProvider.codingPlan.paymentDialog.subscriptionAgreementLink":
-    "구독 및 자동 갱신 약관",
-  "settings.modelProvider.codingPlan.paymentDialog.agreementSuffix":
-    ". 가상 상품은 결제 후 환불되지 않습니다.",
-  "settings.modelProvider.codingPlan.product.soldOut": "품절",
-  "settings.modelProvider.codingPlan.product.forbidden": "이 계정에서 사용할 수 없음",
-  "settings.modelProvider.codingPlan.product.unavailable": "사용할 수 없음",
-  "settings.modelProvider.codingPlan.product.subscribeNow": "지금 구독",
-  "settings.modelProvider.codingPlan.product.unavailableTooltipPrefix":
-    "이 요금제는 구매할 수 없습니다. ",
-  "settings.modelProvider.codingPlan.product.unavailableTooltipLink": "자세히 보기",
-  "settings.modelProvider.codingPlan.product.included": "포함됨",
-  "settings.modelProvider.codingPlan.product.firstPromo": "첫 구독 할인",
-  "settings.modelProvider.codingPlan.product.delay": "적용 시점: {time}",
-  "settings.modelProvider.codingPlan.zai.plan.lite.name": "Lite",
-  "settings.modelProvider.codingPlan.zai.plan.lite.summary": "기본 사용 한도",
-  "settings.modelProvider.codingPlan.zai.plan.pro.name": "Pro",
-  "settings.modelProvider.codingPlan.zai.plan.pro.summary":
-    "Lite의 모든 기능 + Lite 대비 5배 사용량",
-  "settings.modelProvider.codingPlan.zai.plan.max.name": "Max",
-  "settings.modelProvider.codingPlan.zai.plan.max.summary":
-    "Pro의 모든 기능 + Lite 대비 20배 사용량",
-  "settings.modelProvider.codingPlan.bigmodel.plan.lite.name": "Lite",
-  "settings.modelProvider.codingPlan.bigmodel.plan.lite.summary": "기본 사용 할당량",
-  "settings.modelProvider.codingPlan.bigmodel.plan.pro.name": "Pro",
-  "settings.modelProvider.codingPlan.bigmodel.plan.pro.summary":
-    "Lite 대비 5배 사용 할당량 + Lite의 모든 혜택",
-  "settings.modelProvider.codingPlan.bigmodel.plan.max.name": "Max",
-  "settings.modelProvider.codingPlan.bigmodel.plan.max.summary":
-    "Lite 대비 20배 사용 할당량 + Pro의 모든 혜택",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail0": "기본 사용량 제공",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail1":
-    "소규모 저장소의 가벼운 반복 작업",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail2": "최신 모델 순차 제공",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.lite.detail3": "20개 이상의 코딩 도구",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail0": "Lite 대비 5배 사용량",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail1":
-    "중간 규모 저장소의 일상 개발",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail2": "최신 모델 우선 이용",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.pro.detail3": "엄선된 MCP 도구",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail0": "Lite 대비 20배 사용량",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail1":
-    "중대형 저장소의 심층 작업",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail2": "최신 모델 최우선 이용",
-  "settings.modelProvider.codingPlan.bigmodel.purchase.plan.max.detail3":
-    "피크 시간대 리소스 우선 배정",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail0": "기본 사용량 포함",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail1": "소규모 저장소 반복 작업",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail2": "최신 모델 순차 제공",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.lite.detail3": "20개 이상의 코딩 도구",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail0": "Lite 대비 5배 사용량",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail1": "중간 규모 저장소 개발",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail2": "모델 우선 이용",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.pro.detail3": "엄선된 MCP 도구",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail0": "Lite 대비 20배 사용량",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail1": "중대형 저장소 작업",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail2": "모델 최우선 이용",
-  "settings.modelProvider.codingPlan.zai.purchase.plan.max.detail3": "피크 시간대 우선 배정",
   "settings.modelProvider.enabledStatus": "사용 중",
   "settings.modelProvider.enableModel": "사용",
   "settings.modelProvider.disabledStatus": "사용 안 함",
@@ -4427,7 +3881,7 @@ const koKR: Record<string, string> = {
   "settings.modelProvider.resetForm": "양식 초기화",
   "settings.modelProvider.fieldHelp": "{field} 정보",
   "settings.modelProvider.help.contextWindow":
-    "모델이 한 번에 처리할 수 있는 컨텍스트 용량(토큰 단위)입니다. ZCode는 이 값으로 컨텍스트를 관리합니다.\n모델의 실제 한도를 초과하지 마세요.",
+    "모델이 한 번에 처리할 수 있는 컨텍스트 용량(토큰 단위)입니다. ZxCode는 이 값으로 컨텍스트를 관리합니다.\n모델의 실제 한도를 초과하지 마세요.",
   "settings.modelProvider.help.maxOutputTokens":
     "단일 모델 요청이 생성할 수 있는 최대 토큰 수입니다.\n모델의 실제 한도를 초과하지 마세요.",
   "settings.modelProvider.help.inputModalities":
@@ -4443,7 +3897,7 @@ const koKR: Record<string, string> = {
   "settings.modelProvider.help.advanced":
     "**MFJS 도구 스키마**: Moonshot Flavored JSON Schema 호환성을 사용합니다. 주로 Moonshot의 Kimi 모델 API에서 사용됩니다. 모델 API가 이 형식을 요구할 때만 사용하세요.",
   "settings.modelProvider.help.followRecommendedConfig":
-    "모델 ID, Base URL, API 형식을 기준으로 권장 구성을 매칭합니다. ZCode는 권장 구성을 지속적으로 업데이트하고 자동으로 동기화합니다.\n설정을 직접 변경하면 해당 설정은 수동 관리로 전환되어 권장 구성 업데이트를 더 이상 따르지 않으며, 나머지 설정은 계속 스마트 구성으로 관리됩니다.",
+    "모델 ID, Base URL, API 형식을 기준으로 권장 구성을 매칭합니다. ZxCode는 권장 구성을 지속적으로 업데이트하고 자동으로 동기화합니다.\n설정을 직접 변경하면 해당 설정은 수동 관리로 전환되어 권장 구성 업데이트를 더 이상 따르지 않으며, 나머지 설정은 계속 스마트 구성으로 관리됩니다.",
   "settings.modelProvider.modelDefaultsLoaded": "이 모델에 대한 스마트 구성이 매칭되었습니다",
   "settings.modelProvider.modelConfigIncomplete": "모델 구성이 완전하지 않습니다",
   "settings.modelProvider.models": "모델 목록",
@@ -4507,7 +3961,6 @@ const koKR: Record<string, string> = {
   "settings.usage.sectionTitle": "사용량 통계",
   "settings.usage.sectionDescription": "로컬 앱 세션 기록을 기반으로 합니다.",
   "settings.usage.tab.appUsage": "앱 사용량",
-  "settings.usage.tab.codingPlan": "개인 플랜",
   "settings.usage.sectionDescriptionRemote":
     "실제 토큰 및 도구 사용량을 위해 선택한 공급자의 모니터링 API에서 동기화합니다.",
   "settings.usage.remoteTokenHint": "선택한 공급자의 모델 사용량 API 기준",
@@ -4520,99 +3973,21 @@ const koKR: Record<string, string> = {
     "선택한 공급자의 도구 사용량 API 기준: Network Search / Web Reader / Zread 호출 횟수입니다.",
   "settings.usage.sourceProvider": "출처: {provider}",
   "settings.usage.billingBanner.title": "{provider} Coding Plan",
-  "settings.usage.billingBanner.description":
-    "{provider} 계정을 연결하여 Coding Plan 이용 권한을 조회한 다음, 구매 또는 설정 후 ZCode에서 계속 코딩하세요.",
   "settings.usage.billingBanner.compactDescription":
     "사용량을 동기화하려면 {provider} 계정을 연결하세요.",
   "settings.usage.billingBanner.buy": "Coding Plan 구매",
   "settings.usage.billingBanner.apiKeys": "API Key",
   "settings.usage.billingBanner.usageDetails": "사용량 상세",
-  "settings.usage.entitlementTitle": "Coding Plan 이용 권한",
-  "settings.usage.entitlementDescription":
-    "연결된 Coding Plan 계정에서 정확한 플랜 등급, 5시간 프롬프트 풀, 주간 할당량, 월간 도구 할당량을 동기화합니다.",
-  "settings.usage.entitlementError":
-    "Coding Plan 이용 권한을 불러올 수 없습니다. 잠시 후 다시 시도하거나 공급자 구성을 확인하세요.",
   "usage.error.entitlement.credential":
     "Coding Plan 이용 권한을 찾을 수 없습니다. Coding Plan 계정을 다시 연결하거나 계정에 활성 플랜이 있는지 확인하세요.",
   "usage.error.entitlement.generic":
     "Coding Plan 이용 권한을 불러올 수 없습니다. 잠시 후 다시 시도하거나 공급자 구성을 확인하세요.",
-  "settings.usage.entitlementRemaining": "도구 사용량",
-  "settings.usage.entitlementRealtime": "공급자 할당량 API에서 동기화됨",
-  "settings.usage.entitlementHidden": "공급자가 이 잔액을 숨김으로 표시했습니다",
-  "settings.usage.entitlementPlan": "활성 플랜",
-  "settings.usage.entitlementPlanLevel": "플랜 등급",
-  "settings.usage.entitlementNoPlan": "활성 Coding Plan 없음",
-  "settings.usage.entitlementExpires": "만료일: {date}",
-  "settings.usage.entitlementResetTime": "다음 초기화",
-  "settings.usage.entitlementTokenUsage": "5시간 프롬프트 풀 {percent} 사용됨",
   "settings.usage.quotaTitle": "남은 할당량",
-  "codingPlan.quotaReset.openDialog": "초기화 할당량 {count}개 받기",
-  "codingPlan.quotaReset.countdown.daysHours": "{days}일 {hours}시간",
-  "codingPlan.quotaReset.countdown.daysOnly": "{days}일",
-  "codingPlan.quotaReset.countdown.hoursMinutes": "{hours}시간 {minutes}분",
-  "codingPlan.quotaReset.countdown.hoursOnly": "{hours}시간",
-  "codingPlan.quotaReset.countdown.minutesSeconds": "{minutes}분 {seconds}초",
-  "codingPlan.quotaReset.dialog.title": "초기화 가능한 할당량",
-  "codingPlan.quotaReset.dialog.remaining": "남은 할당량",
-  "codingPlan.quotaReset.dialog.resettable": "사용 가능한 초기화",
-  "codingPlan.quotaReset.dialog.fiveHour": "5시간 할당량 초기화",
-  "codingPlan.quotaReset.dialog.week": "주간 할당량 초기화",
-  "codingPlan.quotaReset.dialog.expiresIn": "{time} 후 만료",
-  "codingPlan.quotaReset.dialog.expiresInSoonest": "가장 빠른 만료: {time} 후",
-  "codingPlan.quotaReset.dialog.itemCount": "×{count}",
-  "codingPlan.quotaReset.dialog.back": "뒤로",
-  "codingPlan.quotaReset.dialog.confirmHint":
-    "초기화 1회(만료일 {date})를 사용하며 되돌릴 수 없습니다.",
-  "codingPlan.quotaReset.opportunity": "초기화 {count}회 사용 가능",
-  "codingPlan.quotaReset.expiresIn": "{time} 후 만료",
-  "codingPlan.quotaReset.contextReminder.available": "초기화 {count}회 사용 가능",
-  "codingPlan.quotaReset.contextReminder.expiresIn": "초기화 만료까지",
-  "codingPlan.quotaReset.contextReminder.dismiss": "알림 닫기",
-  "codingPlan.quotaReset.reset": "초기화",
-  "codingPlan.quotaReset.resetAria": "5시간 할당량 초기화",
-  "codingPlan.quotaReset.resetAriaWeek": "주간 할당량 초기화",
-  "codingPlan.quotaReset.confirm": "초기화",
-  "codingPlan.quotaReset.confirmTitle": "5시간 할당량을 초기화하시겠습니까?",
-  "codingPlan.quotaReset.confirmTitleWeek": "이번 주 할당량을 초기화하시겠습니까?",
-  "codingPlan.quotaReset.confirmAria": "5시간 할당량 초기화 확인",
-  "codingPlan.quotaReset.confirmAriaWeek": "주간 할당량 초기화 확인",
-  "codingPlan.quotaReset.success": "초기화되었습니다",
-  "codingPlan.quotaReset.failed": "초기화하지 못했습니다. 다시 시도하세요.",
-  "codingPlan.quotaReset.processing": "5시간 할당량 초기화 중…",
-  "codingPlan.quotaReset.processingWeek": "주간 할당량 초기화 중…",
-  "codingPlan.quotaReset.done": "5시간 할당량이 초기화되었습니다",
-  "codingPlan.quotaReset.doneWeek": "주간 할당량이 초기화되었습니다",
-  "codingPlan.quotaReset.completed": "초기화됨",
-  "codingPlan.quotaReset.completedAt": "{time}에 초기화됨",
   "settings.usage.trendsTitle": "사용량 추이",
-  "settings.usage.entitlementFiveHourUsage": "5시간 잔여량",
-  "settings.usage.entitlementWeeklyUsage": "주간 잔여량",
-  "settings.usage.entitlementMonthlyMcpUsage": "도구 호출",
-  "settings.usage.entitlementServerMcpUsage": "ZCode MCP",
-  "settings.usage.entitlementResetAt": "초기화: {time}",
-  "settings.usage.entitlementUsageDetails": "도구 사용량 상세",
-  "settings.usage.entitlementPromptCap": "5시간 프롬프트 풀",
-  "settings.usage.entitlementPromptCapValue": "프롬프트 {value}개",
-  "settings.usage.entitlementToolCap": "월간 MCP/도구 할당량",
-  "settings.usage.entitlementToolCapValue": "{value}/월",
-  "settings.usage.entitlementConcurrency": "동시 실행 우선순위",
-  "settings.usage.entitlementConcurrencyValue": "{value}",
-  "settings.usage.entitlementPolicyHint":
-    "할당량 값은 현재 사용 가이드를 따르며 플랫폼 정책에 따라 변경될 수 있습니다.",
-  "settings.usage.entitlementLoginRequired": "로그인 필요",
-  "settings.usage.entitlementNotConfigured":
-    "할당량 조회에 사용할 수 있는 Z.ai 또는 BigModel Coding Plan 계정이 연결되어 있지 않습니다. 먼저 Coding Plan 계정을 연결하세요.",
-  "settings.usage.entitlementStatusActive": "활성",
-  "settings.usage.entitlementStatusError": "오류",
-  "settings.usage.entitlementStatusLoading": "불러오는 중",
-  "settings.usage.entitlementStatusLoginRequired": "로그인 필요",
-  "settings.usage.entitlementStatusNoPlan": "구독 안 함",
-  "settings.usage.entitlementStatusNotConfigured": "구성 안 됨",
   "sidebar.usage.summaryTitle": "최근 30일",
   "sidebar.usage.plan.title": "남은 사용량",
   "sidebar.usage.plan.upgrade": "업그레이드",
   "sidebar.usage.plan.renew": "갱신",
-  "sidebar.usage.plan.codingPlanTitle": "Coding Plan",
   "sidebar.usage.plan.audienceIndividual": "개인",
   "sidebar.usage.plan.audienceTeam": "팀",
   "sidebar.usage.plan.open": "더 보기",
@@ -4646,9 +4021,6 @@ const koKR: Record<string, string> = {
   "sidebar.usage.plan.fiveHour": "5시간",
   "sidebar.usage.plan.weekly": "주간",
   "sidebar.usage.plan.toolCalls": "도구 호출",
-  "sidebar.usage.plan.mcp": "ZCode MCP",
-  "sidebar.usage.plan.zcodeMcp": "ZCode MCP",
-  "sidebar.usage.plan.zcodeMcpDescription": "ZCode 내장 플러그인 MCP의 일일 통합 할당량",
   "chat.planUsage.title": "플랜 사용량",
   "chat.planUsage.titleWithPlan": "{plan} 플랜 사용량",
   "chat.planUsage.providerFallback": "현재 공급자",
@@ -4674,15 +4046,6 @@ const koKR: Record<string, string> = {
   "settings.usage.range.7d": "최근 7일",
   "settings.usage.range.30d": "최근 30일",
   "settings.usage.appUsageRangeTitle": "기간",
-  "settings.usage.codingPlanRange.today": "오늘",
-  "settings.usage.codingPlanRange.7d": "7일",
-  "settings.usage.codingPlanRange.30d": "30일",
-  "settings.usage.codingPlanRange.custom": "사용자 지정",
-  "settings.usage.codingPlanMetric.credits": "크레딧",
-  "settings.usage.codingPlanMetric.usage": "사용량",
-  "settings.usage.codingPlanSubject.model": "모델",
-  "settings.usage.codingPlanSubject.tool": "도구",
-  "settings.usage.codingPlanLegendTotal": "합계",
   "settings.usage.healthTitle": "시스템 상태",
   "settings.usage.healthRange.7d": "최근 7일",
   "settings.usage.healthProMaxDecode": "Max&Pro 피크 시간 평균 디코딩 속도",
@@ -4691,8 +4054,6 @@ const koKR: Record<string, string> = {
   "settings.usage.loadingTitle": "사용량 계산 중",
   "settings.usage.appUsageLoadingDescription":
     "로컬 앱 세션 기록을 읽는 중이므로 잠시 시간이 걸릴 수 있습니다.",
-  "settings.usage.codingPlanLoadingDescription":
-    "선택한 공급자의 모니터링 API를 읽는 중이므로 잠시 시간이 걸릴 수 있습니다.",
   "settings.usage.lastRefreshTime": "마지막 새로고침: {time}",
   "settings.usage.error":
     "사용량 통계를 불러올 수 없습니다. 잠시 후 다시 시도하거나 네트워크 및 공급자 구성을 확인하세요.",
@@ -4711,7 +4072,6 @@ const koKR: Record<string, string> = {
   "settings.usage.messages": "메시지",
   "settings.usage.activeDays": "활동 일수",
   "settings.usage.favoriteModel": "가장 많이 사용한 모델",
-  "settings.usage.favoriteModelShare": "점유율 {share}",
   "settings.usage.longestSession": "가장 긴 세션",
   "settings.usage.totalUsageDuration": "총 사용 시간",
   "settings.usage.activityTitle": "활동",
@@ -4720,8 +4080,6 @@ const koKR: Record<string, string> = {
   "settings.usage.currentStreak": "현재 연속 일수",
   "settings.usage.longestStreak": "최장 연속 일수",
   "settings.usage.cacheHitRate": "캐시 적중률",
-  "settings.usage.creditsTotal": "총 크레딧",
-  "settings.usage.averageDailyCredits": "일평균 크레딧",
   "settings.usage.peakHour": "피크 시간대",
   "settings.usage.peakHourTokens": "{tokens} 토큰",
   "settings.usage.unknownModel": "알 수 없는 모델",
@@ -4749,12 +4107,6 @@ const koKR: Record<string, string> = {
   "settings.usage.toolUsageTitle": "도구 사용량",
   "settings.usage.tokenTotal": "총 토큰 사용량",
   "settings.usage.timesUnit": "회",
-  "settings.usage.codingPlanNotConfiguredTitle": "Coding Plan이 연결되어 있지 않습니다",
-  "settings.usage.codingPlanNotConfiguredDescription":
-    "플랜 할당량, 모델 사용량, 도구 사용량을 보려면 모델 설정에서 Z.ai 또는 BigModel Coding Plan 공급자를 연결하세요.",
-  "settings.usage.codingPlanCurrentConnectionTitle": "현재 연결은 Coding Plan을 사용하지 않습니다",
-  "settings.usage.codingPlanCurrentConnectionDescription":
-    "할당량과 사용량을 여기서 보려면 워크스페이스 모델 연결을 개인 플랜 또는 팀 플랜으로 전환하세요.",
   "settings.usage.modelChartDescription": "현재 {model}의 점유율이 약 {share}(으)로 가장 높습니다.",
   "settings.usage.modelChart.other": "기타 모델",
   "settings.usage.modelChart.input": "입력",
@@ -4831,7 +4183,6 @@ const koKR: Record<string, string> = {
   "settings.skills.delete.title": "스킬 삭제",
   "settings.skills.delete.description":
     '"{name}"을(를) 삭제하시겠습니까? 디스크에서 스킬 폴더가 삭제되며 되돌릴 수 없습니다.',
-  "settings.skills.agent.glm": "ZCode Agent",
   "settings.skills.agent.unknown": "알 수 없는 출처",
   "settings.skills.create.open": "새 스킬",
   "settings.skills.create.taskCreateFailed":
@@ -4872,10 +4223,10 @@ const koKR: Record<string, string> = {
   "settings.skills.import.mode.copy": "복사",
   "settings.skills.import.mode.symlink": "심볼릭 링크",
   "settings.skills.import.mode.copy.description":
-    "전체 스킬 디렉터리를 ZCode로 복사합니다. 이후 외부 에이전트 디렉터리의 변경 사항은 자동으로 동기화되지 않습니다.",
+    "전체 스킬 디렉터리를 ZxCode로 복사합니다. 이후 외부 에이전트 디렉터리의 변경 사항은 자동으로 동기화되지 않습니다.",
   "settings.skills.import.mode.symlink.description":
-    "외부 에이전트 스킬에 대한 디렉터리 링크를 만듭니다. ZCode는 이후 원본 변경 사항을 따르지만, 스킬은 해당 원본 경로가 계속 존재해야 사용할 수 있습니다.",
-  "settings.skills.import.importing": "ZCode로 스킬 가져오는 중",
+    "외부 에이전트 스킬에 대한 디렉터리 링크를 만듭니다. ZxCode는 이후 원본 변경 사항을 따르지만, 스킬은 해당 원본 경로가 계속 존재해야 사용할 수 있습니다.",
+  "settings.skills.import.importing": "ZxCode로 스킬 가져오는 중",
   "settings.skills.import.imported": "가져옴",
   "settings.skills.import.skipped": "건너뜀",
   "settings.skills.import.failed": "실패",
@@ -4923,8 +4274,6 @@ const koKR: Record<string, string> = {
   "settings.skills.diagnostics.code.skill_too_large": "SKILL.md가 너무 커서 내용이 잘렸습니다",
   "settings.skills.diagnostics.code.skill_not_found": "스킬을 찾을 수 없습니다",
   "settings.subagents.title": "하위 에이전트",
-  "settings.subagents.description":
-    "ZCode Agent가 사용하는 사용자 수준 하위 에이전트 Markdown 파일을 관리합니다.",
   "settings.subagents.workspaceScopeUnsupported":
     "워크스페이스 수준의 생성 또는 편집은 지원되지 않습니다",
   "settings.subagents.searchPlaceholder": "하위 에이전트 검색...",
@@ -5320,10 +4669,10 @@ const koKR: Record<string, string> = {
   "settings.plugins.import.mode.copy": "복사",
   "settings.plugins.import.mode.symlink": "심볼릭 링크",
   "settings.plugins.import.mode.copy.description":
-    "전체 플러그인 디렉터리를 ZCode로 복사하고 plugins.dirs에 등록합니다. 이후 외부 에이전트 디렉터리의 변경 사항은 자동으로 동기화되지 않습니다.",
+    "전체 플러그인 디렉터리를 ZxCode로 복사하고 plugins.dirs에 등록합니다. 이후 외부 에이전트 디렉터리의 변경 사항은 자동으로 동기화되지 않습니다.",
   "settings.plugins.import.mode.symlink.description":
-    "외부 에이전트 플러그인에 대한 디렉터리 링크를 만들고 plugins.dirs에 등록합니다. ZCode는 이후 원본 변경 사항을 따르지만, 플러그인은 해당 원본 경로가 계속 존재해야 사용할 수 있습니다.",
-  "settings.plugins.import.importing": "ZCode로 플러그인 가져오는 중",
+    "외부 에이전트 플러그인에 대한 디렉터리 링크를 만들고 plugins.dirs에 등록합니다. ZxCode는 이후 원본 변경 사항을 따르지만, 플러그인은 해당 원본 경로가 계속 존재해야 사용할 수 있습니다.",
+  "settings.plugins.import.importing": "ZxCode로 플러그인 가져오는 중",
   "settings.plugins.import.imported": "가져옴",
   "settings.plugins.import.skipped": "건너뜀",
   "settings.plugins.import.failed": "실패",
@@ -5331,10 +4680,8 @@ const koKR: Record<string, string> = {
   "settings.plugins.import.resultEmpty": "반환된 플러그인 결과가 없습니다.",
   "settings.plugins.import.finish": "완료",
   "settings.commands.title": "명령",
-  "settings.commands.description":
-    "ZCode Agent의 .md 명령 파일을 관리합니다. 채팅에서 /command-name으로 명령을 호출할 수 있습니다.",
   "settings.commands.sourceFilterLabel": "출처 필터",
-  "settings.commands.source.zcodeAgent": "ZCode Agent",
+  "settings.commands.source.zcodeAgent": "ZxCode Agent",
   "settings.commands.add": "새로 만들기",
   "settings.commands.addNew": "새 명령",
   "settings.commands.addDescription":
@@ -5394,10 +4741,10 @@ const koKR: Record<string, string> = {
   "settings.commands.import.mode.copy": "복사",
   "settings.commands.import.mode.symlink": "심볼릭 링크",
   "settings.commands.import.mode.copy.description":
-    "명령 파일을 ZCode로 복사합니다. 이후 외부 에이전트 파일의 변경 사항은 자동으로 동기화되지 않습니다.",
+    "명령 파일을 ZxCode로 복사합니다. 이후 외부 에이전트 파일의 변경 사항은 자동으로 동기화되지 않습니다.",
   "settings.commands.import.mode.symlink.description":
-    "외부 에이전트 명령에 대한 파일 링크를 만듭니다. ZCode는 이후 원본 변경 사항을 따르지만, 명령은 해당 원본 경로가 계속 존재해야 사용할 수 있습니다.",
-  "settings.commands.import.importing": "ZCode로 명령 가져오는 중",
+    "외부 에이전트 명령에 대한 파일 링크를 만듭니다. ZxCode는 이후 원본 변경 사항을 따르지만, 명령은 해당 원본 경로가 계속 존재해야 사용할 수 있습니다.",
+  "settings.commands.import.importing": "ZxCode로 명령 가져오는 중",
   "settings.commands.import.imported": "가져옴",
   "settings.commands.import.skipped": "건너뜀",
   "settings.commands.import.failed": "실패",
@@ -5491,7 +4838,6 @@ const koKR: Record<string, string> = {
   "settings.hooks.customJson": "사용자 지정 필드 JSON",
   "settings.hooks.customJsonObjectError": "사용자 지정 필드는 JSON 객체여야 합니다.",
   "settings.hooks.customJsonParseError": "사용자 지정 필드 JSON을 구문 분석하지 못했습니다.",
-  "settings.plugins.zcodeOnly": "ZCode Agent 전용",
   "settingsSync.dialog.title": "설정 가져오기",
   "settingsSync.dialog.description": "없는 항목만 가져옵니다. 기존 설정은 자동으로 건너뜁니다.",
   "settingsSync.action.skip": "나중에",
@@ -5499,8 +4845,7 @@ const koKR: Record<string, string> = {
   "settingsSync.action.rescanning": "검색 중...",
   "settingsSync.action.importSelected": "선택 항목 가져오기",
   "settingsSync.action.importing": "가져오는 중...",
-  "settingsSync.action.finish": "ZCode 사용 시작",
-  "settingsSync.agent.zcode": "ZCode Agent",
+  "settingsSync.action.finish": "ZxCode 사용 시작",
   "settingsSync.agent.claudeCode": "Claude Code",
   "settingsSync.agent.codexCli": "Codex CLI",
   "settingsSync.agent.openCode": "OpenCode",
@@ -5518,6 +4863,7 @@ const koKR: Record<string, string> = {
   "settingsSync.agent.roo": "Roo Code",
   "settingsSync.agent.codeBuddy": "CodeBuddy",
   "settingsSync.agent.agents": "공유 .agents",
+  "settingsSync.agent.zxcode": "ZxCode Agent",
   "settingsSync.category.providers": "공급자",
   "settingsSync.category.providers.description": "모델 및 자격 증명",
   "settingsSync.category.skills": "스킬",
@@ -5548,7 +4894,6 @@ const koKR: Record<string, string> = {
   "settingsSync.discovery.title": "가져올 수 있는 설정을 찾았습니다",
   "settingsSync.discovery.description":
     "가져올 수 있는 에이전트 설정은 더 이상 자동으로 검색되지 않습니다.",
-  "settingsSync.discovery.helper": "없는 항목만 가져오며 현재 ZCode 설정은 덮어쓰지 않습니다.",
   "settingsSync.discovery.agentCount": "발견된 에이전트: {count}",
   "settingsSync.discovery.categoryCount": "발견된 카테고리: {count}",
   "settingsSync.discovery.error": "검색 실패: {error}",
@@ -5574,7 +4919,7 @@ const koKR: Record<string, string> = {
     "최종 마이그레이션 전에 외부 에이전트에서 선택한 명령을 가져옵니다.",
   "onboarding.stepDescription.agentSettings": "가져올 에이전트의 공급자를 선택하세요.",
   "onboarding.stepDescription.migration":
-    "마이그레이션을 시작하고 ZCode가 선택 항목을 가져오는 동안 기다리세요.",
+    "마이그레이션을 시작하고 ZxCode가 선택 항목을 가져오는 동안 기다리세요.",
   "onboarding.sessions.empty":
     "아직 워크스페이스가 없습니다. 로컬 기록을 검색한 후 마이그레이션할 워크스페이스를 선택하세요.",
   "onboarding.sessions.count": "세션 {count}개",
@@ -5593,7 +4938,7 @@ const koKR: Record<string, string> = {
   "onboarding.agentsFile.error": "AGENTS.md 마이그레이션 상태를 확인할 수 없습니다: {error}",
   "onboarding.agentsFile.confirmTitle": "기본 AGENTS.md를 덮어쓰시겠습니까?",
   "onboarding.agentsFile.confirmDescription":
-    "ZCode가 {source}을(를) {target}(으)로 복사합니다.\n대상 파일이 이미 있으면 ZCode 기본 AGENTS 구성을 덮어씁니다.",
+    "ZxCode가 {source}을(를) {target}(으)로 복사합니다.\n대상 파일이 이미 있으면 ZxCode 기본 AGENTS 구성을 덮어씁니다.",
   "onboarding.agentsFile.confirmAction": "덮어쓰고 마이그레이션",
   "onboarding.finish.summary.label.imported": "가져옴",
   "onboarding.finish.summary.label.skipped": "건너뜀",
@@ -5684,8 +5029,8 @@ const koKR: Record<string, string> = {
   "chat.emptyResult.description":
     "이 작업은 채팅 내용 없이 종료되었습니다. 모델이 응답을 생성하기 전에 중지되었을 수 있습니다.",
   "chat.placeholder.newTask":
-    "ZCode에게 무엇이든 물어보세요. @로 컨텍스트 추가, /로 명령 또는 기능 사용",
-  "chat.placeholder.newTaskMobile": "ZCode에게 무엇이든 물어보세요…",
+    "ZxCode에게 무엇이든 물어보세요. @로 컨텍스트 추가, /로 명령 또는 기능 사용",
+  "chat.placeholder.newTaskMobile": "ZxCode에게 무엇이든 물어보세요…",
   "chat.placeholder.followUpAsk": "후속 변경 요청",
   "chat.placeholder.followUpQueue": "계속 입력하여 후속 변경을 대기열에 추가",
   "chat.placeholder.loading": "작업 초기화 중...",
@@ -5957,8 +5302,6 @@ const koKR: Record<string, string> = {
   "chat.compact.queued": "압축이 대기열에 추가되어 순서대로 실행됩니다.",
   "chat.compact.duplicateBlocked": "압축이 이미 실행 중이거나 대기 중입니다.",
   "chat.modelSwitch.contextWindowGuard.title": "모델을 전환하기 전에 컨텍스트를 압축하세요",
-  "chat.modelSwitch.contextWindowGuard.description":
-    "이 대화는 {used} 토큰을 사용했으며, 최대 출력을 예약한 후 {modelName}에서 사용할 수 있는 컨텍스트 {target} 토큰을 초과합니다.\n먼저 현재 모델로 현재 대화를 압축하세요. 압축된 컨텍스트가 맞으면 ZCode가 모델 전환을 계속합니다.",
   "chat.modelSwitch.contextWindowGuard.compress": "압축",
   "chat.modelSwitch.contextWindowGuard.runningBlocked":
     "이 대화가 사용한 컨텍스트가 최대 출력을 예약한 후 대상 모델에서 사용할 수 있는 컨텍스트보다 큽니다. 모델을 전환하기 전에 대화를 압축해야 하지만, 현재 작업이 아직 실행 중이어서 지금은 컨텍스트 압축을 실행할 수 없습니다. 작업이 끝날 때까지 기다린 후 다시 모델을 전환하세요.",
@@ -5970,11 +5313,11 @@ const koKR: Record<string, string> = {
     "Computer Use가 대기 중입니다. 처음 사용할 때 자동으로 시작됩니다",
   "chat.toolbar.computerUse.tooltip.starting": "Computer Use 플러그인 사용 설정 중…",
   "chat.toolbar.computerUse.tooltip.ready":
-    "Computer Use 준비 완료. ZCode에게 원하는 작업을 설명하기만 하면 됩니다",
+    "Computer Use 준비 완료. ZxCode에게 원하는 작업을 설명하기만 하면 됩니다",
   "chat.toolbar.computerUse.tooltip.permissionRequired":
     "macOS 권한이 없습니다. 클릭하여 권한을 부여하세요",
   "chat.toolbar.computerUse.tooltip.error":
-    "Computer Use를 사용하도록 설정하지 못했습니다. ZCode 앱을 다시 시작한 후 다시 시도하거나 ZCode에게 로그 조사를 요청하세요",
+    "Computer Use를 사용하도록 설정하지 못했습니다. ZxCode 앱을 다시 시작한 후 다시 시도하거나 ZxCode에게 로그 조사를 요청하세요",
   "chat.toolbar.computerUse.tooltip.sessionBusy":
     "대화가 실행 중입니다. 지금은 Computer Use를 전환할 수 없습니다. 대화가 끝난 후 다시 시도하세요.",
   "chat.toolbar.mode.description":
@@ -6304,7 +5647,7 @@ const koKR: Record<string, string> = {
     "로컬 에이전트에 연결할 수 없어 전역 워크플로를 사용할 수 없습니다.",
   "workflows.hub.empty.title": "열린 프로젝트에 아직 저장된 워크플로가 없습니다",
   "workflows.hub.empty.hint":
-    "채팅에서 ZCode와 함께 워크플로를 설계한 다음, 잘 작동하면 프로젝트에 저장하도록 요청하세요. 열려 있지 않은 프로젝트는 여기에 표시되지 않습니다.",
+    "채팅에서 ZxCode와 함께 워크플로를 설계한 다음, 잘 작동하면 프로젝트에 저장하도록 요청하세요. 열려 있지 않은 프로젝트는 여기에 표시되지 않습니다.",
   "workflows.hub.noWorkspace": "워크플로를 보려면 워크스페이스를 여세요.",
   "workflows.hub.loadError": "워크플로를 읽을 수 없습니다: {error}",
   "workflows.hub.invalid": "파일 {count}개를 읽을 수 없습니다",
@@ -6367,7 +5710,7 @@ const koKR: Record<string, string> = {
   "workflows.hub.detail.description": "설명",
   "workflows.hub.detail.whenToUse": "사용 시점",
   "workflows.hub.detail.whenToUse.help":
-    "ZCode를 위한 라우팅 힌트로, 이 워크플로가 적합한 경우를 설명합니다.",
+    "ZxCode를 위한 라우팅 힌트로, 이 워크플로가 적합한 경우를 설명합니다.",
   "workflows.hub.detail.args": "인수",
   "workflows.hub.detail.args.name": "이름",
   "workflows.hub.detail.args.type": "유형",
@@ -6388,7 +5731,7 @@ const koKR: Record<string, string> = {
   "workflows.hub.detail.meta.descriptionRequired": "설명은 필수입니다",
   "workflows.hub.detail.script": "스크립트",
   "workflows.hub.detail.script.note":
-    "스크립트는 읽기 전용입니다. 변경하려면 채팅에서 ZCode와 함께 수정한 후 새 버전을 저장하세요.",
+    "스크립트는 읽기 전용입니다. 변경하려면 채팅에서 ZxCode와 함께 수정한 후 새 버전을 저장하세요.",
   "workflows.hub.detail.script.copy": "스크립트 복사",
   "workflows.hub.detail.loadError": "이 워크플로를 읽을 수 없습니다: {reason}",
   "workflows.hub.detail.notFound": "이 워크플로가 더 이상 프로젝트에 없습니다.",
@@ -6572,10 +5915,10 @@ const koKR: Record<string, string> = {
   "chat.toolCall.workflow.saveRun.announce.project": "프로젝트에 저장됨",
   "chat.toolCall.workflow.saveRun.announce.global": "전역 워크플로로 저장됨",
   "chat.toolCall.workflow.saveRun.title": "워크플로 저장",
-  "chat.toolCall.workflow.saveRun.lead": "ZCode가 다듬어 저장하도록 하기",
+  "chat.toolCall.workflow.saveRun.lead": "ZxCode가 다듬어 저장하도록 하기",
   "chat.toolCall.workflow.saveRun.lead.hint":
-    "ZCode가 재사용 가능한 워크플로를 정리한 후 확인을 요청합니다.",
-  "chat.toolCall.workflow.saveRun.lead.sending": "ZCode에 전달됨…",
+    "ZxCode가 재사용 가능한 워크플로를 정리한 후 확인을 요청합니다.",
+  "chat.toolCall.workflow.saveRun.lead.sending": "ZxCode에 전달됨…",
   "chat.toolCall.workflow.saveRun.lead.unsupported": "이 에이전트는 직접 저장할 수 없습니다.",
   "chat.toolCall.workflow.saveRun.or": "또는 그대로 저장",
   "chat.toolCall.workflow.saveRun.name": "이름",
@@ -6943,11 +6286,11 @@ const koKR: Record<string, string> = {
   "chat.slash.skills.empty": "일치하는 스킬이 없습니다",
   "chat.slash.subagents.title": "에이전트",
   "chat.slash.subagents.empty": "일치하는 에이전트가 없습니다",
-  "chat.slash.emptyUnavailable": "현재 ZCode Agent 세션에 브로드캐스트된 슬래시 명령이 없습니다",
+  "chat.slash.emptyUnavailable": "현재 ZxCode Agent 세션에 브로드캐스트된 슬래시 명령이 없습니다",
   "chat.slash.emptyResults": "일치하는 슬래시 명령이 없습니다",
   "chat.error.connectionLost": "에이전트와의 연결이 끊어졌습니다",
   "chat.error.runtimeRecycledReconnectFailed":
-    "ZCode 에이전트 런타임이 회수되어 다시 연결하지 못했습니다",
+    "ZxCode 에이전트 런타임이 회수되어 다시 연결하지 못했습니다",
   "chat.error.processExited": "에이전트 프로세스가 예기치 않게 종료되었습니다",
   "chat.error.dismiss": "오류 닫기",
   "chat.error.retry": "다시 시도",
@@ -6988,9 +6331,9 @@ const koKR: Record<string, string> = {
   "chat.quota.startPlan.concurrentLimit.switchModel":
     "현재 모델의 요청 동시 실행 한도에 도달했습니다. 현재 작업을 계속하려면 모델을 전환하세요.",
   "chat.quota.mcp.quotaExhausted":
-    'ZCode MCP "{server}"의 오늘 할당량을 모두 사용했습니다. 내일 초기화됩니다.',
+    'ZxCode MCP "{server}"의 오늘 할당량을 모두 사용했습니다. 내일 초기화됩니다.',
   "chat.quota.mcp.codingPlanRequired":
-    'ZCode MCP "{server}" 할당량이 없습니다. 사용하려면 로그인하거나 Coding Plan을 구독하세요.',
+    'ZxCode MCP "{server}" 할당량이 없습니다. 사용하려면 로그인하거나 Coding Plan을 구독하세요.',
   "chat.quota.providerLimited":
     "현재 계정 할당량 또는 플랜 한도에 도달했습니다. 계속하려면 업그레이드하거나 플랜을 조정하세요.",
   "chat.quota.action.upgrade": "업그레이드",
@@ -7174,6 +6517,7 @@ const koKR: Record<string, string> = {
   "planTool.panel.syncing": "계획 동기화 중…",
   "planTool.guidance.enterMode": "계획 모드에 진입했습니다",
   "chat.permission.switchMode.placeholder": "구현 계획",
+  "zcode.error.modelSuspiciousEmpty": "모델이 아무 내용도 반환하지 않았습니다.",
   "zcode.unavailable": "AI 에이전트를 사용할 수 없습니다",
   "zcode.initFailed": "AI 에이전트를 시작하지 못했습니다",
   "zcode.error.TASK_OWNED_BY_OTHER_HOST": "이 작업은 이미 연결된 다른 보기에서 실행 중입니다.",
@@ -7243,7 +6587,7 @@ const koKR: Record<string, string> = {
   "resourceManager.network.empty": "새 네트워크 요청 대기 중…",
   "resourceManager.network.noMatches": "일치하는 요청이 없습니다",
   "resourceManager.storage": "저장 공간",
-  "resourceManager.appUsage": "ZCode",
+  "resourceManager.appUsage": "ZxCode",
   "resourceManager.systemUsage": "시스템",
   "resourceManager.category.base": "기본 서비스",
   "resourceManager.category.task": "작업 프로세스",
@@ -7253,34 +6597,10 @@ const koKR: Record<string, string> = {
   "resourceManager.sampling": "지표 샘플링 중",
   "resourceManager.column.process": "프로세스",
   "resourceManager.column.pid": "PID",
-  "feedback.submit.template.section.errorHeading":
-    "사용 중 오류가 발생했습니다. 조사를 도와주세요.",
   "feedback.submit.template.section.errorSummary": "오류 요약",
-  "feedback.submit.template.section.errorSummaryLine": "오류 요약: {message}",
   "feedback.submit.template.section.errorDetail": "오류 상세",
   "feedback.submit.template.section.errorTraceId": "TraceID: {traceId}",
-  "feedback.submit.template.section.copyErrorHeading": "ZCode 오류 정보",
-  "feedback.submit.template.section.notProvided": "제공되지 않음",
-  "feedback.submit.template.section.remoteLogEmpty": "수집된 연결 로그가 없습니다",
-  "feedback.submit.template.section.taskFeedbackTitle": "작업에 대한 피드백: {title}",
-  "feedback.submit.template.section.remoteConnectFailed": "원격 연결 실패",
-  "feedback.submit.template.section.taskHeading":
-    "이 작업에서 문제가 발생했습니다. 조사를 도와주세요.",
-  "feedback.submit.template.section.taskInfo": "작업 정보",
-  "feedback.submit.template.section.taskTitle": "작업 제목: {title}",
-  "feedback.submit.template.section.taskId": "작업 ID: {id}",
-  "feedback.submit.template.section.taskWorkspace": "워크스페이스: {path}",
-  "feedback.submit.template.section.taskSessionPath": "작업 세션: {path}",
-  "feedback.submit.template.section.taskLogPath": "작업 로그: {path}",
-  "feedback.submit.template.section.problem": "문제",
-  "feedback.submit.template.section.whatDoing": "진행 중이던 작업",
-  "feedback.submit.template.section.expectedResult": "기대 결과",
-  "feedback.submit.template.section.supplement": "설명해 주세요:",
-  "feedback.submit.template.section.remoteHeading":
-    "원격 연결 중 오류가 발생했습니다. 조사를 도와주세요.",
-  "feedback.submit.template.section.remoteLog": "연결 로그(최근 30개)",
-  "feedback.submit.template.section.remoteEnvironment": "연결하려던 환경",
-  "feedback.submit.template.section.featureSource": "출처",
+  "feedback.submit.template.section.copyErrorHeading": "ZxCode 오류 정보",
   "forms.labels.name": "이름",
   "forms.labels.description": "설명",
   "forms.labels.color": "색상",
@@ -7330,7 +6650,7 @@ const koKR: Record<string, string> = {
   "automations.statusFilter.failed": "실패",
   "automations.statusFilter.empty": "이 필터와 일치하는 작업이 없습니다",
   "offPeak.keepAwakeBanner":
-    "ZCode가 채팅을 실행하는 동안 컴퓨터가 절전 모드로 전환되지 않도록 하세요.",
+    "ZxCode가 채팅을 실행하는 동안 컴퓨터가 절전 모드로 전환되지 않도록 하세요.",
   "modelSelection.invalidated.fallback":
     "이전에 선택한 모델을 더 이상 사용할 수 없습니다. 현재 기본값으로 전환했으니 계속하기 전에 확인하세요.",
   "modelSelection.invalidated.reselect":
@@ -7494,10 +6814,6 @@ const koKR: Record<string, string> = {
   "automations.runs.delete": "실행 기록 삭제",
   "automations.runs.prevPage": "이전",
   "automations.runs.nextPage": "다음",
-  "chat.cuaReadiness.toolsNotLoaded":
-    "ZCode Computer Use가 아직 준비 중이며 도구가 아직 로드되지 않았습니다({count}개 로드됨). 아래 권한을 부여하세요. 헬퍼가 준비되면 도구가 표시됩니다.",
-  "chat.cuaReadiness.toolsPreparing":
-    "ZCode Computer Use가 아직 준비 중이며 도구가 아직 로드되지 않았습니다. 아래 권한을 부여하세요. 헬퍼가 준비되면 도구가 표시됩니다.",
   "chat.toolCall.cua.requestAccess": "Computer Use 액세스 확인",
   "chat.toolCall.cua.appName": "Computer Use",
   "chat.toolCall.cua.listApps": "실행 중인 앱 나열",
@@ -7620,9 +6936,9 @@ const koKR: Record<string, string> = {
   "cuaPermission.modal.restartButton": "Helper 다시 시작",
   "cuaPermission.modal.restarting": "Helper 다시 시작 중…",
   "cuaPermission.modal.restartFailed": "Helper를 다시 시작할 수 없습니다: {error}",
-  "cuaPermission.modal.relaunchAppButton": "ZCode 다시 시작",
+  "cuaPermission.modal.relaunchAppButton": "ZxCode 다시 시작",
   "cuaPermission.modal.relaunchAppHint":
-    "Helper를 다시 시작해도 작동하지 않나요? ZCode를 다시 시작하여 Helper 프로세스를 완전히 다시 불러오세요.",
+    "Helper를 다시 시작해도 작동하지 않나요? ZxCode를 다시 시작하여 Helper 프로세스를 완전히 다시 불러오세요.",
   "cuaPermission.status.granted": "허용됨",
   "cuaPermission.status.missing": "없음",
   "cuaPermission.status.unknown": "알 수 없음",
@@ -7635,8 +6951,6 @@ const koKR: Record<string, string> = {
   "cuaPermission.grantAlreadySatisfied": "이 권한은 이미 허용되었습니다.",
   "cuaPermission.tools.agentUpdateRequired":
     "연결된 에이전트가 너무 오래되어 안전한 준비 상태 확인을 할 수 없습니다. 업데이트하거나 다시 시작한 후 다시 확인하세요.",
-  "cuaPermission.tools.untrustedRuntime":
-    "Computer Use 도구를 찾았지만 검증된 ZCode 플러그인에서 제공된 것이 아닙니다. 플러그인 설치를 검토한 후 다시 확인하세요.",
   "cuaPermission.perm.accessibility": "손쉬운 사용",
   "cuaPermission.perm.accessibility.purpose": "UI 요소 읽기/조작 + 입력 합성",
   "cuaPermission.perm.screenRecording": "화면 기록",
@@ -7646,8 +6960,6 @@ const koKR: Record<string, string> = {
   "cuaPermission.osFloorDescription":
     "사용하기 전에 macOS를 업그레이드하세요. 이전 버전에서는 권한 설정을 완료할 수 없습니다.",
   "cuaPermission.ready": "권한 준비 완료",
-  "cuaPermission.ready.sessionValidationHint":
-    "첫 세션이 시작되면 ZCode가 해당 세션을 기준으로 Computer Use 도구를 확인합니다.",
   "settings.computerUse.title": "Computer Use",
   "settings.computerUse.toggleLabel": "Computer Use 사용",
   "settings.computerUse.toggleDescription":
@@ -7677,10 +6989,7 @@ const koKR: Record<string, string> = {
   "chat.highspeed.originalModel": "원래 모델: {model}",
   "chat.highspeed.remainingTime": "남은 시간: {time}",
   "chat.highspeed.generatedBy": "Highspeed로 생성됨",
-  "chat.highspeed.shareAction": "공유",
   "chat.highspeed.viewAction": "보기",
-  "chat.highspeed.share": "이 가속 실행 공유",
-  "chat.highspeed.shareFailed": "공유할 수 없습니다. 잠시 후 다시 시도하세요.",
   "chat.highspeed.savedDuration": "약 {duration} 절약됨",
   "chat.highspeed.statusTag": "HighSpeed",
   "chat.highspeed.cardExpiredFallback":
@@ -7694,8 +7003,6 @@ const koKR: Record<string, string> = {
     "항목을 추가하거나 업데이트하기만 합니다. 원격에만 있는 콘텐츠는 유지됩니다.",
   "remoteSync.device.status.online": "연결됨",
   "remoteSync.empty.title": "연결된 기기가 없습니다",
-  "remoteSync.empty.description":
-    "SSH, WSL 또는 Docker 기기를 연결하여 이 기기의 구성을 해당 기기의 ~/.zcode 디렉터리로 푸시하세요.",
   "remoteSync.empty.connect": "원격 기기 연결",
   "remoteSync.device.neverSynced": "아직 동기화되지 않음",
   "remoteSync.device.lastSynced.today": "오늘 {time}에 동기화됨",
@@ -7759,8 +7066,6 @@ const koKR: Record<string, string> = {
   "remoteSync.blocked.targetSymlink": "원격 항목이 심볼릭 링크이므로 덮어쓸 수 없습니다",
   "remoteSync.blocked.compatDirectory":
     "원격 항목이 ~/.agents 호환 디렉터리에 있어 덮어쓸 수 없습니다",
-  "remoteSync.blocked.externalDirectory":
-    "같은 이름의 원격 플러그인이 ~/.zcode/plugins 외부(예: 개발용 체크아웃)에 있어 업데이트할 수 없습니다",
   "remoteSync.blocked.targetCompatConfig":
     "원격 기기가 ~/.agents 호환 구성을 사용합니다. 푸시하면 해당 구성이 비활성화됩니다",
   "remoteSync.blocked.sourceRemoved": "원본이 제거되어 동기화할 수 없습니다",

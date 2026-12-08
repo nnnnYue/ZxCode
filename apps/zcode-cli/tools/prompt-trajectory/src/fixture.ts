@@ -43,6 +43,22 @@ export interface PromptTrajectoryFixture {
   };
   mockResponses?: unknown[];
   name: string;
+  // Registry 模型属性覆盖项：录制时并入 ModelPropertiesConfig，缺省字段走内置默认。
+  modelProperties?: Partial<{
+    contextWindow: number;
+    inputFormat: Partial<{
+      supportsText: boolean;
+      supportsImage: boolean;
+      supportsVideo: boolean;
+      supportsAudio: boolean;
+      supportsPdf: boolean;
+    }>;
+    outputFormat: Partial<{ supportsText: boolean }>;
+    supportsToolCall: boolean;
+    supportsJsonSchemaOutput: boolean;
+    supportsNativeWebSearch: boolean;
+    supportsMidConversationSystem: boolean;
+  }>;
   runtimeConfig?: Record<string, unknown>;
   steps: PromptTrajectoryStep[];
   workspaceFiles?: Record<string, string>;
@@ -116,7 +132,7 @@ export function resolveUpstreamBaseURL(input: { fixture: PromptTrajectoryFixture
   throw new Error("Fixture model is missing upstreamBaseURL for prompt trajectory recording.");
 }
 
-function resolveModelTarget(fixture: PromptTrajectoryFixture): {
+export function resolveModelTarget(fixture: PromptTrajectoryFixture): {
   model: string;
   provider: string;
 } {

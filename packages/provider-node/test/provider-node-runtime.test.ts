@@ -21,8 +21,8 @@ import {
   encodeProviderConfigFile,
   resolveZCodeBuiltinCachePaths,
   resolveNodeProviderRuntimePaths,
-  ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV,
-  ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV,
+  ZXCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV,
+  ZXCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV,
 } from "../src/index.js";
 
 const temporaryDirectories: string[] = [];
@@ -49,12 +49,16 @@ describe("@zcode/provider-node", () => {
     });
     const snapshot = await source.read();
 
-    for (const modelId of [
-      "ox-alpha",
-      "OPENROUTER/OX-ALPHA",
-      "GLM-x-preview-f",
-      "x-preview-f-free",
-    ]) {
+    // Responses 无 ox-alpha 家族专用值域规则：值域按模型规则叠加继承——
+    // ox-alpha 及其别名/free 变体继承 Todo138 两档兜底；GLM-x-preview-f 额外命中
+    // glm 家族 modelRule（(?:.*/)?glm[^/]*，仅带 values），三档 values 先落位，
+    // Responses 通用规则随后只覆盖 map。基线 f9efa70a 起规则即如此，非 4.2.0 合入引入。
+    for (const [modelId, responsesLevels] of [
+      ["ox-alpha", ["disabled", "enabled"]],
+      ["OPENROUTER/OX-ALPHA", ["disabled", "enabled"]],
+      ["GLM-x-preview-f", ["low", "high", "max"]],
+      ["x-preview-f-free", ["disabled", "enabled"]],
+    ] as const) {
       const anthropic = snapshot.models.resolve({
         providerId: "custom",
         modelId,
@@ -88,22 +92,27 @@ describe("@zcode/provider-node", () => {
         modelId,
         apiType: "openai-responses",
       });
-      // Todo138 已把通用兜底改为两档；Responses 没有 ox-alpha 专用值域，应继承该结果。
+      // Todo138 两档兜底只作用于无模型级 values 规则的别名；map 仍由 Responses 通用规则提供。
       expect(responses.optionSpecs?.reasoningLevel?.toJSON()).toMatchObject({
-        values: ["disabled", "enabled"],
+        values: [...responsesLevels],
       });
-      expect(
-        compileModelOptionMap(
-          responses.optionSpecs!.reasoningLevel!.map!,
-          "reasoningLevel",
-        ).evaluate("disabled"),
-      ).toEqual({ reasoning: { effort: "none" } });
-      expect(
-        compileModelOptionMap(
-          responses.optionSpecs!.reasoningLevel!.map!,
-          "reasoningLevel",
-        ).evaluate("enabled"),
-      ).toEqual({ reasoning: { effort: "high" } });
+      const responsesEvaluations = responsesLevels.includes("disabled")
+        ? ([
+            ["disabled", { reasoning: { effort: "none" } }],
+            ["enabled", { reasoning: { effort: "high" } }],
+          ] as const)
+        : ([
+            ["low", { reasoning: { effort: "low" } }],
+            ["max", { reasoning: { effort: "max" } }],
+          ] as const);
+      for (const [level, expected] of responsesEvaluations) {
+        expect(
+          compileModelOptionMap(
+            responses.optionSpecs!.reasoningLevel!.map!,
+            "reasoningLevel",
+          ).evaluate(level),
+        ).toEqual(expected);
+      }
     }
     source.dispose();
   });
@@ -152,16 +161,10 @@ describe("@zcode/provider-node", () => {
       supportsMidConversationSystem: true,
       supportsNativeWebSearch: false,
     });
-    expect(snapshot.providers.get("account:zai-start-plan")?.access).toMatchObject({
-      type: "zhipu-account",
-      accountType: "zai",
-      mode: "start-plan",
-    });
-    expect(snapshot.providers.get("account:zai-offpeak-idle-plan")?.access).toMatchObject({
-      type: "zhipu-account",
-      accountType: "zai",
-      mode: "off-peak",
-    });
+    // account:zai 域属 v4.2.0 同步剔除硬规则（REMOVALS.md §十六），生产配置不声明账号型
+    // Provider（基线 f9efa70a 起 providerRules 即为空），断言剔除域不回流。
+    expect(snapshot.providers.get("account:zai-start-plan")).toBeUndefined();
+    expect(snapshot.providers.get("account:zai-offpeak-idle-plan")).toBeUndefined();
     expect(snapshot.providerTemplates?.get("deepseek")?.config.access).toMatchObject({
       type: "api-key",
     });
@@ -241,13 +244,13 @@ describe("@zcode/provider-node", () => {
     expect(resolveNodeProviderRuntimePaths({})).toBeNull();
     expect(() =>
       resolveNodeProviderRuntimePaths({
-        [ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: "/zcodeBuiltin.json",
+        [ZXCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: "/zcodeBuiltin.json",
       }),
     ).toThrow("必须同时提供");
     expect(
       resolveNodeProviderRuntimePaths({
-        [ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: " /zcodeBuiltin.json ",
-        [ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: " /personal.json ",
+        [ZXCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: " /zcodeBuiltin.json ",
+        [ZXCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: " /personal.json ",
       }),
     ).toEqual({
       zcodeBuiltinFilePath: "/zcodeBuiltin.json",
@@ -259,8 +262,8 @@ describe("@zcode/provider-node", () => {
         personalFilePath: "/personal.json",
       }),
     ).toEqual({
-      [ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: "/zcodeBuiltin.json",
-      [ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: "/personal.json",
+      [ZXCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: "/zcodeBuiltin.json",
+      [ZXCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: "/personal.json",
     });
   });
 
@@ -532,7 +535,9 @@ describe("@zcode/provider-node", () => {
         platform: "darwin-aarch64",
         appVersion: "3.9.2",
         resolveEndpointOrigin: () => endpointOrigin,
-        fetchRelease: async () => null,
+        // fetchRelease 契约是 ZCodeBuiltinDownloadResult 联合（release/not-modified/missing）；
+        // 返回 null 会让 synchronizer 读 fetched.kind 抛 TypeError。missing 即服务端未下发地址。
+        fetchRelease: async () => ({ kind: "missing", refreshIntervalMs: 60 * 60 * 1_000 }),
         watch: false,
       },
       watch: false,
@@ -549,7 +554,7 @@ describe("@zcode/provider-node", () => {
       }).activeFilePath,
     );
     // start 不等待后台下载；释放临时目录前等待首轮控制文件 lease 收尾，不能和 rm 竞态。
-    await runtime.refreshZCodeBuiltin();
+    await expect(runtime.refreshZCodeBuiltin()).resolves.toBe("missing");
     runtime.dispose();
   });
 

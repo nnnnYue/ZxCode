@@ -1,5 +1,5 @@
 /* eslint-disable max-lines -- 桌面平台 IPC 集中装配，拆散会让权限边界更难审计；行数随平台能力增长。 */
-import { app, BrowserWindow, dialog, ipcMain, nativeTheme } from "electron";
+import { BrowserWindow, dialog, ipcMain, nativeTheme } from "electron";
 import { isAbsolute } from "node:path";
 import { readZCodeStdioTapDevState } from "@zcode/services/node";
 import {
@@ -343,11 +343,6 @@ export function registerPlatformIpcHandlers(options: {
   });
 
   ipcMain.handle(PlatformChannels.GetSystemLocale, () => options.resolveSystemLocale());
-  // macOS 系统语言为中文时 app.getLocale() 可能仍是 en-US，所以优先读系统首选语言列表。
-  ipcMain.handle(
-    PlatformChannels.GetSystemLanguageTag,
-    () => app.getPreferredSystemLanguages?.()[0] ?? app.getLocale() ?? null,
-  );
 
   ipcMain.on(PlatformChannels.SyncWindowTabs, (event, paths: string[]) => {
     const result = stringArraySchema.safeParse(paths);
