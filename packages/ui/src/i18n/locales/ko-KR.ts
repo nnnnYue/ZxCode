@@ -1,14 +1,20 @@
 /** Korean translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const koKR: Record<string, string> = {
   "bots.storageRecovery.action": "백업 및 복원",
-  "bots.storageRecovery.backupDescription": "손상된 파일은 먼저 원본 디렉터리에 백업됩니다. 백업에 실패하면 복구가 중단됩니다. 자격 증명과 작업 기록은 유지됩니다.",
-  "bots.storageRecovery.configImpact": "설정 파일이 손상되었습니다. 복구 후 기존 봇을 다시 추가해야 합니다.",
+  "bots.storageRecovery.backupDescription":
+    "손상된 파일은 먼저 원본 디렉터리에 백업됩니다. 백업에 실패하면 복구가 중단됩니다. 자격 증명과 작업 기록은 유지됩니다.",
+  "bots.storageRecovery.configImpact":
+    "설정 파일이 손상되었습니다. 복구 후 기존 봇을 다시 추가해야 합니다.",
   "bots.storageRecovery.confirm": "복구 확인",
   "bots.storageRecovery.confirmTitle": "봇 데이터를 백업하고 복원할까요?",
-  "bots.storageRecovery.description": "{files}이(가) 손상되었습니다. 백업 후 다시 구성하면 봇을 계속 추가할 수 있습니다.",
-  "bots.storageRecovery.failed": "복구가 완료되지 않았습니다. 디렉터리 권한과 여유 디스크 공간을 확인한 후 다시 시도하세요. 데이터가 변경되었다면 복구 내용을 다시 확인하세요.",
-  "bots.storageRecovery.stateImpact": "상태 파일이 손상되었습니다. 봇 설정은 유지되지만 현재 세션 연결, 그룹 권한 및 메시지 커서는 초기화됩니다. 새 세션을 시작하거나 그룹 권한을 다시 부여하세요.",
-  "bots.storageRecovery.success": "백업 및 복원이 완료되었습니다. 이제 봇을 다시 추가할 수 있습니다. 백업은 원본 파일 디렉터리에 있습니다.",
+  "bots.storageRecovery.description":
+    "{files}이(가) 손상되었습니다. 백업 후 다시 구성하면 봇을 계속 추가할 수 있습니다.",
+  "bots.storageRecovery.failed":
+    "복구가 완료되지 않았습니다. 디렉터리 권한과 여유 디스크 공간을 확인한 후 다시 시도하세요. 데이터가 변경되었다면 복구 내용을 다시 확인하세요.",
+  "bots.storageRecovery.stateImpact":
+    "상태 파일이 손상되었습니다. 봇 설정은 유지되지만 현재 세션 연결, 그룹 권한 및 메시지 커서는 초기화됩니다. 새 세션을 시작하거나 그룹 권한을 다시 부여하세요.",
+  "bots.storageRecovery.success":
+    "백업 및 복원이 완료되었습니다. 이제 봇을 다시 추가할 수 있습니다. 백업은 원본 파일 디렉터리에 있습니다.",
   "bots.storageRecovery.title": "봇 데이터 복구가 필요합니다",
   "newTab.unavailable": "현재 환경에서는 지원되지 않습니다",
   "newTab.open": "열기",
@@ -270,9 +276,12 @@ const koKR: Record<string, string> = {
   "project.projects": "프로젝트",
   "project.timeline": "타임라인",
   "project.view": "보기 필터",
-  "settings.dataBaseDirMigrationCorrupt": "데이터베이스 무결성 검사에 실패했습니다. 경로와 원본 파일은 변경되지 않았습니다.",
-  "settings.dataBaseDirMigrationSymlink": "원본 데이터 디렉터리에 심볼릭 링크가 있습니다. 경로는 변경되지 않았습니다. 마이그레이션할 링크를 실제 파일이나 폴더로 교체한 후 다시 시도하세요.",
-  "settings.dataBaseDirMigrationUnverified": "마이그레이션을 검증할 수 없습니다. 경로는 변경되지 않았습니다. 원본 파일을 유지하고 확인 후 다시 시도하거나 다른 폴더를 선택하세요.",
+  "settings.dataBaseDirMigrationCorrupt":
+    "데이터베이스 무결성 검사에 실패했습니다. 경로와 원본 파일은 변경되지 않았습니다.",
+  "settings.dataBaseDirMigrationSymlink":
+    "원본 데이터 디렉터리에 심볼릭 링크가 있습니다. 경로는 변경되지 않았습니다. 마이그레이션할 링크를 실제 파일이나 폴더로 교체한 후 다시 시도하세요.",
+  "settings.dataBaseDirMigrationUnverified":
+    "마이그레이션을 검증할 수 없습니다. 경로는 변경되지 않았습니다. 원본 파일을 유지하고 확인 후 다시 시도하거나 다른 폴더를 선택하세요.",
   "taskGroup.newGroup": "새 그룹",
   "taskGroup.emptyDropZoneAction": "새 작업을 만들거나 여기로 드래그하세요.",
   "taskGroup.renameAction": "이름 바꾸기",
@@ -572,7 +581,8 @@ const koKR: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "사용할 기능을 선택하세요.",
   "occupationOnboarding.migration": "대화 마이그레이션",
   "occupationOnboarding.migrationDescription": "Claude Code의 대화 기록을 마이그레이션합니다",
-  "occupationOnboarding.memoryDescription": "워크스페이스 컨텍스트와 환경설정을 기억하여 세션 간에 작업을 이어갑니다.",
+  "occupationOnboarding.memoryDescription":
+    "워크스페이스 컨텍스트와 환경설정을 기억하여 세션 간에 작업을 이어갑니다.",
   "occupationOnboarding.memory": "워크스페이스 메모리 사용",
   "occupationOnboarding.suggestions": "능동적 작업 제안 사용",
   "occupationOnboarding.suggestionsDescription":
@@ -4777,6 +4787,30 @@ const koKR: Record<string, string> = {
   "settings.hooks.title": "훅",
   "settings.workspaceFileSearch.title": "워크스페이스 검색 범위",
   "settings.custom.title": "사용자 지정",
+  "settings.custom.description":
+    "Manage user-level customizations. Changes stay on this machine and never sync to remote workspaces.",
+  "settings.custom.headers.title": "User-managed request headers",
+  "settings.custom.headers.description":
+    "When enabled, custom HTTP headers are appended to requests sent to model providers; headers with the same name override the defaults. Only model requests are affected. Reload the session (or restart the app) to take effect.",
+  "settings.custom.headers.defaultsHint":
+    "These are the default headers currently sent with model requests — edit them to override. Removing a row keeps the default value.",
+  "settings.custom.headers.nameLabel": "Header name",
+  "settings.custom.headers.namePlaceholder": "Header name, e.g. User-Agent",
+  "settings.custom.headers.valueLabel": "Header value",
+  "settings.custom.headers.valuePlaceholder": "Header value, e.g. MyApp/1.0",
+  "settings.custom.headers.addRow": "Add header",
+  "settings.custom.headers.removeRow": "Remove this row",
+  "settings.custom.headers.save": "Save",
+  "settings.custom.headers.saved":
+    "Headers saved. Reload the session (or restart the app) to take effect.",
+  "settings.custom.headers.saveFailed": "Save failed. Please try again.",
+  "settings.custom.headers.restartHint":
+    "Takes effect after reloading the session (or switching models / restarting the app).",
+  "settings.custom.headers.invalidName": "Name is not a valid HTTP header name",
+  "settings.custom.headers.invalidValue": "Value must contain printable ASCII characters only",
+  "settings.custom.headers.duplicateName": "This name already exists (case-insensitive)",
+  "settings.custom.headers.incompleteRow": "Complete the name and value, or remove this row",
+  "settings.custom.headers.maxEntriesReached": "Up to {count} headers are supported",
   "settings.workspaceFileSearch.description":
     "워크스페이스 파일 검색 범위를 정하는 .zcodeignore 규칙(gitignore 구문)을 편집합니다. 저장 후 다음 검색부터 적용됩니다.",
   "settings.workspaceFileSearch.templateHint":
@@ -6964,6 +6998,32 @@ const koKR: Record<string, string> = {
   "cuaPermission.ready": "권한 준비 완료",
   "settings.computerUse.title": "Computer Use",
   "settings.mobileRelay.title": "모바일 원격 제어",
+  "settings.mobileRelay.enable": "Enable mobile remote",
+  "settings.mobileRelay.enableDescription":
+    "Connect to your self-deployed relay server to control this workspace from a phone browser.",
+  "settings.mobileRelay.statusUnsupported":
+    "Mobile remote is not supported on this platform (desktop required).",
+  "settings.mobileRelay.statusDisabled": "Disabled",
+  "settings.mobileRelay.statusConnected": "Connected",
+  "settings.mobileRelay.statusConnecting": "Connecting…",
+  "settings.mobileRelay.statusError": "Connection failed: {error}",
+  "settings.mobileRelay.serverUrl": "Relay server",
+  "settings.mobileRelay.serverUrlDescription":
+    "Address of your self-deployed relay, e.g. https://relay.example.com; deploy packages/relay first.",
+  "settings.mobileRelay.tokenPlaceholder": "Deployment token (optional)",
+  "settings.mobileRelay.save": "Save",
+  "settings.mobileRelay.saveFailed": "Failed to save mobile relay settings",
+  "settings.mobileRelay.grant": "Generate phone authorization link",
+  "settings.mobileRelay.grantDescription":
+    "Generate a one-time authorization link for the current workspace (valid for 10 minutes, single use); scan or open it on your phone to connect.",
+  "settings.mobileRelay.generate": "Generate link",
+  "settings.mobileRelay.regenerate": "Regenerate",
+  "settings.mobileRelay.grantCountdown": "Expires in {seconds}s",
+  "settings.mobileRelay.grantExpired": "Link expired; regenerate to continue",
+  "settings.mobileRelay.grantPersistent":
+    "링크는 무기한 유효합니다. 이 링크를 가진 사람은 워크스페이스에 접근할 수 있으니 안전하게 보관하세요.",
+  "settings.mobileRelay.grantFailed": "Failed to generate authorization link",
+  "settings.mobileRelay.grantNoWorkspace": "No active workspace found for authorization",
   "settings.computerUse.toggleLabel": "Computer Use 사용",
   "settings.computerUse.toggleDescription":
     "켜면 Computer Use와 해당 MCP 서버 및 스킬이 사용 설정됩니다.",
@@ -7119,323 +7179,5 @@ const koKR: Record<string, string> = {
   "remoteSync.providers.error.sessionUnavailable": "원격 연결을 더 이상 사용할 수 없습니다",
   "remoteSync.providers.error.hostExecutionFailed": "이 기기에서 동기화를 실행할 수 없습니다",
   "remoteSync.providers.error.unknown": "알 수 없는 오류",
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 };
 export default koKR;

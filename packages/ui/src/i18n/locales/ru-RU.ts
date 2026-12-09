@@ -1,14 +1,20 @@
 /** Russian translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const ruRU: Record<string, string> = {
   "bots.storageRecovery.action": "Резервная копия и восстановление",
-  "bots.storageRecovery.backupDescription": "Повреждённые файлы сначала резервируются в исходном каталоге. При сбое резервного копирования восстановление не выполняется. Учётные данные и история задач сохраняются.",
-  "bots.storageRecovery.configImpact": "Файл конфигурации повреждён. После восстановления существующих ботов придётся добавить заново.",
+  "bots.storageRecovery.backupDescription":
+    "Повреждённые файлы сначала резервируются в исходном каталоге. При сбое резервного копирования восстановление не выполняется. Учётные данные и история задач сохраняются.",
+  "bots.storageRecovery.configImpact":
+    "Файл конфигурации повреждён. После восстановления существующих ботов придётся добавить заново.",
   "bots.storageRecovery.confirm": "Подтвердить восстановление",
   "bots.storageRecovery.confirmTitle": "Создать резервную копию данных ботов и восстановить их?",
-  "bots.storageRecovery.description": "Файл {files} повреждён. Создайте резервную копию и перестройте его, чтобы продолжить добавление ботов.",
-  "bots.storageRecovery.failed": "Восстановление не завершено. Проверьте права доступа к каталогу и свободное место на диске, затем повторите попытку. Если данные изменились, ещё раз проверьте восстановление.",
-  "bots.storageRecovery.stateImpact": "Файл состояния повреждён. Конфигурация ботов сохранится, но текущие связи сессий, авторизации групп и курсоры сообщений будут сброшены. Начните новые сессии или заново авторизуйте группы.",
-  "bots.storageRecovery.success": "Резервная копия создана, данные восстановлены. Можно снова добавлять ботов. Копии находятся в исходном каталоге файла.",
+  "bots.storageRecovery.description":
+    "Файл {files} повреждён. Создайте резервную копию и перестройте его, чтобы продолжить добавление ботов.",
+  "bots.storageRecovery.failed":
+    "Восстановление не завершено. Проверьте права доступа к каталогу и свободное место на диске, затем повторите попытку. Если данные изменились, ещё раз проверьте восстановление.",
+  "bots.storageRecovery.stateImpact":
+    "Файл состояния повреждён. Конфигурация ботов сохранится, но текущие связи сессий, авторизации групп и курсоры сообщений будут сброшены. Начните новые сессии или заново авторизуйте группы.",
+  "bots.storageRecovery.success":
+    "Резервная копия создана, данные восстановлены. Можно снова добавлять ботов. Копии находятся в исходном каталоге файла.",
   "bots.storageRecovery.title": "Требуется восстановление данных ботов",
   "newTab.unavailable": "Недоступно в этой среде",
   "newTab.open": "Открыть",
@@ -269,9 +275,12 @@ const ruRU: Record<string, string> = {
   "project.projects": "Проекты",
   "project.timeline": "Хронология",
   "project.view": "Фильтр вида",
-  "settings.dataBaseDirMigrationCorrupt": "База данных не прошла проверку целостности. Путь и исходные файлы не изменялись.",
-  "settings.dataBaseDirMigrationSymlink": "Исходный каталог данных содержит символическую ссылку. Путь не изменён. Замените ссылки, которые нужно перенести, на реальные файлы или папки и повторите попытку.",
-  "settings.dataBaseDirMigrationUnverified": "Не удалось подтвердить целостность перенесённых данных. Путь не изменён. Сохраните исходные файлы, проверьте их и повторите попытку либо выберите другую папку.",
+  "settings.dataBaseDirMigrationCorrupt":
+    "База данных не прошла проверку целостности. Путь и исходные файлы не изменялись.",
+  "settings.dataBaseDirMigrationSymlink":
+    "Исходный каталог данных содержит символическую ссылку. Путь не изменён. Замените ссылки, которые нужно перенести, на реальные файлы или папки и повторите попытку.",
+  "settings.dataBaseDirMigrationUnverified":
+    "Не удалось подтвердить целостность перенесённых данных. Путь не изменён. Сохраните исходные файлы, проверьте их и повторите попытку либо выберите другую папку.",
   "taskGroup.newGroup": "Новая группа",
   "taskGroup.emptyDropZoneAction": "Новая задача или перетащите сюда.",
   "taskGroup.renameAction": "Переименовать",
@@ -586,7 +595,8 @@ const ruRU: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "Выберите, какие функции включить.",
   "occupationOnboarding.migration": "Перенос диалогов",
   "occupationOnboarding.migrationDescription": "Перенести историю диалогов из Claude Code",
-  "occupationOnboarding.memoryDescription": "Запоминать контекст рабочей области и настройки для непрерывной работы между сессиями.",
+  "occupationOnboarding.memoryDescription":
+    "Запоминать контекст рабочей области и настройки для непрерывной работы между сессиями.",
   "occupationOnboarding.memory": "Включить память рабочего пространства",
   "occupationOnboarding.suggestions": "Включить проактивные подсказки задач",
   "occupationOnboarding.suggestionsDescription":
@@ -4858,6 +4868,30 @@ const ruRU: Record<string, string> = {
   "settings.hooks.title": "Хуки",
   "settings.workspaceFileSearch.title": "Область поиска в рабочем пространстве",
   "settings.custom.title": "Пользовательские",
+  "settings.custom.description":
+    "Manage user-level customizations. Changes stay on this machine and never sync to remote workspaces.",
+  "settings.custom.headers.title": "User-managed request headers",
+  "settings.custom.headers.description":
+    "When enabled, custom HTTP headers are appended to requests sent to model providers; headers with the same name override the defaults. Only model requests are affected. Reload the session (or restart the app) to take effect.",
+  "settings.custom.headers.defaultsHint":
+    "These are the default headers currently sent with model requests — edit them to override. Removing a row keeps the default value.",
+  "settings.custom.headers.nameLabel": "Header name",
+  "settings.custom.headers.namePlaceholder": "Header name, e.g. User-Agent",
+  "settings.custom.headers.valueLabel": "Header value",
+  "settings.custom.headers.valuePlaceholder": "Header value, e.g. MyApp/1.0",
+  "settings.custom.headers.addRow": "Add header",
+  "settings.custom.headers.removeRow": "Remove this row",
+  "settings.custom.headers.save": "Save",
+  "settings.custom.headers.saved":
+    "Headers saved. Reload the session (or restart the app) to take effect.",
+  "settings.custom.headers.saveFailed": "Save failed. Please try again.",
+  "settings.custom.headers.restartHint":
+    "Takes effect after reloading the session (or switching models / restarting the app).",
+  "settings.custom.headers.invalidName": "Name is not a valid HTTP header name",
+  "settings.custom.headers.invalidValue": "Value must contain printable ASCII characters only",
+  "settings.custom.headers.duplicateName": "This name already exists (case-insensitive)",
+  "settings.custom.headers.incompleteRow": "Complete the name and value, or remove this row",
+  "settings.custom.headers.maxEntriesReached": "Up to {count} headers are supported",
   "settings.workspaceFileSearch.description":
     "Редактируйте правила .zcodeignore (синтаксис gitignore), ограничивающие поиск файлов в рабочем пространстве. Вступают в силу при следующем поиске после сохранения.",
   "settings.workspaceFileSearch.templateHint":
@@ -7084,6 +7118,32 @@ const ruRU: Record<string, string> = {
   "cuaPermission.ready": "Разрешения готовы",
   "settings.computerUse.title": "Computer Use",
   "settings.mobileRelay.title": "Удалённое управление с мобильного",
+  "settings.mobileRelay.enable": "Enable mobile remote",
+  "settings.mobileRelay.enableDescription":
+    "Connect to your self-deployed relay server to control this workspace from a phone browser.",
+  "settings.mobileRelay.statusUnsupported":
+    "Mobile remote is not supported on this platform (desktop required).",
+  "settings.mobileRelay.statusDisabled": "Disabled",
+  "settings.mobileRelay.statusConnected": "Connected",
+  "settings.mobileRelay.statusConnecting": "Connecting…",
+  "settings.mobileRelay.statusError": "Connection failed: {error}",
+  "settings.mobileRelay.serverUrl": "Relay server",
+  "settings.mobileRelay.serverUrlDescription":
+    "Address of your self-deployed relay, e.g. https://relay.example.com; deploy packages/relay first.",
+  "settings.mobileRelay.tokenPlaceholder": "Deployment token (optional)",
+  "settings.mobileRelay.save": "Save",
+  "settings.mobileRelay.saveFailed": "Failed to save mobile relay settings",
+  "settings.mobileRelay.grant": "Generate phone authorization link",
+  "settings.mobileRelay.grantDescription":
+    "Generate a one-time authorization link for the current workspace (valid for 10 minutes, single use); scan or open it on your phone to connect.",
+  "settings.mobileRelay.generate": "Generate link",
+  "settings.mobileRelay.regenerate": "Regenerate",
+  "settings.mobileRelay.grantCountdown": "Expires in {seconds}s",
+  "settings.mobileRelay.grantExpired": "Link expired; regenerate to continue",
+  "settings.mobileRelay.grantPersistent":
+    "Ссылка действует бессрочно; храните её в безопасности (владелец ссылки получает доступ к рабочему пространству)",
+  "settings.mobileRelay.grantFailed": "Failed to generate authorization link",
+  "settings.mobileRelay.grantNoWorkspace": "No active workspace found for authorization",
   "settings.computerUse.toggleLabel": "Включить Computer Use",
   "settings.computerUse.toggleDescription": "Включает Computer Use — его MCP-сервер и навыки.",
   "settings.computerUse.composerEntry.label": "Показывать кнопку Computer Use в поле ввода",
@@ -7251,323 +7311,5 @@ const ruRU: Record<string, string> = {
   "remoteSync.providers.error.hostExecutionFailed":
     "Синхронизацию не удалось выполнить на этом устройстве",
   "remoteSync.providers.error.unknown": "Неизвестная ошибка",
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 };
 export default ruRU;

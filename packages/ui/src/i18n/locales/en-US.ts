@@ -792,7 +792,8 @@ const enUS: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "Choose which features to enable.",
   "occupationOnboarding.migration": "Migrate conversations",
   "occupationOnboarding.migrationDescription": "Migrate conversation history from Claude Code",
-  "occupationOnboarding.memoryDescription": "Remember workspace context and preferences across sessions.",
+  "occupationOnboarding.memoryDescription":
+    "Remember workspace context and preferences across sessions.",
   "occupationOnboarding.memory": "Enable Workspace Memory",
   "occupationOnboarding.suggestions": "Enable proactive task suggestions",
   "occupationOnboarding.suggestionsDescription":
@@ -956,6 +957,8 @@ const enUS: Record<string, string> = {
   "common.close": "Close",
   "common.gotIt": "Got it",
   "chat.plan.removeMarker": "Remove Plan from the next submission",
+  "chat.plan.attachmentsBlocked":
+    "/plan doesn't support attachments. Remove attachments and try again.",
   "common.confirm": "Confirm",
   "common.more": "More",
   "common.refresh": "Refresh",
@@ -1167,6 +1170,9 @@ const enUS: Record<string, string> = {
   "confirmDialog.archivedTaskDeleteTitle": "Delete this archived task?",
   "confirmDialog.archivedTaskDeleteDescription":
     "Tasks will be removed from the task list and Archive.",
+  "confirmDialog.taskArchiveDescription":
+    "Task “{taskTitle}” will be moved out of the task list and archived.",
+  "confirmDialog.taskArchiveTitle": "Archive this task?",
   "taskList.deleteAllArchived": "Delete all archived tasks",
   "taskList.archivedActions": "Archive actions",
   "taskList.archivedTaskCount": "{count} archived tasks",
@@ -2360,6 +2366,8 @@ const enUS: Record<string, string> = {
   "appHeader.openProviderConfigWithEditorMiddle": "to open",
   "appHeader.openProviderConfigWithEditorSuffix": "config file",
   "appHeader.openProviderConfigInEditorFailed": "Could not open provider config in {editor}",
+  "appHeader.chooseApplication": "Choose application…",
+  "appHeader.removeCustomApp": "Remove {app}",
   "workspaceHeader.help.menu": "Help",
   "workspaceHeader.help.issueReport": "Report an issue",
   "workspaceHeader.help.reportVulnerability": "Report a vulnerability",
@@ -2662,6 +2670,7 @@ const enUS: Record<string, string> = {
   "remote.minimized.failed": "Connection to {device} failed",
   "remote.minimized.waiting": "Waiting for confirmation or information",
   "ssh.validation.port": "Port must be an integer from 1 to 65535",
+  "ssh.validation.required": "Enter a host and username",
   "ssh.showPassword": "Show password",
   "ssh.hidePassword": "Hide password",
   "docker.inputMode.select": "Select a running container",
@@ -2751,6 +2760,9 @@ const enUS: Record<string, string> = {
   "webRemoteControl.triggerStatus.connecting": "Connecting phone",
   "webRemoteControl.triggerStatus.connected": "Phone connected",
   "webRemoteControl.triggerStatus.error": "Remote control failed",
+  "webRemoteControl.triggerStatus.relayConnected": "Relay connected",
+  "webRemoteControl.triggerStatus.relayConnecting": "Connecting to relay…",
+  "webRemoteControl.triggerStatus.relayError": "Relay error: {error}",
   "webRemoteControl.authRequired.title": "Sign in required",
   "webRemoteControl.authRequired.description":
     "Sign in to control this computer from your phone. Use the same account on both devices.",
@@ -2849,6 +2861,40 @@ const enUS: Record<string, string> = {
   "webRemoteControl.stopSuccess": "Web remote control stopped",
   "webRemoteControl.startFailed": "Failed to start Web remote control: {error}",
   "webRemoteControl.stopFailed": "Failed to stop Web remote control: {error}",
+  "webRemoteControl.mobileHome.collapseAll": "Collapse all",
+  "webRemoteControl.mobileHome.connected": "Connected to desktop",
+  "webRemoteControl.mobileHome.disconnected": "Disconnected",
+  "webRemoteControl.mobileHome.notice":
+    "Workspaces and tasks from your desktop appear here. Tap one to continue on your phone.",
+  "webRemoteControl.mobileHome.organize": "Group & sort",
+  "webRemoteControl.mobileHome.organizeByTimeline": "Group by timeline",
+  "webRemoteControl.mobileHome.organizeByWorkspace": "Group by workspace",
+  "webRemoteControl.mobileHome.refresh": "Refresh",
+  "webRemoteControl.mobileHome.sectionTitle": "Tasks",
+  "webRemoteControl.mobileHome.sortBy": "Sort by",
+  "webRemoteControl.mobileHome.sortByCreated": "By created time",
+  "webRemoteControl.mobileHome.sortByUpdated": "By updated time",
+  "webRemoteControl.mobileHome.summary": "{taskCount} tasks across {workspaceCount} workspaces",
+  "webRemoteControl.mobileHome.taskCount": "{count} tasks",
+  "webRemoteControl.mobileHome.title": "Task home",
+  "webRemoteControl.mobileHome.updatedAt": "Updated {time}",
+  "webRemoteControl.mobileHome.workspaceEmpty": "No tasks yet",
+  "webRemoteControl.mobileHome.reconnect": "Reconnect",
+  "webRemoteControl.mobileHome.reconnecting": "Reconnecting…",
+  "webRemoteControl.mobileHome.workspaceKind.conversation": "Tasks",
+  "webRemoteControl.mobileHome.workspaceKind.local": "Local",
+  "webRemoteControl.mobileHome.workspaceKind.remote": "Remote",
+  "webRemoteControl.relay.expired": "Link expired. Regenerate it to continue.",
+  "webRemoteControl.relay.expiresHint": "Link validity appears once ready.",
+  "webRemoteControl.relay.expiresIn": "Link expires in {minutes} min",
+  "webRemoteControl.relay.generateFailed": "Failed to generate the remote control link",
+  "webRemoteControl.relay.generateFailedWith":
+    "Failed to generate the remote control link: {error}",
+  "webRemoteControl.relay.noExpiry": "This link does not expire",
+  "webRemoteControl.relay.regenerate": "Regenerate link",
+  "webRemoteControl.relay.status.connected": "Relay connected",
+  "webRemoteControl.relay.status.connecting": "Connecting to relay…",
+  "webRemoteControl.relay.status.error": "Relay error: {error}",
   "remote.selectDirectoryTitle": "Choose directory",
   "remote.selectDirectoryDescription": "Choose a directory on {method} as the workspace.",
   "remote.backToConnection": "Back to configuration",
@@ -3102,6 +3148,10 @@ const enUS: Record<string, string> = {
   "remote.log.requestingSession": "Requesting the host process to create a remote session...",
   "remote.log.sessionReady":
     "Remote session created successfully. You can choose a directory next.",
+  "remote.kindStepDescription": "Choose how to connect to the remote device.",
+  "remote.kindStepTitle": "Choose connection method",
+  "remote.settingsStepDescription": "Enter the {method} connection details.",
+  "remote.success": "Connected",
   "server.description": "Connect to an already running ZxCode server.",
   "server.url": "Server URL",
   "server.urlPlaceholder": "e.g. https://studio.example.com:3030",
@@ -3129,6 +3179,8 @@ const enUS: Record<string, string> = {
   "wsl.detectedCount": "{count} distribution detected on this device.",
   "wsl.noDistros":
     "No WSL distribution were detected. You can still connect to the default distribution if WSL is installed.",
+  "wsl.description":
+    "Connect to a WSL distribution on this machine and use it as the remote workspace.",
   "docker.container": "Container",
   "docker.containerPlaceholder": "Enter container name or ID, e.g. my-container",
   "docker.manualContainerHint":
@@ -3138,6 +3190,8 @@ const enUS: Record<string, string> = {
   "docker.unavailable": "Docker is unavailable",
   "docker.noContainers": "No running containers",
   "docker.validation.required": "Container name or ID is required",
+  "docker.description":
+    "Connect to a running Docker container on this machine and use it as the remote workspace.",
   "locale.switchLanguage": "Switch language",
   "fileTree.loading": "Loading...",
   "fileTree.error": "Failed to load",
@@ -3210,6 +3264,10 @@ const enUS: Record<string, string> = {
   "v4Pane.closePane": "Close pane",
   "v4Pane.closePaneTitle": "Close pane (session keeps running)",
   "v4Pane.remote": "Remote",
+  "v4Pane.splitDown": "Split down",
+  "v4Pane.splitDownTitle": "Split pane down",
+  "v4Pane.splitRight": "Split right",
+  "v4Pane.splitRightTitle": "Split pane right",
   "taskList.markAsUnreadFailed": "Could not mark task as unread",
   "taskList.feedback": "Report issue",
   "taskList.viewModelTrajectory": "View model trajectory",
@@ -3920,8 +3978,52 @@ const enUS: Record<string, string> = {
   "settings.mcp.group.local": "Configured MCP servers",
   "settings.mcp.group.plugin": "Plugin MCP servers",
   "settings.mcp.remoteSync.open": "Sync MCP",
+  "settings.mcp.remoteSync.existing": "Already on remote",
+  "settings.mcp.remoteSync.loading": "Loading MCP servers to sync…",
+  "settings.mcp.remoteSync.noSelection": "Select MCP servers to sync",
+  "settings.mcp.remoteSync.resultEmpty": "No sync results",
+  "settings.mcp.remoteSync.selectAll": "Select all",
+  "settings.mcp.remoteSync.selectionCount": "{selected}/{total} selected",
+  "settings.mcp.remoteSync.showExisting": "Show items already on remote",
+  "settings.mcp.remoteSync.start": "Start sync",
+  "settings.mcp.remoteSync.syncing": "Syncing…",
+  "settings.mcp.remoteSync.target": "Sync target: {target}",
+  "settings.mcp.remoteSync.title": "Sync MCP",
+  "settings.mcp.remoteSync.warningDescription":
+    "Sync only adds or updates the remote User config. Items already on the remote are skipped, and remote-only content is kept.",
+  "settings.mcp.remoteSync.warningTitle": "About sync",
+  "settings.mcp.remoteSync.empty": "No MCP servers to sync",
+  "settings.mcp.remoteSync.failed": "Failed",
+  "settings.mcp.remoteSync.filteredEmpty": "All MCP servers are already on remote",
+  "settings.mcp.remoteSync.skipped": "Skipped",
+  "settings.mcp.remoteSync.synced": "Synced",
   "settings.plugins.remoteContext": "Current remote workspace: {target}",
   "settings.plugins.remoteSync.open": "Sync Plugin",
+  "settings.plugins.remoteSync.existing": "Already on remote",
+  "settings.plugins.remoteSync.loading": "Loading plugins to sync…",
+  "settings.plugins.remoteSync.logTooltip": "Sync logs",
+  "settings.plugins.remoteSync.noSelection": "Select plugins to sync",
+  "settings.plugins.remoteSync.optionsSummary":
+    "{syncable} options sync automatically, {manual} need manual setup",
+  "settings.plugins.remoteSync.resultEmpty": "No sync results",
+  "settings.plugins.remoteSync.selectAll": "Select all",
+  "settings.plugins.remoteSync.selectionCount": "{selected}/{total} selected",
+  "settings.plugins.remoteSync.showExisting": "Show items already on remote",
+  "settings.plugins.remoteSync.start": "Start sync",
+  "settings.plugins.remoteSync.stop": "Stop sync",
+  "settings.plugins.remoteSync.syncing": "Syncing",
+  "settings.plugins.remoteSync.target": "Sync target: {target}",
+  "settings.plugins.remoteSync.title": "Sync Plugin",
+  "settings.plugins.remoteSync.warningDescription":
+    "Sync only adds or updates the remote User config. Items already on the remote are skipped, and remote-only content is kept.",
+  "settings.plugins.remoteSync.warningTitle": "About sync",
+  "settings.plugins.remoteSync.empty": "No plugins to sync",
+  "settings.plugins.remoteSync.failed": "Failed",
+  "settings.plugins.remoteSync.filteredEmpty": "All plugins are already on remote",
+  "settings.plugins.remoteSync.queued": "Queued",
+  "settings.plugins.remoteSync.skipped": "Skipped",
+  "settings.plugins.remoteSync.stopped": "Stopped",
+  "settings.plugins.remoteSync.synced": "Synced",
   "settings.mcp.remoteContext": "Current remote workspace: {target}",
   "settings.mcp.plugin.active": "Built-in",
   "settings.mcp.plugin.activeDescription":
@@ -4106,6 +4208,9 @@ const enUS: Record<string, string> = {
   "settings.scope.projects": "Projects",
   "settings.scope.searchProjects": "Search projects",
   "settings.scope.noMatchingProjects": "No matching projects",
+  "settings.plugins.scope.userDefault": "User default",
+  "settings.plugins.scope.inheritedUser": "Inherits User default",
+  "settings.plugins.scope.workspaceOverride": "Workspace override",
   "settings.plugins.scope.restoreUserDefault": "Restore User default",
   "settings.plugins.scope.restored": "Restored {plugin} to User default",
   "settings.plugins.scope.workspaceHint":
@@ -4119,6 +4224,7 @@ const enUS: Record<string, string> = {
   "settings.plugins.toggle.workspaceDisabled":
     "Disabled {plugin} in this workspace (overriding User default)",
   "settings.plugins.toggle.failed": "Couldn't update {plugin}. Try again.",
+  "settings.plugins.toggle.pending": "Updating {plugin}…",
   "settings.modelProviderDescription":
     "Manage custom model providers. Once configured, they can be selected during chat.",
   "settings.modelProvider.add": "Add provider",
@@ -4616,6 +4722,33 @@ const enUS: Record<string, string> = {
     "The skills list has been refreshed. Existing same-name skills were kept.",
   "settings.skills.import.finish": "Done",
   "settings.skills.remoteSync.open": "Sync Skill",
+  "settings.skills.remoteSync.complete": "Sync complete",
+  "settings.skills.remoteSync.existing": "Already on remote",
+  "settings.skills.remoteSync.loading": "Loading skills to sync…",
+  "settings.skills.remoteSync.noSelection": "Select skills to sync",
+  "settings.skills.remoteSync.selectAll": "Select all",
+  "settings.skills.remoteSync.selectionCount": "{selected}/{total} selected",
+  "settings.skills.remoteSync.showExisting": "Show items already on remote",
+  "settings.skills.remoteSync.start": "Start sync",
+  "settings.skills.remoteSync.syncing": "Syncing…",
+  "settings.skills.remoteSync.target": "Sync target: {target}",
+  "settings.skills.remoteSync.title": "Sync Skill",
+  "settings.skills.remoteSync.warningDescription":
+    "Sync only adds or updates the remote User config. Items already on the remote are skipped, and remote-only content is kept.",
+  "settings.skills.remoteSync.warningTitle": "About sync",
+  "settings.skills.remoteSync.collapseDescription": "Collapse description",
+  "settings.skills.remoteSync.empty": "No skills to sync",
+  "settings.skills.remoteSync.expandDescription": "Expand description",
+  "settings.skills.remoteSync.failed": "Failed",
+  "settings.skills.remoteSync.filteredEmpty": "All skills are already on remote",
+  "settings.skills.remoteSync.sizeLimit.archive":
+    "Archive is {actualSize}, over the {maxSize} limit.",
+  "settings.skills.remoteSync.sizeLimit.extractedContent":
+    "Extracted content is {actualSize}, over the {maxSize} limit.",
+  "settings.skills.remoteSync.sizeLimit.selectedContent":
+    "Selected content is {actualSize}, over the {maxSize} limit.",
+  "settings.skills.remoteSync.skipped": "Skipped",
+  "settings.skills.remoteSync.synced": "Synced",
   "settings.skills.userScopeDesktopOnly":
     "User-level skills are available on desktop only in this phase.",
   "settings.skills.detail.description": "Description",
@@ -4881,6 +5014,7 @@ const enUS: Record<string, string> = {
   "settings.plugins.store.info.termsOfService": "Terms of service",
   "settings.plugins.store.personalEmpty":
     "No plugins from personal sources yet. Use Create to add a marketplace source.",
+  "settings.plugins.store.subtitle": "Browse and install plugins to extend your agent.",
   "settings.plugins.filter.label": "Status filter",
   "settings.plugins.footerSummary": "{total} plugins · {enabled} enabled",
   "settings.plugins.searchPlaceholder": "Search plugins...",
@@ -5160,6 +5294,30 @@ const enUS: Record<string, string> = {
   "settings.hooks.title": "Hooks",
   "settings.workspaceFileSearch.title": "Workspace Search Scope",
   "settings.custom.title": "Custom",
+  "settings.custom.description":
+    "Manage user-level customizations. Changes stay on this machine and never sync to remote workspaces.",
+  "settings.custom.headers.title": "User-managed request headers",
+  "settings.custom.headers.description":
+    "When enabled, custom HTTP headers are appended to requests sent to model providers; headers with the same name override the defaults. Only model requests are affected. Reload the session (or restart the app) to take effect.",
+  "settings.custom.headers.defaultsHint":
+    "These are the default headers currently sent with model requests — edit them to override. Removing a row keeps the default value.",
+  "settings.custom.headers.nameLabel": "Header name",
+  "settings.custom.headers.namePlaceholder": "Header name, e.g. User-Agent",
+  "settings.custom.headers.valueLabel": "Header value",
+  "settings.custom.headers.valuePlaceholder": "Header value, e.g. MyApp/1.0",
+  "settings.custom.headers.addRow": "Add header",
+  "settings.custom.headers.removeRow": "Remove this row",
+  "settings.custom.headers.save": "Save",
+  "settings.custom.headers.saved":
+    "Headers saved. Reload the session (or restart the app) to take effect.",
+  "settings.custom.headers.saveFailed": "Save failed. Please try again.",
+  "settings.custom.headers.restartHint":
+    "Takes effect after reloading the session (or switching models / restarting the app).",
+  "settings.custom.headers.invalidName": "Name is not a valid HTTP header name",
+  "settings.custom.headers.invalidValue": "Value must contain printable ASCII characters only",
+  "settings.custom.headers.duplicateName": "This name already exists (case-insensitive)",
+  "settings.custom.headers.incompleteRow": "Complete the name and value, or remove this row",
+  "settings.custom.headers.maxEntriesReached": "Up to {count} headers are supported",
   "settings.workspaceFileSearch.description":
     "Edit .zcodeignore rules (gitignore syntax) that scope workspace file search. Takes effect on the next search after saving.",
   "settings.workspaceFileSearch.templateHint":
@@ -5353,6 +5511,13 @@ const enUS: Record<string, string> = {
   "onboarding.finish.summary.agentsFile": "AGENTS.md",
   "onboarding.finish.summary.settings.detail":
     "Imported {imported}, skipped {skipped}, failed {failed}.",
+  "onboarding.dialog.description": "Get started with ZxCode, or migrate data from another agent.",
+  "onboarding.dialog.title": "Welcome to ZxCode",
+  "onboarding.welcome.eyebrow": "Quick setup",
+  "onboarding.welcome.helper": "You can start right away and continue migration later in Settings.",
+  "onboarding.welcome.migrate": "Migrate from another agent",
+  "onboarding.welcome.start": "Get started",
+  "onboarding.welcome.title": "Get started with ZxCode",
   "chat.empty.title": "Start a Conversation",
   "chat.empty.description": "Start a new task in {workspace}",
   "chat.empty.description.beforeWorkspace": "Start a new task in",
@@ -7022,6 +7187,8 @@ const enUS: Record<string, string> = {
     "The upstream service is temporarily unavailable. Please try again later.",
   "zcode.error.providerBusiness.429":
     "You're sending requests too quickly. Please try again later.",
+  "zcode.error.ZXCODE_RUNTIME_MODEL_UNAVAILABLE":
+    "The current model is no longer available. Select an available model from the current model list to continue.",
   "debugInfo.taskId": "Task ID",
   "debugInfo.traceId": "Trace ID",
   "debugInfo.sessionId": "Session ID",
@@ -7086,8 +7253,11 @@ const enUS: Record<string, string> = {
   "taskList.workflowRun.moreRuns": "+{count} more",
   "taskList.workflowRun.moreStations": "+{count}",
   "taskList.workflowRun.liveCount": "{count} workflows running",
+  "taskList.openInSplitPane": "Open in split pane",
+  "taskList.syncingRemoteWorkspaces": "Syncing remote workspaces…",
   "taskGroup.cronGroupName": "Scheduled tasks",
   "workspace.openScheduledSettings": "Automations",
+  "workspace.noActiveForNewTask": "No active workspace available for a new task.",
   "settings.automations.title": "Automations",
   "automations.breadcrumbLabel": "Automation path",
   "settings.automations.betaBadge": "Beta",
@@ -7425,6 +7595,32 @@ const enUS: Record<string, string> = {
   "cuaPermission.ready": "Permissions ready",
   "settings.computerUse.title": "Computer Use",
   "settings.mobileRelay.title": "Mobile Remote Control",
+  "settings.mobileRelay.enable": "Enable mobile remote",
+  "settings.mobileRelay.enableDescription":
+    "Connect to your self-deployed relay server to control this workspace from a phone browser.",
+  "settings.mobileRelay.statusUnsupported":
+    "Mobile remote is not supported on this platform (desktop required).",
+  "settings.mobileRelay.statusDisabled": "Disabled",
+  "settings.mobileRelay.statusConnected": "Connected",
+  "settings.mobileRelay.statusConnecting": "Connecting…",
+  "settings.mobileRelay.statusError": "Connection failed: {error}",
+  "settings.mobileRelay.serverUrl": "Relay server",
+  "settings.mobileRelay.serverUrlDescription":
+    "Address of your self-deployed relay, e.g. https://relay.example.com; deploy packages/relay first.",
+  "settings.mobileRelay.tokenPlaceholder": "Deployment token (optional)",
+  "settings.mobileRelay.save": "Save",
+  "settings.mobileRelay.saveFailed": "Failed to save mobile relay settings",
+  "settings.mobileRelay.grant": "Generate phone authorization link",
+  "settings.mobileRelay.grantDescription":
+    "Generate a one-time authorization link for the current workspace (valid for 10 minutes, single use); scan or open it on your phone to connect.",
+  "settings.mobileRelay.generate": "Generate link",
+  "settings.mobileRelay.regenerate": "Regenerate",
+  "settings.mobileRelay.grantCountdown": "Expires in {seconds}s",
+  "settings.mobileRelay.grantExpired": "Link expired; regenerate to continue",
+  "settings.mobileRelay.grantPersistent":
+    "Link stays valid indefinitely; keep it private (whoever holds it can access this workspace)",
+  "settings.mobileRelay.grantFailed": "Failed to generate authorization link",
+  "settings.mobileRelay.grantNoWorkspace": "No active workspace found for authorization",
   "settings.computerUse.toggleLabel": "Enable Computer Use",
   "settings.computerUse.toggleDescription":
     "Turning this on enables Computer Use — its MCP server and skills.",
@@ -7442,6 +7638,11 @@ const enUS: Record<string, string> = {
     "Computer Use is not yet supported on Linux desktops. Switch to a local macOS or Windows workspace.",
   "settings.computerUse.unsupported.badge": "Unavailable here",
   "settings.computerUse.unsupported.group": "Unavailable built-in capabilities",
+  "settings.remoteSync.open": "Sync to remote",
+  "settings.remoteSync.preflightFailed": "Cannot write to {path} on the remote: {error}",
+  "settings.remoteSync.preflightTimeout":
+    "Remote write check timed out after {seconds} seconds. Try again later.",
+  "settings.remoteSync.preflighting": "Checking remote write access…",
   "scheduledPreview.keepAwakeEnabled": "Keep awake enabled",
   "scheduledPreview.keepAwakeDisabled": "Keep awake disabled",
   "scheduledPreview.toast.running": "Running “{title}”…",
@@ -7588,10 +7789,6 @@ const enUS: Record<string, string> = {
   "remoteSync.providers.error.hostExecutionFailed": "The sync could not run on this device",
   "remoteSync.providers.error.unknown": "Unknown error",
 
-
-
-
-
   // Common
   // Extension permissions (docs/plugins/extension-host.md 17.7). The dialog body follows the spec text.
   // Confirmation after installing from the plugin store, before activation (§17.7).
@@ -7604,7 +7801,6 @@ const enUS: Record<string, string> = {
   // Directory browser
 
   // Update ready button
-
 
   // Workspace
 
@@ -7621,7 +7817,6 @@ const enUS: Record<string, string> = {
   // 命令说明沿用 CLI 英文目录；任务菜单名称仍按界面语言展示。
 
   // Settings
-
 
   // Chat
   // CUA composer entry button
@@ -7658,7 +7853,6 @@ const enUS: Record<string, string> = {
   // 芯片上的数是一条界（min(共享 cap, 本 run 的 limit)），不是此刻在跑的个数。
   // Errors
 
-
   // Start Plan per-bucket quota reminders
 
   // Permissions
@@ -7685,7 +7879,14 @@ const enUS: Record<string, string> = {
   // Feedback
   // Forms
   // ---- Scheduled tasks / Automations ----
-  // CUA (Computer Use)
+  // CUA (Computer Use)  "projectRestore.restoreSkipped": "Skipped {count} folders that could not be restored.",
+  "projectRestore.banner.action": "Restore all",
+  "projectRestore.banner.description":
+    "Found {count} unfiled tasks in folders you can restore with one click.",
+  "projectRestore.banner.dismiss": "Don't show again",
+  "projectRestore.banner.error": "Restore failed: {message}",
+  "projectRestore.banner.restoring": "Restoring…",
+  "projectRestore.banner.title": "Restorable project folders found",
 };
 
 export default enUS;

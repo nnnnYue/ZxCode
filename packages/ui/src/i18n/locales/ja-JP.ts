@@ -1,14 +1,20 @@
 /** Japanese translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const jaJP: Record<string, string> = {
   "bots.storageRecovery.action": "バックアップして復元",
-  "bots.storageRecovery.backupDescription": "破損ファイルはまず元のディレクトリにバックアップされます。バックアップに失敗した場合は復元しません。認証情報とタスク履歴は保持されます。",
-  "bots.storageRecovery.configImpact": "設定ファイルが破損しています。復元後、既存のボットを再度追加する必要があります。",
+  "bots.storageRecovery.backupDescription":
+    "破損ファイルはまず元のディレクトリにバックアップされます。バックアップに失敗した場合は復元しません。認証情報とタスク履歴は保持されます。",
+  "bots.storageRecovery.configImpact":
+    "設定ファイルが破損しています。復元後、既存のボットを再度追加する必要があります。",
   "bots.storageRecovery.confirm": "復元を確認",
   "bots.storageRecovery.confirmTitle": "ボットデータをバックアップして復元しますか？",
-  "bots.storageRecovery.description": "{files} が破損しています。バックアップを取って再構築すると、ボットを追加できるようになります。",
-  "bots.storageRecovery.failed": "復元が完了しませんでした。ディレクトリの権限と空きディスク容量を確認してから再試行してください。データが変更されていた場合は、復元内容を再度確認してください。",
-  "bots.storageRecovery.stateImpact": "状態ファイルが破損しています。ボット設定は保持されますが、現在のセッション関連付け・グループ認可・メッセージカーソルはリセットされます。セッションを再開するか、グループ認可をやり直してください。",
-  "bots.storageRecovery.success": "バックアップと復元が完了しました。ボットを再度追加できます。バックアップは元のファイルのディレクトリにあります。",
+  "bots.storageRecovery.description":
+    "{files} が破損しています。バックアップを取って再構築すると、ボットを追加できるようになります。",
+  "bots.storageRecovery.failed":
+    "復元が完了しませんでした。ディレクトリの権限と空きディスク容量を確認してから再試行してください。データが変更されていた場合は、復元内容を再度確認してください。",
+  "bots.storageRecovery.stateImpact":
+    "状態ファイルが破損しています。ボット設定は保持されますが、現在のセッション関連付け・グループ認可・メッセージカーソルはリセットされます。セッションを再開するか、グループ認可をやり直してください。",
+  "bots.storageRecovery.success":
+    "バックアップと復元が完了しました。ボットを再度追加できます。バックアップは元のファイルのディレクトリにあります。",
   "bots.storageRecovery.title": "ボットデータの復元が必要です",
   "newTab.unavailable": "この環境では利用できません",
   "newTab.open": "開く",
@@ -280,9 +286,12 @@ const jaJP: Record<string, string> = {
   "project.projects": "プロジェクト",
   "project.timeline": "タイムライン",
   "project.view": "表示の絞り込み",
-  "settings.dataBaseDirMigrationCorrupt": "データベースの整合性チェックに失敗しました。パスと元のファイルは変更されていません。",
-  "settings.dataBaseDirMigrationSymlink": "ソースデータディレクトリにシンボリックリンクが含まれています。パスは変更されていません。移行したいリンクを実際のファイルまたはフォルダーに置き換えてから、再試行してください。",
-  "settings.dataBaseDirMigrationUnverified": "移行を検証できませんでした。パスは変更されていません。元のファイルを保持したまま確認してから再試行するか、別のフォルダーを選択してください。",
+  "settings.dataBaseDirMigrationCorrupt":
+    "データベースの整合性チェックに失敗しました。パスと元のファイルは変更されていません。",
+  "settings.dataBaseDirMigrationSymlink":
+    "ソースデータディレクトリにシンボリックリンクが含まれています。パスは変更されていません。移行したいリンクを実際のファイルまたはフォルダーに置き換えてから、再試行してください。",
+  "settings.dataBaseDirMigrationUnverified":
+    "移行を検証できませんでした。パスは変更されていません。元のファイルを保持したまま確認してから再試行するか、別のフォルダーを選択してください。",
   "taskGroup.newGroup": "新しいグループ",
   "taskGroup.emptyDropZoneAction": "新しいタスクを作成するか、ここにドラッグします。",
   "taskGroup.renameAction": "名前を変更",
@@ -593,7 +602,8 @@ const jaJP: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "有効にする機能を選択してください。",
   "occupationOnboarding.migration": "会話を移行",
   "occupationOnboarding.migrationDescription": "Claude Code から会話履歴を移行します",
-  "occupationOnboarding.memoryDescription": "ワークスペースのコンテキストと設定を記憶し、セッションをまたいで作業を継続します。",
+  "occupationOnboarding.memoryDescription":
+    "ワークスペースのコンテキストと設定を記憶し、セッションをまたいで作業を継続します。",
   "occupationOnboarding.memory": "ワークスペースメモリを有効にする",
   "occupationOnboarding.suggestions": "タスクの提案を有効にする",
   "occupationOnboarding.suggestionsDescription":
@@ -4881,6 +4891,30 @@ const jaJP: Record<string, string> = {
   "settings.hooks.title": "フック",
   "settings.workspaceFileSearch.title": "ワークスペースの検索範囲",
   "settings.custom.title": "カスタム",
+  "settings.custom.description":
+    "Manage user-level customizations. Changes stay on this machine and never sync to remote workspaces.",
+  "settings.custom.headers.title": "User-managed request headers",
+  "settings.custom.headers.description":
+    "When enabled, custom HTTP headers are appended to requests sent to model providers; headers with the same name override the defaults. Only model requests are affected. Reload the session (or restart the app) to take effect.",
+  "settings.custom.headers.defaultsHint":
+    "These are the default headers currently sent with model requests — edit them to override. Removing a row keeps the default value.",
+  "settings.custom.headers.nameLabel": "Header name",
+  "settings.custom.headers.namePlaceholder": "Header name, e.g. User-Agent",
+  "settings.custom.headers.valueLabel": "Header value",
+  "settings.custom.headers.valuePlaceholder": "Header value, e.g. MyApp/1.0",
+  "settings.custom.headers.addRow": "Add header",
+  "settings.custom.headers.removeRow": "Remove this row",
+  "settings.custom.headers.save": "Save",
+  "settings.custom.headers.saved":
+    "Headers saved. Reload the session (or restart the app) to take effect.",
+  "settings.custom.headers.saveFailed": "Save failed. Please try again.",
+  "settings.custom.headers.restartHint":
+    "Takes effect after reloading the session (or switching models / restarting the app).",
+  "settings.custom.headers.invalidName": "Name is not a valid HTTP header name",
+  "settings.custom.headers.invalidValue": "Value must contain printable ASCII characters only",
+  "settings.custom.headers.duplicateName": "This name already exists (case-insensitive)",
+  "settings.custom.headers.incompleteRow": "Complete the name and value, or remove this row",
+  "settings.custom.headers.maxEntriesReached": "Up to {count} headers are supported",
   "settings.workspaceFileSearch.description":
     "ワークスペースのファイル検索範囲を決める .zcodeignore ルール（gitignore 構文）を編集します。保存後の次回の検索から有効になります。",
   "settings.workspaceFileSearch.templateHint":
@@ -7112,6 +7146,32 @@ const jaJP: Record<string, string> = {
   "cuaPermission.ready": "権限の準備ができました",
   "settings.computerUse.title": "Computer Use",
   "settings.mobileRelay.title": "モバイルリモートコントロール",
+  "settings.mobileRelay.enable": "Enable mobile remote",
+  "settings.mobileRelay.enableDescription":
+    "Connect to your self-deployed relay server to control this workspace from a phone browser.",
+  "settings.mobileRelay.statusUnsupported":
+    "Mobile remote is not supported on this platform (desktop required).",
+  "settings.mobileRelay.statusDisabled": "Disabled",
+  "settings.mobileRelay.statusConnected": "Connected",
+  "settings.mobileRelay.statusConnecting": "Connecting…",
+  "settings.mobileRelay.statusError": "Connection failed: {error}",
+  "settings.mobileRelay.serverUrl": "Relay server",
+  "settings.mobileRelay.serverUrlDescription":
+    "Address of your self-deployed relay, e.g. https://relay.example.com; deploy packages/relay first.",
+  "settings.mobileRelay.tokenPlaceholder": "Deployment token (optional)",
+  "settings.mobileRelay.save": "Save",
+  "settings.mobileRelay.saveFailed": "Failed to save mobile relay settings",
+  "settings.mobileRelay.grant": "Generate phone authorization link",
+  "settings.mobileRelay.grantDescription":
+    "Generate a one-time authorization link for the current workspace (valid for 10 minutes, single use); scan or open it on your phone to connect.",
+  "settings.mobileRelay.generate": "Generate link",
+  "settings.mobileRelay.regenerate": "Regenerate",
+  "settings.mobileRelay.grantCountdown": "Expires in {seconds}s",
+  "settings.mobileRelay.grantExpired": "Link expired; regenerate to continue",
+  "settings.mobileRelay.grantPersistent":
+    "リンクは無期限で有効です。第三者に渡すとワークスペースへのアクセスを許すことになるため厳重に管理してください。",
+  "settings.mobileRelay.grantFailed": "Failed to generate authorization link",
+  "settings.mobileRelay.grantNoWorkspace": "No active workspace found for authorization",
   "settings.computerUse.toggleLabel": "Computer Use を有効にする",
   "settings.computerUse.toggleDescription":
     "オンにすると、Computer Use（その MCP サーバーとスキル）が有効になります。",
@@ -7272,323 +7332,5 @@ const jaJP: Record<string, string> = {
   "remoteSync.providers.error.sessionUnavailable": "リモート接続は利用できなくなりました",
   "remoteSync.providers.error.hostExecutionFailed": "このデバイスで同期を実行できませんでした",
   "remoteSync.providers.error.unknown": "不明なエラー",
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 };
 export default jaJP;
