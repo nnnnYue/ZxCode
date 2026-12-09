@@ -1716,6 +1716,10 @@ global:
   acceptedUpstreamSnapshot: scripts/architecture/upstream-snapshot.json
 
 exceptions:
+  - id: system-reminder-incoming-message-brand-writeback
+    rule: unmanaged-new-file
+    paths: [ apps/zcode-cli/packages/core/src/system-reminder/incoming-message.ts ]
+    reason: v4.2.0 合并采纳的上游 system-reminder 提示文件（90d9bcb2 已在树内），本轮复查仅做 ZCode→ZxCode 用户可见品牌回写使其进入 changed 集；CLI 域为未受管模块，不为本文件接管模块边界。
   - id: official-glm54-model-id-catalog-edit
     rule: unmanaged-new-file
     paths: [packages/shared/src/official-glm-model-id.ts]
