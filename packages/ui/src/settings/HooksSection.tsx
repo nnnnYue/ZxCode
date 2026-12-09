@@ -24,6 +24,18 @@ import {
   getPluginWorkspaceKey,
   isPluginScopeWorkspaceConnected,
 } from "@/settings/PluginScopeMenu.js";
+import {
+  buildSettingsScopeGroups,
+  type SettingsScopeDevice,
+  type SettingsScopeDeviceState,
+} from "@/settings-scope/index.js";
+import { useOptionalPlatform } from "@/hooks/usePlatform.js";
+import { useRemoteDevicePresentationInputs } from "@/hooks/useSourceServerStatuses.js";
+import {
+  formatRemoteDeviceName,
+  resolveRemoteConnectionPresentation,
+} from "@/lib/remoteConnectionPresentation.js";
+import { useConfigWorkspaceTargets } from "@/workspace-config-catalog/index.js";
 import { PluginLoadingState, PluginSearchEmptyState } from "@/settings/PluginInstallEmptyState.js";
 import {
   resolvePluginDisplayName,
@@ -167,6 +179,35 @@ export function HooksSection({ workspacePath, workspaceIdentity }: HooksSectionP
       });
   }, [tabs]);
   const [selectedScopeKey, setSelectedScopeKey] = useState("user");
+  // 头部 Scope 菜单数据源与 useSettingsScope 同源（上游 82a618d4，VP11 根因移植）：
+  // 项目列表来自配置目录目录表（含未打开的虚拟项目去重 roots），设备在线态只取管理快照。
+  // 分区仍用 fork 的 tab 数据源 workspaceTabs 驱动 hooks 写入路径，groups 仅作菜单派生数据；
+  // 表单内 HookForm 沿用 fork 的全局 key 语义，不做上游的 toLocalScopeKey/toPageScopeKey 换算。
+  const remoteUserAvailable = Boolean(useOptionalPlatform()?.requestSourceSettingsAttachment);
+  const { targets: configCatalogTargets } = useConfigWorkspaceTargets();
+  const devicePresentationInputs = useRemoteDevicePresentationInputs();
+  const scopeDevices = useMemo<SettingsScopeDeviceState[]>(
+    () =>
+      [...devicePresentationInputs.entries()].map(([sourceServerId, input]) => ({
+        sourceServerId,
+        name: formatRemoteDeviceName(input.target, input.displayName) ?? sourceServerId,
+        online: resolveRemoteConnectionPresentation(input).status === "online",
+      })),
+    [devicePresentationInputs],
+  );
+  const scopeContext = useMemo(
+    () => ({ targets: configCatalogTargets, devices: scopeDevices, remoteUserAvailable }),
+    [configCatalogTargets, remoteUserAvailable, scopeDevices],
+  );
+  const scopeGroups = useMemo(() => buildSettingsScopeGroups(scopeContext), [scopeContext]);
+  // 选中项不在菜单里（已关闭/设备离线）时触发器沿用原目标文案：DeviceScopeMenu 有兜底。
+  const selectedScopeDevice = useMemo<SettingsScopeDevice | undefined>(
+    () =>
+      scopeGroups.find((group) =>
+        group.options.some((option) => option.key === selectedScopeKey),
+      )?.device,
+    [scopeGroups, selectedScopeKey],
+  );
   const deferredQuery = useDeferredValue(query);
   const selectedWorkspace = workspaceTabs.find(
     (tab) => getPluginWorkspaceKey(tab) === selectedScopeKey,
@@ -484,8 +525,9 @@ export function HooksSection({ workspacePath, workspaceIdentity }: HooksSectionP
         <div className="flex min-w-0 flex-wrap items-center gap-3">
           <PluginScopeMenu
             align="start"
+            groups={scopeGroups}
             selectedScopeKey={selectedScopeKey}
-            workspaceTabs={workspaceTabs}
+            selectedDevice={selectedScopeDevice}
             onScopeKeyChange={setSelectedScopeKey}
           />
           <div className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />

@@ -107,10 +107,22 @@ import {
   isPluginScopeWorkspaceConnected,
 } from "@/settings/PluginScopeMenu.js";
 import {
+  buildSettingsScopeGroups,
+  type SettingsScopeDevice,
+  type SettingsScopeDeviceState,
+} from "@/settings-scope/index.js";
+import {
   RemoteSyncDialogs,
   shouldShowRemoteSyncActions,
   useRemoteSyncDialogIntent,
 } from "@/settings/RemoteSyncActions.js";
+import { useOptionalPlatform } from "@/hooks/usePlatform.js";
+import { useRemoteDevicePresentationInputs } from "@/hooks/useSourceServerStatuses.js";
+import {
+  formatRemoteDeviceName,
+  resolveRemoteConnectionPresentation,
+} from "@/lib/remoteConnectionPresentation.js";
+import { useConfigWorkspaceTargets } from "@/workspace-config-catalog/index.js";
 
 type PluginTabTarget = "plugins" | "mcps" | "skills" | "commands";
 type PluginTab = Exclude<PluginTabTarget, "commands">;
@@ -1207,6 +1219,34 @@ export function PluginsSection({
   );
   const [pickedScopeKey, setPickedScopeKey] = useState(() => initialScopeKey?.trim() || "user");
   const selectedScopeKey = pickedScopeKey;
+  // 头部 Scope 菜单数据源与 useSettingsScope 同源（上游 82a618d4，VP11 根因移植）：
+  // 项目列表来自配置目录目录表（含未打开的虚拟项目去重 roots），设备在线态只取管理快照。
+  // 分区仍用 fork 的 tab 数据源 workspaceTabs 驱动表单与下游写入路径，groups 仅作菜单派生数据。
+  const remoteUserAvailable = Boolean(useOptionalPlatform()?.requestSourceSettingsAttachment);
+  const { targets: configCatalogTargets } = useConfigWorkspaceTargets();
+  const devicePresentationInputs = useRemoteDevicePresentationInputs();
+  const scopeDevices = useMemo<SettingsScopeDeviceState[]>(
+    () =>
+      [...devicePresentationInputs.entries()].map(([sourceServerId, input]) => ({
+        sourceServerId,
+        name: formatRemoteDeviceName(input.target, input.displayName) ?? sourceServerId,
+        online: resolveRemoteConnectionPresentation(input).status === "online",
+      })),
+    [devicePresentationInputs],
+  );
+  const scopeContext = useMemo(
+    () => ({ targets: configCatalogTargets, devices: scopeDevices, remoteUserAvailable }),
+    [configCatalogTargets, remoteUserAvailable, scopeDevices],
+  );
+  const scopeGroups = useMemo(() => buildSettingsScopeGroups(scopeContext), [scopeContext]);
+  // 选中项不在菜单里（已关闭/设备离线）时触发器沿用原目标文案：DeviceScopeMenu 有兜底。
+  const selectedScopeDevice = useMemo<SettingsScopeDevice | undefined>(
+    () =>
+      scopeGroups.find((group) =>
+        group.options.some((option) => option.key === selectedScopeKey),
+      )?.device,
+    [scopeGroups, selectedScopeKey],
+  );
   const fixedTab: PluginTabTarget | null =
     mode === "mcp" ? "mcps" : mode === "skill" ? "skills" : mode === "command" ? "commands" : null;
   const [interactiveTab, setInteractiveTab] = useState<PluginTab>(() =>
@@ -1291,7 +1331,13 @@ export function PluginsSection({
   useEffect(() => {
     if (
       pickedScopeKey !== "user" &&
-      !workspaceTabs.some((tab) => workspaceKey(tab) === pickedScopeKey)
+      !workspaceTabs.some((tab) => workspaceKey(tab) === pickedScopeKey) &&
+      // 失效回退的成员判断与菜单数据源同口径（上游 82a618d4 经 resolveSettingsScope
+      // 按配置目录解析）：未打开但仍在目录里的项目（虚拟项目去重 roots）不算失效，
+      // 否则刚选中的目录会被回退成 User（VP11 line 1575）。
+      !scopeGroups.some((group) =>
+        group.options.some((option) => option.key === pickedScopeKey),
+      )
     ) {
       // 市场返回记录的是具体 workspace identity；目标已关闭或断连时，
       // 静默选中 User 会让用户误以为 Workspace 配置仍在展示，因此提示并显式切换。
@@ -1302,7 +1348,7 @@ export function PluginsSection({
         }),
       );
     }
-  }, [intl, pickedScopeKey, workspaceTabs]);
+  }, [intl, pickedScopeKey, scopeGroups, workspaceTabs]);
   const selectedTargetKey = target ? workspaceKey(target) : "";
 
   const updatePluginCount = useCallback(
@@ -1373,11 +1419,12 @@ export function PluginsSection({
             <div className="flex min-w-0 flex-wrap items-center gap-3">
               <PluginScopeMenu
                 align="start"
+                groups={scopeGroups}
                 selectedScopeKey={selectedScopeKey}
+                selectedDevice={selectedScopeDevice}
                 triggerTestId="plugin-settings-scope-trigger"
                 userOptionTestId="plugin-settings-scope-user-option"
                 workspaceOptionTestIdPrefix="plugin-settings-scope-option"
-                workspaceTabs={workspaceTabs}
                 onScopeKeyChange={setPickedScopeKey}
               />
               <div className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
