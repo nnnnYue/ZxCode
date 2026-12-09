@@ -44,6 +44,7 @@ function createManagerHarness(options?: {
   reconnectWorkspace?: (windowId: number, workspaceKey: string) => Promise<void>;
   onStatusChanged?: Parameters<typeof createWebRemoteControlManager>[0]["onStatusChanged"];
   getEndpointUrls?: Parameters<typeof createWebRemoteControlManager>[0]["getEndpointUrls"];
+  relayWsUrl?: string;
   reportRemoteUsageEvent?: Parameters<
     typeof createWebRemoteControlManager
   >[0]["reportRemoteUsageEvent"];
@@ -84,7 +85,7 @@ function createManagerHarness(options?: {
   const disposeWorkspaceHostAttachmentsForRemoteSession =
     options?.disposeWorkspaceHostAttachmentsForRemoteSession ?? vi.fn();
   const manager = createWebRemoteControlManager({
-    relayWsUrl: "ws://relay.test/ws",
+    relayWsUrl: options?.relayWsUrl ?? "ws://relay.test/ws",
     mobileRemoteControlUrl: "https://remote.example.test/remote/v3",
     getEndpointUrls: options?.getEndpointUrls,
     deviceMid: "mid-1",
@@ -291,6 +292,17 @@ async function createPrimedRemoteTaskSyncHarness(
 }
 
 describe("createWebRemoteControlManager external relay", () => {
+  it("未配置 relay 地址时拒绝启动且不创建 transport（fork：无默认上游 relay）", async () => {
+    const h = createManagerHarness({ relayWsUrl: "" });
+    await expect(
+      h.manager.start(1, { workspacePath: localWorkspace.workspacePath }),
+    ).rejects.toThrow("relay is not configured");
+    // 守卫在 stopWindowRuntime/transport 创建之前生效：不得产生任何出站连接尝试。
+    expect(h.getLatestTransportOptions()).toBeUndefined();
+    // 拒绝后状态机回到 idle，不残留 starting/connecting。
+    expect((h.manager.getStatus(1) as { status?: string }).status).toBe("idle");
+  });
+
   it("returns the desktop's own version before a workspace bridge is attached", async () => {
     const h = createManagerHarness();
     await h.manager.start(1, { workspacePath: localWorkspace.workspacePath });
@@ -655,16 +667,16 @@ describe("createWebRemoteControlManager external relay", () => {
     await manager.start(1, { workspacePath: "/workspace/demo" });
     const oldStatus = manager.getStatus(1);
     expect(oldStatus.qrUrl).toContain("sid=sid-old");
-    expect(oldStatus.qrUrl).toContain("hash=hash-old");
+    // QR 构建器已按安全加固移除 hash 透出（旧凭据只允许清除）；二维码不再携带配对哈希。
+    expect(oldStatus.qrUrl).not.toContain("hash=");
 
     const refreshed = await manager.resetPairing(1, {
       workspacePath: "/workspace/demo",
     });
 
     expect(refreshed.qrUrl).toContain("sid=sid-new");
-    expect(refreshed.qrUrl).toContain("hash=hash-new");
+    expect(refreshed.qrUrl).not.toContain("hash=");
     expect(refreshed.qrUrl).not.toContain("sid=sid-old");
-    expect(refreshed.qrUrl).not.toContain("hash=hash-old");
     expect(getStoredAuth()).toEqual({ deviceSid: "sid-new", passHash: "hash-new" });
     expect(disposeTransport).toHaveBeenCalledTimes(1);
     expect(disposeWorkspaceHostAttachmentsForWindow).toHaveBeenCalledWith(1, "leaked-qr");

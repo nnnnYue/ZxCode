@@ -471,8 +471,8 @@ export class ChromeExtensionBrowserBackend {
       case "recordingStart":
       case "recordingStatus":
       case "recordingCancel":
-        // fork：shared BrowserCommand 联合未收编 openScope/releaseScope（scope 指令不落
-        // Chrome 扩展执行面，且 IPC 边界 schema 会拒绝未知 method），无需显式 case。
+        // scope 指令不落 Chrome 扩展执行面：openScope/releaseScope 已在 shared BrowserCommand
+        // 联合内（commands.ts），扩展 backend 显式拒绝它们是预期行为，无需执行 case。
         return {
           ok: false,
           error: {

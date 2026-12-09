@@ -65,19 +65,17 @@ export function resolveZCodeEndpointOrigin(options?: {
   return origin ? normalizeZCodeEndpointOrigin(origin) : DEFAULT_ZXCODE_ENDPOINT_ORIGIN;
 }
 
-// 手机远控外部 relay 的默认 WS 地址；自部署 relay 由设置/环境变量经 overrideUrl 覆盖。
-export const DEFAULT_WEB_REMOTE_CONTROL_RELAY_WS_URL = "wss://zcode.z.ai/ws";
+// fork：手机远控外部 relay 无默认上游地址（specs/mobile-remote-entry-relay-only.md 第二步）。
+// 上游把 zcode.z.ai 公网 relay 作为默认值带入；本 fork 只允许显式配置的自部署 relay
+// （env override），未配置时解析为空串，由 desktop manager 启动前拒绝、web transport
+// fail-closed——保证不存在任何默认上游出网路径。
+export const DEFAULT_WEB_REMOTE_CONTROL_RELAY_WS_URL = "";
 
 export function resolveWebRemoteControlRelayWsUrl(options?: {
-  endpointOrigin?: string | null | undefined;
   overrideUrl?: string | null | undefined;
 }): string {
   const overrideUrl = options?.overrideUrl?.trim();
-  if (overrideUrl) {
-    return overrideUrl;
-  }
-  // 上游对 test endpoint 单独返回同一 relay 地址；本 fork 无独立 test origin，统一走默认值。
-  return DEFAULT_WEB_REMOTE_CONTROL_RELAY_WS_URL;
+  return overrideUrl || DEFAULT_WEB_REMOTE_CONTROL_RELAY_WS_URL;
 }
 
 // 上游同名的 test origin；开源构建与默认 origin 相同，仅保持引用方兼容。
@@ -146,7 +144,8 @@ export function buildZCodeEndpointUrls(
     origin: normalizedOrigin,
     apiBaseUrl: `${normalizedOrigin}/api/v1`,
     remoteUrl: `${normalizedOrigin}/remote/${remoteVersion}`,
-    relayWsUrl: resolveWebRemoteControlRelayWsUrl({ endpointOrigin: normalizedOrigin }),
+    // fork：relay 地址不再从 origin 派生（无默认上游 relay）；由调用方显式 override。
+    relayWsUrl: DEFAULT_WEB_REMOTE_CONTROL_RELAY_WS_URL,
   };
 }
 

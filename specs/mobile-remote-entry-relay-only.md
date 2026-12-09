@@ -55,3 +55,28 @@ relay 生成的授权链接；未开启并配置 relay 时入口不显示。官�
 4. relay 控制连接断开：入口图标红、tooltip 显示错误；弹层内生成失败显示错误。
 5. UI 层对官方链路平台 API（start/stop/refresh/getStatus）零引用。
 6. ui 包 typecheck/lint 与相关测试（trigger presentation、dialog layout）更新后通过。
+
+## 第二步专项：官方链路默认 relay 收口（2026-12-09 执行）
+
+背景：UI 层收口后，采纳自上游的 `webRemoteControlManager` 仍保留
+`wss://zcode.z.ai/ws` 作为 `relayWsUrl` 默认值（`zcodeEndpoint.ts`）。默认路径
+实际不可达（入口已被自部署 gate 挡住），但常量本身仍是上游出网端点，违反
+「不主动连接智谱网络」红线的硬保证要求。
+
+产品规则：
+
+- `DEFAULT_WEB_REMOTE_CONTROL_RELAY_WS_URL` 置空：`resolveWebRemoteControlRelayWsUrl`
+  仅在显式 override（env `ZXCODE_WEB_REMOTE_CONTROL_RELAY_WS_URL` 等）存在时返回
+  地址，否则返回空串；不再从 endpoint origin 派生任何 relay 地址。
+- desktop manager `start()`：relay 地址为空时在终止既有窗口运行时**之前**直接抛错
+  拒绝启动（配置错误不得杀死已运行会话），错误进入既有 IPC 失败面与
+  restore-previously-enabled 的 warn 降级。
+- web 终端 transport：relay 地址为空时不进入 `new URL()`，直接置 `error` 状态
+  （fail-closed，页面显示连接失败而非 Invalid URL 崩溃）。
+
+验收场景：
+
+1. 未配置任何 override 时启动远控：启动被拒（结构化错误），全进程无上游域名连接尝试。
+2. 配置自部署 override 后行为与收口前一致（连接、配对、恢复均正常）。
+3. 仓库源码中不再存在 `zcode.z.ai/ws` relay 字面量；`zcodeEndpoint.ts` 的文件级
+   guard 豁免保留（`DEFAULT_ZXCODE_ENDPOINT_ORIGIN` 等身份/URL 重写常量仍属已裁决落点）。

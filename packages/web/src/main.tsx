@@ -1121,11 +1121,9 @@ export function createHomeOnlyWebRemoteControlServices(): RootServices {
 }
 
 function resolveExternalRelayWsUrl(): string {
-  const endpointOrigin =
-    import.meta.env.VITE_ZCODE_BASE_URL?.trim() ||
-    import.meta.env.VITE_ZCODE_ENDPOINT_ORIGIN?.trim();
+  // fork：无默认上游 relay（specs/mobile-remote-entry-relay-only.md 第二步）；
+  // 未配置 override 时解析为空串，由 transport fail-closed，不再从 base URL 派生。
   return resolveWebRemoteControlRelayWsUrl({
-    endpointOrigin,
     overrideUrl: import.meta.env.VITE_ZCODE_WEB_REMOTE_CONTROL_RELAY_WS_URL,
   });
 }

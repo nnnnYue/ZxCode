@@ -270,6 +270,12 @@ export class WebRemoteControlTerminalTransport {
 
   private connect(): void {
     this.socketGeneration += 1;
+    // fork：relay 地址未显式配置时为空串（无默认上游 relay）。fail-closed 进 error
+    // 状态，不进入 new URL()——后者会抛 Invalid URL 把页面打成未捕获异常。
+    if (!this.options.relayWsUrl.trim()) {
+      this.setState("error");
+      return;
+    }
     const url = new URL(this.options.relayWsUrl);
     if (this.options.deviceMid?.trim()) {
       url.searchParams.set("mid", this.options.deviceMid);

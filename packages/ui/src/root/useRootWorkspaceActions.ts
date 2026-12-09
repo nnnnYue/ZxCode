@@ -6,6 +6,7 @@ import type { CreateTaskOptions, CreateTaskRequest } from "@/app-shell/types.js"
 import { useConfirmDialog } from "@/hooks/useConfirmDialog.js";
 import { isRendererReloadNavigation } from "@/lib/rendererNavigation.js";
 import { parseWslUncWorkspacePath } from "@/lib/wslUncWorkspace.js";
+import { formatRemoteWorkspaceActionError } from "@/lib/remoteConnectionPresentation.js";
 import { logger } from "@/logger.js";
 import { ensureTaskNavigationWorkspace } from "@/app-shell/taskNavigationWorkspace.js";
 import { notifyTaskNavigationCommitted } from "@/store/zcodeSessionStoreNavigation.js";
@@ -433,6 +434,7 @@ export function useRootWorkspaceActions({
         else {
           // 原因：原错误状态无人展示，目录移走后顶部新建和快捷键只会静默失败。
           // 在仍有效的动作出口反馈；有 onError 的调用方继续负责展示，避免重复提示。
+          // 手机 bridge 返回普通错误对象，不能用 instanceof Error 丢掉 message。
           const message =
             error &&
             typeof error === "object" &&
@@ -440,10 +442,11 @@ export function useRootWorkspaceActions({
             typeof error.message === "string"
               ? error.message
               : String(error);
+          // 远程 workspace 报错带公开错误码时按码翻译，不再原样显示 message（见 formatRemoteWorkspaceActionError）。
           toast(
             message === "project.primaryRootMissing" || message === "project.primaryRootUnavailable"
               ? intl.formatMessage({ id: message })
-              : message,
+              : formatRemoteWorkspaceActionError(error, intl.formatMessage),
           );
         }
       }

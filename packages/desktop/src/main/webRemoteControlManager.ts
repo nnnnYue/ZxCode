@@ -1330,10 +1330,20 @@ export function createWebRemoteControlManager(dependencies: WebRemoteControlMana
     ): Promise<WebRemoteControlStartResult> {
       clearStartAuthorizationsForWindow(windowId);
       dependencies.featureGate.assertEnabled();
+      const endpointUrls = await dependencies.getEndpointUrls?.();
+      // endpoint resolver 无默认 relay 地址（空串=未配置）；显式 dependency 配置优先于空值。
+      const relayWsUrl = endpointUrls?.relayWsUrl?.trim() || dependencies.relayWsUrl;
+      // fork：relay 地址必须显式配置（自部署，specs/mobile-remote-entry-relay-only.md 第二步）。
+      // 无默认上游 URL；未配置直接拒绝启动，防止主动连接上游网络。守卫必须放在
+      // stopWindowRuntime 之前——配置错误不得终止已运行的控制会话；也不能让空串
+      // 进入 transport 的 new URL() 抛 Invalid URL。
+      if (!relayWsUrl.trim()) {
+        throw new Error(
+          "Web remote control relay is not configured. Set a self-hosted relay address before starting remote control.",
+        );
+      }
       startupRestoreClaimed = true;
       await stopWindowRuntime(windowId, "restart");
-      const endpointUrls = await dependencies.getEndpointUrls?.();
-      const relayWsUrl = endpointUrls?.relayWsUrl ?? dependencies.relayWsUrl;
       const mobileRemoteControlUrl = endpointUrls?.remoteUrl ?? dependencies.mobileRemoteControlUrl;
 
       dependencies.logger.info(

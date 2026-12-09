@@ -56,6 +56,13 @@ export interface OfficialPluginDefinition {
    */
   hostMcpServerNames?: readonly string[];
   /**
+   * 插件 MCP server 入口形态。缺省（true）表示本仓库构建的宿主模块：入口导出 main()，
+   * 打包态经 __zxcode-plugin-host 包装启动。官方市场 CDN 离线插件置为 false：
+   * 它们的 dist/server.mjs 是独立脚本（顶层自行连接 stdio，无 main 导出），
+   * 套宿主包装会以 "Plugin server does not export main()" 退出。
+   */
+  mcpServerHostModule?: boolean;
+  /**
    * 构建产物内嵌每次构建不同、但不改版本号的值时，指向构建脚本写出的身份文件。
    * seed 把文件内容记入 marker，内容变化按版本变化处理。
    */
@@ -241,7 +248,7 @@ export const OFFICIAL_PLUGIN_DEFINITIONS: readonly OfficialPluginDefinition[] = 
       displayName: "Browser Use",
       displayName_i18n: { "zh-CN": "浏览器操作" },
       description_i18n: {
-        "zh-CN": "操作 ZCode 内置浏览器，检查网页并验证交互。",
+        "zh-CN": "操作 ZxCode 内置浏览器，检查网页并验证交互。",
       },
     },
     name: OFFICIAL_BROWSER_USE_PLUGIN_NAME,
@@ -342,7 +349,7 @@ export const OFFICIAL_PLUGIN_DEFINITIONS: readonly OfficialPluginDefinition[] = 
       displayName: "Restore Legacy Sessions",
       displayName_i18n: { "zh-CN": "恢复旧版会话" },
       description_i18n: {
-        "zh-CN": "将旧版会话恢复为 ZCode 任务与会话记录。",
+        "zh-CN": "将旧版会话恢复为 ZxCode 任务与会话记录。",
       },
     },
     name: "restore-legacy-sessions",
@@ -365,7 +372,7 @@ export const OFFICIAL_PLUGIN_DEFINITIONS: readonly OfficialPluginDefinition[] = 
       // 创建器使用客户端自带图标，不再借用 skill-creator 的远端图片。
       displayName_i18n: { "zh-CN": "插件创建器" },
       description_i18n: {
-        "zh-CN": "开发、校验 ZCode 插件，完成本地 dev 市场安装、试用与更新。",
+        "zh-CN": "开发、校验 ZxCode 插件，完成本地 dev 市场安装、试用与更新。",
       },
     },
     rootCandidates: [
@@ -392,7 +399,7 @@ export const OFFICIAL_PLUGIN_DEFINITIONS: readonly OfficialPluginDefinition[] = 
       category: "utilities",
       displayName: "Skill Creator",
       displayName_i18n: { "zh-CN": "技能创建器" },
-      description_i18n: { "zh-CN": "创建、编辑和验证可复用的 ZCode 技能。" },
+      description_i18n: { "zh-CN": "创建、编辑和验证可复用的 ZxCode 技能。" },
     },
     name: "skill-creator",
     rootCandidates: [
@@ -405,22 +412,22 @@ export const OFFICIAL_PLUGIN_DEFINITIONS: readonly OfficialPluginDefinition[] = 
   },
   {
     // 纯内容型插件（只有 commands + skills，无 MCP / 无系统依赖），默认启用，
-    // 让用户/agent 开箱即用地拿到 ZCode 配置指南、自诊断技能与 dynamic workflow 编写指南。
+    // 让用户/agent 开箱即用地拿到 ZxCode 配置指南、自诊断技能与 dynamic workflow 编写指南。
     defaultEnabled: true,
     listing: {
       author: ZAI_AUTHOR,
       category: "utilities",
-      displayName: "ZCode Guide",
-      displayName_i18n: { "zh-CN": "ZCode 使用指南" },
+      displayName: "ZxCode Guide",
+      displayName_i18n: { "zh-CN": "ZxCode 使用指南" },
       description_i18n: {
-        "zh-CN": "提供 ZCode 配置指南与插件、技能、MCP、命令和钩子诊断。",
+        "zh-CN": "提供 ZxCode 配置指南与插件、技能、MCP、命令和钩子诊断。",
       },
       examplePrompts: [
-        "How do I configure MCP servers in ZCode?",
-        "Diagnose my current ZCode setup",
+        "How do I configure MCP servers in ZxCode?",
+        "Diagnose my current ZxCode setup",
       ],
       examplePrompts_i18n: {
-        "zh-CN": ["ZCode 里怎么配置 MCP 服务器？", "帮我诊断当前的 ZCode 配置"],
+        "zh-CN": ["ZxCode 里怎么配置 MCP 服务器？", "帮我诊断当前的 ZxCode 配置"],
       },
     },
     name: "zcode-guide",
@@ -500,8 +507,14 @@ export const OFFICIAL_PLUGIN_DEFINITIONS: readonly OfficialPluginDefinition[] = 
   },
   // CDN 目录条目的离线快照：与内置插件同走 filesystem seed（解压目录在
   // packages/desktop/resources/official-marketplace，打包时随 resources 分发），
-  // cachePath/安装/卸载语义与上方内置条目完全一致。
-  ...OFFICIAL_MARKETPLACE_OFFLINE_ENTRIES,
+  // cachePath/安装/卸载语义与上方内置条目完全一致。它们的 MCP server 是上游构建的
+  // 独立脚本，不经 __zxcode-plugin-host 宿主包装（见 OfficialPluginDefinition 注释）。
+  ...OFFICIAL_MARKETPLACE_OFFLINE_ENTRIES.map(
+    (definition): OfficialPluginDefinition => ({
+      ...definition,
+      mcpServerHostModule: false,
+    }),
+  ),
 ];
 
 // 在 official plugin 定义里标了 defaultEnabled: true 的, 拼成 `<name>@<marketplace>` 形式,

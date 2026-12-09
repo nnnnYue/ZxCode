@@ -1,4 +1,8 @@
-import type { AppSettings, RemoteWorkspaceSessionEntry } from "@zcode/shared";
+import type {
+  AppSettings,
+  PersistedWorkspaceSessionEntry,
+  RemoteWorkspaceSessionEntry,
+} from "@zcode/shared";
 import { resolveStartupLocalWorkspaceSessionIndex } from "@zcode/shared";
 import {
   buildPersistedWorkspaceSessionEntries,
@@ -44,12 +48,35 @@ export function buildRemoteWorkspacePersistPatch(
     ? workspaceTabs.findIndex((tab) => tab.workspacePath === state.activeWorkspacePath)
     : 0;
 
+  // 恢复上游「窗口只写活动选择」语义（上游 82a618d4 同名函数）：lastActiveWorkspace 记录活动
+  // tab 的入口，未归类草稿也能成为持久化活动项（VP05）。fork 会话清单仍由 renderer 持有
+  // （lastWorkspaceSession），与上游 Host 派生的架构不同，这里只嫁接活动选择字段。
+  const activeKey = state.activeWorkspaceIdentity?.trim() || state.activeWorkspacePath;
+  const activeTab = state.tabs
+    .filter(isWorkspaceTab)
+    .find((candidate) => buildWorkspaceSessionKey(candidate) === activeKey);
+  const activeWorkspaceSession: PersistedWorkspaceSessionEntry | null | undefined = (() => {
+    if (!activeTab) return null;
+    if (activeTab.workspaceIdentity || activeTab.remoteSessionId) {
+      // 绑定仍在进行时没有可保存的远端快照；不能把远端路径写成本机目录。
+      return remoteSessions.find((entry) => buildWorkspaceSessionKey(entry) === activeKey);
+    }
+    return {
+      kind: "local" as const,
+      workspacePath: activeTab.workspacePath,
+      ...(activeTab.workspacePurpose ? { workspacePurpose: activeTab.workspacePurpose } : {}),
+    };
+  })();
+
   return {
     // SSH 入口被隐藏时会跳过远程 tab 恢复，tabs 里只剩本地项。
     // 如果这里只按当前 tabs 序列化，下一次写 setting.json 会把远程会话快照整体抹掉。
     // 这里把“当前已序列化项 + 未出现在 tabs 的远程快照”合并，确保入口恢复后仍可重连。
     lastWorkspaceSession: [...serializedWorkspaceSessions, ...pendingRemoteSessions],
     lastActiveTabIndex: Math.max(activeIndex, 0),
+    ...(activeWorkspaceSession !== undefined
+      ? { lastActiveWorkspace: activeWorkspaceSession }
+      : {}),
   };
 }
 
@@ -88,6 +115,9 @@ export function restorePersistedRemoteWorkspaceSessions({
   for (const [index, persistedEntry] of persistedSessions.entries()) {
     if (persistedEntry.kind === "local") {
       const isStaleConversationWorkspace = Boolean(
+        // 上游 82a618d4 同条件：lastActiveWorkspace 有显式活动选择时，conversation 入口是
+        // 合法的未归类草稿（VP05「刷新后归属不变」），只有无显式选择的旧设置才折叠回 canonical。
+        settings.lastActiveWorkspace === undefined &&
         conversationWorkspacePath &&
         persistedEntry.workspacePurpose === "conversation" &&
         persistedEntry.workspacePath !== conversationWorkspacePath,

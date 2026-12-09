@@ -27,10 +27,6 @@ export const TID_LOGIN_API_KEY_CANCEL_BUTTON = "login-api-key-cancel-button";
 export const TID_LOGIN_API_KEY_SKIP_BUTTON = "login-api-key-skip-button";
 /** API Key 登录错误提示 */
 export const TID_LOGIN_API_KEY_ERROR = "login-api-key-error";
-/** OAuth 弹窗内的登录按钮 */
-export const TID_OAUTH_LOGIN_BUTTON = "oauth-login-button";
-/** OAuth 弹窗取消按钮 */
-export const TID_OAUTH_CANCEL = "oauth-cancel";
 /** OAuth 等待态复制登录链接按钮 */
 export const TID_OAUTH_COPY_LOGIN_LINK = "oauth-copy-login-link";
 /** OAuth 错误提示文本 */
@@ -909,8 +905,6 @@ export const TID_AUTOMATION_SCHEDULE_ADD = "automation-schedule-add";
 export const TID_AUTOMATION_SCHEDULE_DELETE = "automation-schedule-delete";
 export const TID_CRON_CREATE_CARD = "cron-create-card";
 export const TID_CRON_CREATE_OPEN = "cron-create-open";
-export const TID_OFFPEAK_CREATE_CARD = "offpeak-create-card";
-export const TID_OFFPEAK_CREATE_OPEN = "offpeak-create-open";
 export const TID_CONFIRM_DIALOG_CONFIRM = "confirm-dialog-confirm";
 
 /** 为动态元素生成带后缀的 testid，如 file-tree-item-/home/user */

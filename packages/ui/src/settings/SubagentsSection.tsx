@@ -82,6 +82,12 @@ import { usePluginManagementStore } from "@/store/pluginManagementStore.js";
 const AGENT_COLORS: AgentColor[] = [...SUBAGENT_COLORS];
 const MODEL_ITEM_NEVER_LOCKED = () => false;
 const INHERIT_MODEL_VALUE = "inherit";
+// 名称同时是 Markdown 文件名和运行时调用标识；须与服务层 validateUserAgentConfig 一致。
+const SUBAGENT_NAME_PATTERN = /^[a-zA-Z0-9-]+$/u;
+const SUBAGENT_NAME_MIN_LENGTH = 3;
+const SUBAGENT_NAME_MAX_LENGTH = 50;
+/** 仅内置 agent 的「跟随主模型」选项值；只用于下拉选中态，不会作为 model 写入配置。 */
+const FOLLOW_MAIN_MODEL_VALUE = "follow-main";
 const TOOL_OPTIONS = [
   "Read",
   "Grep",
@@ -452,7 +458,7 @@ function AgentListRow({
   modelSelectGroups: readonly ModelSelectGroup[];
   onModelOverrideChange: (
     agent: AgentSummary,
-    config: { model?: string; thoughtLevel?: string },
+    config: { model?: string; thoughtLevel?: string; inheritParent?: boolean },
   ) => Promise<void>;
   onDelete: (agent: AgentSummary) => void;
   onEdit: (agent: AgentSummary) => void;
@@ -612,30 +618,37 @@ function SubagentModelOverrideControl({
   modelSelectionLoading: boolean;
   onModelOverrideChange: (
     agent: AgentSummary,
-    config: { model?: string; thoughtLevel?: string },
+    config: { model?: string; thoughtLevel?: string; inheritParent?: boolean },
   ) => Promise<void>;
 }) {
   const { intl } = useZCodeIntl();
   const [pending, setPending] = useState(false);
+  // 只有内置 agent 有「跟随主模型」；插件 agent 的文案与选项保持不变。
+  const isBuiltIn = getBuiltInSubagentName(agent) !== null;
   const [config, setConfig] = useState<{
     model?: string;
     thoughtLevel?: string;
+    inheritParent?: boolean;
   }>(() => ({
     model: agent.modelSelectionOverride
       ? toSubagentModelValue(agent.modelSelectionOverride)
       : undefined,
     thoughtLevel: agent.modelSelectionOverride?.options?.reasoningLevel,
+    inheritParent: agent.inheritParentModel === true,
   }));
   const defaultLabel = intl.formatMessage({
-    id: "settings.subagents.model.defaultMain",
+    id: isBuiltIn ? "settings.subagents.model.defaultBuiltIn" : "settings.subagents.model.defaultMain",
   });
+  const followMainLabel = intl.formatMessage({ id: "settings.subagents.model.followMain" });
   const selectModelLabel = intl.formatMessage({
     id: "settings.subagents.model.select",
   });
-  const value = config.model ?? INHERIT_MODEL_VALUE;
-  const modelAvailable = isSubagentModelAvailable(modelGroups, value, modelSelectionLoading);
+  // 具体模型 > 跟随主模型 > 默认；后两者都不带 model，也没有 reasoning 控件。
+  const value = config.model ?? (config.inheritParent ? FOLLOW_MAIN_MODEL_VALUE : INHERIT_MODEL_VALUE);
+  const modelValue = config.model ?? INHERIT_MODEL_VALUE;
+  const modelAvailable = isSubagentModelAvailable(modelGroups, modelValue, modelSelectionLoading);
   const thoughtLevelState = resolveSubagentThoughtOptionState({
-    model: value,
+    model: modelValue,
     modelAvailable,
     modelSelectionView,
     modelSelectionLoading,
@@ -651,24 +664,27 @@ function SubagentModelOverrideControl({
   const triggerLabel =
     value === INHERIT_MODEL_VALUE
       ? defaultLabel
-      : !modelAvailable
-        ? selectModelLabel
-        : resolveSubagentModelLabel({
-            inheritLabel: defaultLabel,
-            modelGroups,
-            model: value,
-          });
+      : value === FOLLOW_MAIN_MODEL_VALUE
+        ? followMainLabel
+        : !modelAvailable
+          ? selectModelLabel
+          : resolveSubagentModelLabel({
+              inheritLabel: defaultLabel,
+              modelGroups,
+              model: value,
+            });
   useEffect(() => {
     setConfig({
       model: agent.modelSelectionOverride
         ? toSubagentModelValue(agent.modelSelectionOverride)
         : undefined,
       thoughtLevel: agent.modelSelectionOverride?.options?.reasoningLevel,
+      inheritParent: agent.inheritParentModel === true,
     });
-  }, [agent.modelSelectionOverride]);
+  }, [agent.modelSelectionOverride, agent.inheritParentModel]);
 
   const persistConfig = useCallback(
-    async (nextConfig: { model?: string; thoughtLevel?: string }) => {
+    async (nextConfig: { model?: string; thoughtLevel?: string; inheritParent?: boolean }) => {
       if (pending) {
         return;
       }
@@ -692,10 +708,15 @@ function SubagentModelOverrideControl({
   );
   const handleValueChange = useCallback(
     (nextValue: string) => {
-      const nextModel = nextValue === INHERIT_MODEL_VALUE ? undefined : nextValue;
-      if (nextModel === config.model) {
+      if (nextValue === value) {
         return;
       }
+      // 「跟随主模型」不带 model，直接保存；与「默认」的区别只在 inheritParent 标记。
+      if (nextValue === FOLLOW_MAIN_MODEL_VALUE) {
+        void persistConfig({ inheritParent: true });
+        return;
+      }
+      const nextModel = nextValue === INHERIT_MODEL_VALUE ? undefined : nextValue;
       const nextModelAvailable = isSubagentModelAvailable(
         modelGroups,
         nextValue,
@@ -719,18 +740,36 @@ function SubagentModelOverrideControl({
         thoughtLevel: resolvedSubagentThoughtLevel(nextThoughtState),
       });
     },
-    [config.model, modelGroups, modelSelectionLoading, modelSelectionView, persistConfig],
+    [modelGroups, modelSelectionLoading, modelSelectionView, persistConfig, value],
   );
   const footerActions = useMemo<ModelSelectFooterAction[]>(
     () => [
       {
         key: "subagent-model:built-in-default",
         label: defaultLabel,
+        // 选项名只写「默认」：设置页不在任何会话里，规则细节放悬停气泡，不占界面。
+        ...(isBuiltIn
+          ? {
+              tooltip: intl.formatMessage({
+                id: "settings.subagents.model.defaultBuiltIn.tooltip",
+              }),
+            }
+          : {}),
         onSelect: () => handleValueChange(INHERIT_MODEL_VALUE),
         selected: value === INHERIT_MODEL_VALUE,
       },
+      ...(isBuiltIn
+        ? [
+            {
+              key: "subagent-model:follow-main",
+              label: followMainLabel,
+              onSelect: () => handleValueChange(FOLLOW_MAIN_MODEL_VALUE),
+              selected: value === FOLLOW_MAIN_MODEL_VALUE,
+            },
+          ]
+        : []),
     ],
-    [defaultLabel, handleValueChange, value],
+    [defaultLabel, followMainLabel, handleValueChange, intl, isBuiltIn, value],
   );
 
   return (
@@ -889,9 +928,9 @@ function SubagentForm({
   );
   const trimmedName = name.trim();
   const canSave = Boolean(
-    trimmedName.length >= 3 &&
-    trimmedName.length <= 50 &&
-    /^[a-zA-Z0-9-]+$/u.test(trimmedName) &&
+    trimmedName.length >= SUBAGENT_NAME_MIN_LENGTH &&
+    trimmedName.length <= SUBAGENT_NAME_MAX_LENGTH &&
+    SUBAGENT_NAME_PATTERN.test(trimmedName) &&
     description.trim() &&
     systemPrompt.trim() &&
     modelAvailable &&
@@ -926,15 +965,21 @@ function SubagentForm({
   const validate = (): boolean => {
     const trimmedName = name.trim();
     let valid = true;
-    if (trimmedName.length < 3 || trimmedName.length > 50) {
+    if (
+      trimmedName.length < SUBAGENT_NAME_MIN_LENGTH ||
+      trimmedName.length > SUBAGENT_NAME_MAX_LENGTH
+    ) {
       setNameError(
         intl.formatMessage(
           { id: "settings.subagents.form.validation.nameLength" },
-          { min: "3", max: "50" },
+          {
+            min: String(SUBAGENT_NAME_MIN_LENGTH),
+            max: String(SUBAGENT_NAME_MAX_LENGTH),
+          },
         ),
       );
       valid = false;
-    } else if (!/^[a-zA-Z0-9-]+$/u.test(trimmedName)) {
+    } else if (!SUBAGENT_NAME_PATTERN.test(trimmedName)) {
       setNameError(
         intl.formatMessage({
           id: "settings.subagents.form.validation.nameCharacters",
@@ -1509,7 +1554,10 @@ export function SubagentsSection({ onManageModels }: SubagentsSectionProps) {
   );
 
   const handleModelOverrideChange = useCallback(
-    async (agent: AgentSummary, config: { model?: string; thoughtLevel?: string }) => {
+    async (
+      agent: AgentSummary,
+      config: { model?: string; thoughtLevel?: string; inheritParent?: boolean },
+    ) => {
       const agentName = getBuiltInSubagentName(agent);
       if (!agentName && agent.source !== "plugin") {
         return;
@@ -1518,7 +1566,11 @@ export function SubagentsSection({ onManageModels }: SubagentsSectionProps) {
       try {
         const modelSelection = toSubagentModelSelection(config.model, config.thoughtLevel);
         if (agentName) {
-          await subagentsService.setBuiltInModelOverride({ agentName, modelSelection });
+          await subagentsService.setBuiltInModelOverride({
+            agentName,
+            modelSelection,
+            ...(config.inheritParent && !modelSelection ? { inheritParentModel: true } : {}),
+          });
         } else {
           // 稳定 ID 不含插件版本；升级换目录后继续读取同一份用户 Selection 覆盖。
           await subagentsService.setPluginAgentModelOverride({ agentId: agent.id, modelSelection });

@@ -660,13 +660,18 @@ ${CLAUDE_PROJECT_DIR}
 ${ZXCODE_PLUGIN_ROOT}
 ${ZXCODE_PLUGIN_DATA}
 ${ZXCODE_PROJECT_DIR}
+${ZCODE_PLUGIN_ROOT}
+${ZCODE_PLUGIN_DATA}
+${ZCODE_PROJECT_DIR}
 ${user_config.KEY}
 ${GITHUB_TOKEN}
 ${TOKEN_PLAN_API_TOKEN}
 ${ZXCODE_SOME_ENV}
 ```
 
-Claude and ZCode variable names are synonyms. MCP secret sinks (`stdio.env`,
+Claude, ZxCode, and upstream `ZCODE_`-prefixed variable names are synonyms; the
+official marketplace snapshot plugins (for example `pdfcraft`) use the
+`ZCODE_` spelling. MCP secret sinks (`stdio.env`,
 HTTP/SSE `headers`, and OAuth `clientSecret`) expand conventional process
 environment variable names such as `GITHUB_TOKEN` and `TOKEN_PLAN_API_TOKEN`.
 Missing referenced values disable only the affected MCP server and produce a

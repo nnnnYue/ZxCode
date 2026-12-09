@@ -2046,7 +2046,7 @@ function ConversationTimelineImpl({
                 >
                   <ConversationTurnGroup
                     unit={liveUnit}
-                    nowMs={liveNowMs}
+                    nowMs={liveUnit.isRunning ? liveNowMs : undefined}
                     apiRetry={apiRetry}
                     context={rowContext}
                     onFork={onFork}

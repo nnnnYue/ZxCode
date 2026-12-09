@@ -1,7 +1,7 @@
 import { isTokenCountKeyName } from "./tokenCountKey.js";
 
-// 日志脱敏：桌面端手动导出（exportLogs.ts）与反馈上传包（feedbackLogArchive.ts）共用的纯函数实现。
-// 规则见 docs/feedback-log-export-alignment.md「上传包的日志脱敏」「本地手动导出的脱敏」。
+// 日志脱敏：桌面端手动导出（exportLogs.ts）的纯函数实现。
+// 规则见 docs/feedback-log-export-alignment.md「本地手动导出的脱敏」。
 
 // 私钥块：有 END 就删到 END（中间只允许 PEM 正文字符，可跨行，含 JSON 转义的 \n）；没有 END 只删到本行末尾。
 // ZCT-2127738000349102080：原规则 `[\s\S]*?(?:END|$)` 没有 m 标志，找不到 END 时 `$` 匹配整段文本末尾，

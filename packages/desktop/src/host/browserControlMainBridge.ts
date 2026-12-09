@@ -15,7 +15,7 @@ import type {
 
 /**
  * host↔main browser 执行桥。host 侧把一条命令经 parentPort 发给 main（WebContentsView+CDP 执行），
- * 按 requestId 关联回传结果。仿 createFullFeedbackLogArchiveViaMain 的 pending map 模式。
+ * 按 requestId 用 pending map 关联回传结果。
  *
  * 设计成可注入 postMessage + 无全局依赖，便于单测（假 parentPort）。
  */
@@ -214,8 +214,8 @@ export function createBrowserControlMainBridge(deps: {
         return {
           ok: false,
           elapsedMs: 0,
-          // fork：shared BrowserCommand 联合尚未收编 openScope（scope 指令由扩展 backend 直连处理）；
-          // 桥只做字符串级识别以携带 scope 回执，不扩大 shared 命令联合。
+          // openScope 已收进 shared BrowserCommand 联合（commands.ts）；扩展 backend 拒绝
+          // scope 命令是预期行为，桥只做字符串级识别以携带 scope 回执。
           ...((command.method as string) === "openScope" && controlScopeId
             ? { scope: { id: controlScopeId, state: "rejected" as const } }
             : {}),

@@ -161,6 +161,28 @@ afterEach(async () => {
 });
 
 describe("WebRemoteControlTerminalTransport", () => {
+  it("relay 地址未配置时 fail-closed 进入 error 状态且不尝试连接（fork：无默认上游 relay）", () => {
+    const states: WebRemoteControlTerminalTransportState[] = [];
+    // 构造即记名：断言空地址绝不触发 WebSocket 连接（new URL("") 会抛 Invalid URL）。
+    const WebSocketCtor = vi.fn();
+    const transport = new WebRemoteControlTerminalTransport({
+      relayWsUrl: "",
+      deviceSid: "sid-1",
+      deviceMid: "mid-1",
+      WebSocketCtor: WebSocketCtor as unknown as typeof globalThis.WebSocket,
+      getToken: async () => "token-1",
+      onPayload: () => {},
+      onStateChange: (state) => states.push(state),
+      onFailure: () => {},
+      onError: () => {},
+      reloadPage: () => {},
+    });
+    transport.start();
+    expect(states).toContain("error");
+    expect(WebSocketCtor).not.toHaveBeenCalled();
+    transport.dispose();
+  });
+
   it("uses the measured final JSON verbatim for initial send and replay", async () => {
     const states: WebRemoteControlTerminalTransportState[] = [];
     const relay = await createRelayServer(({ message, socket }) => {

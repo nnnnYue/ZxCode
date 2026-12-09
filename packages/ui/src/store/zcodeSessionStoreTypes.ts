@@ -249,6 +249,8 @@ export interface ZCodeSessionStoreState {
     workspaceIdentity?: string,
   ) => void;
   invalidateDraftRuntime: (workspacePath: string, workspaceIdentity?: string) => void;
+  /** 动态工作流模式是 app 级设置，影响所有 workspace 的草稿；按桶全量作废预热会话与 slash 目录。 */
+  invalidateDraftsForDynamicWorkflowModeChange: () => void;
   requestPluginUiOpen: (request: DraftPluginUiOpenRequest) => void;
   clearPluginUiOpenRequest: (
     workspacePath: string,

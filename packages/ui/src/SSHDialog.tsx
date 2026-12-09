@@ -16,6 +16,7 @@ import { useRemoteConnectionForm } from "@/hooks/useRemoteConnectionForm.js";
 import { useRemoteConnectionLogs } from "@/hooks/useRemoteConnectionLogs.js";
 import { useZCodeIntl } from "@/i18n/IntlProvider.js";
 import { getErrorMessage } from "@/lib/errorMessage.js";
+import { formatRemoteWorkspaceActionError } from "@/lib/remoteConnectionPresentation.js";
 import {
   buildRemoteTarget,
   getRemoteWizardStepCopy,
@@ -411,7 +412,8 @@ export function RemoteConnectionDialog({
           setCurrentStep(failureState.step);
           updateConnectingRequestId(null);
         }
-        setError(getErrorMessage(selectionError));
+        // 远程 workspace 报错带公开错误码时按码翻译；没有码的保持原文（见 formatRemoteWorkspaceActionError）。
+        setError(formatRemoteWorkspaceActionError(selectionError, intl.formatMessage));
       } finally {
         resetDirectorySelectionState();
       }

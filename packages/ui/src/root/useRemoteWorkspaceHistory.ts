@@ -9,6 +9,10 @@ import type {
   RemoteWorkspaceSessionEntry,
 } from "@zcode/shared";
 import { buildSshRemoteHostKey, createUuid, stripRemoteTargetSecrets } from "@zcode/shared";
+import {
+  REMOTE_WORKSPACE_BIND_SESSION_MISSING_ERROR_CODE,
+  type PublicZCodeErrorCode,
+} from "@zcode/shared";
 import type { IServiceAccessor } from "@zcode/services";
 import {
   bindRemoteWorkspaceIdentity,
@@ -48,6 +52,22 @@ import { markRemoteWorkspaceRunningTasksFailed } from "@/lib/remoteWorkspaceSess
 
 export { reconnectRemoteWorkspaceHistoryEntry };
 
+/**
+ * 远程 workspace 链路的失败：`code` 是公开错误码，给用户看的文字由显示层按码翻译
+ * （formatRemoteWorkspaceActionError / formatRemoteConnectionError）；message 只是排查用的技术描述，
+ * 会出现在连接向导的「详情」和日志里。
+ *
+ * 修复原因：这里原来直接 `throw new Error("远程 workspace session 不存在: …")` 等中文，连接向导
+ * 和新建任务的 toast 把 message 原样显示，英文等界面也看到中文。
+ */
+function remoteWorkspaceError(
+  code: PublicZCodeErrorCode,
+  message: string,
+  retryable: boolean,
+): Error & { code: PublicZCodeErrorCode; retryable: boolean } {
+  return Object.assign(new Error(message), { code, retryable });
+}
+
 export async function bindRemoteWorkspaceContextAndGetSession(params: {
   platform: Pick<IPlatformService, "bindRemoteWorkspaceSessionContext">;
   sessionId: string;
@@ -55,7 +75,11 @@ export async function bindRemoteWorkspaceContextAndGetSession(params: {
   workspaceIdentity?: string;
 }): Promise<RemoteWorkspaceSession> {
   if (!getRemoteWorkspaceSession(params.sessionId)) {
-    throw new Error(`远程 workspace session 不存在: ${params.sessionId}`);
+    throw remoteWorkspaceError(
+      REMOTE_WORKSPACE_BIND_SESSION_MISSING_ERROR_CODE,
+      `Remote workspace session not found: ${params.sessionId}`,
+      true,
+    );
   }
   await params.platform.bindRemoteWorkspaceSessionContext?.({
     remoteSessionId: params.sessionId,
@@ -66,7 +90,11 @@ export async function bindRemoteWorkspaceContextAndGetSession(params: {
   // bind 前捕获的对象仍指向 A，因此必须在 ready ACK 后按 sessionId 重新读取当前 services。
   const currentSession = getRemoteWorkspaceSession(params.sessionId);
   if (!currentSession) {
-    throw new Error(`远程 workspace session 不存在: ${params.sessionId}`);
+    throw remoteWorkspaceError(
+      REMOTE_WORKSPACE_BIND_SESSION_MISSING_ERROR_CODE,
+      `Remote workspace session not found: ${params.sessionId}`,
+      true,
+    );
   }
   return currentSession;
 }
@@ -163,7 +191,11 @@ export async function reconnectRemoteWorkspaceByKey({
     (entry) => buildWorkspaceSessionKey(entry) === workspaceKey,
   );
   if (!sessionEntry) {
-    throw new Error(`远程 workspace 不在当前窗口中，无法重连: ${workspaceKey}`);
+    throw remoteWorkspaceError(
+      "remote-connection-unknown",
+      `Remote workspace is not open in this window and cannot be reconnected: ${workspaceKey}`,
+      false,
+    );
   }
 
   await runReconnectRemoteWorkspace(sessionEntry, options);
@@ -538,7 +570,11 @@ export async function selectRemoteWorkspaceProjectFromDialog({
   if (!remoteTarget) {
     // 手机 web（经自部署 relay）复用 remote session store 只做服务路由，没有本地可重连 target。
     // 远程历史的选目录/持久化流程必须有 target，缺失时直接阻断，避免把无 target 的桥接 session 写进历史。
-    throw new Error(`远程 workspace session 缺少连接目标: ${sessionId}`);
+    throw remoteWorkspaceError(
+      "remote-connection-unknown",
+      `Remote workspace session has no connection target: ${sessionId}`,
+      false,
+    );
   }
 
   const canonicalPath = await resolveRemoteWorkspaceCanonicalPath(sessionId, path);
@@ -746,7 +782,13 @@ export function useRemoteWorkspaceHistory({
 
         if (Date.now() - startedAt >= 3000) {
           window.clearInterval(pollTimer);
-          reject(new Error(`等待远程 workspace session 就绪超时: ${sessionId}`));
+          reject(
+            remoteWorkspaceError(
+              "remote-connection-timeout",
+              `Timed out waiting for remote workspace session to become ready: ${sessionId}`,
+              true,
+            ),
+          );
         }
       }, 50);
     });
@@ -760,7 +802,17 @@ export function useRemoteWorkspaceHistory({
     ) => {
       const result = await platform.connectRemote(target, requestId, context);
       if (!result.success) {
-        throw new Error(getErrorMessage(result.error || "Connection failed"));
+        const error = new Error(getErrorMessage(result.error || "Connection failed")) as Error & {
+          code?: string;
+          retryable?: boolean;
+          profileId?: string;
+          resolvedWslTarget?: Required<Extract<import("@zcode/shared").RemoteTarget, { kind: "wsl" }>>;
+        };
+        if (result.reasonCode) error.code = result.reasonCode;
+        if (result.retryable !== undefined) error.retryable = result.retryable;
+        if (result.profileId) error.profileId = result.profileId;
+        if (result.resolvedWslTarget) error.resolvedWslTarget = result.resolvedWslTarget;
+        throw error;
       }
 
       if (!result.sessionId) {
@@ -1224,12 +1276,20 @@ export function useRemoteWorkspaceHistory({
         await waitForRemoteWorkspaceSessionReady(sessionId);
         const remoteSession = getRemoteWorkspaceSession(sessionId);
         if (!remoteSession) {
-          throw new Error(`远程 workspace session 不存在: ${sessionId}`);
+          throw remoteWorkspaceError(
+            REMOTE_WORKSPACE_BIND_SESSION_MISSING_ERROR_CODE,
+            `Remote workspace session not found: ${sessionId}`,
+            true,
+          );
         }
         if (!remoteSession.target) {
           // Bugfix: Bot 重连事件来自 main/host，必须带可持久化的 target。
           // Web relay 的桥接 session 没有 target，不能进入远程历史重连分支。
-          throw new Error(`远程 workspace session 缺少连接目标: ${sessionId}`);
+          throw remoteWorkspaceError(
+            "remote-connection-unknown",
+            `Remote workspace session has no connection target: ${sessionId}`,
+            false,
+          );
         }
 
         const resolvedWorkspacePath = await resolveRemoteWorkspaceCanonicalPath(

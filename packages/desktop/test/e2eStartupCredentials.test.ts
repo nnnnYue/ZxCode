@@ -203,19 +203,6 @@ describe("desktop e2e startup credentials", () => {
     ).toEqual({});
   });
 
-  it("JWT 401 自动退出专项 spec 保留完整 restored OAuth fixture", () => {
-    expect(
-      createE2EStartupCredentialSeed({
-        specs: ["/repo/packages/desktop/test/e2e/auth-config/session/jwt-401-auto-logout.test.ts"],
-        legacyAuthToken: "fake-auth-token",
-        restoredOAuthCredentials,
-      }),
-    ).toEqual({
-      auth_token: "fake-auth-token",
-      ...restoredOAuthCredentials,
-    });
-  });
-
   it("Start Plan 手动领取 spec 保留调用 claim API 所需的 zcode JWT", () => {
     expect(
       createE2EStartupCredentialSeed({

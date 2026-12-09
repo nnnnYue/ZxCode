@@ -551,11 +551,7 @@ export function SessionPane({
   onDropTargetControllerChange,
   gitSummary,
   gitDirtyFileCount,
-  gitWorktreeReviewSourceId,
-  gitWorktreeChangeSummary,
-  activeTaskChangeSummary,
   onRefreshGit,
-  onOpenGitReview,
   onOpenBrowserUrl,
   onOpenAutomationsMain,
   onOpenCodeViewer,
@@ -806,7 +802,6 @@ export function SessionPane({
   const composerDraftStateRef = useRef({ hasContent: false, busy: false });
   // composer 编辑态下用于判断「是否已改动」：只在切换编辑目标时读取。
   const composerTextRef = useRef("");
-  const composerEditWorkspaceModeRef = useRef<"preserve" | "rewind">("preserve");
   const [composerEditSubmitRequest, setComposerEditSubmitRequest] = useState(0);
   const timelineScrollToBottomRef = useRef<(() => void) | null>(null);
   const timelineScrollToQueryRef = useRef<
@@ -1762,6 +1757,7 @@ export function SessionPane({
         options.cachePolicy === "in-flight"
           ? current.revision
           : (options.fileChangesState ?? "unknown"),
+        options.fileChangesVersion,
         target.rowId,
         target.entityId,
       ]);
@@ -3919,8 +3915,6 @@ export function SessionPane({
       text: string,
       options?: ConversationComposerSendOptions,
     ): Promise<ConversationComposerSendResult> => {
-      const workspaceMode = composerEditWorkspaceModeRef.current;
-      composerEditWorkspaceModeRef.current = "preserve";
       const current = snapshotRef.current;
       if (!sessionId || current === null) return "blocked";
       const submission =
@@ -3933,7 +3927,9 @@ export function SessionPane({
           { rowId: editSession.target.rowId, entityId: editSession.target.entityId },
           text,
           attachments,
-          workspaceMode,
+          editSession.rewindSelected && editSession.workspaceRewind?.enabled
+            ? "rewind"
+            : "preserve",
           // 引用缺省会让 CLI 回退到原消息的引用；编辑态展示的是完整列表，必须显式提交。
           options?.conversationQuotes ?? [],
           submission,
@@ -4039,17 +4035,13 @@ export function SessionPane({
   // 上面那个 ref 的唯一赋值点（见 handleSendWorkflowSaveRequest 的说明）。
   sendTextRef.current = handleSendText;
 
-  const handleComposerEditRewindWorkspace = useCallback(() => {
-    composerEditWorkspaceModeRef.current = "rewind";
-    setComposerEditSubmitRequest((request) => request + 1);
-  }, []);
   const handleComposerEditConflictConversationOnly = useCallback(() => {
     if (sessionId) {
-      useComposerEditStore
-        .getState()
-        .update(composerEditSessionKey(workspaceKey, sessionId), { conflictPreview: undefined });
+      useComposerEditStore.getState().update(composerEditSessionKey(workspaceKey, sessionId), {
+        conflictPreview: undefined,
+        rewindSelected: false,
+      });
     }
-    composerEditWorkspaceModeRef.current = "preserve";
     setComposerEditSubmitRequest((request) => request + 1);
   }, [sessionId, workspaceKey]);
   const handleComposerEditConflictOpenChange = useCallback(
@@ -5005,14 +4997,11 @@ export function SessionPane({
     (!projectedComposerError || quotaBanner.takesOverError || quotaBanner.state.blocksSubmit);
   const statusCapsules = !isDraft ? (
     <ConversationStatusPanel
+      latestFileChanges={snapshot?.latestFileChanges}
+      fileChangesContext={rowContext}
+      worktreeRoot={sessionWorktreeRoot}
       workspacePath={workspacePath}
-      gitCwd={sessionCwd}
       workspaceIdentity={workspaceIdentity}
-      gitSummary={gitSummary}
-      gitDirtyFileCount={gitDirtyFileCount}
-      gitWorktreeReviewSourceId={gitWorktreeReviewSourceId}
-      gitWorktreeChangeSummary={gitWorktreeChangeSummary}
-      activeTaskChangeSummary={activeTaskChangeSummary}
       goal={selectionSideChat ? null : (snapshot?.goal ?? null)}
       plan={snapshot?.plan ?? null}
       backgroundWorks={snapshot?.backgroundWorks ?? []}
@@ -5020,12 +5009,11 @@ export function SessionPane({
       endedSubagents={subagents.ended}
       completedActivityCount={snapshot?.completedActivityCount}
       activitySummaryDismissed={snapshot?.activitySummaryDismissed}
+      activityAvatarDismissed={snapshot?.activityAvatarDismissed}
       workflowRuns={snapshot?.workflowRuns?.runs ?? []}
       endedSubagentCount={subagents.endedTotal}
       rootSessionId={rootSessionId ?? sessionId ?? undefined}
       parentSessionId={sessionId ?? undefined}
-      onRefreshGit={onRefreshGit}
-      onOpenGitReview={onOpenGitReview}
       onPauseGoal={
         !readOnly && !selectionSideChat && snapshot?.availability.pauseGoal.allowed
           ? handlePauseGoal
@@ -5189,7 +5177,14 @@ export function SessionPane({
             submitting={state.optimisticCommands.some(
               (command) => command.type === "editUserQuery" || command.type === "editQueueItem",
             )}
-            onRewindWorkspace={handleComposerEditRewindWorkspace}
+            rewindSelected={composerEdit.editSession.rewindSelected === true}
+            onRewindChange={(rewindSelected) => {
+              if (sessionId) {
+                useComposerEditStore
+                  .getState()
+                  .update(composerEditSessionKey(workspaceKey, sessionId), { rewindSelected });
+              }
+            }}
             onCancel={composerEdit.cancelEdit}
           />
         ) : undefined
@@ -5204,6 +5199,9 @@ export function SessionPane({
       onDismissError={handleDismissComposerError}
       onOpenModelSettings={handleOpenModelSettings}
       onOpenCodeViewer={onOpenCodeViewer}
+      onOpenAttachmentPreview={
+        onOpenAttachmentPreview ? handleOpenAttachmentPreview : undefined
+      }
       suppressGoalCommands={selectionSideChat}
       appSlashCommands={appSlashCommands}
       onDropTargetControllerChange={handleDropTargetControllerChange}

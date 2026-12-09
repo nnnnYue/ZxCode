@@ -1013,14 +1013,12 @@ const webRemoteControlManager = createWebRemoteControlManager({
     return {
       ...derived,
       relayWsUrl: resolveWebRemoteControlRelayWsUrl({
-        endpointOrigin: derived.origin,
         overrideUrl: webRemoteControlRelayWsEnvOverride,
       }),
       remoteUrl: webRemoteControlUrlEnvOverride || derived.remoteUrl,
     };
   },
   relayWsUrl: resolveWebRemoteControlRelayWsUrl({
-    endpointOrigin: DEFAULT_ZCODE_ENDPOINT_ORIGIN,
     overrideUrl: webRemoteControlRelayWsEnvOverride,
   }),
   mobileRemoteControlUrl: webRemoteControlUrlEnvOverride || defaultZCodeEndpointUrls.remoteUrl,

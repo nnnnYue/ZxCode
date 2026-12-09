@@ -9,20 +9,21 @@ export interface ConversationTimelineLiveTailSplit {
 /**
  * running turn 继续放在绝对定位虚拟行里时，正文 DOM 会先长高，
  * ResizeObserver 下一帧才回填 totalSize/scrollTop，导致轮尾 ChatLoading 来回跳。
- * 只把真正的最后一个 running unit 拆成 normal-flow live tail；历史或陈旧 running
- * 行仍归虚拟列表，避免扩大常驻 DOM。 */
+ * 最后一轮始终放在 normal-flow live tail；其余轮次仍归虚拟列表，只常驻一个尾轮。
+ * Bugfix：曾按 isRunning 切换父容器，Stop 后整轮重挂，过程区从透明重新淡入。
+ * 以轮次位置决定容器，让终态沿用已有组件；新一轮出现时旧轮才进入虚拟历史。
+ * （fork 保持扁平数组入参；上游 82a618d4 同语义走 history/tail 分区。） */
 export function splitConversationTimelineLiveTail(
   units: readonly ConversationTurnRenderUnit[],
 ): ConversationTimelineLiveTailSplit {
-  const liveUnitIndex = units.length - 1;
-  const liveUnit = units[liveUnitIndex];
-  if (!liveUnit?.isRunning) {
+  const liveUnit = units.at(-1);
+  if (!liveUnit) {
     return { virtualizedUnits: units, liveUnit: null, liveUnitIndex: null };
   }
   return {
-    virtualizedUnits: units.slice(0, liveUnitIndex),
+    virtualizedUnits: units.slice(0, -1),
     liveUnit,
-    liveUnitIndex,
+    liveUnitIndex: units.length - 1,
   };
 }
 

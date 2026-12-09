@@ -264,6 +264,7 @@ export function App({
     handleOpenWorkflowActorSession,
     handleOpenWorkflowWorkspace,
     handleOpenWorkflowArtifact,
+    handleOpenAttachmentPreview,
     handleToggleTerminal,
     handleToggleSidebar,
     handleToggleSidePaneCollapse,
@@ -631,6 +632,9 @@ export function App({
   const handleOpenCodeViewerIfWritable = useCallback(
     (...args: Parameters<typeof handleOpenCodeViewer>) => {
       if (!workspaceReadOnlyReason) {
+        // 状态胶囊「查看全部 diff」打开轮审查时联动 Git tab 到 last-turn 来源
+        // （上游 82a618d4 行为；c8a1cac2 整文件回退时误删，随胶囊恢复一并接回）。
+        if (args[0].type === "agent-turn-review") setGitSelectedSourceId("last-turn");
         handleOpenCodeViewer(...args);
       }
     },
@@ -1373,6 +1377,7 @@ export function App({
             handleOpenWorkflowActorSession={handleOpenWorkflowActorSession}
             handleOpenWorkflowWorkspace={handleOpenWorkflowWorkspace}
             handleOpenWorkflowArtifact={handleOpenWorkflowArtifact}
+            handleOpenAttachmentPreview={handleOpenAttachmentPreview}
             handleCloseCodeViewer={handleCloseCodeViewer}
             handleCloseGit={handleCloseGit}
             handleActivateSidePaneTab={handleActivateSidePaneTab}

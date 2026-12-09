@@ -2,20 +2,27 @@ import { resolveWorkspaceKey, type RemoteTarget, type WorkspacePurpose } from "@
 import { isWorkspaceTab, isWorkspaceTabReadOnly, type WindowTabState } from "@/store/tabStore.js";
 
 export interface AutomationWorkspaceOption {
+  projectId?: string | null;
+  hostId?: string;
   workspacePath: string;
   workspaceIdentity?: string;
   remoteSessionId?: string;
   remoteTarget?: RemoteTarget;
   label: string;
   workspacePurpose?: WorkspacePurpose;
-  /** 项目归属（useSavedWorkflowProjectOptions 提供）：createSession 预留归属用，漏传会落任务区。 */
-  projectId?: string;
 }
 
 export function resolveAutomationWorkspaceSelectionKey(
-  workspace: Pick<AutomationWorkspaceOption, "workspacePath" | "workspaceIdentity">,
+  workspace: Pick<
+    AutomationWorkspaceOption,
+    "workspacePath" | "workspaceIdentity" | "projectId" | "hostId"
+  >,
 ): string {
-  return resolveWorkspaceKey(workspace);
+  // 虚拟项目可以先于任何打开的 tab 存在（空 roots）；选项 key 必须按项目身份而不是 cwd，
+  // 否则同一项目的空 roots 阶段无法与后续主目录阶段对齐为同一候选。
+  return workspace.projectId
+    ? JSON.stringify([workspace.hostId ?? "local", workspace.projectId])
+    : resolveWorkspaceKey(workspace);
 }
 
 export function findAutomationWorkspaceOptionByKey(
@@ -53,7 +60,6 @@ function workspaceLabelFromPath(path: string): string {
 
 /**
  * 构建纯项目候选，供不允许“无项目会话”的边界使用。
- * 定时任务表单额外展示的单一“无项目会话”目标由 useAutomationProjectOptions 显式归并；
  * recentProjects、conversation backing 与失效目录不能作为普通项目混入这里。
  */
 export function buildAutomationWorkspaceOptions(

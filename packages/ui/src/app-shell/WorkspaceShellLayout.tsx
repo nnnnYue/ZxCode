@@ -457,6 +457,7 @@ const WorkspaceShellLayoutContent = memo(function WorkspaceShellLayoutComponent(
   handleOpenWorkflowActorSession,
   handleOpenWorkflowWorkspace,
   handleOpenWorkflowArtifact,
+  handleOpenAttachmentPreview,
   handleCloseCodeViewer,
   handleCloseGit,
   handleActivateSidePaneTab,
@@ -2839,6 +2840,9 @@ const WorkspaceShellLayoutContent = memo(function WorkspaceShellLayoutComponent(
                                   onOpenPlanDetail={handleOpenPlanDetail}
                                   onOpenWorkflowRun={handleOpenWorkflowRun}
                                   onOpenWorkflowArtifact={handleOpenWorkflowArtifact}
+                                  // 附件预览只在有右侧面板的布局下发；手机远控移动壳（V4ChatPane）
+                                  // 不传，附件继续走弹窗（docs/ui/chat-file-attachments.md）。
+                                  onOpenAttachmentPreview={handleOpenAttachmentPreview}
                                   onOpenWorkflowRunDirectory={handleOpenWorkflowRunDirectory}
                                   onOpenWorkflowActorSession={handleOpenWorkflowActorSession}
                                   onOpenWorkflowWorkspace={handleOpenWorkflowWorkspace}

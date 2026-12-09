@@ -420,23 +420,31 @@ function resolveTemplate(
 ): string {
   return value.replace(TEMPLATE_PATTERN, (match, name: string) => {
     switch (name) {
+      // 官方市场 CDN 插件（上游 zcode-open-source 产物）使用 ZCODE_ 前缀模板变量，
+      // 与本仓库 ZXCODE_ / Claude 兼容 CLAUDE_ 三组互为同义词，缺一组会让
+      // pdfcraft 等离线插件的 env 解析直接抛 plugin_variable_missing 丢掉整条 MCP。
       case "CLAUDE_PLUGIN_ROOT":
       case "ZXCODE_PLUGIN_ROOT":
+      case "ZCODE_PLUGIN_ROOT":
         return context.loaded.rootPath;
       case "CLAUDE_PLUGIN_DATA":
       case "ZXCODE_PLUGIN_DATA":
+      case "ZCODE_PLUGIN_DATA":
         return context.dataPath;
       case "CLAUDE_PROJECT_DIR":
       case "ZXCODE_PROJECT_DIR":
+      case "ZCODE_PROJECT_DIR":
         return context.workingDirectory;
       case "CLAUDE_CODE_SESSION_ID":
       case "CLAUDE_SESSION_ID":
       case "ZXCODE_SESSION_ID":
+      case "ZCODE_SESSION_ID":
         throw new PluginVariableError(
           `Plugin variable requires a runtime session context: ${name}`,
         );
       case "CLAUDE_SKILL_DIR":
       case "ZXCODE_SKILL_DIR":
+      case "ZCODE_SKILL_DIR":
         throw new PluginVariableError(`Plugin variable requires a skill context: ${name}`);
       default:
         break;

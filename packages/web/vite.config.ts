@@ -9,10 +9,7 @@ import { thirdPartyNoticesVitePlugin } from "../../scripts/third-party-notices.m
 import { resolveRemoteFrontendVersion } from "./vite/remoteFrontendVersion.mjs";
 // Bugfix: Vite 配置在 Node 加载期执行，不能导入 @zcode/shared 根入口。
 // 根入口包含 NodeNext 风格的源码 re-export，Node 会按真实文件查找 .js 并在 bootstrap 阶段失败。
-import {
-  resolveBigModelApiOrigin,
-  resolveRuntimeZCodeEndpointOrigin,
-} from "@zcode/shared/zcodeEndpoint";
+import { resolveRuntimeZCodeEndpointOrigin } from "@zcode/shared/zcodeEndpoint";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 const REPO_ROOT = resolve(HERE, "../..");
@@ -36,8 +33,6 @@ export default defineConfig(({ mode }) => {
     ZCODE_ENV: zcodeEnv,
   };
   const zcodeEndpointOrigin = resolveRuntimeZCodeEndpointOrigin(endpointEnv);
-  // 远控与桌面/分享页一致，BigModel 授权域名必须跟随产品环境。
-  const bigmodelOAuthOrigin = resolveBigModelApiOrigin(endpointEnv);
   // fork 已剔除 Z.ai 账号登录域：shared/zcodeEndpoint 不再提供 resolveZaiOAuth*，
   // 构建配置也不能注入 VITE_ZAI_OAUTH_*（否则 Vite 加载期直接报 UNRESOLVED_IMPORT）。
 
@@ -116,8 +111,6 @@ export default defineConfig(({ mode }) => {
       "import.meta.env.VITE_ZCODE_BASE_URL": JSON.stringify(zcodeEndpointOrigin),
       // 兼容旧 Web runtime 读取名；新代码统一读 VITE_ZCODE_BASE_URL。
       "import.meta.env.VITE_ZCODE_ENDPOINT_ORIGIN": JSON.stringify(zcodeEndpointOrigin),
-      // fork 不注入 Z.ai OAuth 公开配置：账号登录域已随 REMOVALS.md 剔除。
-      "import.meta.env.VITE_BIGMODEL_OAUTH_ORIGIN": JSON.stringify(bigmodelOAuthOrigin),
     },
     build: {
       // 生产不在浏览器产物暴露 sourceMappingURL，避免客户端侧还原业务源码。

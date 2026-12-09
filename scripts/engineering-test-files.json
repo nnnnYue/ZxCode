@@ -1,5 +1,8 @@
 [
   ".agents/skills/zcode-large-task-fixture/scripts/generate-large-task-fixture.test.mjs",
+  "apps/zcode-cli/packages/bootstrap/tests/official-plugin-runtime.test.ts",
+  "apps/zcode-cli/packages/bootstrap/tests/subagents.test.ts",
+  "apps/zcode-cli/packages/bootstrap/tests/transcript-hydration.test.ts",
   "packages/desktop/scripts/gen-ui-runtime-assets.test.ts",
   "packages/desktop/test/app-asar-repack.test.ts",
   "packages/desktop/test/build-native-search-tools.test.ts",

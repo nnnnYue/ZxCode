@@ -324,6 +324,7 @@ async function prepareBundledOfficialPlugins(
           if (await isSeedCurrent(targetRoot, plugin)) {
             await cleanupLegacySeedBackup(targetRoot, retryBudget);
             const manifestWritten = await tryWriteOfficialPluginRuntimeManifest({
+              mcpServerHostModule: plugin.definition.mcpServerHostModule,
               sourceManifestContents,
               pluginName: plugin.definition.name,
               retryBudget,
@@ -383,6 +384,7 @@ async function prepareBundledOfficialPlugins(
             await replaceSeedRoot(temporaryRoot, targetRoot, plugin, retryBudget);
             signal?.throwIfAborted();
             await writeOfficialPluginRuntimeManifest({
+              mcpServerHostModule: plugin.definition.mcpServerHostModule,
               sourceManifestContents,
               pluginName: plugin.definition.name,
               retryBudget,
@@ -433,6 +435,7 @@ async function prepareBundledOfficialPlugins(
 }
 
 async function tryWriteOfficialPluginRuntimeManifest(input: {
+  mcpServerHostModule?: boolean;
   sourceManifestContents: string;
   pluginName: string;
   retryBudget: OfficialPluginCacheRetryBudget;

@@ -112,6 +112,25 @@ export default defineConfig({
           sequence: { groupOrder: 1 },
         },
       },
+      {
+        // CLI 域门禁收编（v4.2.0 审查修复）：bootstrap 曾因不在根 unit include 内，
+        // subagents/transcript-hydration 的 14 个确定性红测试长期无人发现（CLI 包测试
+        // 只在各自独立入口运行，pre-push 不覆盖）。先收编这三个关键回归文件进 affected
+        // 选中面（bootstrap src 变更经 ../src 相对导入触发 related）；CLI 全量仍按政策
+        // 走各包独立入口，不默认进全量套件。
+        extends: true,
+        test: {
+          name: "cli-gate",
+          include: [
+            "apps/zcode-cli/packages/bootstrap/tests/subagents.test.ts",
+            "apps/zcode-cli/packages/bootstrap/tests/transcript-hydration.test.ts",
+            "apps/zcode-cli/packages/bootstrap/tests/official-plugin-runtime.test.ts",
+          ],
+          pool: "threads",
+          maxWorkers: 2,
+          sequence: { groupOrder: 2 },
+        },
+      },
       // fork 已剔除 zcode-cua 域（上游合并残留目录里没有 vitest.config.ts），
       // 保留该 projects 引用会让任何 vitest 运行直接启动失败。
     ],

@@ -35,6 +35,8 @@ export interface CreateAutomationInput {
   endAt?: number;
   scheduleRule?: ZCodeAutomationScheduleRule;
   // 目标项目;缺省用 store 当前列表所在项目。创建整页可在项目下拉里改。
+  /** 所选虚拟项目；空 roots 项目在提交时初始化目录，不随打开的 tab 增减（VP10）。 */
+  projectId?: string | null;
   workspacePath?: string;
   workspaceIdentity?: string;
 }

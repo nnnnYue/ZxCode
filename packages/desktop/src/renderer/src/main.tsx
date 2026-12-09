@@ -327,6 +327,9 @@ function initializeBusinessRoot(port: MessagePort): void {
     // fork：sourceServerManagementService / deviceSyncStateService 随 source-server 与数据同步域剔除；
     // managedWorktreeService（受管 worktree）与 extensionsService（extension-host）采纳。
     managedWorktreeService: true,
+    // 设备级 worktree 盘点通道（设置页 Worktrees 分区）：缺失时本机也满足不了
+    // WorktreesSettingsSection 的 inventory 判断，会误显示「请先更新远端服务」的旧版本提示。
+    managedWorktreeInventoryService: true,
     extensionsService: true,
   });
   baseServicesForRemoteSessions = services;

@@ -43,6 +43,8 @@ export function createBundledMcpRuntimeConfig(input: {
 }
 
 interface OfficialRuntimeManifestInput {
+  /** false 表示离线市场独立脚本入口（无 main 导出），不套 __zxcode-plugin-host 宿主包装。 */
+  mcpServerHostModule?: boolean;
   sourceManifestContents?: string;
   pluginName: string;
   retryBudget?: OfficialPluginCacheRetryBudget;
@@ -67,6 +69,7 @@ export async function writeOfficialPluginRuntimeManifest(
   const hostPrefixArgs = officialPluginHostPrefixArgs();
   if (!hostPrefixArgs) return;
 
+  const hostModule = input.mcpServerHostModule !== false;
   // 保留对其他历史 official plugin MCP 的通用重写；zcode-cua 当前是 skill/SDK-only，
   // 不会进入这个分支，也不会生成独立的 CUA MCP server。
   for (const [serverKey, serverRaw] of Object.entries(mcpServers)) {
@@ -85,11 +88,30 @@ export async function writeOfficialPluginRuntimeManifest(
     ) {
       throw new Error("Official plugin manifest has invalid MCP server args.");
     }
+    if (!hostModule) {
+      // 离线市场插件（pdfcraft 等）的 dist/server.mjs 是独立脚本：顶层 import 时自行
+      // connect stdio，没有 main 导出，套宿主包装会立即退出。原始入口是 node 时改写为
+      // execPath 直接执行脚本——打包态 execPath 是 Helper，配合 ELECTRON_RUN_AS_NODE
+      // 即 Node 运行时；SEA 单文件入口不是 node，保持原命令交由加载期解析。
+      // 其他解释器命令（如 video2code 的 python3）同样不动，避免被改写成 Node import .py。
+      const originalCommand =
+        typeof mcpServer.command === "string" ? mcpServer.command.trim() : "";
+      if (originalCommand !== "node" || isSeaRuntime()) continue;
+      mcpServer.command = process.execPath;
+      mcpServer.args = serverArgs.map((arg) => expandOfficialPluginRootVar(arg, input.rootPath));
+      mcpServer.env = {
+        ...mcpServerEnv,
+        ELECTRON_RUN_AS_NODE: "1",
+        [ZXCODE_PLUGIN_ID_ENV_KEY]: `${input.pluginName}@${ZXCODE_OFFICIAL_PLUGIN_MARKETPLACE}`,
+      };
+      mcpServers[serverKey] = mcpServer;
+      continue;
+    }
     mcpServer.command = process.execPath;
     // 文档插件使用 dist/server.mjs；统一覆盖成 dist/mcp/server.js 会导致启动失败。
     mcpServer.args = [
       ...hostPrefixArgs,
-      ...serverArgs.map((arg) => arg.replaceAll("${ZXCODE_PLUGIN_ROOT}", input.rootPath)),
+      ...serverArgs.map((arg) => expandOfficialPluginRootVar(arg, input.rootPath)),
     ];
     mcpServer.env = {
       ...mcpServerEnv,
@@ -123,6 +145,14 @@ export function officialPluginHostPrefixArgs(): string[] | undefined {
   if (!entrypoint) return undefined;
 
   return [...process.execArgv, resolve(entrypoint), ZXCODE_PLUGIN_HOST_COMMAND];
+}
+
+/** 三组品牌同义词的插件根目录占位统一展开成缓存绝对路径（上游离线插件用 ZCODE_ 拼写）。 */
+function expandOfficialPluginRootVar(arg: string, rootPath: string): string {
+  return arg
+    .replaceAll("${ZXCODE_PLUGIN_ROOT}", rootPath)
+    .replaceAll("${ZCODE_PLUGIN_ROOT}", rootPath)
+    .replaceAll("${CLAUDE_PLUGIN_ROOT}", rootPath);
 }
 
 function isSeaRuntime(): boolean {
