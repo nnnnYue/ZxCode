@@ -1372,9 +1372,7 @@ export function createZCodeAgentService(
   const activeClientsByWorkspaceKey = new Map<string, ActiveWorkspaceClient>();
   const interactionPreferenceSyncByClient = new WeakMap<ZCodeProtocolClient, Promise<void>>();
   let latestAppRuntimePreferences: ZCodeAgentAppRuntimePreferences | undefined;
-  /** 动态工作流灰度快照的进程内单次判定；见 resolveDynamicWorkflowConfigSnapshot 的注释。 */
-  let dynamicWorkflowConfigSnapshot: Promise<DynamicWorkflowClientConfig> | undefined;
-  /** 服务端「提供」的进程内单次读取；见 resolveDynamicWorkflowGate 的注释。 */
+  /** 本地「提供」的进程内单次读取；见 resolveDynamicWorkflowOffer 的注释。 */
   let dynamicWorkflowOffer: Promise<DynamicWorkflowClientConfig | undefined> | undefined;
   /** desktop 推来的用户选择；只在没有本机设置权威（未注入 resolveDynamicWorkflowUserMode）时使用。 */
   let pushedDynamicWorkflowUserMode: DynamicWorkflowMode | undefined;
@@ -3450,43 +3448,28 @@ export function createZCodeAgentService(
   }
 
   /**
-   * 动态工作流灰度快照：Host 判定一次并在本进程内固定。三点理由：
-   *   1. 同一份快照同时喂给 workspace/updateDynamicWorkflowPolicy、session flag 与
-   *      getDynamicWorkflowClientConfig（renderer 入口），三者不会出现"界面有入口、
-   *      模型没工具"或"策略说开、create 说关"的裂口；
-   *   2. 判定落在 client 就绪路径上，不能每次建会话都等一次判定——3.12.2 已因此回归过一次；
-   *   3. 读取失败 fail-closed 且不再重试，避免离线时每条 create 都赔上一次请求超时。
-   * 去平台化后数据源是 Host 进程 env（desktop main 在 fork 前按用户设置与构建档位写定，
-   * 远端经 connect 白名单透传），进程内不可变，因此闩住即终值，无 forceRefresh 语义。
+   * 生效快照 = 闩住的「提供」+ 此刻的用户选择。renderer 入口与会话 gate 共用这一份计算：
+   *   - 提供只读一次（Host 进程 env 不可变，见 resolveDynamicWorkflowOffer）；
+   *   - 用户选择不闩，每次现读，改设置后下一次取数/建会话立刻拿到新值；
+   *   - 没装配 resolver 的 Host 不接这个功能，返回 undefined，调用方回落 disabled。
    * 与 Off-Peak 不同：远程 workspace 同样可用，所以这里不看 workspaceIdentity / remoteSessionId。
    */
-  function resolveDynamicWorkflowConfigSnapshot(): Promise<DynamicWorkflowClientConfig> {
-    dynamicWorkflowConfigSnapshot ??= (async () => {
-      const resolve = options?.resolveDynamicWorkflowClientConfig;
-      if (!resolve)
-        return createDynamicWorkflowClientConfig(DEFAULT_DYNAMIC_WORKFLOW_MODE, "default");
-      try {
-        return (
-          (await resolve()) ??
-          createDynamicWorkflowClientConfig(DEFAULT_DYNAMIC_WORKFLOW_MODE, "default")
-        );
-      } catch (error) {
-        logger.warn(undefined, "动态工作流灰度读取失败，按关闭处理", {
-          errorMessage: error instanceof Error ? error.message : String(error),
-        });
-        return createDynamicWorkflowClientConfig(DEFAULT_DYNAMIC_WORKFLOW_MODE, "default");
-      }
-    })();
-    return dynamicWorkflowConfigSnapshot;
+  async function resolveDynamicWorkflowEffectiveConfig(): Promise<
+    DynamicWorkflowClientConfig | undefined
+  > {
+    if (!options?.resolveDynamicWorkflowClientConfig) return undefined;
+    const offer =
+      (await resolveDynamicWorkflowOffer()) ??
+      createDynamicWorkflowClientConfig(DEFAULT_DYNAMIC_WORKFLOW_MODE, "default");
+    return applyDynamicWorkflowUserMode(offer, await resolveDynamicWorkflowUserMode());
   }
 
   /**
-   * 服务端「提供」（docs/dynamic-workflow/launch.md「Gray release」）：Host 读取一次并在本进程内固定。
-   * 三点理由：
-   *   1. 判定落在 client 就绪路径上，不能每次建会话都等远端——3.12.2 已因此回归过一次；
-   *   2. 读取失败按需加载（DYNAMIC_WORKFLOW_MODE_ON_FETCH_FAILURE = onDemand）闩住且不再重试，
-   *      避免离线时每条 create 都赔上一次请求超时；代价是离线启动的 Host 到重启前都是 onDemand；
-   *   3. 服务端翻转灰度按设计在下一个 Host 进程生效（provider 侧另有 1h 快照与 forceRefresh）。
+   * 本地「提供」（docs/dynamic-workflow/launch.md「Gray release」）：Host 读取一次并在本进程内固定。
+   * fork 去平台化后没有远端配置来源，resolver 只折叠进程 env（desktop main 在 fork 前按构建档位
+   * 写定，远端经 connect 白名单透传），进程内不可变，因此闩住即终值。
+   * 读取抛错时按需加载提供（DYNAMIC_WORKFLOW_MODE_ON_FETCH_FAILURE = onDemand），保留上游
+   * fail-open 契约；正常路径不会抛错，不发起任何网络请求。
    * 与 Off-Peak 不同：远程 workspace 同样可用，所以这里不看 workspaceIdentity / remoteSessionId。
    */
   function resolveDynamicWorkflowOffer(): Promise<DynamicWorkflowClientConfig | undefined> {
@@ -3496,8 +3479,7 @@ export function createZCodeAgentService(
       try {
         return await resolve();
       } catch (error) {
-        // 读取抛错说明不了服务端意图，与 provider 的请求失败同一裁决：按需加载提供。
-        // 过去返回 undefined 再在 gate 回落 disabled，离线启动的 Host 会关掉工作流入口和工具；
+        // 读取抛错说明不了来源意图，与 provider 的请求失败同一裁决：按需加载提供。
         // 不用 alwaysOn 是因为它让每个新会话首轮就注册十个工作流工具，太占上下文。
         logger.warn(undefined, "动态工作流灰度读取失败，按需加载处理", {
           errorMessage: error instanceof Error ? error.message : String(error),
@@ -3515,8 +3497,8 @@ export function createZCodeAgentService(
     try {
       return normalizeDynamicWorkflowMode(await read());
     } catch (error) {
-      // 设置读失败不能把功能关掉，也不能阻断建会话：按「跟随服务端」处理。
-      logger.warn(undefined, "动态工作流用户选择读取失败，按跟随服务端处理", {
+      // 设置读失败不能把功能关掉，也不能阻断建会话：按「跟随提供」处理。
+      logger.warn(undefined, "动态工作流用户选择读取失败，按跟随提供处理", {
         errorMessage: error instanceof Error ? error.message : String(error),
       });
       return undefined;
@@ -3528,16 +3510,11 @@ export function createZCodeAgentService(
    * "策略说开、create 说关"的裂口；选择不闩，改设置后下一次建会话立刻拿到新值。
    * `onDemand` 原样送到 CLI：它决定十个工具是首请求就注册还是等首次 `/workflow`。
    *
-   * 用户选择永远生效（launch.md「The user's choice」）：提供读取失败时按 onDemand（见
-   * resolveDynamicWorkflowOffer），resolver 没给值时按缺省 disabled，再套用户选择。
-   * 没装配 resolver 的 Host 不接这个功能，选择不生效。
+   * 用户选择永远生效（launch.md「The user's choice」）：resolver 没给值时按缺省 disabled，
+   * 再套用户选择。没装配 resolver 的 Host 不接这个功能，选择不生效。
    */
   async function resolveDynamicWorkflowGate(): Promise<DynamicWorkflowMode> {
-    if (!options?.resolveDynamicWorkflowClientConfig) return "disabled";
-    const offer =
-      (await resolveDynamicWorkflowOffer()) ??
-      createDynamicWorkflowClientConfig(DEFAULT_DYNAMIC_WORKFLOW_MODE, "default");
-    return applyDynamicWorkflowUserMode(offer, await resolveDynamicWorkflowUserMode()).mode;
+    return (await resolveDynamicWorkflowEffectiveConfig())?.mode ?? "disabled";
   }
 
   /**
@@ -3776,12 +3753,15 @@ export function createZCodeAgentService(
     },
 
     /**
-     * 动态工作流灰度快照的 renderer 只读投影：与会话 gate 共用同一份进程内闩住的快照
-     * （见 resolveDynamicWorkflowConfigSnapshot）。forceRefresh 仅为维持 store 取数契约而
-     * 保留形参；数据源是进程 env，进程内恒等值，不存在可绕过的缓存。
+     * 动态工作流生效快照的 renderer 只读投影：与会话 gate 共用同一份 offer + 用户选择
+     * （见 resolveDynamicWorkflowEffectiveConfig）。forceRefresh 仅为维持 store 取数契约而
+     * 保留形参；offer 来自进程 env，进程内恒等，用户选择每次现读。
      */
-    getDynamicWorkflowClientConfig(): Promise<DynamicWorkflowClientConfig> {
-      return resolveDynamicWorkflowConfigSnapshot();
+    async getDynamicWorkflowClientConfig(): Promise<DynamicWorkflowClientConfig> {
+      return (
+        (await resolveDynamicWorkflowEffectiveConfig()) ??
+        createDynamicWorkflowClientConfig(DEFAULT_DYNAMIC_WORKFLOW_MODE, "default")
+      );
     },
 
     async getWorkspaceRuntimeIdentity(params: ZCodeAgentWorkspaceTarget) {

@@ -1,10 +1,11 @@
 // ============================================================
-// Dynamic Workflow 灰度：服务端 feature key 的取值域与客户端快照
+// Dynamic Workflow 灰度：提供模式的取值域与客户端快照
 // ============================================================
-// 服务端 `/api/v1/client/configs` 下发 `data.configs.dynamicWorkflow.mode`。
+// 上游契约里 `data.configs.dynamicWorkflow.mode` 由 `/api/v1/client/configs` 下发；
+// fork 去平台化后不再请求该接口，offer 只来自本地 env 或缺省 disabled。
 
 // 这里只放三端（Host services、Desktop main、UI）共用的取值域、归一化与快照形状；
-// 读取远端、覆盖与下发都在各自的 owner 里，不在 shared 层发请求。
+// 读取来源、覆盖与下发都在各自的 owner 里，不在 shared 层发请求。
 
 export const DYNAMIC_WORKFLOW_MODES = ["disabled", "onDemand", "alwaysOn"] as const;
 export type DynamicWorkflowMode = (typeof DYNAMIC_WORKFLOW_MODES)[number];
@@ -27,12 +28,8 @@ export const DEFAULT_DYNAMIC_WORKFLOW_MODE: DynamicWorkflowMode = "disabled";
 
 /**
  * 灰度配置**请求失败**（断网、接口报错、远程设备连不上服务端、读取抛错）时的「提供」：onDemand。
- * 为什么与 key 缺失区分：请求失败说明不了服务端的意图，过去一律按 disabled 处理，
- * 离线启动的 Host 会到重启前都没有工作流入口；功能已全面可用，读不到也要保留入口。
- * 为什么是 onDemand 而不是 alwaysOn：alwaysOn 让每个新会话首轮就注册十个工作流工具，
- * 太占上下文；onDemand 入口（+ 菜单、/ 面板、自动化页、Resume）都在，模型工具面推迟到
- * `/workflow`、Resume 或恢复带工作流的会话才注册（launch.md「On demand: activation」）。
- * 只有一次成功响应才能把默认值关掉。用户选择与本地覆盖仍在它之上生效。
+ * fork 的 Host 不发起远端配置请求（offer 只来自进程 env），因此该常量在当前装配中不产生
+ * 分支；保留它是为了与上游 shared 契约一致，供以后可能接入 fetch 的宿主/测试使用。
  */
 export const DYNAMIC_WORKFLOW_MODE_ON_FETCH_FAILURE: DynamicWorkflowMode = "onDemand";
 
@@ -148,10 +145,4 @@ function resolveDynamicWorkflowOffer(input: {
   );
   if (remoteMode) return createDynamicWorkflowClientConfig(remoteMode, "remote");
   return createDynamicWorkflowClientConfig(DEFAULT_DYNAMIC_WORKFLOW_MODE, "default");
-}
-
-// fork：恢复上游 3.16 删除的动态工作流 offering 判定。
-export function isDynamicWorkflowOffered(config: DynamicWorkflowClientConfig): boolean {
-  const offeredMode = normalizeDynamicWorkflowMode(config.offeredMode);
-  return offeredMode !== undefined && isDynamicWorkflowModeEnabled(offeredMode);
 }

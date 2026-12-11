@@ -5,7 +5,7 @@ import {
   TID_WORKFLOWS_EMPTY,
   TID_WORKFLOWS_OPEN_SETTINGS,
   TID_WORKFLOWS_REFRESH,
-  isDynamicWorkflowOffered,
+  readDynamicWorkflowOfferedMode,
   resolveWorkspaceKey,
 } from "@zcode/shared";
 import { Button } from "@/components/ui/button.js";
@@ -96,12 +96,13 @@ export function SavedWorkflowsSection({
   const openSettingsTab = useTabStore((store) => store.openSettingsTab);
   // launch.md「The hub page」「The user's choice」：标题行的「工作流设置」直达设置 › Agent 能力 › 行为与工具的模式行，
   // 旁边写当前生效模式。中枢只在生效模式不是关闭时出现，所以这里不处理关闭态。
-  // 链接与它要打开的设置行同进同退：行只在功能被提供时出现（isDynamicWorkflowOffered），旧 Host 的
-  // 快照没有 offeredMode，行不出，链接也不出——否则点过去是一个找不到的设置。
+  // 链接与它要打开的设置行同进同退：行在快照就绪且 offeredMode 可读时出现（disabled 也出现），
+  // 旧 Host 的快照没有 offeredMode，行不出，链接也不出——否则点过去是一个找不到的设置。
   const dynamicWorkflowConfig = useDynamicWorkflowAvailability().config;
   const dynamicWorkflowMode = dynamicWorkflowConfig?.mode;
   const showWorkflowSettings =
-    dynamicWorkflowConfig !== null && isDynamicWorkflowOffered(dynamicWorkflowConfig);
+    dynamicWorkflowConfig !== null &&
+    readDynamicWorkflowOfferedMode(dynamicWorkflowConfig) !== undefined;
   const handleOpenWorkflowSettings = useCallback(() => {
     setPendingSettingsSectionIntent("agentBehavior");
     openSettingsTab();

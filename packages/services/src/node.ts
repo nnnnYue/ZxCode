@@ -2211,9 +2211,10 @@ export function createLocalServices(options: {
     ...(resolveDynamicWorkflowUserMode ? { resolveDynamicWorkflowUserMode } : {}),
     forwardDynamicWorkflowUserMode: options?.forwardDynamicWorkflowUserMode,
     commandResolver: options?.zcodeAgentCommandResolver,
-    // 动态工作流灰度：数据源是本进程 env（desktop main fork 前按用户设置与构建档位写定，
+    // 动态工作流 offer：数据源是本进程 env（desktop main fork 前按构建档位写定，
     // 远端 server 经 connect 白名单透传得到同一档位；无 main 的 Web/server Host 读运维环境）。
-    // 远端配置来源已随去平台化删除，remote 恒 undefined；纯函数 fail-closed。
+    // 远端配置来源已随去平台化删除，remote 恒 undefined；纯函数 fail-closed，不发起网络请求。
+    // 用户选择由 resolveDynamicWorkflowUserMode 每次现读，不在这里折叠。
     // 与旧 CodingPlanSubscription 装配一致：不按 serviceAuthorityMode 裁剪，desktop-attached-remote 同样可用。
     resolveDynamicWorkflowClientConfig: () =>
       Promise.resolve(

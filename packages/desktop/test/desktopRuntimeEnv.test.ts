@@ -709,7 +709,6 @@ describe("desktopRuntimeEnv buildHostProcessEnv", () => {
           inheritedValue: "disabled",
           isPackaged: false,
           isPreview: false,
-          userEnabled: false,
         }),
       ).toEqual({ ZXCODE_DYNAMIC_WORKFLOW_MODE: "disabled" });
     });
@@ -723,7 +722,6 @@ describe("desktopRuntimeEnv buildHostProcessEnv", () => {
           inheritedValue: "garbage",
           isPackaged: false,
           isPreview: false,
-          userEnabled: false,
         }),
       ).toEqual({});
       expect(
@@ -731,23 +729,8 @@ describe("desktopRuntimeEnv buildHostProcessEnv", () => {
           inheritedValue: undefined,
           isPackaged: false,
           isPreview: false,
-          userEnabled: false,
         }),
       ).toEqual({});
-    });
-
-    it("未打包 dev 无 shell 覆盖时按用户设置回落 alwaysOn", async () => {
-      const { resolveDynamicWorkflowModeHostEnv } =
-        await import("../src/main/desktopDynamicWorkflowTier.js");
-
-      expect(
-        resolveDynamicWorkflowModeHostEnv({
-          inheritedValue: undefined,
-          isPackaged: false,
-          isPreview: false,
-          userEnabled: true,
-        }),
-      ).toEqual({ ZXCODE_DYNAMIC_WORKFLOW_MODE: "alwaysOn" });
     });
 
     it("打包 preview 固定写入 alwaysOn，忽略 shell 的相反取值", async () => {
@@ -759,12 +742,11 @@ describe("desktopRuntimeEnv buildHostProcessEnv", () => {
           inheritedValue: "disabled",
           isPackaged: true,
           isPreview: true,
-          userEnabled: false,
         }),
       ).toEqual({ ZXCODE_DYNAMIC_WORKFLOW_MODE: "alwaysOn" });
     });
 
-    it("打包 production 读用户设置：关闭不写入，开启写 alwaysOn", async () => {
+    it("打包 production 不写入，用户选择由 Host 读取设置文件", async () => {
       const { resolveDynamicWorkflowModeHostEnv } =
         await import("../src/main/desktopDynamicWorkflowTier.js");
 
@@ -773,17 +755,8 @@ describe("desktopRuntimeEnv buildHostProcessEnv", () => {
           inheritedValue: "alwaysOn",
           isPackaged: true,
           isPreview: false,
-          userEnabled: false,
         }),
       ).toEqual({});
-      expect(
-        resolveDynamicWorkflowModeHostEnv({
-          inheritedValue: undefined,
-          isPackaged: true,
-          isPreview: false,
-          userEnabled: true,
-        }),
-      ).toEqual({ ZXCODE_DYNAMIC_WORKFLOW_MODE: "alwaysOn" });
     });
   });
 

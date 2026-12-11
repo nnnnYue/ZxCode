@@ -2567,6 +2567,15 @@ key: the standalone CLI does not read `/client/configs`. Its mode comes from the
 
 ### Who decides and who consumes
 
+> **Fork note.** The fork builds no `/client/configs` request and has no legacy
+> `AppSettings.dynamicWorkflowEnabled` switch. The offer comes only from
+> `ZXCODE_DYNAMIC_WORKFLOW_MODE`: dev passes a legal shell value, packaged preview
+> writes `alwaysOn`, packaged production writes nothing (default `disabled`). The
+> Settings row renders whenever the snapshot is ready and `offeredMode` is readable,
+> including `disabled`; a stored choice always wins. Old `dynamicWorkflowEnabled: true`
+> is migrated to `dynamicWorkflowMode: "alwaysOn"` on the settings read boundary.
+> See `specs/dynamic-workflow-local-offer.md`.
+
 ```
 Host (packages/services)
   BigModelCodingPlanSubscriptionProvider.getDynamicWorkflowClientConfig()

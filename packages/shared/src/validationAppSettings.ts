@@ -9,7 +9,10 @@ import { resolvePersistedUiLocale, resolvePersistedUiLocalePreference } from "./
 import { REMOTE_ASSET_INSTALL_MODES } from "./remoteAssetInstallMode.js";
 import { isKnownRemoteResourcePackageId } from "./remoteResourcePackages.js";
 import { wslUserSchema } from "./wslUserValidation.js";
-import { DYNAMIC_WORKFLOW_MODES } from "./dynamic-workflow-feature.js";
+import {
+  DYNAMIC_WORKFLOW_MODES,
+  normalizeDynamicWorkflowMode,
+} from "./dynamic-workflow-feature.js";
 import { normalizeZCodeEndpointOrigin } from "./zcodeEndpoint.js";
 import {
   DEFAULT_EMBEDDED_BROWSER_VIEWPORT_PREFERENCE,
@@ -572,7 +575,6 @@ const appSettingsObjectSchema = z.object({
   modelIoFullRetentionEnabled: z.boolean().default(false),
   dynamicWorkflowMode: dynamicWorkflowModeSettingSchema,
   projectRestoreGuideDismissed: z.boolean().default(false),
-  dynamicWorkflowEnabled: z.boolean().default(false),
   mobileRelay: mobileRelaySettingsSchema.default({ enabled: false }),
   customModelRequestHeadersEnabled: z.boolean().default(false),
   customModelRequestHeaders: customModelRequestHeadersSchema.optional(),
@@ -666,7 +668,6 @@ export const appSettingsPatchSchema = z.object({
   // 空串是「删除选择、回到跟随」的哨兵：RPC 会吞掉 undefined，normalizeSettingsPatch 把它归一成删除。
   dynamicWorkflowMode: z.union([z.enum(DYNAMIC_WORKFLOW_MODES), z.literal("")]).optional(),
   projectRestoreGuideDismissed: z.boolean().optional(),
-  dynamicWorkflowEnabled: z.boolean().optional(),
   mobileRelay: mobileRelaySettingsSchema.optional(),
   customModelRequestHeadersEnabled: z.boolean().optional(),
   customModelRequestHeaders: customModelRequestHeadersSchema.optional(),
@@ -716,3 +717,29 @@ export const appSettingsPatchSchema = z.object({
   webRemoteControlLastEnabledContext: webRemoteControlLastEnabledContextSchema.optional(),
   zcodeEndpointOrigin: zcodeEndpointOriginSchema.optional(),
 });
+
+function settingsRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+/** 旧版「工作流（实验）」布尔开关是否仍留在设置文件里。 */
+export function needsLegacyDynamicWorkflowMigration(value: unknown): boolean {
+  return Object.hasOwn(settingsRecord(value), "dynamicWorkflowEnabled");
+}
+
+/**
+ * 旧版 `dynamicWorkflowEnabled` → 上游 `dynamicWorkflowMode`。
+ * 旧开关开启时 main 写的是 alwaysOn 档位，所以 true 且没有有效模式时映射为 alwaysOn；
+ * false / 其它值只删除旧键。读取边界调用，幂等，不发起任何网络请求。
+ */
+export function migrateLegacyDynamicWorkflowSettings(value: unknown): unknown {
+  if (!needsLegacyDynamicWorkflowMigration(value)) return value;
+  const { dynamicWorkflowEnabled, ...rest } = settingsRecord(value);
+  const existingMode = normalizeDynamicWorkflowMode(rest.dynamicWorkflowMode);
+  if (existingMode === undefined && dynamicWorkflowEnabled === true) {
+    return { ...rest, dynamicWorkflowMode: "alwaysOn" };
+  }
+  return rest;
+}

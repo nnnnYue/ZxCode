@@ -468,10 +468,7 @@ export function resolveWindowsAppInstallDirForDataBaseDirGuard(
   return win32.dirname(trimmedResourcesPath);
 }
 
-export function buildHostProcessEnv(
-  hostProcessLocalEnv: Record<string, string>,
-  dynamicWorkflowUserEnabled = false,
-) {
+export function buildHostProcessEnv(hostProcessLocalEnv: Record<string, string>) {
   const glmBinaryPath = resolveBundledGlmBinaryPath();
   const larkCliBinaryPath = resolveBundledLarkCliBinaryPath();
   const resolvedGlmBinaryPath = resolveHostProcessBinaryEnv(
@@ -524,7 +521,6 @@ export function buildHostProcessEnv(
     inheritedValue: rawInheritedEnv[ZXCODE_DYNAMIC_WORKFLOW_MODE_ENV],
     isPackaged: packagedDesktop,
     isPreview: isPreviewPackagedRuntime,
-    userEnabled: dynamicWorkflowUserEnabled,
   });
   // 三层里有两层不写这个键，空对象无法覆盖 inheritedEnv，所以先无条件删掉继承值再按决策 spread 回去。
   // 少了这一行，production 关闭态和 dev 的非法取值都会原样穿透到 Host。
@@ -541,7 +537,7 @@ export function buildHostProcessEnv(
     // Preview 与生产版共享任务、配置和凭据，但不同版本的 Helper 不能互相覆盖或触发降级保护。
     // 只隔离 computer-use 下的运行组件，不改写 ZXCODE_HOME / ZXCODE_DATA_BASE_DIR 业务数据根。
     ...(isPreviewPackagedRuntime ? { ZXCODE_CUA_HELPER_INSTALL_VARIANT: "preview" } : {}),
-    // Dynamic Workflow 开启决策：Main 按用户设置与构建档位写入；关闭时为空对象（继承值已在上面删除）。
+    // Dynamic Workflow 的 offer 档位：Main 按构建档位写入；production 为空对象（继承值已在上面删除）。
     ...dynamicWorkflowModeHostEnv,
     // 模型请求默认 header 由 agent 进程构造，过去只继承 shell env 导致桌面启动时拿不到 app 版本。
     // 这里从 main 进程显式下发，agent 子进程继承 host env 后即可稳定写入请求 header。

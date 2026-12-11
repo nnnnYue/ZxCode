@@ -19,6 +19,8 @@ import {
   formatLogPrefix,
   formatZodError,
   hasLegacyIncompatiblePersistedLocale,
+  migrateLegacyDynamicWorkflowSettings,
+  needsLegacyDynamicWorkflowMigration,
   toPersistedSettingsLocaleFields,
   USER_INSTRUCTIONS_MAX_BYTES,
   USER_INSTRUCTIONS_TOO_LARGE_ERROR_CODE,
@@ -144,6 +146,8 @@ function shouldPersistSettingsMigrations(rawValue: unknown): boolean {
     hasLegacyIncompatiblePersistedLocale(raw) ||
     (needsLegacyAccountConnectionMigration(rawValue) &&
       readIncompleteLegacyTeamConnections(rawValue).length === 0) ||
+    // 旧“工作流（实验）”布尔开关已删除；读到就按用户选择模型落盘，避免回滚版本继续解释旧键。
+    needsLegacyDynamicWorkflowMigration(rawValue) ||
     raw.closeToTrayOnWindowsMigrationInitialized !== true ||
     raw.messageStreamShowReasoningMigrationInitialized !== true ||
     raw.taskAutoArchiveResetVersion !== 1
@@ -185,7 +189,9 @@ async function readSettingsWithMetaAt(settingsFile: string): Promise<ReadSetting
         };
       }
     }
-    const result = appSettingsSchema.safeParse(migrateLegacyAccountConnectionSettings(rawValue));
+    const result = appSettingsSchema.safeParse(
+      migrateLegacyDynamicWorkflowSettings(migrateLegacyAccountConnectionSettings(rawValue)),
+    );
     if (!result.success) {
       log(
         "read failed schema validation, returning defaults. error:",
@@ -636,7 +642,9 @@ export function createSettingServiceWithMigrations(dependencies: SettingServiceD
           )
             return;
           if (resolved.some((entry) => !entry.organizationId?.trim())) return;
-          const migrated = appSettingsSchema.parse(migrateLegacyAccountConnectionSettings(latest));
+          const migrated = appSettingsSchema.parse(
+            migrateLegacyDynamicWorkflowSettings(migrateLegacyAccountConnectionSettings(latest)),
+          );
           const selections: ProviderFamilyConnectionSelectionSettings = {
             ...migrated.providerFamilyConnectionSelections,
           };

@@ -693,9 +693,10 @@ export interface IZCodeAgentService {
    */
   syncAppRuntimePreferences(preferences: ZCodeAgentAppRuntimePreferences): Promise<void>;
   /**
-   * 动态工作流灰度快照（Host 唯一裁决的只读投影），与会话 gate 同源；renderer
-   * 自动化页 / run 面板入口据此渲染。进程内闩住：forceRefresh 形参仅为兼容
-   * UI store 取数契约保留，同进程内恒等值。见 specs/dynamic-workflow-setting-toggle.md。
+   * 动态工作流生效快照（Host 唯一裁决的只读投影），与会话 gate 同源；renderer
+   * 自动化页 / run 面板 / 设置行据此渲染。offer 进程内闩住，用户选择每次现读；
+   * forceRefresh 形参仅为兼容 UI store 取数契约保留。见
+   * specs/dynamic-workflow-local-offer.md。
    */
   getDynamicWorkflowClientConfig(options?: {
     forceRefresh?: boolean;
