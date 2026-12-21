@@ -264,6 +264,7 @@ export interface WorkbenchShellBinding {
   isDesktop?: boolean;
   readOnly?: boolean;
   readOnlyReason?: string;
+  allowEscapeStopOutsidePane?: boolean;
   compactForRemoteControl?: boolean;
   sessionId: string | null;
   /** Shell 当前真正激活的 task；split pane 接管 active task 时不等于 primary sessionId。 */
@@ -560,6 +561,7 @@ export function WorkbenchLeafPane({
           paneId={paneId}
           readOnly={readOnly}
           readOnlyReason={isShellWorkspace ? shell.readOnlyReason : undefined}
+          allowEscapeStopOutsidePane={shell.allowEscapeStopOutsidePane}
           sessionId={sessionId}
           activeSelectionSideChatSessionId={resolvePaneActiveSelectionSideChatSessionId(
             sessionId,

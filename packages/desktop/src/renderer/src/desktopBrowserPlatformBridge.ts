@@ -43,8 +43,7 @@ type DesktopBrowserPlatformBridge = Pick<
   | "getPathForFile"
   | "saveFile"
   | "printPageToPdf"
-  // fork 修正：v3.18.0 同并在 Pick 里带入了 "microphone"，但 platform.ts 已随 voice-input
-  // 域剔除 IPlatformService.microphone，Pick 引用不存在键是 TS2344 隐性类型债；随本次合并移除。
+  | "microphone"
   | "captureBrowserGuestPage"
 >;
 
@@ -57,8 +56,17 @@ export const desktopBrowserPlatformBridge = {
     Promise.resolve({ success: false, error: "not_supported" }),
   // 条件定义而非兜底返回失败：UI 靠方法是否存在做能力检测，旧 preload 下必须保持 undefined
   printPageToPdf: window.zxcode.printPageToPdf ? () => window.zxcode.printPageToPdf!() : undefined,
-  // fork：microphone（voice-input 域）不接入，上游 v3.18.2 的 resetAccess 扩展同样不恢复；
-  // CaptureBrowserGuestPage（design 桥）采纳。
+  // 与 printPageToPdf 一样按 preload 是否提供决定能力是否存在，UI 据此决定是否显示语音输入。
+  microphone:
+    window.zxcode.ensureMicrophoneAccess &&
+    window.zxcode.resetMicrophoneAccess &&
+    window.zxcode.openMicrophoneSettings
+      ? {
+          ensureAccess: () => window.zxcode.ensureMicrophoneAccess!(),
+          resetAccess: () => window.zxcode.resetMicrophoneAccess!(),
+          openSettings: (target) => window.zxcode.openMicrophoneSettings!(target),
+        }
+      : undefined,
   captureBrowserGuestPage: window.zxcode.captureBrowserGuestPage
     ? (payload) => window.zxcode.captureBrowserGuestPage!(payload)
     : undefined,

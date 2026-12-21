@@ -18,9 +18,11 @@ import {
   type HeaderRowDraft,
 } from "@/settings/CustomRequestHeadersEditor.js";
 import { SettingsGroupCard, SettingsRow } from "@/settings/SettingsPageParts.js";
+import { VoiceInputSettingsCard } from "@/settings/VoiceInputSettingsCard.js";
 
 /**
- * 设置-基础设置-自定义（specs/custom-request-headers.md）。
+ * 设置-基础设置-自定义：用户管理请求头（specs/custom-request-headers.md）
+ * 与语音输入（specs/composer-voice-input-custom-asr.md）两张卡片。
  * 状态所有者是 AppSettings（settingService 单一写入路径）；这里的 rows 只是未提交草稿，
  * 保存后经 useSettings().update 落盘并刷新快照。
  * 开启后预填 host 下发的默认来源头（getModelRequestHeaderDefaults，与 agent 实际发送同一实现），
@@ -187,6 +189,7 @@ export function CustomSection() {
           </div>
         ) : null}
       </SettingsGroupCard>
+      <VoiceInputSettingsCard />
     </div>
   );
 }

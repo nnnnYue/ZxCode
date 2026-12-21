@@ -30,6 +30,7 @@ export function createMessagePortServiceConnection(
     extensionsService?: boolean;
     managedWorktreeService?: boolean;
     managedWorktreeInventoryService?: boolean;
+    voiceInputService?: boolean;
   } = {},
 ): MessagePortServiceConnection {
   logMessagePortDebug("[messageport] creating protocol and client...");
@@ -69,6 +70,7 @@ export function connectViaMessagePort(
     extensionsService?: boolean;
     managedWorktreeService?: boolean;
     managedWorktreeInventoryService?: boolean;
+    voiceInputService?: boolean;
   } = {},
 ): IServiceAccessor {
   return createMessagePortServiceConnection(port, options).services;

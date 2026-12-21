@@ -4892,6 +4892,27 @@ const ruRU: Record<string, string> = {
   "settings.custom.headers.duplicateName": "This name already exists (case-insensitive)",
   "settings.custom.headers.incompleteRow": "Complete the name and value, or remove this row",
   "settings.custom.headers.maxEntriesReached": "Up to {count} headers are supported",
+  "settings.custom.voiceInput.title": "Голосовой ввод",
+  "settings.custom.voiceInput.description":
+    "После включения в поле ввода можно использовать голосовой ввод: речь распознаётся и вставляется текстом в позицию курсора.",
+  "settings.custom.voiceInput.shortcutHint": "Сочетание клавиш {shortcut}",
+  "settings.custom.voiceInput.baseUrl.label": "Адрес сервиса",
+  "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
+  "settings.custom.voiceInput.apiKey.label": "API Key",
+  "settings.custom.voiceInput.apiKey.placeholder": "Введите API Key",
+  "settings.custom.voiceInput.apiKey.configured": "Настроено. Оставьте пустым, чтобы не менять",
+  "settings.custom.voiceInput.model.label": "Модель",
+  "settings.custom.voiceInput.model.placeholder": "glm-asr",
+  "settings.custom.voiceInput.maxDuration.label": "Максимальная длительность записи (секунды)",
+  "settings.custom.voiceInput.hint.incomplete":
+    "Микрофон появится в поле ввода, когда адрес сервиса, API Key и модель заполнены и сохранены.",
+  "settings.custom.voiceInput.save": "Сохранить",
+  "settings.custom.voiceInput.saved": "Конфигурация голосового ввода сохранена",
+  "settings.custom.voiceInput.saveFailed": "Не удалось сохранить конфигурацию голосового ввода",
+  "settings.custom.voiceInput.invalid.baseUrl": "Укажите адрес сервиса, начинающийся с http(s)",
+  "settings.custom.voiceInput.invalid.apiKey": "Введите API Key",
+  "settings.custom.voiceInput.invalid.model": "Введите название модели",
+  "settings.custom.voiceInput.invalid.maxDuration": "Введите целое число секунд от 5 до 600",
   "settings.workspaceFileSearch.description":
     "Редактируйте правила .zcodeignore (синтаксис gitignore), ограничивающие поиск файлов в рабочем пространстве. Вступают в силу при следующем поиске после сохранения.",
   "settings.workspaceFileSearch.templateHint":
@@ -7311,5 +7332,55 @@ const ruRU: Record<string, string> = {
   "remoteSync.providers.error.hostExecutionFailed":
     "Синхронизацию не удалось выполнить на этом устройстве",
   "remoteSync.providers.error.unknown": "Неизвестная ошибка",
+  "voiceInput.button.start": "Голосовой ввод",
+  "voiceInput.button.connecting": "Запуск микрофона…",
+  "voiceInput.button.stop": "Остановить запись",
+  "voiceInput.button.recognizing": "Распознавание…",
+  "voiceInput.action.openPrivacySettings": "Открыть системные настройки",
+  "voiceInput.action.openSoundSettings": "Открыть настройки звука",
+  "voiceInput.permission.title": "Требуется доступ к микрофону",
+  "voiceInput.permission.description.mac":
+    "Нажмите «Запросить снова» и выберите «Разрешить» в системном диалоге. Также включить ZxCode можно в Системных настройках › Конфиденциальность и безопасность › Микрофон.",
+  "voiceInput.permission.reauthorize": "Запросить снова",
+  "voiceInput.permission.restartTitle": "Требуется перезапуск ZxCode",
+  "voiceInput.permission.restartDescription":
+    "Разрешение на микрофон сброшено. Перезапустите ZxCode, нажмите на микрофон и выберите «Разрешить» в системном диалоге.",
+  "voiceInput.permission.relaunch": "Перезапустить ZxCode",
+  "voiceInput.permission.granted":
+    "Доступ к микрофону включён. Нажмите на микрофон, чтобы начать голосовой ввод.",
+  "voiceInput.permission.description.windows":
+    "В «Параметры › Конфиденциальность и защита › Микрофон» включите и «Доступ к микрофону», и «Разрешить классическим приложениям доступ к микрофону».",
+  "voiceInput.error.permissionDenied.linux":
+    "Нет доступа к микрофону. Проверьте разрешение на микрофон в системе и устройство ввода PulseAudio / PipeWire.",
+  "voiceInput.error.silent":
+    "От микрофона не поступает звук. Обычно причина — отключённое разрешение на микрофон или выбранное по ошибке устройство ввода.",
+  "voiceInput.error.silent.linux":
+    "От микрофона не поступает звук. Проверьте устройство ввода и громкость PulseAudio / PipeWire.",
+  "voiceInput.error.noDevice": "Микрофон не найден. Подключите микрофон и повторите попытку.",
+  "voiceInput.error.noDevice.linux":
+    "Микрофон не найден. Подключите микрофон и проверьте устройство ввода PulseAudio / PipeWire.",
+  "voiceInput.error.deviceBusy": "Микрофон недоступен: возможно, его использует другое приложение.",
+  "voiceInput.error.deviceBusy.linux":
+    "Микрофон недоступен: возможно, его использует другое приложение. Проверьте устройство ввода PulseAudio / PipeWire.",
+  "voiceInput.error.device_ended": "Микрофон отключился, голосовой ввод отменён.",
+  "voiceInput.error.too_quiet":
+    "Звук не обнаружен. Проверьте, не отключён ли микрофон и не находится ли он слишком далеко.",
+  "voiceInput.error.audio_too_short": "Запись слишком короткая. Повторите попытку.",
+  "voiceInput.error.no_speech": "Речь не распознана. Поднесите микрофон ближе и повторите попытку.",
+  "voiceInput.error.network":
+    "Не удаётся подключиться к службе распознавания речи. Проверьте сеть.",
+  "voiceInput.error.rate_limited":
+    "Служба распознавания речи перегружена. Повторите попытку позже.",
+  "voiceInput.error.unavailable":
+    "Служба распознавания речи временно недоступна. Повторите попытку позже.",
+  "voiceInput.error.upstream_timeout":
+    "Истекло время ожидания распознавания речи. Повторите попытку.",
+  "voiceInput.error.failed": "Не удалось распознать речь. Повторите попытку.",
+  "voiceInput.error.unauthorized":
+    "Не удалось пройти аутентификацию распознавания речи. Проверьте API Key в «Настройки → Пользовательские → Голосовой ввод».",
+  "voiceInput.error.bad_request":
+    "Служба распознавания речи отклонила запрос. Проверьте адрес сервиса и название модели или сократите длительность записи.",
+  "voiceInput.error.not_configured":
+    "Голосовой ввод ещё не настроен. Заполните параметры в «Настройки → Пользовательские → Голосовой ввод».",
 };
 export default ruRU;

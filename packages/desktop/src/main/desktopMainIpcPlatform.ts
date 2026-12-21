@@ -85,8 +85,9 @@ import { createTempTextAttachment } from "./tempTextAttachment.js";
 import { materializeWorkflowArtifactFile } from "./workflowArtifactFile.js";
 import { registerDesktopSaveFileIpcHandler } from "./desktopSaveFile.js";
 import { registerDesktopPrintToPdfIpcHandler } from "./desktopPrintToPdf.js";
-// fork：microphone-access（voice-input 域）与 desktopCommandIpc 抽离重构（文件未随 fork 引入，
-// ExecuteDesktopCommand 保持本文件内联 handler）不采纳；CaptureBrowserGuestPage（design 桥）采纳。
+import { registerDesktopMicrophoneIpcHandlers } from "./microphone-access/index.js";
+// fork：desktopCommandIpc 抽离重构（文件未随 fork 引入，ExecuteDesktopCommand 保持本文件内联
+// handler）不采纳；CaptureBrowserGuestPage（design 桥）采纳。
 import { registerDesktopCaptureBrowserGuestPageIpcHandler } from "./desktopCaptureBrowserGuestPage.js";
 import { registerCuaPipActiveSessionIpc } from "./desktopCuaPipIpc.js";
 
@@ -217,8 +218,7 @@ export function registerPlatformIpcHandlers(options: {
 
   registerDesktopSaveFileIpcHandler(options.logger);
   registerDesktopPrintToPdfIpcHandler(options.logger);
-  // fork：registerDesktopMicrophoneIpcHandlers 随 microphone-access（voice-input 域）剔除，
-  // 残留的调用行一并删除（目录本就不存在，调用会在启动时抛 ReferenceError）。
+  registerDesktopMicrophoneIpcHandlers(options.logger);
   registerDesktopCaptureBrowserGuestPageIpcHandler(options.logger);
 
   ipcMain.handle(

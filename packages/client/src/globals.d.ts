@@ -177,6 +177,14 @@ declare global {
       ): Promise<import("@zcode/shared").SaveFileResult>;
       /** 将当前页面的 print 媒体版面导出为 PDF（Chromium 打印引擎，矢量文本） */
       printPageToPdf?(): Promise<import("@zcode/shared").PrintPageToPdfResult>;
+      /** 语音输入：检查并按需请求系统麦克风权限 */
+      ensureMicrophoneAccess?(): Promise<import("@zcode/shared").MicrophoneAccessResult>;
+      /** 语音输入：macOS 重置本 App 的麦克风授权记录并重新请求 */
+      resetMicrophoneAccess?(): Promise<import("@zcode/shared").MicrophoneAccessResetResult>;
+      /** 语音输入：打开系统麦克风权限 / 声音输入设置页 */
+      openMicrophoneSettings?(
+        target: import("@zcode/shared").MicrophoneSettingsTarget,
+      ): Promise<boolean>;
       /** 在 main 截取内置浏览器 guest 当前视口为 PNG（renderer 侧 <webview>.capturePage 会崩溃） */
       captureBrowserGuestPage?(
         payload: import("@zcode/shared").CaptureBrowserGuestPageRequest,

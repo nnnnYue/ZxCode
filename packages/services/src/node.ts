@@ -87,13 +87,16 @@ import {
   type ProviderProvisioningTrigger,
   // 上游新增：Agent 子进程界面语言下发（X-Client-Language），CLI bootstrap 按此名消费。
   ZCODE_CLIENT_LANGUAGE_ENV,
+  resolveVoiceInputConfig,
 } from "@zcode/shared";
 
 export {
   materializeZCodeBuiltinProviderConfig,
   ZXCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV,
 } from "@zcode/provider-node";
-// fork：cloud-content / marketing-touch / voice-input 的 import 不引入（剔除域）。
+// fork：cloud-content / marketing-touch 的 import 不引入（剔除域）。
+import { IVoiceInputService } from "#src/voice-input/contract.js";
+import { createVoiceInputService } from "#src/voice-input/voiceInputService.js";
 import type { IChannel } from "@zcode/rpc";
 import {
   readTopicResourceFromRelay,
@@ -2668,7 +2671,26 @@ export function createLocalServices(options: {
   // services 集合建好后在 return 前统一登记进 sharedSqliteRepos 侧表
   const sqliteReposToClose: Array<{ close(): void }> = [];
   const services = new ServiceCollection()
-    // fork：IMarketingTouchService / IVoiceInputService 注册块丢弃（营销与 voice-input 云 ASR 域）。
+    // Composer 语音输入（自配 OpenAI 兼容转写）：一次性上传实现见 voice-input/CONTRACT.md，
+    // 只在桌面 base 连接暴露给 renderer，不进手机远控频道白名单。
+    .register(
+      IVoiceInputService,
+      createVoiceInputService({
+        fetch: (input, init) => hostApiNetworkTransport.fetch(input, init),
+        loadConfig: async () => {
+          const config = resolveVoiceInputConfig(await settingService.get());
+          if (!config.configured) return null;
+          const apiKey = await credentialService.load(config.apiKeyCredentialKey);
+          if (!apiKey) return null;
+          return {
+            baseUrl: config.baseUrl,
+            model: config.model,
+            apiKey,
+            maxDurationSec: config.maxDurationSec,
+          };
+        },
+      }),
+    )
     .register(IFileService, fileService)
     .register(IMediaPreviewService, mediaPreviewService)
     .register(IGitService, gitService)
@@ -2900,6 +2922,11 @@ export function createLocalServices(options: {
 export function disposeServiceResources(services: ServiceCollection): void {
   (
     services.getOptional(IGenUiService) as (IGenUiService & { dispose?(): void }) | undefined
+  )?.dispose?.();
+  (
+    services.getOptional(IVoiceInputService) as
+      | (IVoiceInputService & { dispose?(): void })
+      | undefined
   )?.dispose?.();
   // Bugfix: host process 退出前以前没有统一遍历本地服务做资源回收，
   // terminal/task wrapper 这类会拉起子进程的服务只能等宿主进程自己结束，时序上可能留下短暂残留。

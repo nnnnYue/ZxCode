@@ -108,7 +108,7 @@ v3.18.0 合并（`b95ebaff` sync）沿用「引擎/新功能采纳、智谱联�
 
 ### 新增剔除域（上游 v3.18.0 新功能中的智谱联网面）
 
-- **voice-input 语音输入**：云端 ASR（`/api/v1/asr/tickets` + WS 转发 PCM16，`voiceInputService.ts`）+ `zcodejwttoken` 登录令牌双重命中剔除域。整域拒入：`packages/services/src/voice-input/`、`packages/ui/src/voice-input/`、`packages/desktop/src/main/microphone-access/`、node.ts 注册块、ConversationComposer 接线、i18n key、e2e（asr-mock-server）。TID 常量保留为休眠。
+- **voice-input 语音输入**：云端 ASR（`/api/v1/asr/tickets` + WS 转发 PCM16，`voiceInputService.ts`）+ `zcodejwttoken` 登录令牌双重命中剔除域。整域拒入：`packages/services/src/voice-input/`、`packages/ui/src/voice-input/`、`packages/desktop/src/main/microphone-access/`、node.ts 注册块、ConversationComposer 接线、i18n key、e2e（asr-mock-server）。TID 常量保留为休眠。【2026-12-21 修订：收窄为智谱云 ASR 面剔除，见 §十七】
 - **Web 区域化登录**（`packages/web/src/auth/webRegionalOAuth.ts`，`chat.z.ai/oauth/authorize`）与 **Web 分享管理页**（`packages/web/src/share-manage/`，zcode-server 分享 API）：随登录/分享域拒入。
 - **移动推送**：`mobilePushEnabled` 设置、`webRemoteControlV2Http` 的 `/api/v1/remote/notification/events` 上报、`mobilePushConnection`——依赖登录账号与官方推送服务，拒入（`web-remote-relay/` 整目录继续保 fork 删除，自部署 relay 不受影响）。
 - **插件推荐设置**：`PluginAutoRecommendationSetting`（数据源 `useUiPluginRecommendations` 读 clientConfig 在线下发）。
@@ -141,7 +141,7 @@ v4.0.0 合并（上游 squash 提交 `a4b44451`，2209 文件）沿用「引擎/
 
 ### 新增剔除域（上游 v4.0.0 中的智谱联网面）
 
-- **voice-input 复活面**：`useVoiceInputShortcut` 快捷键与 composer 接线、`docs/chat/composer-voice-input.md`、e2e（asr-mock-server 接线）随 §十二继续拒入。
+- **voice-input 复活面**：`useVoiceInputShortcut` 快捷键与 composer 接线、`docs/chat/composer-voice-input.md`、e2e（asr-mock-server 接线）随 §十二继续拒入。【2026-12-21 修订：快捷键与 composer 接线改为采纳，见 §十七】
 - **Web 区域化登录演进**（`webRegionalOAuth`、`chat.z.ai/oauth/authorize`）与登录区域（plugin store regions、`usePluginLoginRegion`）：随登录域拒入，contracts/protocol 的 regions 域整体剔除。
 - **会话分享 v1 演进**：services conversation-share（rate-limit 等待、artifact 校验问题码）、UI `conversation-share-interaction/`（preflight 指纹搬家）、`conversationShare.issue.*` i18n key，随 §二/§八拒入。
 - **PayPal 支付中继**：`desktopWindowChrome`/`desktopMainIpcRemote` 的 `CODING_PLAN_ZAI_PAYPAL_RELAY_HOSTS`（`api.z.ai`）hunk 拒入。
@@ -233,7 +233,7 @@ schema/协议声明了 11 个 AppSettings 字段，但全仓无生产读写方�
 - 营销/权益：`globalNotice.highspeed.*` 分享引流文案 190 键（10 locale，含 `zcode.z.ai` 下载语，guard 脚本拦截）、Start Plan 推荐接线（`useStartPlanRecommendation`/SubagentsSection 注入/ChatErrorBanner team-plan 分支）、海外加油包原型三文档、`guide-coding-plan` skill。
 - 自动更新：`autoUpdater.ts`、`update-signature.cpp` + 测试 + CMake 目标 + `--with-update-signature` 打包 flag、auto-update smoke 脚本、desktop package.json 复活的 `@arms/rum-electron`/`@opentelemetry/*`/`electron-updater` 依赖、`shared/update.ts`、PostUpdate/SkipUpdate/QuitAndInstall 通道。
 - off-peak 激活面：host 装配（`OffPeakTaskRepo`/`getOffPeakRequestAuthBuilder`）、main 调度回调（forwardOffPeakRunResult/wakeOffPeakScheduler）、ConversationTurnGroup OffPeak 卡、TID_OFFPEAK_* 12 个 test-id、services `offPeakTaskService` 装配。休眠契约（offpeak-port stub、core off-peak 目录类型）沿用 §不变量。
-- 其他：Coding Plan 购买 webview 通道（`CodingPlanWebviewChannels`）、feedback/tickets 通道、麦克风云 ASR 通道、data-sync `DataSyncDialog`、Coding Plan quota banner 拒入延续（§十三）。
+- 其他：Coding Plan 购买 webview 通道（`CodingPlanWebviewChannels`）、feedback/tickets 通道、麦克风云 ASR 通道（麦克风系统权限的三个 IPC 通道自 §十七 起引入）、data-sync `DataSyncDialog`、Coding Plan quota banner 拒入延续（§十三）。
 
 **品牌回写（合并带入的漂移，逐项回写 fork 拼写）**：
 - `wdio.conf.ts` E2E 入口 `dist/zcode.cjs`→`dist/zxcode.cjs`（第 6 处同型漂移）；`installer.nsh` 卸载清理取上游两遍校验实现后全量回写 `ZXCODE_*` 常量与「ZxCode」文案；doctor 脚本 env/路径、`run-macos-stapler.sh` env 键、browser-use 规格文档同型回写。
@@ -271,3 +271,29 @@ schema/协议声明了 11 个 AppSettings 字段，但全仓无生产读写方�
 - 用户可见品牌文案回写 ZCode→ZxCode（bb8efa37 先例延续；`official-marketplace-offline-entries.ts` 上游 CDN 署名按既有裁决豁免不动）：`permission/broker.ts`（权限拒绝文案）、`subagent/completion-notification.ts`（"was stopped by ZCode" 系统通知）、`tool/search/mcp-diagnostics.ts`、`mcp/runtime/session.ts`（"ZCode MCP settings"）、`tool/handlers/read.ts`（video input limit）、`tool/handlers/agent.ts`（"ZCode subagent" ×2）、`system-reminder/incoming-message.ts`（USER_STEER_SUFFIX + SUBAGENT_PERMISSION_GUIDANCE）、`runtime/helpers/conversation-quotes.ts`（bot 投影说明）、`context/sections/env-info.ts:226`（session context 附带说明）、`bootstrap/app/official-plugin-definitions.ts`（browser-use/restore-legacy-sessions/plugin-creator/skill-creator 描述 + ZCode Guide 全量展示文案，仅动品牌串，与并行 WIP 的 `mcpServerHostModule` hunk 无重叠）。断言面同步：core/cli/bootstrap 12 个测试文件的期望串、`runtime-input-presentation.json` user_steer 模板、plugin-discovery-search `catalog.json` 四个 fork 自有插件条目（CDN 上游条目不动）。`cli/src/headless-workflow.ts` 注释里引用的错误文案同型回写。
 - 清理波及的 spec 名残留：`e2e-startup-credentials.ts` 摘 jwt-401 死分支（+`e2eStartupCredentials.test.ts` 对应用例）、`coding-plan-mock-env.ts` 摘 start-plan-cn-unlinked-login 死条目。
 - 验证与残留披露：`npx oxlint` 全部改动文件 0 error（wdio.conf 3 个 warning 为并行改动域存量）；core 定向测试失败集经 stash 基线对比确认与改动前完全一致（存量漂移，非本轮引入）；cli `headless-workflow` 27/27（core dist 重建后）；desktop 工程测试 e2eWorkerEnvironmentResolution 4/4、e2eStartupCredentials 53/53、codingPlanE2EMockEnv 27/27。未清残留（登记待后续轮次）：`webRemoteControlAuthGateFixture.test.ts` 依赖的 `mapClientScenesToDraftSuggestedPromptItems` 在 ui v4 已不存在（并行会话域改动波及，19 failed 存量）；`env-info.ts` 的 "ZCode Desktop Context" section 命名域跨 3 个测试文件断言，未随本轮单行改动；e2e-startup-credentials/coding-plan-mock-env 列表中更早轮次的死条目（voice-input/marketing-touch-rewards/subagent-coding-plan-login-catalog-stale 等）非本轮删除波及，未越界清理。
+
+## 十七、voice-input 重新引入：自配 OpenAI 兼容转写（2026-12-21）
+
+§十二 / §十三 的「整域拒入」收窄为「智谱云 ASR 面继续剔除」。fork 的语音输入规格见 [specs/composer-voice-input-custom-asr.md](specs/composer-voice-input-custom-asr.md)。
+
+**继续剔除**：
+
+- 云端 ASR 链路：`/api/v1/asr/tickets`、`/api/v1/asr/realtime` WebSocket、`zcodejwttoken` 读取、登录门控（`useZCodeStore(state => state.user !== null)`）。
+- 上游文档与 e2e：`docs/chat/composer-voice-input.md`、`packages/desktop/test/e2e/helpers/asr-mock-server.ts`、`composer-voice-input.test.ts` 及其 case / upstream fixtures。
+
+**采纳上游**（合并时取上游，再重套 fork 改动）：
+
+- `packages/ui/src/voice-input/`。fork 改动固定为：`useComposerVoiceInput.ts` 的登录门控换成 `resolveVoiceInputConfig(settings).configured`、录音到达 `maxDurationSec` 自动结束；`voiceInputFailure.ts` 的 `unauthorized` 改为 toast。
+- `packages/desktop/src/main/microphone-access/` 原样。`MicrophoneAccess` / `ResetMicrophoneAccess` / `OpenMicrophoneSettings` 三个 IPC 通道随之引入，键名用 `zxcode:` 前缀。
+- 接线：`ConversationComposer`、`SessionPane`、`LexicalChatInput`（`onUserInputStart`）、`ShortcutSettingsSection`、`shortcutCommands.ts`（`toggleVoiceInput`）、preload 与 renderer 平台桥、`voiceInput.*` i18n key。
+- `allowEscapeStopOutsidePane` 布线：主对话区 `WorkspaceShellLayout` → `V4WorkspaceChatArea` → `WorkbenchShellBinding` → `WorkbenchLeafPane` → `SessionPane`，另一条 `WorkspaceShellLayout` → `V4ChatPane` → `SessionPane`。v4.2.0 合并只带入了 `SessionPane` 内的判定，上游两处传参都漏接，导致焦点在对话区外时 Esc 停止与 Composer 快捷键都不响应；随本节按上游补齐。
+
+**fork 自有（keep-ours）**：
+
+- `packages/services/src/voice-input/`：沿用 `IVoiceInputService` 合同，实现为缓存 PCM16、`finish` 时把整段 WAV 上传到用户配置的 `POST {baseUrl}/audio/transcriptions`。`ServiceChannels.VoiceInput`（`"voice-input"`）名称沿用，实现为 fork 版。
+- `AppSettings.voiceInput`、`packages/shared/src/voiceInputSettings.ts`、设置页「自定义 → 语音输入」卡片、凭据键 `voice-input:asr:api-key`。
+- e2e：`composer-voice-input-custom-asr.test.ts` 与 `voice-transcription-mock-server.ts`。
+
+**边界**：仅桌面端。`voiceInputService` 只在桌面 base 连接接入（`packages/client/src/remoteServiceAccess.ts` 能力开关、`packages/client/src/messageport.ts` 连接选项、`packages/desktop/src/renderer/src/main.tsx`），不进 `windowHostAttachmentRpcPolicy` 的手机远控频道白名单。
+
+**合并判据**：上游对「采纳上游」路径的改动取上游后重套上述 fork 改动；「fork 自有」路径 keep-ours；清扫轮不得再按 voice-input 剔除域删除以上路径。

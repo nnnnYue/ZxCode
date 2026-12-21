@@ -4915,6 +4915,28 @@ const jaJP: Record<string, string> = {
   "settings.custom.headers.duplicateName": "This name already exists (case-insensitive)",
   "settings.custom.headers.incompleteRow": "Complete the name and value, or remove this row",
   "settings.custom.headers.maxEntriesReached": "Up to {count} headers are supported",
+  "settings.custom.voiceInput.title": "音声入力",
+  "settings.custom.voiceInput.description":
+    "有効にすると入力欄で音声入力を使えます。話した内容が文字に変換され、カーソル位置に書き込まれます。",
+  "settings.custom.voiceInput.shortcutHint": "ショートカット {shortcut}",
+  "settings.custom.voiceInput.baseUrl.label": "エンドポイント URL",
+  "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
+  "settings.custom.voiceInput.apiKey.label": "API Key",
+  "settings.custom.voiceInput.apiKey.placeholder": "API Key を入力",
+  "settings.custom.voiceInput.apiKey.configured": "設定済み。空のままにすると変更されません",
+  "settings.custom.voiceInput.model.label": "モデル",
+  "settings.custom.voiceInput.model.placeholder": "glm-asr",
+  "settings.custom.voiceInput.maxDuration.label": "最長録音（秒）",
+  "settings.custom.voiceInput.hint.incomplete":
+    "エンドポイント URL、API Key、モデルをすべて入力して保存すると、入力欄にマイクが表示されます。",
+  "settings.custom.voiceInput.save": "保存",
+  "settings.custom.voiceInput.saved": "音声入力の設定を保存しました",
+  "settings.custom.voiceInput.saveFailed": "音声入力の設定を保存できませんでした",
+  "settings.custom.voiceInput.invalid.baseUrl":
+    "http(s) で始まるエンドポイント URL を入力してください",
+  "settings.custom.voiceInput.invalid.apiKey": "API Key を入力してください",
+  "settings.custom.voiceInput.invalid.model": "モデル名を入力してください",
+  "settings.custom.voiceInput.invalid.maxDuration": "5〜600 の整数秒を入力してください",
   "settings.workspaceFileSearch.description":
     "ワークスペースのファイル検索範囲を決める .zcodeignore ルール（gitignore 構文）を編集します。保存後の次回の検索から有効になります。",
   "settings.workspaceFileSearch.templateHint":
@@ -7332,5 +7354,55 @@ const jaJP: Record<string, string> = {
   "remoteSync.providers.error.sessionUnavailable": "リモート接続は利用できなくなりました",
   "remoteSync.providers.error.hostExecutionFailed": "このデバイスで同期を実行できませんでした",
   "remoteSync.providers.error.unknown": "不明なエラー",
+  "voiceInput.button.start": "音声入力",
+  "voiceInput.button.connecting": "マイクを起動しています…",
+  "voiceInput.button.stop": "録音を停止",
+  "voiceInput.button.recognizing": "認識中…",
+  "voiceInput.action.openPrivacySettings": "システム設定を開く",
+  "voiceInput.action.openSoundSettings": "サウンド設定を開く",
+  "voiceInput.permission.title": "マイクへのアクセスが必要です",
+  "voiceInput.permission.description.mac":
+    "「再リクエスト」をクリックし、システムダイアログで「許可」を選択してください。システム設定 › プライバシーとセキュリティ › マイクで ZxCode を許可することもできます。",
+  "voiceInput.permission.reauthorize": "再リクエスト",
+  "voiceInput.permission.restartTitle": "ZxCode を再起動してください",
+  "voiceInput.permission.restartDescription":
+    "マイクの権限をリセットしました。ZxCode を再起動してマイクをクリックし、システムダイアログで「許可」を選択してください。",
+  "voiceInput.permission.relaunch": "ZxCode を再起動",
+  "voiceInput.permission.granted":
+    "マイクへのアクセスが許可されました。マイクをクリックすると音声入力を開始できます。",
+  "voiceInput.permission.description.windows":
+    "設定 › プライバシーとセキュリティ › マイクで、「マイクへのアクセス」と「デスクトップアプリにマイクへのアクセスを許可する」の両方をオンにしてください。",
+  "voiceInput.error.permissionDenied.linux":
+    "マイクにアクセスできません。システムのマイク権限と PulseAudio / PipeWire の入力デバイスを確認してください。",
+  "voiceInput.error.silent":
+    "マイクから音声が入っていません。通常はシステムのマイク権限がオフになっているか、誤った入力デバイスが選択されています。",
+  "voiceInput.error.silent.linux":
+    "マイクから音声が入っていません。PulseAudio / PipeWire の入力デバイスと音量を確認してください。",
+  "voiceInput.error.noDevice": "マイクが見つかりません。マイクを接続してから再試行してください。",
+  "voiceInput.error.noDevice.linux":
+    "マイクが見つかりません。マイクを接続し、PulseAudio / PipeWire の入力デバイスを確認してください。",
+  "voiceInput.error.deviceBusy":
+    "マイクを使用できません。他のアプリが使用している可能性があります。",
+  "voiceInput.error.deviceBusy.linux":
+    "マイクを使用できません。他のアプリが使用している可能性があります。PulseAudio / PipeWire の入力デバイスを確認してください。",
+  "voiceInput.error.device_ended": "マイクが切断されたため、今回の音声入力をキャンセルしました。",
+  "voiceInput.error.too_quiet":
+    "音声が検出されませんでした。マイクがミュートになっていないか、遠すぎないか確認してください。",
+  "voiceInput.error.audio_too_short": "録音が短すぎます。もう一度お試しください。",
+  "voiceInput.error.no_speech":
+    "話した内容を認識できませんでした。マイクに近づいてもう一度お試しください。",
+  "voiceInput.error.network": "音声認識サービスに接続できません。ネットワークを確認してください。",
+  "voiceInput.error.rate_limited":
+    "音声認識サービスが混み合っています。しばらくしてからもう一度お試しください。",
+  "voiceInput.error.unavailable":
+    "音声認識サービスを現在利用できません。しばらくしてからもう一度お試しください。",
+  "voiceInput.error.upstream_timeout": "音声認識がタイムアウトしました。もう一度お試しください。",
+  "voiceInput.error.failed": "音声認識に失敗しました。もう一度お試しください。",
+  "voiceInput.error.unauthorized":
+    "音声認識の認証に失敗しました。設定 → カスタム → 音声入力の API Key を確認してください。",
+  "voiceInput.error.bad_request":
+    "音声認識サービスがリクエストを拒否しました。エンドポイント URL とモデル名を確認するか、録音時間を短くしてください。",
+  "voiceInput.error.not_configured":
+    "音声入力の設定が未完了です。設定 → カスタム → 音声入力で入力してください。",
 };
 export default jaJP;

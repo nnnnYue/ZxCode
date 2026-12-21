@@ -5079,6 +5079,27 @@ const hiIN: Record<string, string> = {
   "settings.hooks.title": "हुक",
   "settings.workspaceFileSearch.title": "वर्कस्पेस में खोज का दायरा",
   "settings.custom.title": "कस्टम",
+  "settings.custom.voiceInput.title": "वॉइस इनपुट",
+  "settings.custom.voiceInput.description":
+    "चालू करने के बाद कंपोज़र में वॉइस इनपुट इस्तेमाल करें; बोला गया टेक्स्ट कर्सर की जगह पर लिखा जाता है।",
+  "settings.custom.voiceInput.shortcutHint": "शॉर्टकट {shortcut}",
+  "settings.custom.voiceInput.baseUrl.label": "एंडपॉइंट URL",
+  "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
+  "settings.custom.voiceInput.apiKey.label": "API Key",
+  "settings.custom.voiceInput.apiKey.placeholder": "API Key डालें",
+  "settings.custom.voiceInput.apiKey.configured": "कॉन्फ़िगर है। इसे न बदलने के लिए खाली छोड़ें",
+  "settings.custom.voiceInput.model.label": "मॉडल",
+  "settings.custom.voiceInput.model.placeholder": "glm-asr",
+  "settings.custom.voiceInput.maxDuration.label": "अधिकतम रिकॉर्डिंग (सेकंड)",
+  "settings.custom.voiceInput.hint.incomplete":
+    "एंडपॉइंट URL, API Key और मॉडल भरकर सहेजने के बाद कंपोज़र में माइक्रोफ़ोन दिखेगा।",
+  "settings.custom.voiceInput.save": "सहेजें",
+  "settings.custom.voiceInput.saved": "वॉइस इनपुट कॉन्फ़िगरेशन सहेज लिया गया",
+  "settings.custom.voiceInput.saveFailed": "वॉइस इनपुट कॉन्फ़िगरेशन सहेजने में विफल",
+  "settings.custom.voiceInput.invalid.baseUrl": "http(s) से शुरू होने वाला एंडपॉइंट URL डालें",
+  "settings.custom.voiceInput.invalid.apiKey": "API Key डालें",
+  "settings.custom.voiceInput.invalid.model": "मॉडल का नाम डालें",
+  "settings.custom.voiceInput.invalid.maxDuration": "5–600 के बीच पूर्ण सेकंड दर्ज करें",
   "settings.workspaceFileSearch.description":
     "वर्कस्पेस में फ़ाइल खोज का दायरा तय करने के लिए .zcodeignore के नियम संपादित करें (gitignore सिंटैक्स)। सहेजने के बाद नियम अगली खोज से लागू होंगे।",
   "settings.workspaceFileSearch.templateHint":
@@ -7452,6 +7473,53 @@ const hiIN: Record<string, string> = {
   "remoteSync.providers.error.sessionUnavailable": "रिमोट कनेक्शन अब उपलब्ध नहीं है",
   "remoteSync.providers.error.hostExecutionFailed": "इस डिवाइस पर सिंक नहीं चल सका",
   "remoteSync.providers.error.unknown": "अज्ञात त्रुटि",
+  "voiceInput.button.start": "वॉइस इनपुट",
+  "voiceInput.button.connecting": "माइक्रोफ़ोन शुरू किया जा रहा है…",
+  "voiceInput.button.stop": "रिकॉर्डिंग रोकें",
+  "voiceInput.button.recognizing": "बोले गए शब्द पहचाने जा रहे हैं...",
+  "voiceInput.action.openPrivacySettings": "सिस्टम सेटिंग्स खोलें",
+  "voiceInput.action.openSoundSettings": "साउंड सेटिंग्स खोलें",
+  "voiceInput.permission.title": "माइक्रोफ़ोन इस्तेमाल करने की अनुमति चाहिए",
+  "voiceInput.permission.description.mac":
+    '"फिर से अनुरोध करें" पर क्लिक करें, फिर सिस्टम डायलॉग में "अनुमति दें" चुनें। आप सिस्टम सेटिंग्स › गोपनीयता और सुरक्षा › माइक्रोफ़ोन में ZxCode का स्विच भी चालू कर सकते हैं।',
+  "voiceInput.permission.reauthorize": "फिर से अनुरोध करें",
+  "voiceInput.permission.restartTitle": "ZxCode रीस्टार्ट करें",
+  "voiceInput.permission.restartDescription":
+    'माइक्रोफ़ोन की अनुमति रीसेट हो गई है। ZxCode रीस्टार्ट करें, माइक्रोफ़ोन पर क्लिक करें, फिर सिस्टम डायलॉग में "अनुमति दें" चुनें।',
+  "voiceInput.permission.relaunch": "ZxCode रीस्टार्ट करें",
+  "voiceInput.permission.granted":
+    "माइक्रोफ़ोन इस्तेमाल करने की अनुमति मिल गई है। वॉइस इनपुट शुरू करने के लिए माइक्रोफ़ोन पर क्लिक करें।",
+  "voiceInput.permission.description.windows":
+    'सेटिंग्स › गोपनीयता और सुरक्षा › माइक्रोफ़ोन में "माइक्रोफ़ोन का ऐक्सेस" और "डेस्कटॉप ऐप्स को अपना माइक्रोफ़ोन इस्तेमाल करने दें", दोनों विकल्प चालू करें।',
+  "voiceInput.error.permissionDenied.linux":
+    "माइक्रोफ़ोन का ऐक्सेस नहीं मिल रहा है। सिस्टम में माइक्रोफ़ोन की अनुमति और PulseAudio / PipeWire का इनपुट डिवाइस जाँचें।",
+  "voiceInput.error.silent":
+    "माइक्रोफ़ोन से कोई आवाज़ नहीं आई। आम तौर पर ऐसा तब होता है जब सिस्टम में माइक्रोफ़ोन की अनुमति बंद हो या गलत इनपुट डिवाइस चुना गया हो।",
+  "voiceInput.error.silent.linux":
+    "माइक्रोफ़ोन से कोई आवाज़ नहीं आई। PulseAudio / PipeWire का इनपुट डिवाइस और वॉल्यूम जाँचें।",
+  "voiceInput.error.noDevice": "कोई माइक्रोफ़ोन नहीं मिला। माइक्रोफ़ोन कनेक्ट करके फिर कोशिश करें।",
+  "voiceInput.error.noDevice.linux":
+    "कोई माइक्रोफ़ोन नहीं मिला। माइक्रोफ़ोन कनेक्ट करें और PulseAudio / PipeWire का इनपुट डिवाइस जाँचें।",
+  "voiceInput.error.deviceBusy":
+    "माइक्रोफ़ोन इस्तेमाल नहीं किया जा सकता। हो सकता है कोई दूसरा ऐप इसे इस्तेमाल कर रहा हो।",
+  "voiceInput.error.deviceBusy.linux":
+    "माइक्रोफ़ोन इस्तेमाल नहीं किया जा सकता। हो सकता है कोई दूसरा ऐप इसे इस्तेमाल कर रहा हो। PulseAudio / PipeWire का इनपुट डिवाइस जाँचें।",
+  "voiceInput.error.device_ended": "माइक्रोफ़ोन डिस्कनेक्ट हो गया। वॉइस इनपुट रद्द कर दिया गया।",
+  "voiceInput.error.too_quiet":
+    "कोई आवाज़ नहीं मिली। जाँचें कि माइक्रोफ़ोन म्यूट तो नहीं है या आपसे बहुत दूर तो नहीं है।",
+  "voiceInput.error.audio_too_short": "रिकॉर्डिंग बहुत छोटी है। फिर कोशिश करें।",
+  "voiceInput.error.no_speech": "कोई शब्द पहचाना नहीं जा सका। माइक्रोफ़ोन के पास आकर फिर कोशिश करें।",
+  "voiceInput.error.network": "स्पीच रिकग्निशन सेवा से कनेक्ट नहीं हो पा रहा है। अपना नेटवर्क जाँचें।",
+  "voiceInput.error.rate_limited": "स्पीच रिकग्निशन सेवा व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।",
+  "voiceInput.error.unavailable": "स्पीच रिकग्निशन सेवा उपलब्ध नहीं है। थोड़ी देर बाद फिर कोशिश करें।",
+  "voiceInput.error.upstream_timeout": "स्पीच रिकग्निशन का समय समाप्त हो गया। फिर कोशिश करें।",
+  "voiceInput.error.failed": "स्पीच रिकग्निशन विफल रहा। फिर कोशिश करें।",
+  "voiceInput.error.unauthorized":
+    "स्पीच रिकग्निशन ने क्रेडेंशियल अस्वीकार कर दिए। सेटिंग्स → कस्टम → वॉइस इनपुट में API Key जाँचें।",
+  "voiceInput.error.bad_request":
+    "ट्रांसक्रिप्शन सेवा ने अनुरोध अस्वीकार कर दिया। एंडपॉइंट URL और मॉडल नाम जाँचें, या रिकॉर्डिंग की अवधि छोटी करें।",
+  "voiceInput.error.not_configured":
+    "वॉइस इनपुट अभी कॉन्फ़िगर नहीं हुआ है। सेटिंग्स → कस्टम → वॉइस इनपुट में भरें।",
 
 };
 export default hiIN;

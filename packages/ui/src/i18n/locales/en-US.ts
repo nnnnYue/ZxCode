@@ -5318,6 +5318,28 @@ const enUS: Record<string, string> = {
   "settings.custom.headers.duplicateName": "This name already exists (case-insensitive)",
   "settings.custom.headers.incompleteRow": "Complete the name and value, or remove this row",
   "settings.custom.headers.maxEntriesReached": "Up to {count} headers are supported",
+  "settings.custom.voiceInput.title": "Voice Input",
+  "settings.custom.voiceInput.description":
+    "When enabled, voice input is available in the composer; speech is transcribed to text at the cursor.",
+  "settings.custom.voiceInput.shortcutHint": "Shortcut {shortcut}",
+  "settings.custom.voiceInput.baseUrl.label": "Endpoint URL",
+  "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
+  "settings.custom.voiceInput.apiKey.label": "API Key",
+  "settings.custom.voiceInput.apiKey.placeholder": "Enter API Key",
+  "settings.custom.voiceInput.apiKey.configured": "Configured. Leave empty to keep it unchanged",
+  "settings.custom.voiceInput.model.label": "Model",
+  "settings.custom.voiceInput.model.placeholder": "glm-asr",
+  "settings.custom.voiceInput.maxDuration.label": "Max recording duration (seconds)",
+  "settings.custom.voiceInput.hint.incomplete":
+    "The microphone appears in the composer after the endpoint URL, API Key, and model are filled in and saved.",
+  "settings.custom.voiceInput.save": "Save",
+  "settings.custom.voiceInput.saved": "Voice input configuration saved",
+  "settings.custom.voiceInput.saveFailed": "Failed to save the voice input configuration",
+  "settings.custom.voiceInput.invalid.baseUrl": "Enter an endpoint URL that starts with http(s)",
+  "settings.custom.voiceInput.invalid.apiKey": "Enter an API Key",
+  "settings.custom.voiceInput.invalid.model": "Enter a model name",
+  "settings.custom.voiceInput.invalid.maxDuration":
+    "Enter a whole number of seconds between 5 and 600",
   "settings.workspaceFileSearch.description":
     "Edit .zcodeignore rules (gitignore syntax) that scope workspace file search. Takes effect on the next search after saving.",
   "settings.workspaceFileSearch.templateHint":
@@ -7788,6 +7810,53 @@ const enUS: Record<string, string> = {
   "remoteSync.providers.error.sessionUnavailable": "The remote connection is no longer available",
   "remoteSync.providers.error.hostExecutionFailed": "The sync could not run on this device",
   "remoteSync.providers.error.unknown": "Unknown error",
+  "voiceInput.button.start": "Voice input",
+  "voiceInput.button.connecting": "Starting microphone…",
+  "voiceInput.button.stop": "Stop recording",
+  "voiceInput.button.recognizing": "Recognizing…",
+  "voiceInput.action.openPrivacySettings": "Open System Settings",
+  "voiceInput.action.openSoundSettings": "Open Sound Settings",
+  "voiceInput.permission.title": "Microphone access needed",
+  "voiceInput.permission.description.mac":
+    'Click "Request again", then choose "Allow" in the system dialog. You can also turn on ZxCode in System Settings › Privacy & Security › Microphone.',
+  "voiceInput.permission.reauthorize": "Request again",
+  "voiceInput.permission.restartTitle": "Restart ZxCode",
+  "voiceInput.permission.restartDescription":
+    'The microphone permission was reset. Restart ZxCode, click the microphone, then choose "Allow" in the system dialog.',
+  "voiceInput.permission.relaunch": "Restart ZxCode",
+  "voiceInput.permission.granted":
+    "Microphone access is on. Click the microphone to start voice input.",
+  "voiceInput.permission.description.windows":
+    'In Settings › Privacy & security › Microphone, turn on both "Microphone access" and "Let desktop apps access your microphone".',
+  "voiceInput.error.permissionDenied.linux":
+    "Cannot access the microphone. Check the system microphone permission and the PulseAudio / PipeWire input device.",
+  "voiceInput.error.silent":
+    "No sound came from the microphone. Usually the system microphone permission is off or the wrong input device is selected.",
+  "voiceInput.error.silent.linux":
+    "No sound came from the microphone. Check the PulseAudio / PipeWire input device and volume.",
+  "voiceInput.error.noDevice": "No microphone found. Connect a microphone and try again.",
+  "voiceInput.error.noDevice.linux":
+    "No microphone found. Connect a microphone and check the PulseAudio / PipeWire input device.",
+  "voiceInput.error.deviceBusy": "The microphone cannot be used. Another app may be using it.",
+  "voiceInput.error.deviceBusy.linux":
+    "The microphone cannot be used. Another app may be using it. Check the PulseAudio / PipeWire input device.",
+  "voiceInput.error.device_ended": "The microphone was disconnected. Voice input was cancelled.",
+  "voiceInput.error.too_quiet":
+    "No sound detected. Check that the microphone is not muted or too far away.",
+  "voiceInput.error.audio_too_short": "The recording is too short. Try again.",
+  "voiceInput.error.no_speech":
+    "No speech was recognized. Move closer to the microphone and try again.",
+  "voiceInput.error.network": "Cannot connect to speech recognition. Check your network.",
+  "voiceInput.error.rate_limited": "Speech recognition is busy. Try again later.",
+  "voiceInput.error.unavailable": "Speech recognition is unavailable. Try again later.",
+  "voiceInput.error.upstream_timeout": "Speech recognition timed out. Try again.",
+  "voiceInput.error.failed": "Speech recognition failed. Try again.",
+  "voiceInput.error.unauthorized":
+    "Voice recognition rejected the credentials. Check the API Key under Settings → Custom → Voice Input.",
+  "voiceInput.error.bad_request":
+    "The transcription service rejected the request. Check the endpoint URL and model name, or record for a shorter time.",
+  "voiceInput.error.not_configured":
+    "Voice input is not configured yet. Fill it in under Settings → Custom → Voice Input.",
 
   // Common
   // Extension permissions (docs/plugins/extension-host.md 17.7). The dialog body follows the spec text.

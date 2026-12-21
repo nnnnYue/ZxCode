@@ -125,6 +125,7 @@ import {
   workerSpecsContain,
 } from "./test/e2e/helpers/e2e-worker-isolation.js";
 import { createE2EStartupCredentialSeed } from "./test/e2e/helpers/e2e-startup-credentials.js";
+import { prepareVoiceTranscriptionFixture } from "./test/e2e/helpers/voice-transcription-mock-server.js";
 import {
   installOfficialPluginCacheTemplate,
   prepareOfficialPluginCacheTemplate,
@@ -703,6 +704,7 @@ let modelContextBudgetConfigMockServer: ModelContextBudgetConfigMockServer | nul
 let dynamicWorkflowConfigMockServer: DynamicWorkflowConfigMockServer | null = null;
 let stopWebRemoteControlAuthGateFixture: (() => Promise<void>) | null = null;
 let stopMcpFailureGuidanceFixture: (() => Promise<void>) | null = null;
+let stopVoiceTranscriptionFixture: (() => Promise<void>) | null = null;
 let pluginCdnZipFixtureServer: PluginCdnZipFixtureServer | null = null;
 let upstreamE2EBaseUrl: string = e2eProviderPreset.baseUrl;
 let e2eRunnerExitWatchdog: ReturnType<typeof setTimeout> | null = null;
@@ -4950,7 +4952,7 @@ export const config: WebdriverIO.Config = {
         appArgs: [
           ...(E2E_PACKAGED_APP_BINARY_PATH ? [] : [`--app=${E2E_APP_ENTRY_POINT}`]),
           "--no-sandbox",
-          // 语音输入 E2E（docs/chat/composer-voice-input.md）：用 Chromium 假麦克风设备，
+          // 语音输入 E2E（specs/composer-voice-input-custom-asr.md）：用 Chromium 假麦克风设备，
           // 不访问真实设备，也不弹出系统授权；其他用例不调用 getUserMedia，不受影响。
           "--use-fake-device-for-media-stream",
           "--use-fake-ui-for-media-stream",
@@ -5370,6 +5372,14 @@ export const config: WebdriverIO.Config = {
           settingsFile: E2E_APP_SETTINGS_FILE,
           workspacePath: resolve(E2E_HOME_DIR, "ZCodeProject"),
         });
+        // 自配转写语音输入（specs/composer-voice-input-custom-asr.md）：beforeSession 在
+        // resetHome 之后启动替身并把端口写进播种的 voiceInput.asr.baseUrl，Electron 与
+        // 测试进程经环境变量取同一地址；非本 spec 的 worker 保持 no-op。
+        stopVoiceTranscriptionFixture = await prepareVoiceTranscriptionFixture({
+          specs,
+          credentialsFile: E2E_APP_CREDENTIALS_FILE,
+          settingsFile: E2E_APP_SETTINGS_FILE,
+        });
         // resetHome 之后、Electron 启动之前安装，Main -> Host -> Agent 才会同时继承
         // case-owned PATH；其他 spec 由 helper 保持 no-op。
         await installBashPrefixPermissionPnpmShim({
@@ -5471,9 +5481,11 @@ export const config: WebdriverIO.Config = {
           await stopWebRemoteControlAuthGateFixture?.();
           stopWebRemoteControlAuthGateFixture = null;
           // 合并说明（v4.0.0）：voice-input / official-mcp auth routing fixture 已按剔除域拒入，
-          // 此处仅保留 mcp 失败引导 fixture 的清理。
+          // 此处保留 mcp 失败引导与自配转写语音输入 fixture 的清理。
           await stopMcpFailureGuidanceFixture?.();
           stopMcpFailureGuidanceFixture = null;
+          await stopVoiceTranscriptionFixture?.();
+          stopVoiceTranscriptionFixture = null;
           currentE2EBeforeSessionError = null;
           e2eFailureArtifacts = null;
           currentE2EWorkerSessionSpecs = [];
@@ -5557,6 +5569,8 @@ export const config: WebdriverIO.Config = {
           stopWebRemoteControlAuthGateFixture = null;
           await stopMcpFailureGuidanceFixture?.();
           stopMcpFailureGuidanceFixture = null;
+          await stopVoiceTranscriptionFixture?.();
+          stopVoiceTranscriptionFixture = null;
           await stopPluginCdnZipFixture();
         } finally {
           await cleanupE2EElectronProcesses("onComplete");

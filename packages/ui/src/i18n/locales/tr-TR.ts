@@ -5261,6 +5261,27 @@ const trTR: Record<string, string> = {
   "settings.hooks.title": "Kancalar",
   "settings.workspaceFileSearch.title": "Çalışma alanı arama kapsamı",
   "settings.custom.title": "Özel",
+  "settings.custom.voiceInput.title": "Sesle giriş",
+  "settings.custom.voiceInput.description":
+    "Etkinleştirildiğinde yazma alanında sesle girişi kullanabilirsiniz; konuştuğunuz, imlecin bulunduğu yere metin olarak yazılır.",
+  "settings.custom.voiceInput.shortcutHint": "Kısayol {shortcut}",
+  "settings.custom.voiceInput.baseUrl.label": "Uç nokta URL’si",
+  "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
+  "settings.custom.voiceInput.apiKey.label": "API anahtarı",
+  "settings.custom.voiceInput.apiKey.placeholder": "API anahtarını girin",
+  "settings.custom.voiceInput.apiKey.configured": "Yapılandırıldı. Değişmemesi için boş bırakın",
+  "settings.custom.voiceInput.model.label": "Model",
+  "settings.custom.voiceInput.model.placeholder": "glm-asr",
+  "settings.custom.voiceInput.maxDuration.label": "En uzun kayıt (saniye)",
+  "settings.custom.voiceInput.hint.incomplete":
+    "Uç nokta URL’si, API anahtarı ve model doldurulup kaydedildikten sonra mikrofon yazma alanında görünür.",
+  "settings.custom.voiceInput.save": "Kaydet",
+  "settings.custom.voiceInput.saved": "Sesle giriş yapılandırması kaydedildi",
+  "settings.custom.voiceInput.saveFailed": "Sesle giriş yapılandırması kaydedilemedi",
+  "settings.custom.voiceInput.invalid.baseUrl": "http(s) ile başlayan bir uç nokta URL’si girin",
+  "settings.custom.voiceInput.invalid.apiKey": "API anahtarını girin",
+  "settings.custom.voiceInput.invalid.model": "Bir model adı girin",
+  "settings.custom.voiceInput.invalid.maxDuration": "5–600 arasında tam sayı saniye girin",
   "settings.workspaceFileSearch.description":
     "Çalışma alanındaki dosya aramalarının kapsamını belirlemek için .zcodeignore kurallarını gitignore söz dizimiyle düzenleyin. Değişiklikler kaydedildikten sonraki ilk aramada geçerli olur.",
   "settings.workspaceFileSearch.templateHint":
@@ -7726,6 +7747,56 @@ const trTR: Record<string, string> = {
   "remoteSync.providers.error.sessionUnavailable": "Uzak bağlantı artık kullanılamıyor",
   "remoteSync.providers.error.hostExecutionFailed": "Eşitleme bu cihazda çalıştırılamadı",
   "remoteSync.providers.error.unknown": "Bilinmeyen hata",
+  "voiceInput.button.start": "Sesle giriş",
+  "voiceInput.button.connecting": "Mikrofon başlatılıyor…",
+  "voiceInput.button.stop": "Kaydı durdur",
+  "voiceInput.button.recognizing": "Konuşma tanınıyor...",
+  "voiceInput.action.openPrivacySettings": "Sistem Ayarları’nı aç",
+  "voiceInput.action.openSoundSettings": "Ses ayarlarını aç",
+  "voiceInput.permission.title": "Mikrofon erişimi gerekiyor",
+  "voiceInput.permission.description.mac":
+    "“Yeniden iste” düğmesine tıklayın, ardından sistem iletişim kutusunda “İzin Ver”i seçin. Sistem Ayarları › Gizlilik ve Güvenlik › Mikrofon bölümünde ZxCode için erişimi de açabilirsiniz.",
+  "voiceInput.permission.reauthorize": "Yeniden iste",
+  "voiceInput.permission.restartTitle": "ZxCode’u yeniden başlat",
+  "voiceInput.permission.restartDescription":
+    "Mikrofon izni sıfırlandı. ZxCode’u yeniden başlatın, mikrofona tıklayın ve sistem iletişim kutusunda “İzin Ver”i seçin.",
+  "voiceInput.permission.relaunch": "ZxCode’u yeniden başlat",
+  "voiceInput.permission.granted":
+    "Mikrofon erişimi açık. Sesle girişi başlatmak için mikrofona tıklayın.",
+  "voiceInput.permission.description.windows":
+    "Ayarlar › Gizlilik ve güvenlik › Mikrofon bölümünde hem “Mikrofon erişimi” hem de “Masaüstü uygulamalarının mikrofonunuza erişmesine izin verin” seçeneğini açın.",
+  "voiceInput.error.permissionDenied.linux":
+    "Mikrofona erişilemiyor. Sistemdeki mikrofon iznini ve PulseAudio / PipeWire giriş cihazını kontrol edin.",
+  "voiceInput.error.silent":
+    "Mikrofondan ses alınamadı. Bunun nedeni genellikle sistemde mikrofon erişiminin kapalı olması veya yanlış giriş cihazının seçilmesidir.",
+  "voiceInput.error.silent.linux":
+    "Mikrofondan ses alınamadı. PulseAudio / PipeWire giriş cihazını ve ses düzeyini kontrol edin.",
+  "voiceInput.error.noDevice": "Mikrofon bulunamadı. Bir mikrofon bağlayıp tekrar deneyin.",
+  "voiceInput.error.noDevice.linux":
+    "Mikrofon bulunamadı. Bir mikrofon bağlayın ve PulseAudio / PipeWire giriş cihazını kontrol edin.",
+  "voiceInput.error.deviceBusy":
+    "Mikrofon kullanılamıyor. Başka bir uygulama mikrofonu kullanıyor olabilir.",
+  "voiceInput.error.deviceBusy.linux":
+    "Mikrofon kullanılamıyor. Başka bir uygulama mikrofonu kullanıyor olabilir. PulseAudio / PipeWire giriş cihazını kontrol edin.",
+  "voiceInput.error.device_ended": "Mikrofonun bağlantısı kesildi. Sesle giriş iptal edildi.",
+  "voiceInput.error.too_quiet":
+    "Ses algılanmadı. Mikrofonun sessize alınmadığından ve çok uzakta olmadığından emin olun.",
+  "voiceInput.error.audio_too_short": "Kayıt çok kısa. Tekrar deneyin.",
+  "voiceInput.error.no_speech": "Konuşma tanınamadı. Mikrofona yaklaşıp tekrar deneyin.",
+  "voiceInput.error.network":
+    "Konuşma tanıma hizmetine bağlanılamıyor. Ağ bağlantınızı kontrol edin.",
+  "voiceInput.error.rate_limited": "Konuşma tanıma hizmeti meşgul. Daha sonra tekrar deneyin.",
+  "voiceInput.error.unavailable":
+    "Konuşma tanıma hizmeti kullanılamıyor. Daha sonra tekrar deneyin.",
+  "voiceInput.error.upstream_timeout":
+    "Konuşma tanıma işlemi zaman aşımına uğradı. Tekrar deneyin.",
+  "voiceInput.error.failed": "Konuşma tanıma başarısız oldu. Tekrar deneyin.",
+  "voiceInput.error.unauthorized":
+    "Konuşma tanıma kimlik bilgilerini reddetti. Ayarlar → Özel → Sesle giriş bölümündeki API anahtarını kontrol edin.",
+  "voiceInput.error.bad_request":
+    "Transkripsiyon hizmeti isteği reddetti. Uç nokta URL’sini ve model adını kontrol edin veya kayıt süresini kısaltın.",
+  "voiceInput.error.not_configured":
+    "Sesle giriş henüz yapılandırılmadı. Ayarlar → Özel → Sesle giriş bölümünde doldurun.",
 
 };
 export default trTR;

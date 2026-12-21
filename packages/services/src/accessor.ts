@@ -28,13 +28,14 @@ import type {
 } from "./model-provider/providerFacadeServices.js";
 import type { ISkillsService } from "./skills/skills.js";
 import type { ISkillSyncService } from "./skill-sync/skillSync.js";
-// fork：data-sync / provider-provisioning-status / voice-input 的 accessor 接入不引入（剔除域），
-// 仅采纳 extension-host 三个门面。
+// fork：data-sync / provider-provisioning-status 的 accessor 接入不引入（剔除域），
+// 仅采纳 extension-host 三个门面与 voice-input。
 import type {
   IExtensionGrantsService,
   IExtensionsService,
   IExtensionViewsService,
 } from "./extensions/index.js";
+import type { IVoiceInputService } from "#src/voice-input/contract.js";
 import type { IMcpSyncService } from "./mcp-sync/mcpSync.js";
 import type { IPluginSyncService } from "./plugin-sync/pluginSync.js";
 import type { IPluginsService } from "./plugins/plugins.js";
@@ -100,6 +101,8 @@ export interface IServiceAccessor {
   readonly extensionViewsService?: IExtensionViewsService;
   /** 仅桌面本机 Host 注册：扩展授权（与 extensionsService 同一开关，§17.7）。Web / 手机 / 远端不提供。 */
   readonly extensionGrantsService?: IExtensionGrantsService;
+  /** Composer 语音输入（自配 OpenAI 兼容转写）；只在桌面 base 连接存在，Web / 手机远控不提供。 */
+  readonly voiceInputService?: IVoiceInputService;
   // Highspeed 卡服务只在本地 Desktop Host 装配；web/远端 RemoteServiceAccess 不提供，
   // 可选化避免连锁必填（fork 修复：上游把该成员设为必填导致 4 处远端实现报错）。
   readonly highspeedCardService?: IHighspeedCardService;

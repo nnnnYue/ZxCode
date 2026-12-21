@@ -5243,6 +5243,29 @@ const idID: Record<string, string> = {
   "settings.hooks.title": "Hook",
   "settings.workspaceFileSearch.title": "Cakupan pencarian workspace",
   "settings.custom.title": "Kustom",
+  "settings.custom.voiceInput.title": "Input suara",
+  "settings.custom.voiceInput.description":
+    "Setelah diaktifkan, Anda dapat menggunakan input suara di kotak penulisan; ucapan Anda diubah menjadi teks di posisi kursor.",
+  "settings.custom.voiceInput.shortcutHint": "Pintasan {shortcut}",
+  "settings.custom.voiceInput.baseUrl.label": "URL endpoint",
+  "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
+  "settings.custom.voiceInput.apiKey.label": "API Key",
+  "settings.custom.voiceInput.apiKey.placeholder": "Masukkan API Key",
+  "settings.custom.voiceInput.apiKey.configured":
+    "Sudah dikonfigurasi. Biarkan kosong agar tidak berubah",
+  "settings.custom.voiceInput.model.label": "Model",
+  "settings.custom.voiceInput.model.placeholder": "glm-asr",
+  "settings.custom.voiceInput.maxDuration.label": "Durasi rekaman maksimum (detik)",
+  "settings.custom.voiceInput.hint.incomplete":
+    "Mikrofon muncul di kotak penulisan setelah URL endpoint, API Key, dan model diisi dan disimpan.",
+  "settings.custom.voiceInput.save": "Simpan",
+  "settings.custom.voiceInput.saved": "Konfigurasi input suara tersimpan",
+  "settings.custom.voiceInput.saveFailed": "Gagal menyimpan konfigurasi input suara",
+  "settings.custom.voiceInput.invalid.baseUrl": "Masukkan URL endpoint yang dimulai dengan http(s)",
+  "settings.custom.voiceInput.invalid.apiKey": "Masukkan API Key",
+  "settings.custom.voiceInput.invalid.model": "Masukkan nama model",
+  "settings.custom.voiceInput.invalid.maxDuration":
+    "Masukkan bilangan bulat detik antara 5 dan 600",
   "settings.workspaceFileSearch.description":
     "Edit aturan .zcodeignore dengan sintaks .gitignore untuk mengatur cakupan pencarian file di workspace. Aturan berlaku pada pencarian berikutnya setelah disimpan.",
   "settings.workspaceFileSearch.templateHint":
@@ -7717,6 +7740,54 @@ const idID: Record<string, string> = {
   "remoteSync.providers.error.hostExecutionFailed":
     "Sinkronisasi gagal dijalankan di perangkat ini",
   "remoteSync.providers.error.unknown": "Kesalahan tidak diketahui",
+  "voiceInput.button.start": "Input suara",
+  "voiceInput.button.connecting": "Membuka mikrofon…",
+  "voiceInput.button.stop": "Hentikan perekaman",
+  "voiceInput.button.recognizing": "Mengenali ucapan…",
+  "voiceInput.action.openPrivacySettings": "Buka Pengaturan Sistem",
+  "voiceInput.action.openSoundSettings": "Buka Pengaturan Suara",
+  "voiceInput.permission.title": "Akses mikrofon diperlukan",
+  "voiceInput.permission.description.mac":
+    'Klik "Minta lagi", lalu pilih "Izinkan" di dialog sistem. Anda juga dapat mengaktifkan akses untuk ZxCode di Pengaturan Sistem › Privasi & Keamanan › Mikrofon.',
+  "voiceInput.permission.reauthorize": "Minta lagi",
+  "voiceInput.permission.restartTitle": "Mulai ulang ZxCode",
+  "voiceInput.permission.restartDescription":
+    'Izin mikrofon telah diatur ulang. Mulai ulang ZxCode, klik mikrofon, lalu pilih "Izinkan" di dialog sistem.',
+  "voiceInput.permission.relaunch": "Mulai ulang ZxCode",
+  "voiceInput.permission.granted":
+    "Akses mikrofon sudah aktif. Klik mikrofon untuk memulai input suara.",
+  "voiceInput.permission.description.windows":
+    'Di Pengaturan › Privasi & keamanan › Mikrofon, aktifkan "Akses mikrofon" dan "Izinkan aplikasi desktop mengakses mikrofon Anda".',
+  "voiceInput.error.permissionDenied.linux":
+    "Tidak dapat mengakses mikrofon. Periksa izin mikrofon di sistem dan perangkat input PulseAudio / PipeWire.",
+  "voiceInput.error.silent":
+    "Tidak ada suara dari mikrofon. Biasanya, akses mikrofon di sistem belum diaktifkan atau perangkat input yang dipilih keliru.",
+  "voiceInput.error.silent.linux":
+    "Tidak ada suara dari mikrofon. Periksa perangkat input PulseAudio / PipeWire dan volumenya.",
+  "voiceInput.error.noDevice": "Mikrofon tidak ditemukan. Hubungkan mikrofon dan coba lagi.",
+  "voiceInput.error.noDevice.linux":
+    "Mikrofon tidak ditemukan. Hubungkan mikrofon dan periksa perangkat input PulseAudio / PipeWire.",
+  "voiceInput.error.deviceBusy":
+    "Mikrofon tidak dapat digunakan. Aplikasi lain mungkin sedang menggunakannya.",
+  "voiceInput.error.deviceBusy.linux":
+    "Mikrofon tidak dapat digunakan. Aplikasi lain mungkin sedang menggunakannya. Periksa perangkat input PulseAudio / PipeWire.",
+  "voiceInput.error.device_ended": "Koneksi mikrofon terputus. Input suara dibatalkan.",
+  "voiceInput.error.too_quiet":
+    "Tidak ada suara yang terdeteksi. Pastikan mikrofon tidak dibisukan atau terlalu jauh.",
+  "voiceInput.error.audio_too_short": "Rekaman terlalu singkat. Coba lagi.",
+  "voiceInput.error.no_speech": "Tidak ada ucapan yang dikenali. Dekati mikrofon dan coba lagi.",
+  "voiceInput.error.network":
+    "Tidak dapat terhubung ke layanan pengenalan ucapan. Periksa koneksi jaringan Anda.",
+  "voiceInput.error.rate_limited": "Layanan pengenalan ucapan sedang sibuk. Coba lagi nanti.",
+  "voiceInput.error.unavailable": "Layanan pengenalan ucapan tidak tersedia. Coba lagi nanti.",
+  "voiceInput.error.upstream_timeout": "Pengenalan ucapan kehabisan waktu. Coba lagi.",
+  "voiceInput.error.failed": "Pengenalan ucapan gagal. Coba lagi.",
+  "voiceInput.error.unauthorized":
+    "Pengenalan ucapan menolak kredensial. Periksa API Key di Pengaturan → Kustom → Input Suara.",
+  "voiceInput.error.bad_request":
+    "Layanan transkripsi menolak permintaan. Periksa URL endpoint dan nama model, atau rekam dengan durasi lebih singkat.",
+  "voiceInput.error.not_configured":
+    "Input suara belum dikonfigurasi. Isi di Pengaturan → Kustom → Input Suara.",
 
 };
 export default idID;

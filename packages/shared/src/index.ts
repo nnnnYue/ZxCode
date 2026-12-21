@@ -165,7 +165,7 @@ export type {
   BotRemoteWorkspaceReconnectedEvent,
   MobileRelayStatus,
 } from "./platform.js";
-export type { MobileRelaySettings } from "./protocol.js";
+export type { MobileRelaySettings, VoiceInputAsrSettings, VoiceInputSettings } from "./protocol.js";
 export {
   RELAY_CONTROL_HEARTBEAT_INTERVAL_MS,
   ZXCODE_RELAY_PROTOCOL_VERSION,
@@ -228,6 +228,9 @@ export type {
   SaveFileRequest,
   SaveFileResult,
   PrintPageToPdfResult,
+  MicrophoneAccessResult,
+  MicrophoneAccessResetResult,
+  MicrophoneSettingsTarget,
   CaptureBrowserGuestPageClip,
   CaptureBrowserGuestPageRequest,
   CaptureBrowserGuestPageResult,
@@ -306,6 +309,7 @@ export * from "./plugin-types.js";
 export * from "./subagents-types.js";
 export * from "./settings-source.js";
 export * from "./settings-errors.js";
+export * from "./voiceInputSettings.js";
 export * from "./app-runtime-preferences.js";
 export * from "./command-types.js";
 export * from "./plugin-marketplaces.js";

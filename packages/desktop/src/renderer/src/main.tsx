@@ -331,6 +331,8 @@ function initializeBusinessRoot(port: MessagePort): void {
     // WorktreesSettingsSection 的 inventory 判断，会误显示「请先更新远端服务」的旧版本提示。
     managedWorktreeInventoryService: true,
     extensionsService: true,
+    // Composer 语音输入（自配 OpenAI 兼容转写）：仅桌面 base 连接提供，Web 与手机远控不接入。
+    voiceInputService: true,
   });
   baseServicesForRemoteSessions = services;
   registerBaseWorkspaceServices(services);

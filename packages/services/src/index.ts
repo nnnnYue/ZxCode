@@ -229,6 +229,9 @@ export {
   IExtensionViewsService,
   type ExtensionsContributionsMessage,
 } from "./extensions/index.js";
+// Composer 语音输入（自配 OpenAI 兼容转写）——只导出 descriptor 与类型，工厂经 @zcode/services/node。
+export { IVoiceInputService } from "./voice-input/contract.js";
+export type { VoiceInputErrorCode, VoiceInputEvent } from "./voice-input/contract.js";
 export { IMcpSyncService } from "./mcp-sync/mcpSync.js";
 export { IPluginSyncService } from "./plugin-sync/pluginSync.js";
 export {

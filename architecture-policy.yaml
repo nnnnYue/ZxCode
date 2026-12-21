@@ -200,7 +200,7 @@ modules:
     owner: desktop
   # 反馈排障材料脱敏：工单正文与诊断 ZIP 共用的纯函数规则（fork 无工单上传，但日志脱敏/导出链路仍在消费）。
   - id: feedback-privacy
-    roots: [packages/shared/src/feedback-privacy]
+    roots: [ packages/shared/src/feedback-privacy ]
     managed: true
     requires: []
     publicEntrypoints:
@@ -1670,7 +1670,7 @@ modules:
     roots:
       - packages/ui/src/attachment-preview
     managed: true
-    requires: [shared, ui]
+    requires: [ shared, ui ]
     publicEntrypoints:
       - packages/ui/src/attachment-preview/index.ts
       - packages/ui/src/attachment-preview/contract.ts
@@ -1682,7 +1682,7 @@ modules:
     roots:
       - packages/ui/src/new-tab-launcher
     managed: true
-    requires: [ui, shared, plugin-ui]
+    requires: [ ui, shared, plugin-ui ]
     publicEntrypoints:
       - packages/ui/src/new-tab-launcher/index.ts
       - packages/ui/src/new-tab-launcher/contract.ts
@@ -1695,12 +1695,61 @@ modules:
     roots:
       - packages/ui/src/GitPane
     managed: true
-    requires: [shared, ui]
+    requires: [ shared, ui ]
     publicEntrypoints:
       - packages/ui/src/GitPane/index.ts
       - packages/ui/src/GitPane/contract.ts
     layers:
       ui: .
+  # desktop-microphone-access：主窗口麦克风系统权限的 IPC（specs/composer-voice-input-custom-asr.md）
+  - id: desktop-microphone-access
+    roots:
+      - packages/desktop/src/main/microphone-access
+    managed: true
+    requires:
+      - shared
+    publicEntrypoints:
+      - packages/desktop/src/main/microphone-access/index.ts
+      - packages/desktop/src/main/microphone-access/contract.ts
+    layers:
+      adapters: .
+    owner: desktop
+  # voice-input-service：Composer 语音输入的本机 Host 转写服务，自配 OpenAI 兼容接口（specs/composer-voice-input-custom-asr.md）
+  - id: voice-input-service
+    roots:
+      - packages/services/src/voice-input
+    managed: true
+    requires:
+      - rpc
+      - services
+      - shared
+    publicEntrypoints:
+      - packages/services/src/voice-input/index.ts
+      - packages/services/src/voice-input/contract.ts
+      - packages/services/src/voice-input/node.ts
+    layers:
+      adapters: .
+    owner: desktop
+  # voice-input：Composer 语音输入按钮、状态机与麦克风采集（specs/composer-voice-input-custom-asr.md）
+  - id: voice-input
+    roots:
+      - packages/ui/src/voice-input
+    managed: true
+    requires:
+      - services
+      - shared
+      - shortcuts
+      - ui
+    publicEntrypoints:
+      - packages/ui/src/voice-input/index.ts
+      - packages/ui/src/voice-input/contract.ts
+    layers:
+      contract: contract.ts
+      domain: domain
+      adapters: adapters
+      ui: .
+    layerOrder: [ contract, domain, adapters, ui ]
+    owner: desktop
 
 global:
   # 临时时间戳（2026-09-10）：unmanaged-new-file 只约束此日期之后首次入库的文件。
@@ -1722,7 +1771,7 @@ exceptions:
     reason: v4.2.0 合并采纳的上游 system-reminder 提示文件（90d9bcb2 已在树内），本轮复查仅做 ZCode→ZxCode 用户可见品牌回写使其进入 changed 集；CLI 域为未受管模块，不为本文件接管模块边界。
   - id: official-glm54-model-id-catalog-edit
     rule: unmanaged-new-file
-    paths: [packages/shared/src/official-glm-model-id.ts]
+    paths: [ packages/shared/src/official-glm-model-id.ts ]
     reason: 已有官方型号清单仅追加 GLM-5.4，供权益响应大小写归一与既有统计白名单复用（docs/builtin-provider-maintenance/glm-5-4.md）；不改归一函数、请求 ID 或模块边界，不为枚举维护接管整个 shared 包。
   - id: region-copy-suggested-prompts-edit
     rule: unmanaged-new-file
@@ -1833,7 +1882,7 @@ exceptions:
     reason: 个性化设置分区组件只编排 ISettingService 的 getUserInstructions/saveUserInstructions 与既有设置页 UI 原语（spec：docs/ui/settings-personalization.md）；读写唯一事实源在服务层，不新增平行状态，接管整个 ui 目录不在本次范围内。
   - id: settings-chrome-extension-bridge-new-file
     rule: unmanaged-new-file
-    paths: [packages/ui/src/settings/ChromeExtensionBridgeSetting.tsx]
+    paths: [ packages/ui/src/settings/ChromeExtensionBridgeSetting.tsx ]
     reason: 设置页「默认浏览器」与扩展连接行只读取并订阅 IPlatformService 暴露的扩展连接状态、调用打开扩展目录（spec：docs/browser-use/2026-11-18-chrome-extension-backend-spec.md §8）；状态唯一事实源是 Main 的 chrome-extension-bridge，组件不持有平行状态，接管整个 ui 目录不在本次范围内。
   - id: settings-personalization-size-constant-new-file
     rule: unmanaged-new-file
@@ -1968,11 +2017,11 @@ exceptions:
     reason: Existing upstream shortcut components and keycap primitive edited for shared controls, responsive layout and save admission; adopting the entire settings directory requires a separate boundary refactor.
   - id: remote-connection-state-icon-existing-ui-edit
     rule: unmanaged-new-file
-    paths: [packages/ui/src/remote-connection/RemoteConnectionStateIcon.tsx]
+    paths: [ packages/ui/src/remote-connection/RemoteConnectionStateIcon.tsx ]
     reason: 已有远程连接状态图标组件只替换连接失败态的图形（云内感叹号），不新增依赖与导出；接管整个 remote-connection 目录需单独的边界重构，不在本次范围内。
   - id: menu-layout-shift-guard-ui-primitive
     rule: unmanaged-new-file
-    paths: [packages/ui/src/components/ui/menuLayoutShiftGuard.ts]
+    paths: [ packages/ui/src/components/ui/menuLayoutShiftGuard.ts ]
     reason: 共享 ContextMenuContent / DropdownMenuContent 的防误点 hook，菜单内容异步变高后 400ms 内忽略指针点击；只被同目录两个菜单原语引用，不能放进依赖 ui 的 ui-file-menu 模块，接管整个 components/ui 目录不在本次范围内。
   - id: sidebar-workflow-tooltip-existing-ui-edit
     rule: unmanaged-new-file
@@ -2061,7 +2110,7 @@ exceptions:
     reason: Composer model, provider and toolbar files reached staging without the MR architecture gate running; adopting the packages/ui composer toolbar needs a separate module boundary refactor.
   - id: google-provider-api-type-enum-edit
     rule: unmanaged-new-file
-    paths: [packages/provider/src/config/provider-data-schema.ts]
+    paths: [ packages/provider/src/config/provider-data-schema.ts ]
     reason: 已有 api.type 枚举仅追加 google-interactions 与 google-generative-ai 两个值（apps/zcode-cli/docs/design/v2/model/google-gemini-protocols.md）；不改其他 Schema、依赖方向或模块边界，本次不接管整个 provider 未受管模块。
   - id: provider-endpoint-routing-unmanaged-edit
     rule: unmanaged-new-file
@@ -2331,19 +2380,19 @@ exceptions:
     reason: 上游 v4.0.0 批量删除预检等方法进入 project 契约随合并采纳，公开方法超过上限；契约是 host/ui 与 services 的唯一边界，fork 侧不机械拆分，登记豁免。
   - id: subagent-own-background-work-run-end
     rule: unmanaged-new-file
-    paths: [apps/zcode-cli/packages/core/src/subagent/child-run-end.ts]
+    paths: [ apps/zcode-cli/packages/core/src/subagent/child-run-end.ts ]
     reason: 子代理自己的后台工作（apps/zcode-cli/docs/design/v2/tool/07-subagent.md「子代理自己的后台工作」）新增一个小文件：后台启动的子代理首轮返回后，按 child runtime 的三项只读事实（在跑或排队的一轮、后台任务、首轮之后的 TurnError）判断这次运行何时结束，并从 child 事件取运行结果。状态仍只在 child runtime 与父 registry，不新增 owner、协议或模块边界，接管整个 zcode-cli 不在本次范围内。
   - id: subagent-send-message-no-pending-list-unmanaged-edit
     rule: unmanaged-new-file
-    paths: [apps/zcode-cli/packages/core/src/runtime/off-peak/runtime.ts]
+    paths: [ apps/zcode-cli/packages/core/src/runtime/off-peak/runtime.ts ]
     reason: 已准入的上游文件只删掉一个条件：SendMessage 不再排队（apps/zcode-cli/docs/design/v2/tool/07-subagent.md「SendMessage 当前范围」），registry 任务没有了待投递列表，闲时任务不再把它算作未完成工作。不新增 owner、协议或模块边界，接管 off-peak 目录需要单独的模块边界重构。
   - id: subagent-built-in-inherit-parent-runtime-state-edit
     rule: unmanaged-new-file
-    paths: [packages/shared/src/subagent-runtime-config.ts]
+    paths: [ packages/shared/src/subagent-runtime-config.ts ]
     reason: 已有的 Subagent 运行时状态 schema 只增加一个字段 builtInModelInheritParent（内置 agent 选了「跟随主模型」的名单，docs/subagents-built-in-model-overrides.md「存储格式」），与既有覆盖字段一起经 Host 传给 CLI。不新增 owner、协议或模块边界，接管整个 shared 未受管模块不在本次范围内。
   - id: subagent-runtime-snapshot-omit-empty-inherit-parent
     rule: unmanaged-new-file
-    paths: [packages/services/src/subagents/subagentRuntimeConfig.ts]
+    paths: [ packages/services/src/subagents/subagentRuntimeConfig.ts ]
     reason: 已有的 Host 快照组装处只把 ready 快照改为经共享函数 toSubagentRuntimeSnapshot 生成，跟随主模型名单为空时不写进协议，避免旧版 CLI 的 strict schema 拒绝快照（MR 评审 CR-01）。不新增 owner、协议或模块边界，接管整个 services 未受管模块不在本次范围内。
   - id: model-anomaly-repetition-guard
     rule: unmanaged-new-file
@@ -2354,17 +2403,25 @@ exceptions:
     reason: 模型异常兜底新增单轮重复循环检测（apps/zcode-cli/docs/design/v2/loop/model-anomaly-fallbacks.md §5）：repetition-loop 是纯函数检测器，turn-repetition-guard 把它接到 model step 的流式回调并复用既有 stream recovery 重发；已有的 model-request-headers 只登记一个由调用上下文拥有的 x-zcode-anomaly-guard header 名（model/README.md）。不新增 owner、协议或模块边界，接管整个 zcode-cli 不在本次范围内。
   - id: dwf-world-run-authorization-edit
     rule: unmanaged-new-file
-    paths: [apps/zcode-cli/packages/dynamic-workflow/src/engine/engine-config.ts, apps/zcode-cli/packages/dynamic-workflow/src/engine/engine-holes.ts, apps/zcode-cli/packages/dynamic-workflow/src/engine/engine-state.ts, apps/zcode-cli/packages/dynamic-workflow/src/engine/engine-world.ts, apps/zcode-cli/packages/dynamic-workflow/src/engine/errors.ts, apps/zcode-cli/packages/bootstrap/src/app/dynamic-workflow-run-compile.ts]
+    paths: [ apps/zcode-cli/packages/dynamic-workflow/src/engine/engine-config.ts, apps/zcode-cli/packages/dynamic-workflow/src/engine/engine-holes.ts, apps/zcode-cli/packages/dynamic-workflow/src/engine/engine-state.ts, apps/zcode-cli/packages/dynamic-workflow/src/engine/engine-world.ts, apps/zcode-cli/packages/dynamic-workflow/src/engine/errors.ts, apps/zcode-cli/packages/bootstrap/src/app/dynamic-workflow-run-compile.ts ]
     reason: 已准入的引擎与编译产物只增加 world.run 的执行侧授权：脚本声明的命令集（确认窗展示的那一份）随编译产物进引擎、补全时与 askSpecs 一起换成有效脚本的，readWorld 在落 journal、进 driver 之前核验命令在集合里，不在即 UndeclaredWorldRun（docs/dynamic-workflow/authoring.md「Running commands」）。修的是没被批准的命令可经宿主桥静默执行的问题；不新增 owner、协议或模块边界，接管整个 zcode-cli 未受管模块不在本次范围内。
   - id: linux-window-transform-state-unmanaged-new-file
     rule: unmanaged-new-file
-    paths: [packages/desktop/src/main/desktopWindowTransform.ts]
+    paths: [ packages/desktop/src/main/desktopWindowTransform.ts ]
     reason: v4.2.0 已合入的 Linux 窗口缩放/拖动状态跟踪器（commit 3f367f4680），位于既有的 desktopWindowChrome.ts 同目录并仅由其调用以在非拖动期间移除外壳 clip-path；原提交漏登架构例外，不新增模块边界，接管整个 desktop 主进程目录不在本次开源同步范围内。
   - id: window-host-attachment-rpc-policy-unmanaged-new-file
     rule: unmanaged-new-file
-    paths: [packages/desktop/src/host/windowHostAttachmentRpcPolicy.ts]
+    paths: [ packages/desktop/src/host/windowHostAttachmentRpcPolicy.ts ]
     reason: v4.2.0 同步的 desktop 修复轮把已准入 windowHostAttachmentRegistry 的 RPC 频道白名单拆出为同目录纯策略表（fork 剔除域频道项随 ServiceCollection 裁剪同步移除，见 REMOVALS.md §十六）；只被该 registry 消费，不新增 owner、协议或模块边界，接管整个 desktop host 目录不在本次开源同步范围内。
   - id: official-mcp-auth-port-unmanaged-new-file
     rule: unmanaged-new-file
-    paths: [apps/zcode-cli/packages/bootstrap/src/zcode-protocol/official-mcp-auth-port.ts]
+    paths: [ apps/zcode-cli/packages/bootstrap/src/zcode-protocol/official-mcp-auth-port.ts ]
     reason: v4.2.0 收尾缝合轮重建的官方 MCP 身份头端口桥接（上游同名模块，本仓库 v4.0 起缺失导致入口文件无法编译，见 REMOVALS.md §十六）：把已保留的 shared 协议方法、contracts 端口接口与 server 反向请求能力接成 OfficialMcpAuthHeadersPort，host 未登录时结构化降级；无新增 owner、协议或模块边界，接管整个 bootstrap 未受管模块不在本次范围内。
+  - id: voice-input-settings-unmanaged-new-file
+    rule: unmanaged-new-file
+    paths: [ packages/shared/src/voiceInputSettings.ts ]
+    reason: Composer 语音输入（specs/composer-voice-input-custom-asr.md，REMOVALS.md §十七 fork 自有域）的配置判定纯函数 resolveVoiceInputConfig 与常量：AppSettings.voiceInput 的时长上下限与默认值、凭据键名和「配置完整」判定，设置页卡片与输入框话筒显隐共用。状态所有者仍是 AppSettings，不新增 owner、协议或模块边界，接管整个 shared 未受管模块不在本次范围内。
+  - id: voice-input-settings-card-unmanaged-new-file
+    rule: unmanaged-new-file
+    paths: [ packages/ui/src/settings/VoiceInputSettingsCard.tsx ]
+    reason: 设置「自定义 → 语音输入」卡片（specs/composer-voice-input-custom-asr.md）：与同目录 CustomSection 的请求头卡片同构，配置草稿经 useSettings().update 写入 AppSettings，API Key 经 ICredentialService 保存。状态所有者仍是 AppSettings 与凭据库，不新增 owner、协议或模块边界，接管整个 ui 未受管模块不在本次范围内。

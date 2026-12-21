@@ -26,12 +26,13 @@ import {
   IModelSelectionService,
   IProviderSettingsService,
   IProviderProvisioningTargetService,
-  // fork：采纳 extension-host 与 managed-worktrees 域；其余上游新增接入
-  // （source-server 管理/设备同步、voice-input、usage-stats、coding-plan、clientConfig、
+  // fork：采纳 extension-host、managed-worktrees 与 voice-input（自配 OpenAI 兼容转写）域；
+  // 其余上游新增接入（source-server 管理/设备同步、usage-stats、coding-plan、clientConfig、
   // 营销、off-peak 激活、highspeed 卡片）随剔除域拒绝，不接入 client accessor。
   IExtensionsService,
   IExtensionViewsService,
   IExtensionGrantsService,
+  IVoiceInputService,
   ISkillsService,
   ISkillSyncService,
   IMcpSyncService,
@@ -96,6 +97,8 @@ export class RemoteServiceAccess implements IServiceAccessor {
   readonly extensionsService?: IExtensionsService;
   readonly extensionViewsService?: IExtensionViewsService;
   readonly extensionGrantsService?: IExtensionGrantsService;
+  /** 仅 desktop base attachment 注册：Composer 语音输入（自配 OpenAI 兼容转写）。 */
+  readonly voiceInputService?: IVoiceInputService;
   readonly skillsService: ISkillsService;
   readonly skillSyncService: ISkillSyncService;
   readonly mcpSyncService: IMcpSyncService;
@@ -121,6 +124,7 @@ export class RemoteServiceAccess implements IServiceAccessor {
       extensionsService?: boolean;
       managedWorktreeService?: boolean;
       managedWorktreeInventoryService?: boolean;
+      voiceInputService?: boolean;
       windowProjectDirectory?: boolean;
     } = {},
   ) {
@@ -229,8 +233,8 @@ export class RemoteServiceAccess implements IServiceAccessor {
     });
     // Bug 原因（上游注释保留）：ProxyChannel 是惰性的，无论服务端是否注册 channel 都能构造出
     // “看似存在”的对象，optional 合同因此在首次调用时才失败。scope 创建时必须显式声明能力。
-    // fork：只保留 extension-host 三个门面的能力开关接线；source-server 管理、设备同步、
-    // voice-input、usage-stats、coding-plan、clientConfig、营销、off-peak、highspeed 卡片不接入。
+    // fork：保留 extension-host 三个门面与 voice-input 的能力开关接线；source-server 管理、
+    // 设备同步、usage-stats、coding-plan、clientConfig、营销、off-peak、highspeed 卡片不接入。
     this.extensionsService = options.extensionsService
       ? ProxyChannel.toService<IExtensionsService>(
           channelClient.getChannel(IExtensionsService.channelName),
@@ -246,6 +250,13 @@ export class RemoteServiceAccess implements IServiceAccessor {
     this.extensionGrantsService = options.extensionsService
       ? ProxyChannel.toService<IExtensionGrantsService>(
           channelClient.getChannel(IExtensionGrantsService.channelName),
+        )
+      : undefined;
+    // Composer 语音输入：只在桌面 base 连接打开，Web / 手机远控 / 远程 workspace 连接不创建代理，
+    // voice-input 也不进 windowHostAttachmentRpcPolicy 的手机远控频道白名单。
+    this.voiceInputService = options.voiceInputService
+      ? ProxyChannel.toService<IVoiceInputService>(
+          channelClient.getChannel(IVoiceInputService.channelName),
         )
       : undefined;
     this.skillsService = ProxyChannel.toService<ISkillsService>(

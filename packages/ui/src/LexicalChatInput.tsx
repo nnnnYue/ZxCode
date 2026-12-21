@@ -86,7 +86,7 @@ export interface LexicalChatInputHandle {
   getText: () => string;
   appendText: (text: string) => void;
   /**
-   * 语音输入：用识别快照替换「语音文字」，首次在光标处插入（docs/chat/composer-voice-input.md）。
+   * 语音输入：用识别快照替换「语音文字」，首次在光标处插入（specs/composer-voice-input-custom-asr.md）。
    * 用户在语音文字末尾追加的文字保留在其后。preserveSelection 时不移动用户光标。
    * 返回 false 表示语音文字本身已被用户改过，本次不写入。
    */
@@ -1022,6 +1022,10 @@ function KeyboardPlugin({
   return null;
 }
 
+export function shouldRecordUserInputStart(tags: ReadonlySet<string>): boolean {
+  return !tags.has(PROGRAMMATIC_UPDATE_TAG) && !tags.has(HISTORY_NAVIGATION_UPDATE_TAG);
+}
+
 /**
  * 文本变化插件
  *
@@ -1029,7 +1033,13 @@ function KeyboardPlugin({
  * `prevEditorState.isEmpty()` 直接跳过，父组件的 input 状态拿不到首字符，发送按钮和输入内容会错位。
  * 这里改成自己监听 update，只在序列化后的 markdown 真正变化时同步，首字符输入也能稳定回传。
  */
-function TextContentPlugin({ onChange }: { onChange?: (text: string) => void }) {
+function TextContentPlugin({
+  onChange,
+  onUserInputStart,
+}: {
+  onChange?: (text: string) => void;
+  onUserInputStart?: () => void;
+}) {
   const [editor] = useLexicalComposerContext();
 
   useEffect(() => {
@@ -1038,10 +1048,15 @@ function TextContentPlugin({ onChange }: { onChange?: (text: string) => void }) 
     }
 
     return editor.registerUpdateListener(
-      ({ dirtyElements, dirtyLeaves, editorState, prevEditorState }) => {
+      ({ dirtyElements, dirtyLeaves, editorState, prevEditorState, tags }) => {
         if (dirtyElements.size === 0 && dirtyLeaves.size === 0) {
           return;
         }
+
+        // 语音输入靠它区分「用户打字」与「写入识别文本」：用户输入先于文本比较触发，
+        // markdown 没有变化的输入（如选区调整）也算。
+        const userInputUpdate = shouldRecordUserInputStart(tags);
+        if (userInputUpdate) onUserInputStart?.();
 
         const nextText = getEditorMarkdown(editorState);
         const previousText = getEditorMarkdown(prevEditorState);
@@ -1052,7 +1067,7 @@ function TextContentPlugin({ onChange }: { onChange?: (text: string) => void }) 
         onChange(nextText);
       },
     );
-  }, [editor, onChange]);
+  }, [editor, onChange, onUserInputStart]);
 
   return null;
 }
@@ -1499,6 +1514,8 @@ interface LexicalChatInputProps {
   onSubmit: (text: string) => LexicalSubmitResult;
   onModifiedSubmit?: (text: string) => LexicalSubmitResult;
   onChange?: (text: string) => void;
+  /** 编辑器产生一次用户输入（排除程序化改写与 undo/redo 导航）时回调；语音输入用它结束录音 */
+  onUserInputStart?: () => void;
   onFocus?: () => void;
   triggerPanelContainer?: HTMLElement | null;
   workspacePath: string;
@@ -1535,6 +1552,7 @@ export function LexicalChatInput({
   onSubmit,
   onModifiedSubmit,
   onChange,
+  onUserInputStart,
   onFocus,
   triggerPanelContainer,
   workspacePath,
@@ -1676,7 +1694,7 @@ export function LexicalChatInput({
           <PlainTextPlugin contentEditable={contentEditable} ErrorBoundary={LexicalErrorBoundary} />
           <HistoryPlugin />
           <PromptClipboardPlugin />
-          <TextContentPlugin onChange={onChange} />
+          <TextContentPlugin onChange={onChange} onUserInputStart={onUserInputStart} />
           <KeyboardPlugin
             onSubmit={handleSubmit}
             onModifiedSubmit={onModifiedSubmit}

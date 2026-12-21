@@ -39,6 +39,8 @@ export interface V4ChatPaneProps {
   workspaceIdentity?: string;
   readOnly?: boolean;
   readOnlyReason?: string;
+  /** 由 Shell 授权主区接收对话区域外的 Esc 停止与 Composer 快捷键（侧栏面板关闭时）。 */
+  allowEscapeStopOutsidePane?: boolean;
   compactForRemoteControl?: boolean;
   /** CLI session id；null = draft 首发。 */
   sessionId: string | null;
@@ -87,6 +89,7 @@ export function V4ChatPane({
   workspaceIdentity,
   readOnly = false,
   readOnlyReason,
+  allowEscapeStopOutsidePane = false,
   compactForRemoteControl = false,
   sessionId,
   provider,
@@ -146,6 +149,7 @@ export function V4ChatPane({
         paneId="workspace-main"
         readOnly={readOnly}
         readOnlyReason={readOnlyReason}
+        allowEscapeStopOutsidePane={allowEscapeStopOutsidePane}
         sessionId={sessionId}
         workspacePath={workspacePath}
         workspaceIdentity={workspaceIdentity}

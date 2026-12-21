@@ -65,8 +65,9 @@ import type {
   SaveFileRequest,
   SaveFileResult,
   PrintPageToPdfResult,
-  // fork：MicrophoneAccessResult / MicrophoneSettingsTarget 不再 import（microphone-access 域剔除）。
-  // 上游 v3.18.x 新增 MicrophoneAccessResetResult，随该域一并不引入。
+  MicrophoneAccessResult,
+  MicrophoneAccessResetResult,
+  MicrophoneSettingsTarget,
   CaptureBrowserGuestPageRequest,
   CaptureBrowserGuestPageResult,
   OpenInEditorOptions,
@@ -154,6 +155,8 @@ export const ServiceChannels = {
   ExtensionGrants: "extension-grants",
   /** ZxCode 客户端场景配置服务 */
   ClientScenes: "client-scenes",
+  /** 桌面 Host 的语音输入：自配 OpenAI 兼容转写（specs/composer-voice-input-custom-asr.md，仅本机 base 连接） */
+  VoiceInput: "voice-input",
   /** Skills 管理服务 */
   Skills: "skills",
   /** SSH 远程 skills 同步服务 */
@@ -235,7 +238,12 @@ export const PlatformChannels = {
   SaveFile: "zxcode:save-file",
   /** Renderer → Main：用 Chromium 打印引擎把当前页面 print 媒体版面导出为 PDF */
   PrintToPdf: "zxcode:print-to-pdf",
-  // fork：MicrophoneAccess / ResetMicrophoneAccess / OpenMicrophoneSettings 通道不引入（voice-input 云 ASR 域整体剔除）。
+  /** Renderer → Main：检查并按需请求系统麦克风权限 */
+  MicrophoneAccess: "zxcode:microphone-access",
+  /** Renderer → Main：macOS 重置本 App 的麦克风授权记录并重新请求 */
+  ResetMicrophoneAccess: "zxcode:reset-microphone-access",
+  /** Renderer → Main：打开系统麦克风权限 / 声音输入设置页 */
+  OpenMicrophoneSettings: "zxcode:open-microphone-settings",
   /** Renderer → Main：在 main 截取内置浏览器 guest 当前视口为 PNG（renderer 侧 capturePage 会崩溃） */
   CaptureBrowserGuestPage: "zxcode:capture-browser-guest-page",
   /** Main → Renderer：转发远程连接过程日志 */
@@ -833,6 +841,19 @@ export interface PlatformChannelMap {
   [PlatformChannels.PrintToPdf]: {
     request: void;
     response: PrintPageToPdfResult;
+  };
+
+  [PlatformChannels.MicrophoneAccess]: {
+    request: void;
+    response: MicrophoneAccessResult;
+  };
+  [PlatformChannels.ResetMicrophoneAccess]: {
+    request: void;
+    response: MicrophoneAccessResetResult;
+  };
+  [PlatformChannels.OpenMicrophoneSettings]: {
+    request: MicrophoneSettingsTarget;
+    response: boolean;
   };
 
   [PlatformChannels.CaptureBrowserGuestPage]: {

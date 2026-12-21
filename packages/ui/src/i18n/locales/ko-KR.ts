@@ -4811,6 +4811,27 @@ const koKR: Record<string, string> = {
   "settings.custom.headers.duplicateName": "This name already exists (case-insensitive)",
   "settings.custom.headers.incompleteRow": "Complete the name and value, or remove this row",
   "settings.custom.headers.maxEntriesReached": "Up to {count} headers are supported",
+  "settings.custom.voiceInput.title": "음성 입력",
+  "settings.custom.voiceInput.description":
+    "켜면 입력창에서 음성 입력을 사용할 수 있으며, 말한 내용이 텍스트로 변환되어 커서 위치에 입력됩니다.",
+  "settings.custom.voiceInput.shortcutHint": "단축키 {shortcut}",
+  "settings.custom.voiceInput.baseUrl.label": "엔드포인트 URL",
+  "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
+  "settings.custom.voiceInput.apiKey.label": "API Key",
+  "settings.custom.voiceInput.apiKey.placeholder": "API Key 입력",
+  "settings.custom.voiceInput.apiKey.configured": "구성됨. 비워 두면 변경되지 않습니다",
+  "settings.custom.voiceInput.model.label": "모델",
+  "settings.custom.voiceInput.model.placeholder": "glm-asr",
+  "settings.custom.voiceInput.maxDuration.label": "최대 녹음 시간(초)",
+  "settings.custom.voiceInput.hint.incomplete":
+    "엔드포인트 URL, API Key, 모델을 모두 입력하고 저장하면 입력창에 마이크가 표시됩니다.",
+  "settings.custom.voiceInput.save": "저장",
+  "settings.custom.voiceInput.saved": "음성 입력 구성이 저장되었습니다",
+  "settings.custom.voiceInput.saveFailed": "음성 입력 구성을 저장하지 못했습니다",
+  "settings.custom.voiceInput.invalid.baseUrl": "http(s)로 시작하는 엔드포인트 URL을 입력하세요",
+  "settings.custom.voiceInput.invalid.apiKey": "API Key를 입력하세요",
+  "settings.custom.voiceInput.invalid.model": "모델 이름을 입력하세요",
+  "settings.custom.voiceInput.invalid.maxDuration": "5~600 사이의 정수(초)를 입력하세요",
   "settings.workspaceFileSearch.description":
     "워크스페이스 파일 검색 범위를 정하는 .zcodeignore 규칙(gitignore 구문)을 편집합니다. 저장 후 다음 검색부터 적용됩니다.",
   "settings.workspaceFileSearch.templateHint":
@@ -7179,5 +7200,52 @@ const koKR: Record<string, string> = {
   "remoteSync.providers.error.sessionUnavailable": "원격 연결을 더 이상 사용할 수 없습니다",
   "remoteSync.providers.error.hostExecutionFailed": "이 기기에서 동기화를 실행할 수 없습니다",
   "remoteSync.providers.error.unknown": "알 수 없는 오류",
+  "voiceInput.button.start": "음성 입력",
+  "voiceInput.button.connecting": "마이크를 시작하는 중…",
+  "voiceInput.button.stop": "녹음 중지",
+  "voiceInput.button.recognizing": "인식 중…",
+  "voiceInput.action.openPrivacySettings": "시스템 설정 열기",
+  "voiceInput.action.openSoundSettings": "사운드 설정 열기",
+  "voiceInput.permission.title": "마이크 접근 권한이 필요합니다",
+  "voiceInput.permission.description.mac":
+    '"재요청"을 클릭한 뒤 시스템 대화상자에서 "허용"을 선택하세요. 시스템 설정 › 개인정보 보호 및 보안 › 마이크에서 ZxCode를 허용할 수도 있습니다.',
+  "voiceInput.permission.reauthorize": "재요청",
+  "voiceInput.permission.restartTitle": "ZxCode를 다시 시작해야 합니다",
+  "voiceInput.permission.restartDescription":
+    '마이크 권한이 초기화되었습니다. ZxCode를 다시 시작하고 마이크를 클릭한 뒤 시스템 대화상자에서 "허용"을 선택하세요.',
+  "voiceInput.permission.relaunch": "ZxCode 다시 시작",
+  "voiceInput.permission.granted":
+    "마이크 접근 권한이 허용되었습니다. 마이크를 클릭하면 음성 입력을 시작할 수 있습니다.",
+  "voiceInput.permission.description.windows":
+    '설정 › 개인정보 및 보안 › 마이크에서 "마이크 액세스"와 "데스크톱 앱이 마이크에 액세스하도록 허용"을 모두 켜세요.',
+  "voiceInput.error.permissionDenied.linux":
+    "마이크에 접근할 수 없습니다. 시스템의 마이크 권한과 PulseAudio / PipeWire 입력 장치를 확인하세요.",
+  "voiceInput.error.silent":
+    "마이크에서 소리가 들어오지 않았습니다. 보통은 시스템의 마이크 권한이 꺼져 있거나 잘못된 입력 장치가 선택된 것입니다.",
+  "voiceInput.error.silent.linux":
+    "마이크에서 소리가 들어오지 않았습니다. PulseAudio / PipeWire 입력 장치와 볼륨을 확인하세요.",
+  "voiceInput.error.noDevice": "마이크가 감지되지 않았습니다. 마이크를 연결한 후 다시 시도하세요.",
+  "voiceInput.error.noDevice.linux":
+    "마이크가 감지되지 않았습니다. 마이크를 연결하고 PulseAudio / PipeWire 입력 장치를 확인하세요.",
+  "voiceInput.error.deviceBusy": "마이크를 사용할 수 없습니다. 다른 앱이 사용 중일 수 있습니다.",
+  "voiceInput.error.deviceBusy.linux":
+    "마이크를 사용할 수 없습니다. 다른 앱이 사용 중일 수 있습니다. PulseAudio / PipeWire 입력 장치를 확인하세요.",
+  "voiceInput.error.device_ended": "마이크 연결이 끊어져 이번 음성 입력이 취소되었습니다.",
+  "voiceInput.error.too_quiet":
+    "소리가 감지되지 않았습니다. 마이크가 음소거 상태인지, 너무 멀리 있는지 확인하세요.",
+  "voiceInput.error.audio_too_short": "녹음이 너무 짧습니다. 다시 시도하세요.",
+  "voiceInput.error.no_speech": "인식된 내용이 없습니다. 마이크에 가까이서 다시 말해 주세요.",
+  "voiceInput.error.network": "음성 인식 서비스에 연결할 수 없습니다. 네트워크를 확인하세요.",
+  "voiceInput.error.rate_limited": "음성 인식 서비스가 사용 중입니다. 잠시 후 다시 시도하세요.",
+  "voiceInput.error.unavailable":
+    "음성 인식 서비스를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도하세요.",
+  "voiceInput.error.upstream_timeout": "음성 인식이 시간 초과되었습니다. 다시 시도하세요.",
+  "voiceInput.error.failed": "음성 인식에 실패했습니다. 다시 시도하세요.",
+  "voiceInput.error.unauthorized":
+    "음성 인증에 실패했습니다. 설정 → 사용자 지정 → 음성 입력에서 API Key를 확인하세요.",
+  "voiceInput.error.bad_request":
+    "음성 인식 서비스가 요청을 거부했습니다. 엔드포인트 URL과 모델 이름을 확인하거나 녹음 시간을 줄이세요.",
+  "voiceInput.error.not_configured":
+    "음성 입력 설정이 아직 완료되지 않았습니다. 설정 → 사용자 지정 → 음성 입력에서 입력해 주세요.",
 };
 export default koKR;

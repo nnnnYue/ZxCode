@@ -534,6 +534,20 @@ export const TID_SETTINGS_BROWSER_EXTENSIONS_PAGE_LINK = "settings-browser-exten
 export const TID_SETTINGS_LOCALE_SELECT_TRIGGER = "settings-locale-select-trigger";
 /** 设置页通用分区的界面语言下拉项（动态后缀为 locale preference） */
 export const TID_SETTINGS_LOCALE_SELECT_ITEM = "settings-locale-select-item";
+/** 语音输入卡片中的启用开关 */
+export const TID_SETTINGS_VOICE_INPUT_ENABLED = "settings-voice-input-enabled";
+/** 语音输入接口地址输入框 */
+export const TID_SETTINGS_VOICE_INPUT_BASE_URL = "settings-voice-input-base-url";
+/** 语音输入 API Key 输入框（只写不读，容器内为密钥输入） */
+export const TID_SETTINGS_VOICE_INPUT_API_KEY = "settings-voice-input-api-key";
+/** 语音输入模型输入框 */
+export const TID_SETTINGS_VOICE_INPUT_MODEL = "settings-voice-input-model";
+/** 语音输入最长录音秒数输入框 */
+export const TID_SETTINGS_VOICE_INPUT_MAX_DURATION = "settings-voice-input-max-duration";
+/** 语音输入保存按钮 */
+export const TID_SETTINGS_VOICE_INPUT_SAVE = "settings-voice-input-save";
+/** 语音输入配置未补齐提示 */
+export const TID_SETTINGS_VOICE_INPUT_HINT = "settings-voice-input-hint";
 /** 用户/工作区 MCP 列表行（动态后缀为 MCP runtime 名称） */
 export const TID_MCP_SERVER_ROW = "mcp-server-row";
 /** 插件 MCP 列表行（动态后缀为 MCP runtime 名称） */

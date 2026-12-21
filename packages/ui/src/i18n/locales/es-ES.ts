@@ -5330,6 +5330,29 @@ const esES: Record<string, string> = {
   "settings.hooks.title": "Hooks",
   "settings.workspaceFileSearch.title": "Ámbito de búsqueda del espacio de trabajo",
   "settings.custom.title": "Personalizado",
+  "settings.custom.voiceInput.title": "Entrada de voz",
+  "settings.custom.voiceInput.description":
+    "Al activarla, podrás usar la entrada de voz en el cuadro de composición; lo que digas se transcribe a texto en la posición del cursor.",
+  "settings.custom.voiceInput.shortcutHint": "Atajo {shortcut}",
+  "settings.custom.voiceInput.baseUrl.label": "URL del punto de conexión",
+  "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
+  "settings.custom.voiceInput.apiKey.label": "Clave de API",
+  "settings.custom.voiceInput.apiKey.placeholder": "Introduce la clave de API",
+  "settings.custom.voiceInput.apiKey.configured": "Configurada. Déjala vacía para conservarla",
+  "settings.custom.voiceInput.model.label": "Modelo",
+  "settings.custom.voiceInput.model.placeholder": "glm-asr",
+  "settings.custom.voiceInput.maxDuration.label": "Duración máxima de grabación (segundos)",
+  "settings.custom.voiceInput.hint.incomplete":
+    "El micrófono aparecerá en el cuadro de composición cuando la URL del punto de conexión, la clave de API y el modelo estén completos y guardados.",
+  "settings.custom.voiceInput.save": "Guardar",
+  "settings.custom.voiceInput.saved": "Configuración de entrada de voz guardada",
+  "settings.custom.voiceInput.saveFailed": "No se pudo guardar la configuración de entrada de voz",
+  "settings.custom.voiceInput.invalid.baseUrl":
+    "Introduce una URL de punto de conexión que empiece por http(s)",
+  "settings.custom.voiceInput.invalid.apiKey": "Introduce una clave de API",
+  "settings.custom.voiceInput.invalid.model": "Introduce un nombre de modelo",
+  "settings.custom.voiceInput.invalid.maxDuration":
+    "Introduce un número entero de segundos entre 5 y 600",
   "settings.workspaceFileSearch.description":
     "Edita las reglas de .zcodeignore (sintaxis de gitignore) que delimitan la búsqueda de archivos del espacio de trabajo. Se aplican en la siguiente búsqueda tras guardar.",
   "settings.workspaceFileSearch.templateHint":
@@ -7828,6 +7851,59 @@ const esES: Record<string, string> = {
   "remoteSync.providers.error.hostExecutionFailed":
     "No se pudo ejecutar la sincronización en este dispositivo",
   "remoteSync.providers.error.unknown": "Error desconocido",
+  "voiceInput.button.start": "Entrada de voz",
+  "voiceInput.button.connecting": "Iniciando el micrófono…",
+  "voiceInput.button.stop": "Detener grabación",
+  "voiceInput.button.recognizing": "Reconociendo…",
+  "voiceInput.action.openPrivacySettings": "Abrir Ajustes del Sistema",
+  "voiceInput.action.openSoundSettings": "Abrir configuración de sonido",
+  "voiceInput.permission.title": "Se necesita acceso al micrófono",
+  "voiceInput.permission.description.mac":
+    "Haz clic en «Solicitar de nuevo» y elige «Permitir» en el cuadro de diálogo del sistema. También puedes activar ZxCode en Ajustes del Sistema › Privacidad y seguridad › Micrófono.",
+  "voiceInput.permission.reauthorize": "Solicitar de nuevo",
+  "voiceInput.permission.restartTitle": "Reiniciar ZxCode",
+  "voiceInput.permission.restartDescription":
+    "Se restableció el permiso del micrófono. Reinicia ZxCode, haz clic en el micrófono y elige «Permitir» en el cuadro de diálogo del sistema.",
+  "voiceInput.permission.relaunch": "Reiniciar ZxCode",
+  "voiceInput.permission.granted":
+    "El acceso al micrófono está activado. Haz clic en el micrófono para iniciar la entrada de voz.",
+  "voiceInput.permission.description.windows":
+    "En Configuración › Privacidad y seguridad › Micrófono, activa «Acceso al micrófono» y «Permitir que las aplicaciones de escritorio accedan al micrófono».",
+  "voiceInput.error.permissionDenied.linux":
+    "No se puede acceder al micrófono. Comprueba el permiso del micrófono del sistema y el dispositivo de entrada de PulseAudio / PipeWire.",
+  "voiceInput.error.silent":
+    "No se recibió sonido del micrófono. Normalmente se debe a que el permiso del micrófono del sistema está desactivado o a que se seleccionó un dispositivo de entrada incorrecto.",
+  "voiceInput.error.silent.linux":
+    "No se recibió sonido del micrófono. Comprueba el dispositivo de entrada y el volumen de PulseAudio / PipeWire.",
+  "voiceInput.error.noDevice":
+    "No se encontró ningún micrófono. Conecta un micrófono e inténtalo de nuevo.",
+  "voiceInput.error.noDevice.linux":
+    "No se encontró ningún micrófono. Conecta un micrófono y comprueba el dispositivo de entrada de PulseAudio / PipeWire.",
+  "voiceInput.error.deviceBusy":
+    "No se puede usar el micrófono. Es posible que otra aplicación lo esté usando.",
+  "voiceInput.error.deviceBusy.linux":
+    "No se puede usar el micrófono. Es posible que otra aplicación lo esté usando. Comprueba el dispositivo de entrada de PulseAudio / PipeWire.",
+  "voiceInput.error.device_ended": "El micrófono se desconectó. Se canceló la entrada de voz.",
+  "voiceInput.error.too_quiet":
+    "No se detectó sonido. Comprueba que el micrófono no esté silenciado ni demasiado lejos.",
+  "voiceInput.error.audio_too_short": "La grabación es demasiado corta. Inténtalo de nuevo.",
+  "voiceInput.error.no_speech":
+    "No se reconoció ninguna voz. Acércate al micrófono e inténtalo de nuevo.",
+  "voiceInput.error.network":
+    "No se puede conectar con el reconocimiento de voz. Comprueba tu conexión de red.",
+  "voiceInput.error.rate_limited":
+    "El reconocimiento de voz está ocupado. Inténtalo de nuevo más tarde.",
+  "voiceInput.error.unavailable":
+    "El reconocimiento de voz no está disponible. Inténtalo de nuevo más tarde.",
+  "voiceInput.error.upstream_timeout":
+    "Se agotó el tiempo del reconocimiento de voz. Inténtalo de nuevo.",
+  "voiceInput.error.failed": "Error en el reconocimiento de voz. Inténtalo de nuevo.",
+  "voiceInput.error.unauthorized":
+    "El reconocimiento de voz rechazó las credenciales. Comprueba la clave de API en Ajustes → Personalizado → Entrada de voz.",
+  "voiceInput.error.bad_request":
+    "El servicio de transcripción rechazó la solicitud. Comprueba la URL del punto de conexión y el nombre del modelo, o graba durante menos tiempo.",
+  "voiceInput.error.not_configured":
+    "La entrada de voz aún no está configurada. Rellénala en Ajustes → Personalizado → Entrada de voz.",
 
 };
 export default esES;

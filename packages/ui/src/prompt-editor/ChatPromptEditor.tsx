@@ -92,6 +92,7 @@ export function ChatPromptEditor({
   appSlashCommands,
   extraPlugins,
   enableMentionPanel,
+  onUserInputStart,
 }: {
   workspacePath: string;
   workspaceIdentity?: string;
@@ -163,6 +164,8 @@ export function ChatPromptEditor({
   enableMentionPanel?: boolean;
   /** 额外挂进编辑器的 Lexical 插件（透传 LexicalChatInput）。 */
   extraPlugins?: ReactNode;
+  /** 用户开始修改输入内容时回调（透传 LexicalChatInput）。 */
+  onUserInputStart?: () => void;
 }) {
   const { intl } = useZCodeIntl();
   const isInline = layout === "inline";
@@ -394,6 +397,7 @@ export function ChatPromptEditor({
         excludedSlashCommandNames={excludedSlashCommandNames}
         appSlashCommands={appSlashCommands}
         enableMentionPanel={enableMentionPanel}
+        onUserInputStart={onUserInputStart}
       />
     </div>
   );

@@ -4966,6 +4966,26 @@ const zhCN: Record<string, string> = {
   "settings.custom.headers.duplicateName": "该名称已存在（不区分大小写）",
   "settings.custom.headers.incompleteRow": "请补全名称和值，或删除该行",
   "settings.custom.headers.maxEntriesReached": "最多支持 {count} 条请求头",
+  "settings.custom.voiceInput.title": "语音输入",
+  "settings.custom.voiceInput.description": "开启后在输入框使用语音输入，说话转文字写入光标处。",
+  "settings.custom.voiceInput.shortcutHint": "快捷键 {shortcut}",
+  "settings.custom.voiceInput.baseUrl.label": "接口地址",
+  "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
+  "settings.custom.voiceInput.apiKey.label": "API Key",
+  "settings.custom.voiceInput.apiKey.placeholder": "输入 API Key",
+  "settings.custom.voiceInput.apiKey.configured": "已配置，留空保持不变",
+  "settings.custom.voiceInput.model.label": "模型",
+  "settings.custom.voiceInput.model.placeholder": "glm-asr",
+  "settings.custom.voiceInput.maxDuration.label": "最长录音（秒）",
+  "settings.custom.voiceInput.hint.incomplete":
+    "接口地址、API Key 和模型都填写并保存后，输入框才显示话筒。",
+  "settings.custom.voiceInput.save": "保存",
+  "settings.custom.voiceInput.saved": "语音输入配置已保存",
+  "settings.custom.voiceInput.saveFailed": "语音输入配置保存失败",
+  "settings.custom.voiceInput.invalid.baseUrl": "请输入 http(s) 开头的接口地址",
+  "settings.custom.voiceInput.invalid.apiKey": "请输入 API Key",
+  "settings.custom.voiceInput.invalid.model": "请输入模型名",
+  "settings.custom.voiceInput.invalid.maxDuration": "请输入 5–600 之间的整数秒",
   "settings.workspaceFileSearch.description":
     "编辑 .zcodeignore 忽略规则（语法与 .gitignore 一致），控制工作区文件搜索的范围。保存后下次搜索生效。",
   "settings.workspaceFileSearch.templateHint":
@@ -7281,6 +7301,47 @@ const zhCN: Record<string, string> = {
   "remoteSync.providers.error.sessionUnavailable": "远端连接已失效",
   "remoteSync.providers.error.hostExecutionFailed": "本机执行同步失败",
   "remoteSync.providers.error.unknown": "未知错误",
+  "voiceInput.button.start": "语音输入",
+  "voiceInput.button.connecting": "正在开启麦克风…",
+  "voiceInput.button.stop": "停止录音",
+  "voiceInput.button.recognizing": "正在识别…",
+  "voiceInput.action.openPrivacySettings": "打开系统设置",
+  "voiceInput.action.openSoundSettings": "打开声音设置",
+  "voiceInput.permission.title": "需要麦克风权限",
+  "voiceInput.permission.description.mac":
+    "点击「重新授权」，然后在系统弹框中选择「允许」。也可以在「系统设置 › 隐私与安全性 › 麦克风」中打开 ZxCode。",
+  "voiceInput.permission.reauthorize": "重新授权",
+  "voiceInput.permission.restartTitle": "需要重启 ZxCode",
+  "voiceInput.permission.restartDescription":
+    "已重置麦克风授权。重启 ZxCode 后点击麦克风，在系统弹框中选择「允许」。",
+  "voiceInput.permission.relaunch": "重启 ZxCode",
+  "voiceInput.permission.granted": "已开启麦克风权限，点击麦克风开始语音输入。",
+  "voiceInput.permission.description.windows":
+    "请在「设置 › 隐私和安全性 › 麦克风」中同时打开「麦克风访问权限」和「允许桌面应用访问麦克风」。",
+  "voiceInput.error.permissionDenied.linux":
+    "无法访问麦克风。请检查系统的麦克风权限和 PulseAudio / PipeWire 输入设备。",
+  "voiceInput.error.silent": "没有收到麦克风声音。通常是系统麦克风权限未开启或选错了输入设备。",
+  "voiceInput.error.silent.linux":
+    "没有收到麦克风声音。请检查 PulseAudio / PipeWire 的输入设备和音量。",
+  "voiceInput.error.noDevice": "未检测到麦克风，请连接麦克风后重试。",
+  "voiceInput.error.noDevice.linux":
+    "未检测到麦克风。请连接麦克风，并检查 PulseAudio / PipeWire 输入设备。",
+  "voiceInput.error.deviceBusy": "麦克风无法使用，可能被其他应用占用。",
+  "voiceInput.error.deviceBusy.linux":
+    "麦克风无法使用，可能被其他应用占用。请检查 PulseAudio / PipeWire 输入设备。",
+  "voiceInput.error.device_ended": "麦克风已断开，本次识别已取消。",
+  "voiceInput.error.too_quiet": "没有检测到声音，请检查麦克风是否静音或离得太远。",
+  "voiceInput.error.audio_too_short": "说话时间太短，请重试。",
+  "voiceInput.error.no_speech": "没有识别到内容，请靠近麦克风再说一次。",
+  "voiceInput.error.network": "无法连接语音识别服务，请检查网络。",
+  "voiceInput.error.rate_limited": "语音识别繁忙，请稍后再试。",
+  "voiceInput.error.unavailable": "语音识别服务暂不可用，请稍后再试。",
+  "voiceInput.error.upstream_timeout": "语音识别超时，请重试。",
+  "voiceInput.error.failed": "语音识别失败，请重试。",
+  "voiceInput.error.unauthorized": "语音识别鉴权失败，请检查设置 → 自定义 → 语音输入中的 API Key。",
+  "voiceInput.error.bad_request":
+    "语音识别服务拒绝了请求，请检查接口地址、模型名，或缩短录音时长。",
+  "voiceInput.error.not_configured": "尚未完成语音识别配置，请在设置 → 自定义 → 语音输入中填写。",
 
   // 引导组件直接引用这些 key；缺失时会显示原始 key，并影响复用该文案的界面。
 

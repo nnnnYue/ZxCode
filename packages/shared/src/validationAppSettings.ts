@@ -33,6 +33,11 @@ import {
   isValidModelRequestHeaderName,
   isValidModelRequestHeaderValue,
 } from "./zcode-source-headers.js";
+import {
+  VOICE_INPUT_MAX_DURATION_SEC_DEFAULT,
+  VOICE_INPUT_MAX_DURATION_SEC_MAX,
+  VOICE_INPUT_MAX_DURATION_SEC_MIN,
+} from "./voiceInputSettings.js";
 
 /** 引导职业枚举；单独导出供 onboarding 记录回填 settings 时做窄化校验。 */
 const appSettingsOccupationSchema = z.enum([
@@ -100,6 +105,34 @@ const mobileRelaySettingsSchema = z
     enabled: z.boolean().default(false),
     serverUrl: mobileRelayServerUrlSchema.optional(),
     token: z.string().optional(),
+  })
+  .strict();
+
+/** Composer 语音输入自配转写配置；schema 与 VoiceInputSettings 保持同构（specs/composer-voice-input-custom-asr.md）。 */
+const voiceInputAsrSettingsSchema = z
+  .object({
+    baseUrl: z.string().default(""),
+    apiKeyCredentialKey: z.string().default(""),
+    model: z.string().default(""),
+    maxDurationSec: z
+      .number()
+      .int()
+      .min(VOICE_INPUT_MAX_DURATION_SEC_MIN)
+      .max(VOICE_INPUT_MAX_DURATION_SEC_MAX)
+      .default(VOICE_INPUT_MAX_DURATION_SEC_DEFAULT),
+  })
+  .strict();
+
+const voiceInputSettingsSchema = z
+  .object({
+    enabled: z.boolean().default(false),
+    // zod 4 的 default 直接作为输出值使用（不再走子 schema 解析），这里写全量默认值。
+    asr: voiceInputAsrSettingsSchema.default({
+      baseUrl: "",
+      apiKeyCredentialKey: "",
+      model: "",
+      maxDurationSec: VOICE_INPUT_MAX_DURATION_SEC_DEFAULT,
+    }),
   })
   .strict();
 
@@ -576,6 +609,15 @@ const appSettingsObjectSchema = z.object({
   dynamicWorkflowMode: dynamicWorkflowModeSettingSchema,
   projectRestoreGuideDismissed: z.boolean().default(false),
   mobileRelay: mobileRelaySettingsSchema.default({ enabled: false }),
+  voiceInput: voiceInputSettingsSchema.default({
+    enabled: false,
+    asr: {
+      baseUrl: "",
+      apiKeyCredentialKey: "",
+      model: "",
+      maxDurationSec: VOICE_INPUT_MAX_DURATION_SEC_DEFAULT,
+    },
+  }),
   customModelRequestHeadersEnabled: z.boolean().default(false),
   customModelRequestHeaders: customModelRequestHeadersSchema.optional(),
   providerFamilyConnectionSelections: providerFamilyConnectionSelectionSettingsSchema.default({}),
@@ -669,6 +711,7 @@ export const appSettingsPatchSchema = z.object({
   dynamicWorkflowMode: z.union([z.enum(DYNAMIC_WORKFLOW_MODES), z.literal("")]).optional(),
   projectRestoreGuideDismissed: z.boolean().optional(),
   mobileRelay: mobileRelaySettingsSchema.optional(),
+  voiceInput: voiceInputSettingsSchema.optional(),
   customModelRequestHeadersEnabled: z.boolean().optional(),
   customModelRequestHeaders: customModelRequestHeadersSchema.optional(),
   providerFamilyConnectionSelections: providerFamilyConnectionSelectionSettingsSchema.optional(),

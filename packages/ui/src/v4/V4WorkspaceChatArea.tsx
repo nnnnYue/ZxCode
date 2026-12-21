@@ -73,6 +73,7 @@ export interface V4WorkspaceChatAreaProps {
   isDesktop?: boolean;
   readOnly?: boolean;
   readOnlyReason?: string;
+  allowEscapeStopOutsidePane?: boolean;
   /** Settings 等覆盖层打开时为 false，隐藏 Pane 不得消费一次性 Composer 请求。 */
   foregroundEnabled?: boolean;
   remoteSessionId?: string;
@@ -149,6 +150,7 @@ export function V4WorkspaceChatArea({
   isDesktop = false,
   readOnly = false,
   readOnlyReason,
+  allowEscapeStopOutsidePane = false,
   foregroundEnabled = true,
   remoteSessionId,
   compactForRemoteControl = false,
@@ -280,6 +282,7 @@ export function V4WorkspaceChatArea({
       compactForRemoteControl,
       readOnly,
       readOnlyReason,
+      allowEscapeStopOutsidePane,
       sessionId: primaryPaneSessionId,
       // primaryPaneSessionId 在 active task 被 split pane 接管时会刻意置空，
       // 辅助对话划词路由仍需保留 shell 真正的 active task id。
@@ -329,6 +332,7 @@ export function V4WorkspaceChatArea({
       compactForRemoteControl,
       readOnly,
       readOnlyReason,
+      allowEscapeStopOutsidePane,
       primaryPaneSessionId,
       activeSelectionSideChatSessionId,
       provider,

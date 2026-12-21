@@ -125,7 +125,7 @@ Lint 的 671 条既有警告均不在本次改动文件。测试及 JSON 格式�
 | [remote-control](../../packages/desktop/test/e2e/remote-control/)             | 桌面远控入口             |      5 |
 | [resource-manager](../../packages/desktop/test/e2e/resource-manager/)         | 资源管理与遥测           |      5 |
 | [settings](../../packages/desktop/test/e2e/settings/)                         | 设置、模型供应商与快捷键 |     26 |
-| [ui-shell](../../packages/desktop/test/e2e/ui-shell/)                         | 主界面、侧栏与面板       |     27 |
+| [ui-shell](../../packages/desktop/test/e2e/ui-shell/)                         | 主界面、侧栏与面板       |     28 |
 | [usage-stats](../../packages/desktop/test/e2e/usage-stats/)                   | 使用统计                 |      1 |
 | [workspace](../../packages/desktop/test/e2e/workspace/)                       | 项目工作区与文件         |     14 |
 
@@ -212,7 +212,7 @@ Lint 的 671 条既有警告均不在本次改动文件。测试及 JSON 格式�
 | [settings/mcp](../../packages/desktop/test/e2e/settings/mcp/)                                                           |         1 |         3 |          0 |
 | [settings/providers](../../packages/desktop/test/e2e/settings/providers/)                                               |        11 |         0 |          0 |
 | [settings/shortcuts](../../packages/desktop/test/e2e/settings/shortcuts/)                                               |         3 |         0 |          0 |
-| [ui-shell/composer](../../packages/desktop/test/e2e/ui-shell/composer/)                                                 |         2 |         1 |          0 |
+| [ui-shell/composer](../../packages/desktop/test/e2e/ui-shell/composer/)                                                 |         3 |         1 |          0 |
 | [ui-shell/marketing](../../packages/desktop/test/e2e/ui-shell/marketing/)                                               |         6 |         0 |          0 |
 | [ui-shell/navigation](../../packages/desktop/test/e2e/ui-shell/navigation/)                                             |         5 |         4 |          0 |
 | [ui-shell/panels](../../packages/desktop/test/e2e/ui-shell/panels/)                                                     |         5 |         1 |          0 |

@@ -280,9 +280,26 @@ export interface MobileRelaySettings {
   token?: string;
 }
 
+/** Composer 语音输入的自配 OpenAI 兼容转写配置（specs/composer-voice-input-custom-asr.md）。 */
+export interface VoiceInputAsrSettings {
+  /** http(s) 根地址，转写请求发往 POST {baseUrl}/audio/transcriptions */
+  baseUrl: string;
+  /** API Key 不写入 setting.json；这里只保存 credentialService 的键名 */
+  apiKeyCredentialKey: string;
+  model: string;
+  /** 到时自动结束录音并转写 */
+  maxDurationSec: number;
+}
+export interface VoiceInputSettings {
+  enabled: boolean;
+  asr: VoiceInputAsrSettings;
+}
+
 export interface AppSettings {
   /** 自部署手机远控 relay 的桌面侧配置；未配置时桌面不出站连接任何 relay。 */
   mobileRelay?: MobileRelaySettings;
+  /** Composer 语音输入（自配转写）配置；未配置时输入框不显示话筒。 */
+  voiceInput?: VoiceInputSettings;
   /**
    * 侧栏项目恢复引导（specs/project-restore-guide.md）的一次性关闭标记。
    * 仅用户交互写入（恢复成功 / 显式不再提示）；候选为空不写，保持零成本重评。

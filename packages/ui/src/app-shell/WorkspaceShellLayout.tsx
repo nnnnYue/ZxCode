@@ -2344,6 +2344,9 @@ const WorkspaceShellLayoutContent = memo(function WorkspaceShellLayoutComponent(
                 {/* Bug 根因：计划详情功能只给桌面 V4WorkspaceChatArea 接了回调，手机卡片因此
                   显示按钮却无法打开抽屉；两端必须复用同一个 renderer Side Pane 入口。 */}
                 <V4ChatPane
+                  allowEscapeStopOutsidePane={
+                    isWorkspaceVisible && !isSidePaneOpen && !isSidePaneVisible
+                  }
                   readOnly={Boolean(workspaceReadOnlyReason)}
                   readOnlyReason={workspaceReadOnlyReason}
                   workspacePath={workspaceAbsPath}
@@ -2797,6 +2800,9 @@ const WorkspaceShellLayoutContent = memo(function WorkspaceShellLayoutComponent(
                                 <ManagedWorktreeCreationView creation={viewedCreation} />
                               ) : (
                                 <V4WorkspaceChatArea
+                                  allowEscapeStopOutsidePane={
+                                    isWorkspaceVisible && !isSidePaneOpen && !isSidePaneVisible
+                                  }
                                   readOnly={Boolean(workspaceReadOnlyReason)}
                                   readOnlyReason={workspaceReadOnlyReason}
                                   foregroundEnabled={isWorkspaceVisible}
