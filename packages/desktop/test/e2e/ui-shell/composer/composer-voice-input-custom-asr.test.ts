@@ -7,6 +7,8 @@ import {
   TID_SETTINGS_VOICE_INPUT_ENABLED,
   TID_SETTINGS_VOICE_INPUT_HINT,
   TID_SETTINGS_VOICE_INPUT_MODEL,
+  TID_SETTINGS_VOICE_INPUT_PROTOCOL,
+  TID_SETTINGS_VOICE_INPUT_PROTOCOL_ITEM,
   TID_SETTINGS_VOICE_INPUT_SAVE,
   TID_TASK_SETTINGS_BUTTON,
   TID_V4_COMPOSER_INPUT,
@@ -18,6 +20,7 @@ import {
 } from "@zcode/shared/test-ids";
 import {
   clickTestIdByDom,
+  clickTestIdByWebDriver,
   readSettings,
   seedSettings,
   setInputValueByTestIdDom,
@@ -50,7 +53,8 @@ import { waitForToastContaining } from "#e2e/helpers/conversation-session-toast"
 
 // 规格：specs/composer-voice-input-custom-asr.md。麦克风由 wdio appArgs 的 Chromium 假设备提供（持续正弦音）；
 // 转写替身由 wdio beforeSession 启动（prepareVoiceTranscriptionFixture），端口写进播种的 voiceInput.asr.baseUrl。
-// 本流程是一整次 multipart 上传，没有流式临时结果：录音中编辑器不变，结束后一次性写入最终文本。
+// 请求体按 asr.protocol 二选一（Whisper multipart / chat-completions JSON），都是一整次上传，
+// 没有流式临时结果：录音中编辑器不变，结束后一次性写入最终文本。
 
 type LexicalInputE2EElement = HTMLElement & {
   __zcodeLexicalInputE2E?: {
@@ -204,6 +208,7 @@ async function waitForStoredVoiceInput(
       baseUrl: string;
       apiKeyCredentialKey: string;
       model: string;
+      protocol?: string;
       maxDurationSec?: number;
     },
     enabled: boolean,
@@ -220,6 +225,7 @@ async function waitForStoredVoiceInput(
           baseUrl: String(asr.baseUrl ?? ""),
           apiKeyCredentialKey: String(asr.apiKeyCredentialKey ?? ""),
           model: String(asr.model ?? ""),
+          protocol: typeof asr.protocol === "string" ? asr.protocol : undefined,
           maxDurationSec: asr.maxDurationSec,
         },
         settings.voiceInput?.enabled === true,
@@ -232,7 +238,7 @@ async function waitForStoredVoiceInput(
   );
 }
 
-describe("Composer 语音输入（自配 OpenAI 兼容转写）", () => {
+describe("Composer 语音输入（自配转写：OpenAI 兼容 / Chat Completions）", () => {
   let originalSettings: Awaited<ReturnType<typeof readSettings>>;
 
   before(async () => {
@@ -564,6 +570,7 @@ describe("Composer 语音输入（自配 OpenAI 兼容转写）", () => {
           baseUrl: mockOrigin(),
           apiKeyCredentialKey: VOICE_INPUT_E2E_CREDENTIAL_KEY,
           model: "",
+          protocol: "openai-transcriptions",
           maxDurationSec: 30,
         },
       },
@@ -648,6 +655,7 @@ describe("Composer 语音输入（自配 OpenAI 兼容转写）", () => {
           baseUrl: mockOrigin(),
           apiKeyCredentialKey: VOICE_INPUT_E2E_CREDENTIAL_KEY,
           model: VOICE_INPUT_E2E_MODEL,
+          protocol: "openai-transcriptions",
           maxDurationSec: 5,
         },
       },
@@ -668,5 +676,112 @@ describe("Composer 语音输入（自配 OpenAI 兼容转写）", () => {
     // Host 按上限丢弃超限音频：5 秒上限对应 160000 字节（5000ms），加上尾块与调度误差仍在 5 秒附近。
     expect(state.requests[0]!.durationMs).toBeGreaterThanOrEqual(3500);
     expect(state.requests[0]!.durationMs).toBeLessThanOrEqual(5600);
+  });
+
+  it("VI-23: chat-completions 协议上传 JSON input_audio，完整端点地址归一后仍请求 chat 接口", async function () {
+    this.timeout(300_000);
+    // 接口地址填含 /chat/completions 的完整端点：Host 剥已知后缀后重拼，验证归一规则；
+    // 请求体是 JSON + input_audio data URL，mock 校验 Base64 解出的 44 字节 WAV 头。
+    await restartElectronWithSettings({
+      voiceInput: {
+        enabled: true,
+        asr: {
+          baseUrl: `${mockOrigin()}/chat/completions`,
+          apiKeyCredentialKey: VOICE_INPUT_E2E_CREDENTIAL_KEY,
+          model: VOICE_INPUT_E2E_MODEL,
+          protocol: "chat-completions",
+          maxDurationSec: 30,
+        },
+      },
+    });
+    await byId(TID_V4_COMPOSER_VOICE_INPUT).waitForDisplayed({
+      timeout: 15_000,
+      timeoutMsg: "重启后没有显示语音输入按钮",
+    });
+    await resetEditor();
+    await startRecording();
+    await browser.pause(1_000);
+    await (await byId(TID_V4_COMPOSER_VOICE_INPUT)).click();
+    await waitForVoiceState("idle", "chat 协议识别完成后没有回到空闲");
+    await waitForEditorText(`${PREFIX}${FINAL_TEXT}`, "chat 协议最终文本没有写入光标处");
+
+    const state = await mockState();
+    expect(state.requests).toHaveLength(1);
+    const request = state.requests[0]!;
+    expect(request.model).toBe(VOICE_INPUT_E2E_MODEL);
+    expect(request.authorization).toBe("Bearer e2e-asr-key");
+    // chat 协议没有文件名字段；音频经 Base64 data URL 传入，WAV 头校验在 mock 侧完成。
+    expect(request.filename).toBe(null);
+    expect(request.wavValid).toBe(true);
+    expect(request.durationMs).toBeGreaterThan(700);
+    expect(request.durationMs).toBeLessThan(15_000);
+  });
+
+  it("VI-24: 设置卡片切换上传协议并保存，protocol 落盘 setting.json", async function () {
+    this.timeout(300_000);
+    // 前序用例把协议留在了 chat-completions；重启回 openai-transcriptions 保证本用例从确定状态开始。
+    await restartElectronWithSettings({
+      voiceInput: {
+        enabled: true,
+        asr: {
+          baseUrl: mockOrigin(),
+          apiKeyCredentialKey: VOICE_INPUT_E2E_CREDENTIAL_KEY,
+          model: VOICE_INPUT_E2E_MODEL,
+          protocol: "openai-transcriptions",
+          maxDurationSec: 30,
+        },
+      },
+    });
+    await openVoiceInputSettingsCard();
+    await clickTestIdByWebDriver(TID_SETTINGS_VOICE_INPUT_PROTOCOL, {
+      timeout: 15_000,
+      timeoutMsg: "协议下拉触发器没有出现",
+    });
+    await clickTestIdByDom(testId(TID_SETTINGS_VOICE_INPUT_PROTOCOL_ITEM, "chat-completions"), {
+      timeout: 15_000,
+      timeoutMsg: "协议下拉没有 chat-completions 项",
+    });
+    await clickTestIdByDom(TID_SETTINGS_VOICE_INPUT_SAVE, {
+      timeout: 15_000,
+      timeoutMsg: "保存按钮没有出现或不可点击",
+    });
+    await waitForStoredVoiceInput(
+      (asr) => asr.protocol === "chat-completions",
+      "协议没有经保存写回 setting.json",
+    );
+    // 返回工作区：后续用例的 beforeEach 在 Composer 上找话筒按钮，停留在设置页会找不到。
+    await clickTestIdByDom(TID_SETTINGS_BACK_BUTTON, {
+      timeout: 15_000,
+      timeoutMsg: "设置页没有返回按钮",
+    });
+    await byId(TID_V4_COMPOSER_VOICE_INPUT).waitForDisplayed({
+      timeout: 15_000,
+      timeoutMsg: "返回工作区后没有显示语音输入按钮",
+    });
+  });
+
+  it("VI-25: chat-completions 协议下 mock 返回 401，提示鉴权失败并回到空闲", async function () {
+    this.timeout(300_000);
+    // 错误映射两种协议共用：chat 协议换 401 场景，走同一 unauthorized 提示。
+    await restartElectronWithSettings({
+      voiceInput: {
+        enabled: true,
+        asr: {
+          baseUrl: mockOrigin(),
+          apiKeyCredentialKey: VOICE_INPUT_E2E_CREDENTIAL_KEY,
+          model: VOICE_INPUT_E2E_MODEL,
+          protocol: "chat-completions",
+          maxDurationSec: 30,
+        },
+      },
+    });
+    await byId(TID_V4_COMPOSER_VOICE_INPUT).waitForDisplayed({
+      timeout: 15_000,
+      timeoutMsg: "重启后没有显示语音输入按钮",
+    });
+    await resetEditor();
+    await resetMock({ kind: "unauthorized" });
+    await recordAndStopForError("语音识别鉴权失败", "chat 协议 401 后没有提示鉴权失败");
+    expect((await mockState()).requests).toHaveLength(1);
   });
 });

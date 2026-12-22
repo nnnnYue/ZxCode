@@ -4896,6 +4896,14 @@ const ruRU: Record<string, string> = {
   "settings.custom.voiceInput.description":
     "После включения в поле ввода можно использовать голосовой ввод: речь распознаётся и вставляется текстом в позицию курсора.",
   "settings.custom.voiceInput.shortcutHint": "Сочетание клавиш {shortcut}",
+  "settings.custom.voiceInput.protocol.label": "Протокол загрузки",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.title":
+    "Транскрипция в формате OpenAI",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.description":
+    "Загрузка multipart в стиле Whisper (POST базовый адрес + /audio/transcriptions); для OpenAI, SiliconFlow и open-source-моделей вроде SenseVoice, развёрнутых через Xinference / LocalAI",
+  "settings.custom.voiceInput.protocol.option.chat-completions.title": "Chat Completions",
+  "settings.custom.voiceInput.protocol.option.chat-completions.description":
+    "Загрузка JSON + input_audio (POST базовый адрес + /chat/completions); для сервисов, принимающих аудио через чат, таких как MiMo-V2.5-ASR и Qwen3-ASR",
   "settings.custom.voiceInput.baseUrl.label": "Адрес сервиса",
   "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
   "settings.custom.voiceInput.apiKey.label": "API Key",

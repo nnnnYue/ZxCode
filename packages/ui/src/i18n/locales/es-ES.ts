@@ -1,18 +1,26 @@
 /** Spanish translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const esES: Record<string, string> = {
-  "archives.reason.identity-mismatch": "No se pudo verificar que la sesión pertenezca a este dispositivo y proyecto. Su historial no se eliminó.",
+  "archives.reason.identity-mismatch":
+    "No se pudo verificar que la sesión pertenezca a este dispositivo y proyecto. Su historial no se eliminó.",
   "bots.storageRecovery.action": "Copia de seguridad y restauración",
-  "bots.storageRecovery.backupDescription": "Los archivos dañados se copian primero en su directorio original. Si la copia falla, no se realiza la recuperación. Las credenciales y el historial de tareas se conservan.",
-  "bots.storageRecovery.configImpact": "El archivo de configuración está dañado. Tras la recuperación, tendrás que añadir de nuevo los bots existentes.",
+  "bots.storageRecovery.backupDescription":
+    "Los archivos dañados se copian primero en su directorio original. Si la copia falla, no se realiza la recuperación. Las credenciales y el historial de tareas se conservan.",
+  "bots.storageRecovery.configImpact":
+    "El archivo de configuración está dañado. Tras la recuperación, tendrás que añadir de nuevo los bots existentes.",
   "bots.storageRecovery.confirm": "Confirmar recuperación",
   "bots.storageRecovery.confirmTitle": "¿Hacer copia de seguridad y restaurar los datos del bot?",
-  "bots.storageRecovery.description": "{files} está dañado. Haz una copia de seguridad y reconstrúyelo para seguir añadiendo bots.",
-  "bots.storageRecovery.failed": "La recuperación no se completó. Comprueba los permisos del directorio y el espacio libre en disco, e inténtalo de nuevo. Si los datos han cambiado, revisa la recuperación otra vez.",
-  "bots.storageRecovery.stateImpact": "El archivo de estado está dañado. La configuración de los bots se conserva, pero las asociaciones de sesión actuales, las autorizaciones de grupo y los cursores de mensajes se restablecen. Deberás iniciar nuevas sesiones o autorizar los grupos de nuevo.",
-  "bots.storageRecovery.success": "Copia de seguridad y restauración completadas. Ya puedes añadir bots de nuevo. Las copias están en el directorio original del archivo.",
+  "bots.storageRecovery.description":
+    "{files} está dañado. Haz una copia de seguridad y reconstrúyelo para seguir añadiendo bots.",
+  "bots.storageRecovery.failed":
+    "La recuperación no se completó. Comprueba los permisos del directorio y el espacio libre en disco, e inténtalo de nuevo. Si los datos han cambiado, revisa la recuperación otra vez.",
+  "bots.storageRecovery.stateImpact":
+    "El archivo de estado está dañado. La configuración de los bots se conserva, pero las asociaciones de sesión actuales, las autorizaciones de grupo y los cursores de mensajes se restablecen. Deberás iniciar nuevas sesiones o autorizar los grupos de nuevo.",
+  "bots.storageRecovery.success":
+    "Copia de seguridad y restauración completadas. Ya puedes añadir bots de nuevo. Las copias están en el directorio original del archivo.",
   "bots.storageRecovery.title": "Los datos del bot necesitan recuperación",
   "git.managedWorktree.creation.initialize": "Crear un commit vacío y continuar",
-  "git.managedWorktree.error.unborn-head": "Este repositorio aún no tiene commits. Crea un commit inicial vacío para continuar; los archivos en staging no se confirmarán.",
+  "git.managedWorktree.error.unborn-head":
+    "Este repositorio aún no tiene commits. Crea un commit inicial vacío para continuar; los archivos en staging no se confirmarán.",
   "newTab.filesPlaceholder": "Buscar archivos",
   "newTab.loading": "Buscando archivos…",
   "newTab.noRecent": "No hay sitios web abiertos recientemente",
@@ -396,9 +404,12 @@ const esES: Record<string, string> = {
   "project.projects": "Proyectos",
   "project.timeline": "Cronología",
   "project.view": "Filtrar vista",
-  "settings.dataBaseDirMigrationCorrupt": "La base de datos no superó la comprobación de integridad. La ruta y los archivos originales no se modificaron.",
-  "settings.dataBaseDirMigrationSymlink": "El directorio de datos de origen contiene un enlace simbólico. La ruta no se modificó. Sustituye los enlaces que quieras migrar por archivos o carpetas reales e inténtalo de nuevo.",
-  "settings.dataBaseDirMigrationUnverified": "No se pudo verificar la migración. La ruta no se modificó. Conserva los archivos originales, revísalos e inténtalo de nuevo, o elige otra carpeta.",
+  "settings.dataBaseDirMigrationCorrupt":
+    "La base de datos no superó la comprobación de integridad. La ruta y los archivos originales no se modificaron.",
+  "settings.dataBaseDirMigrationSymlink":
+    "El directorio de datos de origen contiene un enlace simbólico. La ruta no se modificó. Sustituye los enlaces que quieras migrar por archivos o carpetas reales e inténtalo de nuevo.",
+  "settings.dataBaseDirMigrationUnverified":
+    "No se pudo verificar la migración. La ruta no se modificó. Conserva los archivos originales, revísalos e inténtalo de nuevo, o elige otra carpeta.",
   "taskGroup.newGroup": "Nuevo grupo",
   "taskGroup.emptyDropZoneAction": "Crea una tarea o arrastra una aquí.",
   "taskGroup.renameAction": "Cambiar nombre",
@@ -845,7 +856,8 @@ const esES: Record<string, string> = {
   "occupationOnboarding.migration": "Migrar conversaciones",
   "occupationOnboarding.migrationDescription":
     "Migra el historial de conversaciones desde Claude Code",
-  "occupationOnboarding.memoryDescription": "Recuerda el contexto y las preferencias del espacio de trabajo entre sesiones.",
+  "occupationOnboarding.memoryDescription":
+    "Recuerda el contexto y las preferencias del espacio de trabajo entre sesiones.",
   "occupationOnboarding.memory": "Activar la memoria del espacio de trabajo",
   "occupationOnboarding.suggestions": "Activar sugerencias proactivas de tareas",
   "occupationOnboarding.suggestionsDescription":
@@ -5334,6 +5346,14 @@ const esES: Record<string, string> = {
   "settings.custom.voiceInput.description":
     "Al activarla, podrás usar la entrada de voz en el cuadro de composición; lo que digas se transcribe a texto en la posición del cursor.",
   "settings.custom.voiceInput.shortcutHint": "Atajo {shortcut}",
+  "settings.custom.voiceInput.protocol.label": "Protocolo de subida",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.title":
+    "Transcripción compatible con OpenAI",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.description":
+    "Subida multipart estilo Whisper (POST URL base + /audio/transcriptions); para OpenAI, SiliconFlow y modelos de código abierto como SenseVoice desplegado con Xinference / LocalAI",
+  "settings.custom.voiceInput.protocol.option.chat-completions.title": "Chat Completions",
+  "settings.custom.voiceInput.protocol.option.chat-completions.description":
+    "Subida JSON + input_audio (POST URL base + /chat/completions); para servicios que reciben audio por chat, como MiMo-V2.5-ASR y Qwen3-ASR",
   "settings.custom.voiceInput.baseUrl.label": "URL del punto de conexión",
   "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
   "settings.custom.voiceInput.apiKey.label": "Clave de API",
@@ -7904,6 +7924,5 @@ const esES: Record<string, string> = {
     "El servicio de transcripción rechazó la solicitud. Comprueba la URL del punto de conexión y el nombre del modelo, o graba durante menos tiempo.",
   "voiceInput.error.not_configured":
     "La entrada de voz aún no está configurada. Rellénala en Ajustes → Personalizado → Entrada de voz.",
-
 };
 export default esES;

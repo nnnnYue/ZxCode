@@ -2671,7 +2671,7 @@ export function createLocalServices(options: {
   // services 集合建好后在 return 前统一登记进 sharedSqliteRepos 侧表
   const sqliteReposToClose: Array<{ close(): void }> = [];
   const services = new ServiceCollection()
-    // Composer 语音输入（自配 OpenAI 兼容转写）：一次性上传实现见 voice-input/CONTRACT.md，
+    // Composer 语音输入（自配转写：OpenAI 兼容 / Chat Completions）：一次性上传实现见 voice-input/CONTRACT.md，
     // 只在桌面 base 连接暴露给 renderer，不进手机远控频道白名单。
     .register(
       IVoiceInputService,
@@ -2686,6 +2686,7 @@ export function createLocalServices(options: {
             baseUrl: config.baseUrl,
             model: config.model,
             apiKey,
+            protocol: config.protocol,
             maxDurationSec: config.maxDurationSec,
           };
         },

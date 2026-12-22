@@ -4815,6 +4815,13 @@ const koKR: Record<string, string> = {
   "settings.custom.voiceInput.description":
     "켜면 입력창에서 음성 입력을 사용할 수 있으며, 말한 내용이 텍스트로 변환되어 커서 위치에 입력됩니다.",
   "settings.custom.voiceInput.shortcutHint": "단축키 {shortcut}",
+  "settings.custom.voiceInput.protocol.label": "업로드 프로토콜",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.title": "OpenAI 호환 전사",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.description":
+    "Whisper 스타일 multipart 업로드(POST 베이스 URL + /audio/transcriptions). OpenAI, SiliconFlow, Xinference / LocalAI로 배포한 SenseVoice 등 오픈소스 모델에 사용",
+  "settings.custom.voiceInput.protocol.option.chat-completions.title": "Chat Completions",
+  "settings.custom.voiceInput.protocol.option.chat-completions.description":
+    "JSON + input_audio 업로드(POST 베이스 URL + /chat/completions). MiMo-V2.5-ASR, Qwen3-ASR 등 채팅으로 오디오를 받는 서비스에 사용",
   "settings.custom.voiceInput.baseUrl.label": "엔드포인트 URL",
   "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
   "settings.custom.voiceInput.apiKey.label": "API Key",

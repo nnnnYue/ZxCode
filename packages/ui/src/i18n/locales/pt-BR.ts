@@ -1,18 +1,26 @@
 /** Brazilian Portuguese translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const ptBR: Record<string, string> = {
-  "archives.reason.identity-mismatch": "Não foi possível verificar que a sessão pertence a este dispositivo e projeto. O histórico dela não foi excluído.",
+  "archives.reason.identity-mismatch":
+    "Não foi possível verificar que a sessão pertence a este dispositivo e projeto. O histórico dela não foi excluído.",
   "bots.storageRecovery.action": "Fazer backup e restaurar",
-  "bots.storageRecovery.backupDescription": "Os arquivos danificados são copiados primeiro no diretório original. Falhas de backup interrompem a recuperação. Credenciais e histórico de tarefas são preservados.",
-  "bots.storageRecovery.configImpact": "O arquivo de configuração está danificado. Os bots existentes precisarão ser adicionados novamente após a recuperação.",
+  "bots.storageRecovery.backupDescription":
+    "Os arquivos danificados são copiados primeiro no diretório original. Falhas de backup interrompem a recuperação. Credenciais e histórico de tarefas são preservados.",
+  "bots.storageRecovery.configImpact":
+    "O arquivo de configuração está danificado. Os bots existentes precisarão ser adicionados novamente após a recuperação.",
   "bots.storageRecovery.confirm": "Confirmar recuperação",
   "bots.storageRecovery.confirmTitle": "Fazer backup e restaurar os dados do bot?",
-  "bots.storageRecovery.description": "{files} está danificado. Faça um backup e reconstrua para continuar adicionando bots.",
-  "bots.storageRecovery.failed": "A recuperação não foi concluída. Verifique as permissões do diretório e o espaço livre em disco e tente novamente. Se os dados mudaram, revise a recuperação mais uma vez.",
-  "bots.storageRecovery.stateImpact": "O arquivo de estado está danificado. A configuração dos bots é mantida, mas as associações de sessão atuais, as autorizações de grupo e os cursores de mensagem são redefinidos. Inicie novas sessões ou autorize os grupos novamente.",
-  "bots.storageRecovery.success": "Backup e restauração concluídos. Você pode adicionar bots novamente. Os backups ficam no diretório original do arquivo.",
+  "bots.storageRecovery.description":
+    "{files} está danificado. Faça um backup e reconstrua para continuar adicionando bots.",
+  "bots.storageRecovery.failed":
+    "A recuperação não foi concluída. Verifique as permissões do diretório e o espaço livre em disco e tente novamente. Se os dados mudaram, revise a recuperação mais uma vez.",
+  "bots.storageRecovery.stateImpact":
+    "O arquivo de estado está danificado. A configuração dos bots é mantida, mas as associações de sessão atuais, as autorizações de grupo e os cursores de mensagem são redefinidos. Inicie novas sessões ou autorize os grupos novamente.",
+  "bots.storageRecovery.success":
+    "Backup e restauração concluídos. Você pode adicionar bots novamente. Os backups ficam no diretório original do arquivo.",
   "bots.storageRecovery.title": "Os dados do bot precisam de recuperação",
   "git.managedWorktree.creation.initialize": "Criar um commit vazio e continuar",
-  "git.managedWorktree.error.unborn-head": "Este repositório ainda não tem commits. Crie um commit inicial vazio para continuar; os arquivos em staging não serão confirmados.",
+  "git.managedWorktree.error.unborn-head":
+    "Este repositório ainda não tem commits. Crie um commit inicial vazio para continuar; os arquivos em staging não serão confirmados.",
   "newTab.filesPlaceholder": "Pesquisar arquivos",
   "newTab.loading": "Pesquisando arquivos…",
   "newTab.noRecent": "Nenhum site aberto recentemente",
@@ -391,9 +399,12 @@ const ptBR: Record<string, string> = {
   "project.projects": "Projetos",
   "project.timeline": "Linha do tempo",
   "project.view": "Filtrar visualização",
-  "settings.dataBaseDirMigrationCorrupt": "O banco de dados falhou na verificação de integridade. O caminho e os arquivos originais não foram alterados.",
-  "settings.dataBaseDirMigrationSymlink": "O diretório de dados de origem contém um link simbólico. O caminho não foi alterado. Substitua os links que deseja migrar por arquivos ou pastas reais e tente novamente.",
-  "settings.dataBaseDirMigrationUnverified": "Não foi possível verificar a migração. O caminho não foi alterado. Mantenha os arquivos originais e tente novamente após verificá-los, ou escolha outra pasta.",
+  "settings.dataBaseDirMigrationCorrupt":
+    "O banco de dados falhou na verificação de integridade. O caminho e os arquivos originais não foram alterados.",
+  "settings.dataBaseDirMigrationSymlink":
+    "O diretório de dados de origem contém um link simbólico. O caminho não foi alterado. Substitua os links que deseja migrar por arquivos ou pastas reais e tente novamente.",
+  "settings.dataBaseDirMigrationUnverified":
+    "Não foi possível verificar a migração. O caminho não foi alterado. Mantenha os arquivos originais e tente novamente após verificá-los, ou escolha outra pasta.",
   "taskGroup.newGroup": "Novo grupo",
   "taskGroup.emptyDropZoneAction": "Nova tarefa, ou arraste para cá.",
   "taskGroup.renameAction": "Renomear",
@@ -833,7 +844,8 @@ const ptBR: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "Escolha quais recursos ativar.",
   "occupationOnboarding.migration": "Migrar conversas",
   "occupationOnboarding.migrationDescription": "Migrar o histórico de conversas do Claude Code",
-  "occupationOnboarding.memoryDescription": "Lembra o contexto e as preferências do workspace entre sessões.",
+  "occupationOnboarding.memoryDescription":
+    "Lembra o contexto e as preferências do workspace entre sessões.",
   "occupationOnboarding.memory": "Ativar memória do espaço de trabalho",
   "occupationOnboarding.suggestions": "Ativar sugestões proativas de tarefas",
   "occupationOnboarding.suggestionsDescription":
@@ -5283,6 +5295,14 @@ const ptBR: Record<string, string> = {
   "settings.custom.voiceInput.description":
     "Ao ativar, você poderá usar a entrada de voz no campo de composição; a fala é transcrita para texto na posição do cursor.",
   "settings.custom.voiceInput.shortcutHint": "Atalho {shortcut}",
+  "settings.custom.voiceInput.protocol.label": "Protocolo de upload",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.title":
+    "Transcrição compatível com OpenAI",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.description":
+    "Upload multipart no estilo Whisper (POST URL base + /audio/transcriptions); para OpenAI, SiliconFlow e modelos open-source como SenseVoice implantados via Xinference / LocalAI",
+  "settings.custom.voiceInput.protocol.option.chat-completions.title": "Chat Completions",
+  "settings.custom.voiceInput.protocol.option.chat-completions.description":
+    "Upload JSON + input_audio (POST URL base + /chat/completions); para serviços que recebem áudio via chat, como MiMo-V2.5-ASR e Qwen3-ASR",
   "settings.custom.voiceInput.baseUrl.label": "URL do endpoint",
   "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
   "settings.custom.voiceInput.apiKey.label": "Chave de API",
@@ -7842,6 +7862,5 @@ const ptBR: Record<string, string> = {
     "O serviço de transcrição rejeitou a solicitação. Verifique a URL do endpoint e o nome do modelo, ou grave por menos tempo.",
   "voiceInput.error.not_configured":
     "A entrada de voz ainda não está configurada. Preencha em Configurações → Personalizado → Entrada de voz.",
-
 };
 export default ptBR;

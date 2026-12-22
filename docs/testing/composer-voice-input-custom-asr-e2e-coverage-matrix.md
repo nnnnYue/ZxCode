@@ -1,11 +1,13 @@
-# Composer 语音输入（自配 OpenAI 兼容转写）E2E 覆盖矩阵
+# Composer 语音输入（自配转写：OpenAI 兼容 / Chat Completions）E2E 覆盖矩阵
 
 规格：`specs/composer-voice-input-custom-asr.md`。正式 spec：
 `packages/desktop/test/e2e/ui-shell/composer/composer-voice-input-custom-asr.test.ts`；
 转写替身：`packages/desktop/test/e2e/helpers/voice-transcription-mock-server.ts`。
 替身在 wdio `beforeSession`（`prepareVoiceTranscriptionFixture`）随本 spec 启动：端口写进播种的
-`voiceInput.asr.baseUrl`，API Key 明文写进隔离 HOME 的 `credentials.json`（键名
-`voice-input:asr:api-key`），测试经 `/__e2e/asr/*` 控制端点切场景、读请求日志。
+`voiceInput.asr.baseUrl`，协议默认播种 `openai-transcriptions`，API Key 明文写进隔离 HOME 的
+`credentials.json`（键名 `voice-input:asr:api-key`），测试经 `/__e2e/asr/*` 控制端点切场景、读请求日志。
+替身同时实现 `POST /audio/transcriptions`（Whisper multipart）与 `POST /chat/completions`
+（JSON `input_audio`）两种协议端点，场景注入共用。
 麦克风由 wdio appArgs 的 Chromium 假设备提供（持续正弦音）。
 
 ## 状态维度
@@ -16,6 +18,7 @@
 | 转写响应       | 200 文本、200 空文本、401、429、5xx、连接被断开、挂起（hold）、400       |
 | 系统麦克风权限 | granted、denied                                                          |
 | 配置完整性     | 开关关、开关开但缺模型、完整                                             |
+| 上传协议       | `openai-transcriptions`（Whisper multipart）、`chat-completions`（JSON） |
 | 会话边界       | 单会话、识别中切会话、输入框被审批卡片隐藏                               |
 | 录音结束来源   | 再次点击、打字、发送、快捷键、最长录音到时、Escape 取消、卡片/切会话取消 |
 
@@ -37,6 +40,9 @@
 | VI-C2 | mock 401                                              | toast「语音识别鉴权失败」；回到 `idle`                                                                                                                                                             | 同上                                      |
 | VI-C3 | mock 500 与连接被断开                                 | toast「语音识别服务暂不可用」「无法连接语音识别服务」；各自回到 `idle`                                                                                                                             | 同上                                      |
 | VI-C4 | `maxDurationSec=5`                                    | 不点击自动结束；上传音频时长 ≤ 上限（Host 按字节丢弃超限部分）                                                                                                                                     | 同上                                      |
+| VI-23 | chat-completions 协议端到端                           | 接口地址填含 `/chat/completions` 的完整端点（验证后缀归一）；mock 收到 `POST /chat/completions` JSON，`model`、Bearer、Base64 解出的 WAV 头有效、时长相符；文本写入光标处                          | 同上                                      |
+| VI-24 | 设置卡片切换上传协议并保存                            | 下拉切到 `chat-completions`；保存后 `voiceInput.asr.protocol` 落盘 `setting.json`                                                                                                                  | 同上                                      |
+| VI-25 | chat-completions 协议 mock 401                        | toast「语音识别鉴权失败」；回到 `idle`（错误映射与 Whisper 协议共用）                                                                                                                              | 同上                                      |
 
 ## 裁剪（pruned）
 
@@ -48,7 +54,13 @@
 
 ## 验证记录
 
-- 2026-12-22，macOS Electron（arm64 dev build，隔离 HOME），最终 run
+- 2026-12-22，协议可选（`openai-transcriptions` / `chat-completions`）改造后最终 run
+  `desktop-e2e-20261221-175220-392`（macOS Electron arm64 dev build，隔离 HOME）：**17/17 通过**
+  （原 14 + 新增 VI-23/24/25），产物 `packages/desktop/.e2e-artifacts/desktop-e2e-20261221-175220-392/`。
+  首轮 run `desktop-e2e-20261221-174453-581` 为 15/17：VI-24 保存后未返回工作区导致 VI-25 的
+  beforeEach 在设置页找不到话筒（用例缺陷，补返回导航后转绿）；VI-01 当轮被本地判短
+  （假麦克风冷启动抖动，与上传协议无关——同 URL 的 VI-C2/VI-08/VI-21 当轮均通过，次轮复绿）。
+- 2026-12-22，macOS Electron（arm64 dev build，隔离 HOME），首轮验收最终 run
   `desktop-e2e-20261221-161059-783`：**14/14 通过**，产物
   `packages/desktop/.e2e-artifacts/desktop-e2e-20261221-161059-783/`。
 - VI-18 首跑失败的原因是 fork 源码缺口：v4.2.0 合并只带入了 `SessionPane` 内的

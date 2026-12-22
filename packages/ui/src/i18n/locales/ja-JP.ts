@@ -4919,6 +4919,13 @@ const jaJP: Record<string, string> = {
   "settings.custom.voiceInput.description":
     "有効にすると入力欄で音声入力を使えます。話した内容が文字に変換され、カーソル位置に書き込まれます。",
   "settings.custom.voiceInput.shortcutHint": "ショートカット {shortcut}",
+  "settings.custom.voiceInput.protocol.label": "アップロードプロトコル",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.title": "OpenAI 互換文字起こし",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.description":
+    "Whisper 形式の multipart アップロード（POST ベース URL + /audio/transcriptions）。OpenAI、SiliconFlow、Xinference / LocalAI でデプロイした SenseVoice などオープンソースモデル向け",
+  "settings.custom.voiceInput.protocol.option.chat-completions.title": "Chat Completions",
+  "settings.custom.voiceInput.protocol.option.chat-completions.description":
+    "JSON + input_audio アップロード（POST ベース URL + /chat/completions）。MiMo-V2.5-ASR、Qwen3-ASR などチャット経由で音声を受け付けるサービス向け",
   "settings.custom.voiceInput.baseUrl.label": "エンドポイント URL",
   "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
   "settings.custom.voiceInput.apiKey.label": "API Key",

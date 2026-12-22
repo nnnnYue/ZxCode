@@ -5322,6 +5322,14 @@ const enUS: Record<string, string> = {
   "settings.custom.voiceInput.description":
     "When enabled, voice input is available in the composer; speech is transcribed to text at the cursor.",
   "settings.custom.voiceInput.shortcutHint": "Shortcut {shortcut}",
+  "settings.custom.voiceInput.protocol.label": "Upload protocol",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.title":
+    "OpenAI-compatible transcription",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.description":
+    "Whisper-style multipart upload (POST base URL + /audio/transcriptions); for OpenAI, SiliconFlow, and open-source models like SenseVoice deployed via Xinference / LocalAI",
+  "settings.custom.voiceInput.protocol.option.chat-completions.title": "Chat Completions",
+  "settings.custom.voiceInput.protocol.option.chat-completions.description":
+    "JSON + input_audio upload (POST base URL + /chat/completions); for audio-over-chat services such as MiMo-V2.5-ASR and Qwen3-ASR",
   "settings.custom.voiceInput.baseUrl.label": "Endpoint URL",
   "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
   "settings.custom.voiceInput.apiKey.label": "API Key",

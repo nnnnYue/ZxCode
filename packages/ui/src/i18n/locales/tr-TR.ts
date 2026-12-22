@@ -1,18 +1,26 @@
 /** Turkish translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const trTR: Record<string, string> = {
-  "archives.reason.identity-mismatch": "Oturumun bu cihaza ve projeye ait olduğu doğrulanamadı. Geçmişi silinmedi.",
+  "archives.reason.identity-mismatch":
+    "Oturumun bu cihaza ve projeye ait olduğu doğrulanamadı. Geçmişi silinmedi.",
   "bots.storageRecovery.action": "Yedekle ve geri yükle",
-  "bots.storageRecovery.backupDescription": "Bozuk dosyalar önce özgün dizinlerine yedeklenir. Yedekleme başarısız olursa kurtarma durur. Kimlik bilgileri ve görev geçmişi korunur.",
-  "bots.storageRecovery.configImpact": "Yapılandırma dosyası bozuk. Kurtarmadan sonra mevcut botları yeniden eklemeniz gerekecek.",
+  "bots.storageRecovery.backupDescription":
+    "Bozuk dosyalar önce özgün dizinlerine yedeklenir. Yedekleme başarısız olursa kurtarma durur. Kimlik bilgileri ve görev geçmişi korunur.",
+  "bots.storageRecovery.configImpact":
+    "Yapılandırma dosyası bozuk. Kurtarmadan sonra mevcut botları yeniden eklemeniz gerekecek.",
   "bots.storageRecovery.confirm": "Kurtarmayı onayla",
   "bots.storageRecovery.confirmTitle": "Bot verileri yedeklenip geri yüklensin mi?",
-  "bots.storageRecovery.description": "{files} bozuk. Bot eklemeye devam etmek için yedekleyip yeniden oluşturun.",
-  "bots.storageRecovery.failed": "Kurtarma tamamlanmadı. Dizin izinlerini ve boş disk alanını kontrol edip tekrar deneyin. Veriler değiştiyse kurtarmayı yeniden gözden geçirin.",
-  "bots.storageRecovery.stateImpact": "Durum dosyası bozuk. Bot yapılandırması korunur, ancak geçerli oturum ilişkileri, grup yetkilendirmeleri ve mesaj imleçleri sıfırlanır. Yeni oturumlar başlatın veya grupları yeniden yetkilendirin.",
-  "bots.storageRecovery.success": "Yedeklendi ve geri yüklendi. Artık bot ekleyebilirsiniz. Yedekler dosyanın özgün dizinindedir.",
+  "bots.storageRecovery.description":
+    "{files} bozuk. Bot eklemeye devam etmek için yedekleyip yeniden oluşturun.",
+  "bots.storageRecovery.failed":
+    "Kurtarma tamamlanmadı. Dizin izinlerini ve boş disk alanını kontrol edip tekrar deneyin. Veriler değiştiyse kurtarmayı yeniden gözden geçirin.",
+  "bots.storageRecovery.stateImpact":
+    "Durum dosyası bozuk. Bot yapılandırması korunur, ancak geçerli oturum ilişkileri, grup yetkilendirmeleri ve mesaj imleçleri sıfırlanır. Yeni oturumlar başlatın veya grupları yeniden yetkilendirin.",
+  "bots.storageRecovery.success":
+    "Yedeklendi ve geri yüklendi. Artık bot ekleyebilirsiniz. Yedekler dosyanın özgün dizinindedir.",
   "bots.storageRecovery.title": "Bot verilerinin kurtarılması gerekiyor",
   "git.managedWorktree.creation.initialize": "Boş bir commit oluştur ve devam et",
-  "git.managedWorktree.error.unborn-head": "Bu depoda henüz commit yok. Devam etmek için boş bir ilk commit oluşturun; staging'deki dosyalar commit'lenmez.",
+  "git.managedWorktree.error.unborn-head":
+    "Bu depoda henüz commit yok. Devam etmek için boş bir ilk commit oluşturun; staging'deki dosyalar commit'lenmez.",
   "newTab.filesPlaceholder": "Dosya ara",
   "newTab.loading": "Dosyalar aranıyor…",
   "newTab.noRecent": "Son açılan web sitesi yok",
@@ -382,9 +390,12 @@ const trTR: Record<string, string> = {
   "project.projects": "Projeler",
   "project.timeline": "Zaman çizelgesi",
   "project.view": "Görünümü filtrele",
-  "settings.dataBaseDirMigrationCorrupt": "Veritabanı bütünlük denetimini geçemedi. Yol ve özgün dosyalar değiştirilmedi.",
-  "settings.dataBaseDirMigrationSymlink": "Kaynak veri dizini sembolik bir bağlantı içeriyor. Yol değiştirilmedi. Geçirmek istediğiniz bağlantıları gerçek dosya veya klasörlerle değiştirip tekrar deneyin.",
-  "settings.dataBaseDirMigrationUnverified": "Geçiş doğrulanamadı. Yol değiştirilmedi. Özgün dosyaları koruyun, inceledikten sonra tekrar deneyin veya başka bir klasör seçin.",
+  "settings.dataBaseDirMigrationCorrupt":
+    "Veritabanı bütünlük denetimini geçemedi. Yol ve özgün dosyalar değiştirilmedi.",
+  "settings.dataBaseDirMigrationSymlink":
+    "Kaynak veri dizini sembolik bir bağlantı içeriyor. Yol değiştirilmedi. Geçirmek istediğiniz bağlantıları gerçek dosya veya klasörlerle değiştirip tekrar deneyin.",
+  "settings.dataBaseDirMigrationUnverified":
+    "Geçiş doğrulanamadı. Yol değiştirilmedi. Özgün dosyaları koruyun, inceledikten sonra tekrar deneyin veya başka bir klasör seçin.",
   "taskGroup.newGroup": "Yeni grup",
   "taskGroup.emptyDropZoneAction": "Yeni görev oluşturun veya bir görevi buraya sürükleyin.",
   "taskGroup.renameAction": "Yeniden adlandır",
@@ -819,7 +830,8 @@ const trTR: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "Etkinleştirmek istediğiniz özellikleri seçin.",
   "occupationOnboarding.migration": "Sohbetleri taşı",
   "occupationOnboarding.migrationDescription": "Claude Code’daki sohbet geçmişini taşı",
-  "occupationOnboarding.memoryDescription": "Oturumlar arasında çalışma alanı bağlamını ve tercihlerini hatırla.",
+  "occupationOnboarding.memoryDescription":
+    "Oturumlar arasında çalışma alanı bağlamını ve tercihlerini hatırla.",
   "occupationOnboarding.memory": "Çalışma alanı belleğini etkinleştir",
   "occupationOnboarding.suggestions": "Proaktif görev önerilerini etkinleştir",
   "occupationOnboarding.suggestionsDescription":
@@ -997,7 +1009,8 @@ const trTR: Record<string, string> = {
   "common.saveChanges": "Değişiklikleri kaydet",
   "common.saving": "Kaydediliyor...",
   "common.delete": "Sil",
-  "conversation.row.unreadable": "Bu mesajı görüntülemek için daha yeni bir ZxCode sürümü gerekiyor",
+  "conversation.row.unreadable":
+    "Bu mesajı görüntülemek için daha yeni bir ZxCode sürümü gerekiyor",
   "settings.resourceGroup.item.one": "{count} öğe",
   "settings.resourceGroup.item.other": "{count} öğe",
   "pluginCreator.add": "Ekle",
@@ -5265,6 +5278,14 @@ const trTR: Record<string, string> = {
   "settings.custom.voiceInput.description":
     "Etkinleştirildiğinde yazma alanında sesle girişi kullanabilirsiniz; konuştuğunuz, imlecin bulunduğu yere metin olarak yazılır.",
   "settings.custom.voiceInput.shortcutHint": "Kısayol {shortcut}",
+  "settings.custom.voiceInput.protocol.label": "Yükleme protokolü",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.title":
+    "OpenAI uyumlu transkripsiyon",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.description":
+    "Whisper tarzı multipart yükleme (POST temel adres + /audio/transcriptions); OpenAI, SiliconFlow ve Xinference / LocalAI ile dağıtılan SenseVoice gibi açık kaynak modeller için",
+  "settings.custom.voiceInput.protocol.option.chat-completions.title": "Chat Completions",
+  "settings.custom.voiceInput.protocol.option.chat-completions.description":
+    "JSON + input_audio yükleme (POST temel adres + /chat/completions); MiMo-V2.5-ASR ve Qwen3-ASR gibi sohbet üzerinden ses alan hizmetler için",
   "settings.custom.voiceInput.baseUrl.label": "Uç nokta URL’si",
   "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
   "settings.custom.voiceInput.apiKey.label": "API anahtarı",
@@ -7797,6 +7818,5 @@ const trTR: Record<string, string> = {
     "Transkripsiyon hizmeti isteği reddetti. Uç nokta URL’sini ve model adını kontrol edin veya kayıt süresini kısaltın.",
   "voiceInput.error.not_configured":
     "Sesle giriş henüz yapılandırılmadı. Ayarlar → Özel → Sesle giriş bölümünde doldurun.",
-
 };
 export default trTR;

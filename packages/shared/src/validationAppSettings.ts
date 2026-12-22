@@ -34,6 +34,8 @@ import {
   isValidModelRequestHeaderValue,
 } from "./zcode-source-headers.js";
 import {
+  VOICE_INPUT_ASR_PROTOCOLS,
+  VOICE_INPUT_ASR_PROTOCOL_DEFAULT,
   VOICE_INPUT_MAX_DURATION_SEC_DEFAULT,
   VOICE_INPUT_MAX_DURATION_SEC_MAX,
   VOICE_INPUT_MAX_DURATION_SEC_MIN,
@@ -114,6 +116,7 @@ const voiceInputAsrSettingsSchema = z
     baseUrl: z.string().default(""),
     apiKeyCredentialKey: z.string().default(""),
     model: z.string().default(""),
+    protocol: z.enum(VOICE_INPUT_ASR_PROTOCOLS).default(VOICE_INPUT_ASR_PROTOCOL_DEFAULT),
     maxDurationSec: z
       .number()
       .int()
@@ -131,6 +134,7 @@ const voiceInputSettingsSchema = z
       baseUrl: "",
       apiKeyCredentialKey: "",
       model: "",
+      protocol: VOICE_INPUT_ASR_PROTOCOL_DEFAULT,
       maxDurationSec: VOICE_INPUT_MAX_DURATION_SEC_DEFAULT,
     }),
   })
@@ -615,6 +619,7 @@ const appSettingsObjectSchema = z.object({
       baseUrl: "",
       apiKeyCredentialKey: "",
       model: "",
+      protocol: VOICE_INPUT_ASR_PROTOCOL_DEFAULT,
       maxDurationSec: VOICE_INPUT_MAX_DURATION_SEC_DEFAULT,
     },
   }),
@@ -659,11 +664,11 @@ export const appSettingsSchema = z.preprocess(
           migrateCloseToTrayOnWindowsDefault(
             migrateLegacyLocalePreference(
               applyPersistedUiLocaleFields(
-              sanitizeZCodeEndpointOrigin(
-                migrateLegacyWorkspaceSession(
-                  migrateRemoteBoundaryOnboardingVersion3(migrateTaskAutoArchiveReset(value)),
+                sanitizeZCodeEndpointOrigin(
+                  migrateLegacyWorkspaceSession(
+                    migrateRemoteBoundaryOnboardingVersion3(migrateTaskAutoArchiveReset(value)),
+                  ),
                 ),
-              ),
               ),
             ),
           ),

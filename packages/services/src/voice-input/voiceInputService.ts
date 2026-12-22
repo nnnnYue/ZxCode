@@ -1,4 +1,5 @@
 import { Emitter } from "@zcode/rpc";
+import type { VoiceInputAsrProtocol } from "@zcode/shared";
 import { createServiceLogger } from "#src/logger/serviceLogger.js";
 import type {
   IVoiceInputService,
@@ -22,6 +23,7 @@ export interface VoiceInputRuntimeConfig {
   baseUrl: string;
   model: string;
   apiKey: string;
+  protocol: VoiceInputAsrProtocol;
   maxDurationSec: number;
 }
 
@@ -76,8 +78,11 @@ function encodeWavPcm16(
   return wav;
 }
 
-/** 接口地址按前缀拼接出转写端点；不是可解析的 http(s) 地址时返回 null。 */
-function resolveTranscriptionUrl(baseUrl: string): string | null {
+/** 接口地址填根地址或完整端点均可：统一剥离这些已知后缀后按协议重拼。 */
+const KNOWN_ASR_ENDPOINT_SUFFIXES = ["/audio/transcriptions", "/chat/completions"] as const;
+
+/** 接口地址按协议拼接出转写端点；不是可解析的 http(s) 地址时返回 null。 */
+function resolveAsrEndpointUrl(baseUrl: string, protocol: VoiceInputAsrProtocol): string | null {
   let url: URL;
   try {
     url = new URL(baseUrl);
@@ -85,8 +90,29 @@ function resolveTranscriptionUrl(baseUrl: string): string | null {
     return null;
   }
   if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-  // 不做 URL 标准解析的路径替换；接口地址带不带结尾斜杠结果一致。
-  return `${url.href.replace(/\/+$/, "")}/audio/transcriptions`;
+  let path = url.pathname.replace(/\/+$/, "");
+  for (const suffix of KNOWN_ASR_ENDPOINT_SUFFIXES) {
+    if (path.endsWith(suffix)) {
+      path = path.slice(0, -suffix.length);
+      break;
+    }
+  }
+  const endpoint = protocol === "chat-completions" ? "/chat/completions" : "/audio/transcriptions";
+  return `${url.origin}${path}${endpoint}`;
+}
+
+/** 按协议从成功响应里取转写文本；取不到（字段缺失或类型不符）返回 undefined。 */
+function extractTranscriptionText(
+  body: unknown,
+  protocol: VoiceInputAsrProtocol,
+): string | undefined {
+  if (protocol === "chat-completions") {
+    const content = (body as { choices?: { message?: { content?: unknown } }[] } | null)
+      ?.choices?.[0]?.message?.content;
+    return typeof content === "string" ? content : undefined;
+  }
+  const text = (body as { text?: unknown } | null)?.text;
+  return typeof text === "string" ? text : undefined;
 }
 
 function concatChunks(chunks: Uint8Array[], totalBytes: number): Uint8Array<ArrayBuffer> {
@@ -164,22 +190,46 @@ export function createVoiceInputService(deps: {
     wav: Uint8Array<ArrayBuffer>,
     config: VoiceInputRuntimeConfig,
   ): Promise<UploadOutcome> {
-    const url = resolveTranscriptionUrl(config.baseUrl);
+    const url = resolveAsrEndpointUrl(config.baseUrl, config.protocol);
     if (!url) return { ok: false, code: "bad_request" };
     const controller = new AbortController();
     session.abort = controller;
     const timer = setTimeout(() => controller.abort(uploadTimeoutReason), UPLOAD_TIMEOUT_MS);
     try {
-      const form = new FormData();
-      form.append("model", config.model);
-      form.append("file", new Blob([wav], { type: "audio/wav" }), "speech.wav");
+      const headers: Record<string, string> = {
+        Authorization: `Bearer ${config.apiKey}`,
+        Accept: "application/json",
+      };
+      // 两种协议共用同一状态码映射；请求体按协议分支：Whisper multipart / chat JSON。
+      let body: FormData | string;
+      if (config.protocol === "chat-completions") {
+        headers["Content-Type"] = "application/json";
+        body = JSON.stringify({
+          model: config.model,
+          messages: [
+            {
+              role: "user",
+              content: [
+                {
+                  type: "input_audio",
+                  input_audio: {
+                    data: `data:audio/wav;base64,${Buffer.from(wav).toString("base64")}`,
+                  },
+                },
+              ],
+            },
+          ],
+        });
+      } else {
+        const form = new FormData();
+        form.append("model", config.model);
+        form.append("file", new Blob([wav], { type: "audio/wav" }), "speech.wav");
+        body = form;
+      }
       const response = await deps.fetch(url, {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${config.apiKey}`,
-          Accept: "application/json",
-        },
-        body: form,
+        headers,
+        body,
         signal: controller.signal,
       });
       if (response.status === 401 || response.status === 403) {
@@ -194,13 +244,12 @@ export function createVoiceInputService(deps: {
       if (response.status >= 400) {
         return { ok: false, code: "bad_request", httpStatus: response.status };
       }
-      const body = (await response.json().catch(() => null)) as {
-        text?: unknown;
-      } | null;
-      if (typeof body?.text !== "string") {
+      const bodyJson = (await response.json().catch(() => null)) as unknown;
+      const text = extractTranscriptionText(bodyJson, config.protocol);
+      if (text === undefined) {
         return { ok: false, code: "failed", httpStatus: response.status };
       }
-      return { ok: true, text: body.text };
+      return { ok: true, text };
     } catch {
       // 超时中止带专用 reason；其余 reject（DNS、断网、代理、transport 已释放）都归 network。
       if (controller.signal.aborted && controller.signal.reason === uploadTimeoutReason) {

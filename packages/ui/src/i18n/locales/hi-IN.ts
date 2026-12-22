@@ -1,18 +1,26 @@
 /** Hindi translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const hiIN: Record<string, string> = {
-  "archives.reason.identity-mismatch": "यह सत्र इस डिवाइस और प्रोजेक्ट का है, यह सत्यापित नहीं हो सका। इसका इतिहास नहीं हटाया गया।",
+  "archives.reason.identity-mismatch":
+    "यह सत्र इस डिवाइस और प्रोजेक्ट का है, यह सत्यापित नहीं हो सका। इसका इतिहास नहीं हटाया गया।",
   "bots.storageRecovery.action": "बैकअप लें और पुनर्स्थापित करें",
-  "bots.storageRecovery.backupDescription": "क्षतिग्रस्त फ़ाइलों का बैकअप पहले उनकी मूल निर्देशिका में लिया जाता है। बैकअप विफल होने पर पुनर्प्राप्ति नहीं होती। क्रेडेंशियल और कार्य इतिहास सुरक्षित रहते हैं।",
-  "bots.storageRecovery.configImpact": "कॉन्फ़िगरेशन फ़ाइल क्षतिग्रस्त है। पुनर्प्राप्ति के बाद मौजूदा बॉट को फिर से जोड़ना होगा।",
+  "bots.storageRecovery.backupDescription":
+    "क्षतिग्रस्त फ़ाइलों का बैकअप पहले उनकी मूल निर्देशिका में लिया जाता है। बैकअप विफल होने पर पुनर्प्राप्ति नहीं होती। क्रेडेंशियल और कार्य इतिहास सुरक्षित रहते हैं।",
+  "bots.storageRecovery.configImpact":
+    "कॉन्फ़िगरेशन फ़ाइल क्षतिग्रस्त है। पुनर्प्राप्ति के बाद मौजूदा बॉट को फिर से जोड़ना होगा।",
   "bots.storageRecovery.confirm": "पुनर्प्राप्ति की पुष्टि करें",
   "bots.storageRecovery.confirmTitle": "बॉट डेटा का बैकअप लेकर पुनर्स्थापित करें?",
-  "bots.storageRecovery.description": "{files} क्षतिग्रस्त है। बॉट जोड़ना जारी रखने के लिए इसका बैकअप लेकर पुनर्निर्माण करें।",
-  "bots.storageRecovery.failed": "पुनर्प्राप्ति पूर्ण नहीं हुई। निर्देशिका अनुमतियाँ और खाली डिस्क स्थान जाँचें, फिर पुनः प्रयास करें। यदि डेटा बदला है, तो पुनर्प्राप्ति की फिर से समीक्षा करें।",
-  "bots.storageRecovery.stateImpact": "स्थिति फ़ाइल क्षतिग्रस्त है। बॉट कॉन्फ़िगरेशन सुरक्षित रहेगा, लेकिन वर्तमान सत्र संबंध, समूह अधिकृति और संदेश कर्सर रीसेट हो जाएँगे। नए सत्र शुरू करें या समूहों को फिर से अधिकृत करें।",
-  "bots.storageRecovery.success": "बैकअप और पुनर्स्थापना पूर्ण। अब आप फिर से बॉट जोड़ सकते हैं। बैकअप मूल फ़ाइल निर्देशिका में हैं।",
+  "bots.storageRecovery.description":
+    "{files} क्षतिग्रस्त है। बॉट जोड़ना जारी रखने के लिए इसका बैकअप लेकर पुनर्निर्माण करें।",
+  "bots.storageRecovery.failed":
+    "पुनर्प्राप्ति पूर्ण नहीं हुई। निर्देशिका अनुमतियाँ और खाली डिस्क स्थान जाँचें, फिर पुनः प्रयास करें। यदि डेटा बदला है, तो पुनर्प्राप्ति की फिर से समीक्षा करें।",
+  "bots.storageRecovery.stateImpact":
+    "स्थिति फ़ाइल क्षतिग्रस्त है। बॉट कॉन्फ़िगरेशन सुरक्षित रहेगा, लेकिन वर्तमान सत्र संबंध, समूह अधिकृति और संदेश कर्सर रीसेट हो जाएँगे। नए सत्र शुरू करें या समूहों को फिर से अधिकृत करें।",
+  "bots.storageRecovery.success":
+    "बैकअप और पुनर्स्थापना पूर्ण। अब आप फिर से बॉट जोड़ सकते हैं। बैकअप मूल फ़ाइल निर्देशिका में हैं।",
   "bots.storageRecovery.title": "बॉट डेटा को पुनर्प्राप्ति की आवश्यकता है",
   "git.managedWorktree.creation.initialize": "खाली कमिट बनाएँ और जारी रखें",
-  "git.managedWorktree.error.unborn-head": "इस रिपॉज़िटरी में अभी कोई कमिट नहीं है। जारी रखने के लिए एक खाली प्रारंभिक कमिट बनाएँ; स्टेज की गई फ़ाइलें कमिट नहीं होंगी।",
+  "git.managedWorktree.error.unborn-head":
+    "इस रिपॉज़िटरी में अभी कोई कमिट नहीं है। जारी रखने के लिए एक खाली प्रारंभिक कमिट बनाएँ; स्टेज की गई फ़ाइलें कमिट नहीं होंगी।",
   "newTab.filesPlaceholder": "फ़ाइलें खोजें",
   "newTab.loading": "फ़ाइलें खोजी जा रही हैं…",
   "newTab.noRecent": "हाल में खोली गई कोई वेबसाइट नहीं",
@@ -376,8 +384,10 @@ const hiIN: Record<string, string> = {
   "project.timeline": "टाइमलाइन",
   "project.view": "व्यू फ़िल्टर करें",
   "settings.dataBaseDirMigrationCorrupt": "डेटाबेस अखंडता जाँच में विफल रहा। पथ और मूल फ़ाइलें नहीं बदलीं।",
-  "settings.dataBaseDirMigrationSymlink": "स्रोत डेटा निर्देशिका में एक प्रतीकात्मक लिंक है। पथ नहीं बदला। जिन लिंक को माइग्रेट करना चाहते हैं उन्हें वास्तविक फ़ाइल या फ़ोल्डर से बदलें, फिर पुनः प्रयास करें।",
-  "settings.dataBaseDirMigrationUnverified": "माइग्रेशन सत्यापित नहीं हो सका। पथ नहीं बदला। मूल फ़ाइलें सुरक्षित रखें, जाँच के बाद पुनः प्रयास करें या कोई अन्य फ़ोल्डर चुनें।",
+  "settings.dataBaseDirMigrationSymlink":
+    "स्रोत डेटा निर्देशिका में एक प्रतीकात्मक लिंक है। पथ नहीं बदला। जिन लिंक को माइग्रेट करना चाहते हैं उन्हें वास्तविक फ़ाइल या फ़ोल्डर से बदलें, फिर पुनः प्रयास करें।",
+  "settings.dataBaseDirMigrationUnverified":
+    "माइग्रेशन सत्यापित नहीं हो सका। पथ नहीं बदला। मूल फ़ाइलें सुरक्षित रखें, जाँच के बाद पुनः प्रयास करें या कोई अन्य फ़ोल्डर चुनें।",
   "taskGroup.newGroup": "नया ग्रुप",
   "taskGroup.emptyDropZoneAction": "नया टास्क बनाएँ या कोई टास्क यहाँ खींचें।",
   "taskGroup.renameAction": "नाम बदलें",
@@ -5083,6 +5093,13 @@ const hiIN: Record<string, string> = {
   "settings.custom.voiceInput.description":
     "चालू करने के बाद कंपोज़र में वॉइस इनपुट इस्तेमाल करें; बोला गया टेक्स्ट कर्सर की जगह पर लिखा जाता है।",
   "settings.custom.voiceInput.shortcutHint": "शॉर्टकट {shortcut}",
+  "settings.custom.voiceInput.protocol.label": "अपलोड प्रोटोकॉल",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.title": "OpenAI-संगत ट्रांस्क्रिप्शन",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.description":
+    "Whisper-शैली multipart अपलोड (POST बेस URL + /audio/transcriptions); OpenAI, SiliconFlow और Xinference / LocalAI से डिप्लॉय किए गए SenseVoice जैसे ओपन-सोर्स मॉडल के लिए",
+  "settings.custom.voiceInput.protocol.option.chat-completions.title": "Chat Completions",
+  "settings.custom.voiceInput.protocol.option.chat-completions.description":
+    "JSON + input_audio अपलोड (POST बेस URL + /chat/completions); MiMo-V2.5-ASR और Qwen3-ASR जैसी चैट से ऑडियो लेने वाली सेवाओं के लिए",
   "settings.custom.voiceInput.baseUrl.label": "एंडपॉइंट URL",
   "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
   "settings.custom.voiceInput.apiKey.label": "API Key",
@@ -7520,6 +7537,5 @@ const hiIN: Record<string, string> = {
     "ट्रांसक्रिप्शन सेवा ने अनुरोध अस्वीकार कर दिया। एंडपॉइंट URL और मॉडल नाम जाँचें, या रिकॉर्डिंग की अवधि छोटी करें।",
   "voiceInput.error.not_configured":
     "वॉइस इनपुट अभी कॉन्फ़िगर नहीं हुआ है। सेटिंग्स → कस्टम → वॉइस इनपुट में भरें।",
-
 };
 export default hiIN;

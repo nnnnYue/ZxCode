@@ -1,18 +1,26 @@
 /** Indonesian translations（缺失 key 由 IntlProvider 回退到 en-US） */
 const idID: Record<string, string> = {
-  "archives.reason.identity-mismatch": "Tidak dapat memverifikasi bahwa sesi ini milik perangkat dan proyek ini. Riwayatnya tidak dihapus.",
+  "archives.reason.identity-mismatch":
+    "Tidak dapat memverifikasi bahwa sesi ini milik perangkat dan proyek ini. Riwayatnya tidak dihapus.",
   "bots.storageRecovery.action": "Cadangkan dan pulihkan",
-  "bots.storageRecovery.backupDescription": "File rusak dicadangkan lebih dulu di direktori aslinya. Kegagalan cadangan menghentikan pemulihan. Kredensial dan riwayat tugas tetap disimpan.",
-  "bots.storageRecovery.configImpact": "File konfigurasi rusak. Bot yang ada harus ditambahkan kembali setelah pemulihan.",
+  "bots.storageRecovery.backupDescription":
+    "File rusak dicadangkan lebih dulu di direktori aslinya. Kegagalan cadangan menghentikan pemulihan. Kredensial dan riwayat tugas tetap disimpan.",
+  "bots.storageRecovery.configImpact":
+    "File konfigurasi rusak. Bot yang ada harus ditambahkan kembali setelah pemulihan.",
   "bots.storageRecovery.confirm": "Konfirmasi pemulihan",
   "bots.storageRecovery.confirmTitle": "Cadangkan dan pulihkan data bot?",
-  "bots.storageRecovery.description": "{files} rusak. Buat cadangan dan bangun ulang untuk melanjutkan menambahkan bot.",
-  "bots.storageRecovery.failed": "Pemulihan tidak selesai. Periksa izin direktori dan ruang disk kosong, lalu coba lagi. Jika data berubah, tinjau pemulihan sekali lagi.",
-  "bots.storageRecovery.stateImpact": "File status rusak. Konfigurasi bot tetap ada, tetapi asosiasi sesi saat ini, otorisasi grup, dan kursor pesan direset. Mulai sesi baru atau otorisasi grup lagi.",
-  "bots.storageRecovery.success": "Berhasil dicadangkan dan dipulihkan. Anda bisa menambahkan bot lagi. Cadangan ada di direktori file asli.",
+  "bots.storageRecovery.description":
+    "{files} rusak. Buat cadangan dan bangun ulang untuk melanjutkan menambahkan bot.",
+  "bots.storageRecovery.failed":
+    "Pemulihan tidak selesai. Periksa izin direktori dan ruang disk kosong, lalu coba lagi. Jika data berubah, tinjau pemulihan sekali lagi.",
+  "bots.storageRecovery.stateImpact":
+    "File status rusak. Konfigurasi bot tetap ada, tetapi asosiasi sesi saat ini, otorisasi grup, dan kursor pesan direset. Mulai sesi baru atau otorisasi grup lagi.",
+  "bots.storageRecovery.success":
+    "Berhasil dicadangkan dan dipulihkan. Anda bisa menambahkan bot lagi. Cadangan ada di direktori file asli.",
   "bots.storageRecovery.title": "Data bot perlu dipulihkan",
   "git.managedWorktree.creation.initialize": "Buat commit kosong dan lanjutkan",
-  "git.managedWorktree.error.unborn-head": "Repositori ini belum memiliki commit. Buat commit awal kosong untuk melanjutkan; file yang di-staging tidak akan di-commit.",
+  "git.managedWorktree.error.unborn-head":
+    "Repositori ini belum memiliki commit. Buat commit awal kosong untuk melanjutkan; file yang di-staging tidak akan di-commit.",
   "newTab.filesPlaceholder": "Cari file",
   "newTab.loading": "Mencari file…",
   "newTab.noRecent": "Tidak ada situs web yang baru dibuka",
@@ -384,9 +392,12 @@ const idID: Record<string, string> = {
   "project.projects": "Proyek",
   "project.timeline": "Linimasa",
   "project.view": "Filter tampilan",
-  "settings.dataBaseDirMigrationCorrupt": "Database gagal pemeriksaan integritas. Jalur dan file asli tidak diubah.",
-  "settings.dataBaseDirMigrationSymlink": "Direktori data sumber berisi tautan simbolik. Jalur tidak diubah. Ganti tautan yang ingin dimigrasi dengan file atau folder asli, lalu coba lagi.",
-  "settings.dataBaseDirMigrationUnverified": "Migrasi tidak dapat diverifikasi. Jalur tidak diubah. Simpan file asli dan coba lagi setelah memeriksanya, atau pilih folder lain.",
+  "settings.dataBaseDirMigrationCorrupt":
+    "Database gagal pemeriksaan integritas. Jalur dan file asli tidak diubah.",
+  "settings.dataBaseDirMigrationSymlink":
+    "Direktori data sumber berisi tautan simbolik. Jalur tidak diubah. Ganti tautan yang ingin dimigrasi dengan file atau folder asli, lalu coba lagi.",
+  "settings.dataBaseDirMigrationUnverified":
+    "Migrasi tidak dapat diverifikasi. Jalur tidak diubah. Simpan file asli dan coba lagi setelah memeriksanya, atau pilih folder lain.",
   "taskGroup.newGroup": "Grup baru",
   "taskGroup.emptyDropZoneAction": "Tugas baru, atau seret ke sini.",
   "taskGroup.renameAction": "Ganti nama",
@@ -760,7 +771,8 @@ const idID: Record<string, string> = {
   "remote.phase.channel.docker": "Menghubungkan ke kontainer",
   "occupationOnboarding.stepMode": "Mode UI",
   "occupationOnboarding.modeTitle": "Pilih mode UI Anda",
-  "occupationOnboarding.modeDescription": "Bagaimana Anda ingin ZxCode menampilkan proses kerjanya?",
+  "occupationOnboarding.modeDescription":
+    "Bagaimana Anda ingin ZxCode menampilkan proses kerjanya?",
   "occupationOnboarding.coding": "Mode coding",
   "occupationOnboarding.codingDescription":
     "Saya ingin melihat kode, output perintah, dan detail perubahan di sepanjang proses pengembangan.",
@@ -810,7 +822,8 @@ const idID: Record<string, string> = {
   "occupationOnboarding.preferencesDescription": "Pilih fitur yang ingin diaktifkan.",
   "occupationOnboarding.migration": "Migrasikan percakapan",
   "occupationOnboarding.migrationDescription": "Migrasikan riwayat percakapan dari Claude Code",
-  "occupationOnboarding.memoryDescription": "Ingat konteks dan preferensi workspace di seluruh sesi.",
+  "occupationOnboarding.memoryDescription":
+    "Ingat konteks dan preferensi workspace di seluruh sesi.",
   "occupationOnboarding.memory": "Aktifkan Memori Workspace",
   "occupationOnboarding.suggestions": "Aktifkan saran tugas proaktif",
   "occupationOnboarding.suggestionsDescription":
@@ -5247,6 +5260,14 @@ const idID: Record<string, string> = {
   "settings.custom.voiceInput.description":
     "Setelah diaktifkan, Anda dapat menggunakan input suara di kotak penulisan; ucapan Anda diubah menjadi teks di posisi kursor.",
   "settings.custom.voiceInput.shortcutHint": "Pintasan {shortcut}",
+  "settings.custom.voiceInput.protocol.label": "Protokol unggahan",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.title":
+    "Transkripsi kompatibel OpenAI",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.description":
+    "Unggahan multipart gaya Whisper (POST URL dasar + /audio/transcriptions); untuk OpenAI, SiliconFlow, dan model open-source seperti SenseVoice yang dijalankan via Xinference / LocalAI",
+  "settings.custom.voiceInput.protocol.option.chat-completions.title": "Chat Completions",
+  "settings.custom.voiceInput.protocol.option.chat-completions.description":
+    "Unggahan JSON + input_audio (POST URL dasar + /chat/completions); untuk layanan yang menerima audio lewat chat seperti MiMo-V2.5-ASR dan Qwen3-ASR",
   "settings.custom.voiceInput.baseUrl.label": "URL endpoint",
   "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
   "settings.custom.voiceInput.apiKey.label": "API Key",
@@ -7788,6 +7809,5 @@ const idID: Record<string, string> = {
     "Layanan transkripsi menolak permintaan. Periksa URL endpoint dan nama model, atau rekam dengan durasi lebih singkat.",
   "voiceInput.error.not_configured":
     "Input suara belum dikonfigurasi. Isi di Pengaturan → Kustom → Input Suara.",
-
 };
 export default idID;

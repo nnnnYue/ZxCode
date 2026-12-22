@@ -536,6 +536,10 @@ export const TID_SETTINGS_LOCALE_SELECT_TRIGGER = "settings-locale-select-trigge
 export const TID_SETTINGS_LOCALE_SELECT_ITEM = "settings-locale-select-item";
 /** 语音输入卡片中的启用开关 */
 export const TID_SETTINGS_VOICE_INPUT_ENABLED = "settings-voice-input-enabled";
+/** 语音输入协议下拉 */
+export const TID_SETTINGS_VOICE_INPUT_PROTOCOL = "settings-voice-input-protocol";
+/** 语音输入协议下拉项（动态后缀为 protocol 值） */
+export const TID_SETTINGS_VOICE_INPUT_PROTOCOL_ITEM = "settings-voice-input-protocol-item-";
 /** 语音输入接口地址输入框 */
 export const TID_SETTINGS_VOICE_INPUT_BASE_URL = "settings-voice-input-base-url";
 /** 语音输入 API Key 输入框（只写不读，容器内为密钥输入） */

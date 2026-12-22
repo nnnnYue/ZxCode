@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Save } from "lucide-react";
 import {
+  normalizeVoiceInputAsrProtocol,
   resolveVoiceInputConfig,
   TID_SETTINGS_VOICE_INPUT_API_KEY,
   TID_SETTINGS_VOICE_INPUT_BASE_URL,
@@ -8,14 +9,27 @@ import {
   TID_SETTINGS_VOICE_INPUT_HINT,
   TID_SETTINGS_VOICE_INPUT_MAX_DURATION,
   TID_SETTINGS_VOICE_INPUT_MODEL,
+  TID_SETTINGS_VOICE_INPUT_PROTOCOL,
+  TID_SETTINGS_VOICE_INPUT_PROTOCOL_ITEM,
   TID_SETTINGS_VOICE_INPUT_SAVE,
+  testId,
   VOICE_INPUT_ASR_API_KEY_CREDENTIAL_KEY,
+  VOICE_INPUT_ASR_PROTOCOLS,
+  VOICE_INPUT_ASR_PROTOCOL_DEFAULT,
   VOICE_INPUT_MAX_DURATION_SEC_DEFAULT,
   VOICE_INPUT_MAX_DURATION_SEC_MAX,
   VOICE_INPUT_MAX_DURATION_SEC_MIN,
+  type VoiceInputAsrProtocol,
 } from "@zcode/shared";
 import { Button } from "@/components/ui/button.js";
 import { Input } from "@/components/ui/input.js";
+import {
+  Select,
+  SelectContent,
+  SelectRichItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select.js";
 import { Switch } from "@/components/ui/switch.js";
 import { toast } from "@/components/ui/toast.js";
 import { logger } from "@/logger.js";
@@ -33,6 +47,7 @@ interface StoredVoiceInputAsr {
   baseUrl?: string;
   apiKeyCredentialKey?: string;
   model?: string;
+  protocol?: string;
   maxDurationSec?: number;
 }
 
@@ -41,6 +56,7 @@ interface VoiceInputDraft {
   baseUrl: string;
   apiKey: string;
   model: string;
+  protocol: VoiceInputAsrProtocol;
   maxDurationSec: string;
 }
 
@@ -50,6 +66,7 @@ function toVoiceInputDraft(asr: StoredVoiceInputAsr | undefined): VoiceInputDraf
     baseUrl: typeof asr?.baseUrl === "string" ? asr.baseUrl : "",
     apiKey: "",
     model: typeof asr?.model === "string" ? asr.model : "",
+    protocol: normalizeVoiceInputAsrProtocol(asr?.protocol),
     maxDurationSec: typeof asr?.maxDurationSec === "number" ? String(asr.maxDurationSec) : "",
   };
 }
@@ -139,6 +156,7 @@ export function VoiceInputSettingsCard() {
               // undefined = 用户留空，保留已存凭据
               apiKey: apiKey !== "" ? apiKey : undefined,
               model,
+              protocol: draft.protocol,
               maxDurationSec,
             }
           : undefined,
@@ -164,6 +182,7 @@ export function VoiceInputSettingsCard() {
                 baseUrl: "",
                 apiKeyCredentialKey: "",
                 model: "",
+                protocol: VOICE_INPUT_ASR_PROTOCOL_DEFAULT,
                 maxDurationSec: VOICE_INPUT_MAX_DURATION_SEC_DEFAULT,
               },
             },
@@ -184,6 +203,16 @@ export function VoiceInputSettingsCard() {
       setDirty(true);
     },
     [],
+  );
+
+  const handleProtocolChange = useCallback(
+    (rawValue: string) => {
+      const next = normalizeVoiceInputAsrProtocol(rawValue);
+      if (next === draft.protocol) return;
+      setDraft((prev) => ({ ...prev, protocol: next }));
+      setDirty(true);
+    },
+    [draft.protocol],
   );
 
   const handleApiKeyChange = useCallback((value: string) => {
@@ -217,6 +246,7 @@ export function VoiceInputSettingsCard() {
                 baseUrl: value.baseUrl,
                 apiKeyCredentialKey: VOICE_INPUT_ASR_API_KEY_CREDENTIAL_KEY,
                 model: value.model,
+                protocol: value.protocol,
                 maxDurationSec: value.maxDurationSec,
               },
             },
@@ -275,6 +305,43 @@ export function VoiceInputSettingsCard() {
             </p>
           ) : null}
           <div className="space-y-3">
+            <div>
+              <label className="mb-1 block text-ui-base text-foreground-subtle">
+                {intl.formatMessage({ id: "settings.custom.voiceInput.protocol.label" })}
+              </label>
+              <Select value={draft.protocol} onValueChange={handleProtocolChange}>
+                <SelectTrigger
+                  size="lg"
+                  className="w-full justify-between"
+                  aria-label={intl.formatMessage({
+                    id: "settings.custom.voiceInput.protocol.label",
+                  })}
+                  data-testid={TID_SETTINGS_VOICE_INPUT_PROTOCOL}
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent
+                  position="popper"
+                  align="end"
+                  sideOffset={4}
+                  className="w-(--radix-select-trigger-width)"
+                >
+                  {VOICE_INPUT_ASR_PROTOCOLS.map((protocol) => (
+                    <SelectRichItem
+                      key={protocol}
+                      value={protocol}
+                      data-testid={testId(TID_SETTINGS_VOICE_INPUT_PROTOCOL_ITEM, protocol)}
+                      title={intl.formatMessage({
+                        id: `settings.custom.voiceInput.protocol.option.${protocol}.title`,
+                      })}
+                      description={intl.formatMessage({
+                        id: `settings.custom.voiceInput.protocol.option.${protocol}.description`,
+                      })}
+                    />
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             <div>
               <label className="mb-1 block text-ui-base text-foreground-subtle">
                 {intl.formatMessage({ id: "settings.custom.voiceInput.baseUrl.label" })}

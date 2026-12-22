@@ -4969,6 +4969,13 @@ const zhCN: Record<string, string> = {
   "settings.custom.voiceInput.title": "语音输入",
   "settings.custom.voiceInput.description": "开启后在输入框使用语音输入，说话转文字写入光标处。",
   "settings.custom.voiceInput.shortcutHint": "快捷键 {shortcut}",
+  "settings.custom.voiceInput.protocol.label": "上传协议",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.title": "OpenAI 兼容转写",
+  "settings.custom.voiceInput.protocol.option.openai-transcriptions.description":
+    "Whisper 风格 multipart 上传（POST 根地址 + /audio/transcriptions）；适用 OpenAI、SiliconFlow 及 Xinference / LocalAI 部署的 SenseVoice 等开源模型",
+  "settings.custom.voiceInput.protocol.option.chat-completions.title": "Chat Completions",
+  "settings.custom.voiceInput.protocol.option.chat-completions.description":
+    "JSON + input_audio 上传（POST 根地址 + /chat/completions）；适用 MiMo-V2.5-ASR、Qwen3-ASR 等以 chat 接口收音频的服务",
   "settings.custom.voiceInput.baseUrl.label": "接口地址",
   "settings.custom.voiceInput.baseUrl.placeholder": "https://open.bigmodel.cn/api/paas/v4",
   "settings.custom.voiceInput.apiKey.label": "API Key",

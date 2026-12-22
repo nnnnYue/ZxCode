@@ -1,9 +1,10 @@
 /**
- * Composer 语音输入（自配 OpenAI 兼容转写）E2E 的转写端点替身
+ * Composer 语音输入（自配转写）E2E 的转写端点替身
  * （specs/composer-voice-input-custom-asr.md）。
  *
- * 只实现 Host 上传用的 `POST {baseUrl}/audio/transcriptions`（multipart：model + file=speech.wav），
- * 行为由 `scenario` 控制；其余路径返回 404。
+ * 实现 Host 上传用的两种协议端点：`POST {baseUrl}/audio/transcriptions`（Whisper 风格
+ * multipart：model + file=speech.wav）与 `POST {baseUrl}/chat/completions`（JSON：
+ * messages + input_audio data URL），行为由共用 `scenario` 控制；其余路径返回 404。
  * 替身由 wdio beforeSession 在 Electron 启动前启动（prepareVoiceTranscriptionFixture），
  * 端口写进播种的 `voiceInput.asr.baseUrl`，测试经 `/__e2e/asr/*` 控制端点切换场景、读取记录。
  */
@@ -150,6 +151,81 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/** chat-completions 协议的成功响应；content 即 Host 取的转写文本。 */
+function chatCompletionResponse(text: string): unknown {
+  return {
+    choices: [{ index: 0, message: { role: "assistant", content: text } }],
+  };
+}
+
+/** chat 请求里的音频：messages[0].content 里找 input_audio data URL，取 Base64 WAV 字节。 */
+function extractChatAudio(body: unknown): Buffer | null {
+  const messages = (body as { messages?: Array<{ content?: unknown }> } | null)?.messages;
+  const content = messages?.[0]?.content;
+  if (!Array.isArray(content)) return null;
+  for (const part of content) {
+    const inputAudio = (part as { type?: unknown; input_audio?: { data?: unknown } } | null)
+      ?.input_audio;
+    if (
+      (part as { type?: unknown } | null)?.type === "input_audio" &&
+      typeof inputAudio?.data === "string"
+    ) {
+      const base64 = inputAudio.data.replace(/^data:audio\/wav;base64,/, "");
+      try {
+        return Buffer.from(base64, "base64");
+      } catch {
+        return null;
+      }
+    }
+  }
+  return null;
+}
+
+/** 场景与错误注入对两种协议端点共用；成功响应由各端点按协议形状回写。 */
+async function applyScenario(
+  state: {
+    scenario: VoiceTranscriptionScenario;
+    requests: VoiceTranscriptionRequestLog[];
+    held: Array<{ respond: (text: string) => void; text: string }>;
+  },
+  response: ServerResponse,
+  respondText: (text: string) => void,
+): Promise<void> {
+  const scenario = state.scenario;
+  switch (scenario.kind) {
+    case "unauthorized":
+      writeJson(response, { error: { message: "invalid api key" } }, 401);
+      return;
+    case "rateLimited":
+      writeJson(response, { error: { message: "rate limited" } }, 429);
+      return;
+    case "unavailable":
+      writeJson(response, { error: { message: "unavailable" } }, 500);
+      return;
+    case "badRequest":
+      writeJson(response, { error: { message: "bad request" } }, 400);
+      return;
+    case "empty":
+      respondText("");
+      return;
+    case "hold":
+      // 客户端可能中途取消：respond 时若响应已销毁按丢弃处理。
+      state.held.push({
+        text: scenario.text,
+        respond: (text) => respondText(text),
+      });
+      return;
+    case "drop":
+      // 客户端已完成上传；直接断开让它得到无响应的传输失败（Host 归为 network）。
+      response.socket?.destroy();
+      return;
+    case "ok":
+      if (scenario.delayMs) await delay(scenario.delayMs);
+      respondText(scenario.text);
+      return;
+  }
+}
+
 export async function startVoiceTranscriptionMockServer(
   initialScenario: VoiceTranscriptionScenario,
 ): Promise<VoiceTranscriptionMockServer> {
@@ -229,39 +305,24 @@ async function handleMockRequest(
       durationMs: file ? Math.round((file.data.byteLength / 32000) * 1000) : 0,
       wavValid: file ? isStandardWavHeader(file.data) : false,
     });
-    const scenario = state.scenario;
-    switch (scenario.kind) {
-      case "unauthorized":
-        writeJson(response, { error: { message: "invalid api key" } }, 401);
-        return;
-      case "rateLimited":
-        writeJson(response, { error: { message: "rate limited" } }, 429);
-        return;
-      case "unavailable":
-        writeJson(response, { error: { message: "unavailable" } }, 500);
-        return;
-      case "badRequest":
-        writeJson(response, { error: { message: "bad request" } }, 400);
-        return;
-      case "empty":
-        writeJson(response, { text: "" });
-        return;
-      case "hold":
-        // 客户端可能中途取消： respond 时若响应已销毁按丢弃处理。
-        state.held.push({
-          text: scenario.text,
-          respond: (text) => writeJson(response, { text }),
-        });
-        return;
-      case "drop":
-        // 客户端已完成上传；直接断开让它得到无响应的传输失败（Host 归为 network）。
-        response.socket?.destroy();
-        return;
-      case "ok":
-        if (scenario.delayMs) await delay(scenario.delayMs);
-        writeJson(response, { text: scenario.text });
-        return;
-    }
+    await applyScenario(state, response, (text) => writeJson(response, { text }));
+    return;
+  }
+  if (url.pathname === "/chat/completions" && request.method === "POST") {
+    const body = await readJsonBody(request, null);
+    const audio = extractChatAudio(body);
+    const modelField = (body as { model?: unknown } | null)?.model;
+    state.requests.push({
+      model: typeof modelField === "string" ? modelField : "",
+      authorization: request.headers.authorization,
+      filename: null,
+      fileBytes: audio?.byteLength ?? 0,
+      durationMs: audio ? Math.round((audio.byteLength / 32000) * 1000) : 0,
+      wavValid: audio ? isStandardWavHeader(audio) : false,
+    });
+    await applyScenario(state, response, (text) =>
+      writeJson(response, chatCompletionResponse(text)),
+    );
     return;
   }
   writeJson(response, { error: "not found" }, 404);
@@ -273,6 +334,8 @@ export const VOICE_TRANSCRIPTION_MOCK_URL_ENV = "ZCODE_E2E_VOICE_TRANSCRIPTION_M
 export const VOICE_INPUT_E2E_CREDENTIAL_KEY = "voice-input:asr:api-key";
 export const VOICE_INPUT_E2E_MODEL = "e2e-asr";
 export const VOICE_INPUT_E2E_API_KEY = "e2e-asr-key";
+/** 播种显式写协议，存量用例保持 Whisper 兼容路径；chat 用例按需覆盖。 */
+export const VOICE_INPUT_E2E_PROTOCOL = "openai-transcriptions" as const;
 export const VOICE_INPUT_E2E_MAX_DURATION_SEC = 30;
 
 interface VoiceTranscriptionFixtureOptions {
@@ -311,6 +374,7 @@ export async function prepareVoiceTranscriptionFixture(
         baseUrl: mock.baseUrl,
         apiKeyCredentialKey: VOICE_INPUT_E2E_CREDENTIAL_KEY,
         model: VOICE_INPUT_E2E_MODEL,
+        protocol: VOICE_INPUT_E2E_PROTOCOL,
         maxDurationSec: VOICE_INPUT_E2E_MAX_DURATION_SEC,
       },
     },

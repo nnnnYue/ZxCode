@@ -5476,7 +5476,7 @@ nodes:
 
   - id: "capability.composer-voice-input"
     kind: "capability"
-    label: "Composer voice input with a user-configured OpenAI-compatible transcription endpoint"
+    label: "Composer voice input with a user-configured transcription endpoint (OpenAI-compatible or chat-completions protocol)"
     aliases: ["语音输入", "voice input", "话筒", "麦克风", "ASR", "转写"]
     docs:
       - "specs/composer-voice-input-custom-asr.md"
@@ -9255,7 +9255,7 @@ edges:
     to: "service.host-api-network-policy"
     type: "executes-through"
     rank: "must-inspect"
-    condition: "The multipart upload to the configured audio/transcriptions endpoint goes through hostApiNetworkTransport.fetch with the 60 second timeout; Agent model transport stays separate."
+    condition: "The protocol-selected upload (openai-transcriptions multipart or chat-completions JSON) goes through hostApiNetworkTransport.fetch with the 60 second timeout; Agent model transport stays separate."
   - from: "service.voice-input"
     to: "boundary.desktop-continuous"
     type: "owned-locally-by"

@@ -280,13 +280,18 @@ export interface MobileRelaySettings {
   token?: string;
 }
 
-/** Composer 语音输入的自配 OpenAI 兼容转写配置（specs/composer-voice-input-custom-asr.md）。 */
+/** 语音输入的上传协议：决定 URL 拼接与请求体格式（specs/composer-voice-input-custom-asr.md）。 */
+export type VoiceInputAsrProtocol = "openai-transcriptions" | "chat-completions";
+
+/** Composer 语音输入的自配转写配置（specs/composer-voice-input-custom-asr.md）。 */
 export interface VoiceInputAsrSettings {
-  /** http(s) 根地址，转写请求发往 POST {baseUrl}/audio/transcriptions */
+  /** http(s) 根地址或完整端点地址；服务剥已知端点后缀后按协议拼接 */
   baseUrl: string;
   /** API Key 不写入 setting.json；这里只保存 credentialService 的键名 */
   apiKeyCredentialKey: string;
   model: string;
+  /** 缺省按 openai-transcriptions 处理（存量配置无此字段） */
+  protocol: VoiceInputAsrProtocol;
   /** 到时自动结束录音并转写 */
   maxDurationSec: number;
 }

@@ -161,20 +161,19 @@ export {
   CUSTOM_EDITOR_ID_PREFIX,
   isCustomEditorInfo,
 } from "./platform.js";
+export type { BotRemoteWorkspaceReconnectedEvent, MobileRelayStatus } from "./platform.js";
 export type {
-  BotRemoteWorkspaceReconnectedEvent,
-  MobileRelayStatus,
-} from "./platform.js";
-export type { MobileRelaySettings, VoiceInputAsrSettings, VoiceInputSettings } from "./protocol.js";
+  MobileRelaySettings,
+  VoiceInputAsrProtocol,
+  VoiceInputAsrSettings,
+  VoiceInputSettings,
+} from "./protocol.js";
 export {
   RELAY_CONTROL_HEARTBEAT_INTERVAL_MS,
   ZXCODE_RELAY_PROTOCOL_VERSION,
   relayControlServerMessageSchema,
 } from "./zcode-relay-protocol/index.js";
-export type {
-  RelayAttachTarget,
-  RelayPresenceWindow,
-} from "./zcode-relay-protocol/index.js";
+export type { RelayAttachTarget, RelayPresenceWindow } from "./zcode-relay-protocol/index.js";
 export type {
   RedactTelemetryTextOptions,
   TelemetryProviderIdentity,
@@ -409,4 +408,3 @@ export function withoutRequestVerificationHeaders(
 ): Record<string, string> {
   return { ...headers };
 }
-
